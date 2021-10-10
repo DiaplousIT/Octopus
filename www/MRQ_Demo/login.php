@@ -97,7 +97,7 @@ require_once('lib/cl_db_mysqli.php');								// Class MySql Methoden
 require_once('lib/cl_dbi.php');										// Class MySql Access
 require_once('lib/functions.php');									// Lib Funktionen
 
-session_cache_limiter('nocache');
+//session_cache_limiter('nocache');
 
 $aConf = GetConfig();												// Konfig Daten lesen
 //DebugArray($aConf, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aConf");	// Debug Ausgabe
@@ -217,13 +217,14 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")						// User + PW erfasst?
 	else															// Login inkorrekt
 	{
 		//protoc("LOGIN FALSCH!", "");
+		protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login_demo.log");
 		$sAnzFalseLogins = GetAnzahlFalseLogins();					// Fehlerhafte Logins ermitteln
 		//printf("fehlversuch (%s), MaxFalseLogin=(%s)<br>\n", $sAnzFalseLogins, $aConf['MaxFalseLogin']);	// DEBUG
 
-		if ($sAnzFalseLogins >= $aConf['MaxFalseLogin'])			// Max Fehlerhafte Logins ueberschritten
-		{
-			SystemSperren();										// System Sperren
-		}
+		//if ($sAnzFalseLogins >= $aConf['MaxFalseLogin'])			// Max Fehlerhafte Logins ueberschritten
+		//{
+		//	SystemSperren();										// System Sperren
+		//}
 		WriteLoginProtokoll($name, $pw, 0, $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], false);	// Login Fehler - Protokoll
 	}
 
@@ -246,23 +247,6 @@ if ($bHtmlAusgabe)
 <META name='author' content='C@mper' />
 <META name='robots' content='noindex' />
 <link rel="SHORTCUT ICON" href="images/MRQ.ico">
-<!-- Matomo -->
-<script type="text/javascript">
-	var _paq = _paq || [];
-	/* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-	_paq.push(["setCookieDomain", "*.octopus.mrquality.de"]);
-	_paq.push(['trackPageView']);
-	_paq.push(['enableLinkTracking']);
-	(function() 
-	{
-		var u="//matomo.lampe-schwartze.de/";
-		_paq.push(['setTrackerUrl', u+'piwik.php']);
-		_paq.push(['setSiteId', '12']);
-		var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-		g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'piwik.js'; s.parentNode.insertBefore(g,s);
-	})();
-</script>
-<!-- End Matomo Code -->
 
 <?php 
 	if ($aConf['XMasVersion'] == 1)
