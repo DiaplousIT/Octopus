@@ -1,0 +1,43 @@
+
+Dokumentation / Erklärungen zu einzelnen Programmteilen + Funktionen
+
+
+- Contract - Feld Alt. Guardcon Contact:
+
+Ursprünglich war dieses Feld als Textfeld für die Eingabe eines Charterers vorgesehen und wurde in der DB Contracts im Feld "Charterer" gespeichert.
+
+Im Laufe der Zeit wurde dann aus diesem Textfeld ein Dropdown Feld. Ausgewählt wurden die Einträge, 
+welche unter Menü Ship Manager -> Alt. Guardcon Address für eine Reederei erfasst wurden.
+Hierfür wurde die ID in der DB Contracts im Feld "CharterID" gespeichert.
+
+Wurde hier nichts erfasst, dann wurde der Eintrag "Guardcon Adress" aus Menü Ship Manager -> Ships übernommen.
+Sollten auch hier keine Einträge erfasst sein, dann wurde das Feld im Contract leer gelassen.
+
+Dieser Eintrag im Contract wurde im "Guardcon Page 1" in der Box 3 Eingetragen.
+Die Rangfolge war für die Druck:
+- Prio 1 = Eintrag unter Guardcon Page 1 im Admin Tool 
+- Prio 2 = Eintrag Guardcon Address in Ships
+- Prio 3 = Eintrag unter Alt. Guardcon Address
+- Prio 4 = Texteintrag (DB Contracts Feld Charterer) ---- Nur Alte Einträge aus Urversion
+- Prio 5 = Keine Daten, dann Schiffsdaten in Box 3 Eintragen
+
+
+In der neuesten Version gibt es nun noch die Möglichkeit, über den Button "Change" hier einen Eintrag nur für diesen Contract festzulegen.
+Die Eintrag wird in der DB unter "ContractAltGuardconB3" gespeichert.
+Die Einträge in der DB wurden wie folgt geändert.
+Zugefuegt wurde GuardconBox3Typ. 
+Dieser enthält die Info:
+ 0 = CharterID enthält die ID aus Tabelle "Charterer"
+ 1 = CharterID enthält die ID aus Tabelle "client_vessel"
+ 2 = GuardconBox3ID enthält die ID aus der Tabelle "ContractAltGuardconB3"
+
+Die neue Rangfolge für den Druck ist nun:
+- Prio 1 = Eintrag unter Guardcon Page 1 im Admin Tool 
+- Prio 2 = Eintrag aus ContractAltGuardconB3
+- Prio 3 = Eintrag Guardcon Address in Ships
+- Prio 4 = Eintrag unter Alt. Guardcon Address
+- Prio 5 = Texteintrag (DB Contracts Feld Charterer) ---- Nur Alte Einträge aus Urversion
+- Prio 6 = Keine Daten = es werden die Schiffsdaten in Box 3 eingetragen
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
