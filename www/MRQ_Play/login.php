@@ -218,7 +218,7 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")						// User + PW erfasst?
 	{
 		//protoc("LOGIN FALSCH!", "");
 		protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login_play.log");
-		$sAnzFalseLogins = GetAnzahlFalseLogins();					// Fehlerhafte Logins ermitteln
+		//$sAnzFalseLogins = GetAnzahlFalseLogins();					// Fehlerhafte Logins ermitteln
 		//printf("fehlversuch (%s), MaxFalseLogin=(%s)<br>\n", $sAnzFalseLogins, $aConf['MaxFalseLogin']);	// DEBUG
 
 		//if ($sAnzFalseLogins >= $aConf['MaxFalseLogin'])			// Max Fehlerhafte Logins ueberschritten
