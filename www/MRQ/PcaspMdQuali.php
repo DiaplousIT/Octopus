@@ -296,10 +296,10 @@ function PcaspMdQualiOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 					if (($nDsnr == $nId) &&
 						($bReadOnly == false))
 					{
-						echo "<TD><input class='". width_600px ."' type='text' ". $sStyle ." name='". $sFn ."' value='". $sText ."'></TD>\n";
+						echo "<TD><input class='width_600px' type='text' ". $sStyle ." name='". $sFn ."' value='". $sText ."'></TD>\n";
 					}
 					else
-						echo "<TD class='". width_600px ."' ". $sStyle .">". $sText ."</TD>\n";
+						echo "<TD class='width_600px' ". $sStyle .">". $sText ."</TD>\n";
 					break;
 			} // switch $sFn
 		} // foreach
