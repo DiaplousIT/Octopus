@@ -1,0 +1,547 @@
+17.12.2018 - 17:41:47 PcaspStammSave()	 3622 - MyPcasp: Problems occurred when saving (Stamm)=(	UPDATE 	PcaspStammdaten
+								SET		PmscID 		= 
+										, EmployeeSince = NULL, ContractorSince = NULL, EmailAdr = '', MobilePhone = '', FamilyName = '', GivenNames = '', Birthday = NULL, Birthplace = '', BirthNationality = '', NowNationality = '', PassportNumber = '', PlaceIssued = '', PassDateIssued = NULL, PassValidUntil = NULL, PassportNumber2 = '', PlaceIssued2 = '', PassDateIssued2 = NULL, PassValidUntil2 = NULL, Country = '', City = '', PostCode = '', Street = '', Number = '', Phone = '', MaritialStatus = '', LiveDetails = '', AccidentDetails = '', HealthDetails = '', TeamLeader = 0, TeamLeader2nd = 0, TeamMember = 0, Medical = 0,  StatusChanged = CURRENT_TIMESTAMP,  StatusChangedBy = 351, Status = 0, StatusRemark = '', PmscRemark = '',  CheckUrgent = 0
+											, CvName		= 'CV'
+							, CvValidFrom	= NULL
+							 
+						
+								WHERE	ID = 2676
+							;)
+17.12.2018 - 17:41:47 PcaspStammSave()	 3920 - MyPcasp: Problems occurred when saving (Seamansbook)=(	INSERT INTO PcaspSmb
+											(
+												PcaspID
+												, PmscID
+												, SmbKey
+												, Smb
+												, SmbValidFrom
+												, SmbUntil
+												, SmCard
+												, SmCardValidFrom
+												, SmCardUntil
+												, SmCardKey
+											)
+										VALUES
+											(
+												2676
+												, 
+												, 1
+												, ''
+												, NULL
+												, NULL
+												, ''
+												, NULL
+												, NULL
+												, 1
+											)
+								;)
+08.01.2019 - 09:45:11 ContractsSave()	 4666 - Contracts: Problems occurred when saving=(	INSERT INTO Contracts
+											(
+												ContractID
+												, SCNo
+												, IMO
+												, VesselName
+												, FlagID
+												, PortOrigin
+												, PortDestination
+												, Charterer
+												, ChartererID
+												, GuardconBox3ID
+												, GuardconBox3Typ
+												, IntRefNo
+												, OperationsSo
+												, OperationsSoID
+												, OperationsPmsc
+												, CompanyID
+												, fk_pmsc
+												, PuIClub
+												, PuIFrom
+												, PuIUntil
+												, ActFreeboard
+												, ActSpeed
+												, NatCaptain
+												, NatOfficers
+												, NatCrew
+												, Bmp4YesNo
+												, FaYesNo
+												, ActInformation
+												, UseCondition
+												, DateTime120
+												, DateTime96
+												, DateTime72
+												, DateTime48
+												, DateTime24
+												
+												, UserID
+												, DateCreate
+												, Proposed
+												, MrqTermsId1
+												, MrqTermsId2
+												, MrqTermsId3
+												, Urgent
+												, CtrWithoutPmsc
+												
+											)
+										VALUES
+											(
+												'9507518/A12/201901/1'
+												, '1007'
+												, 9507518
+												, 'E.R. BORNEO'
+												, 110
+												, 'Fujaira'
+												, 'TBA'
+												, ''
+												, '0'
+												, 0
+												, 1
+												, ''
+												, ''
+												, 
+												, 'Crispin Kennedy '
+												, 
+												, 29
+												, 'The Swedish Club'
+												, NULL
+												, NULL
+												, '6'
+												, '12'
+												, 'Croatian'
+												, 'Mixed'
+												, 'Mixed'
+												, 1
+												, 1
+												, '3 Persons European Team // The final route will be decided on short term, second proposal for passage Fujaira - Suez will be placed as well.'
+												, 3
+												, NULL
+												, NULL
+												, NULL
+												, NULL
+												, NULL
+												
+												, 
+												, CURRENT_TIMESTAMP
+												, CURRENT_TIMESTAMP
+												, 141
+												, 115
+												, 114
+												, 1
+												, 0
+												
+											)
+					;)
+08.01.2019 - 09:45:11 ContractsSave()	 4672 - Contracts: No Insert Id 'nNewContractID'=()
+16.01.2019 - 01:01:14 FinalInvoiceAddSave()	 896 - FinalInvoiceAdd: Problems occurred when saving=(	INSERT INTO InvoiceFinal
+										(
+											PricingID
+											, ContractRefId
+											, FixCost
+											, SecTeamMembersUsd24
+											, SecTeamDays
+											, SecTeamStandByMemberUsd24
+											, SecTeamStandbyDays
+											, SecTeamSum
+											, SecTeamPriceUp2Days
+											, MobiliSum
+											, DemobiliSum
+											, Other1Text
+											, Other1
+											, Other2Text
+											, Other2
+											, Other3Text
+											, Other3
+											, Other4Text
+											, Other4
+											, OtherSum
+											, FinalAddText1
+											, FinalAddSum1
+											, TaxExemption
+											, TaxDutyText
+											, TaxDutyPercent
+											, TaxDutySum
+											, GrandTotal
+											, UserIdLastChange
+											, Remarks
+											, TermsCondition
+											, TermsId1
+											, TermsId2
+											, TermsId3
+											, TermsChanged
+											, EmbarkationPoint
+											, DisembarkationPoint
+											, BoardingDateTime
+											, DropOffDateTime
+										)
+										VALUES
+										(
+											5407
+											, 7393
+											, 3700.00
+											, 150.00
+											, NULL
+											, 150.00
+											, NULL
+											, 3700.00
+											, 7
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, 'Free of Tax'
+											, 'N/A'
+											, NULL
+											, 0
+											, 3700.00
+											, 264
+											, ''
+											, '3'
+											, 133
+											, 52
+											, 
+											, 0
+											, 'Red Sea FA'
+											, 'OPL Fujairah'
+											, '2019-01-02 03:40:00'
+											, '2019-01-07 15:05:00'
+										)
+							;)
+16.01.2019 - 01:02:11 FinalInvoiceAddSave()	 896 - FinalInvoiceAdd: Problems occurred when saving=(	INSERT INTO InvoiceFinal
+										(
+											PricingID
+											, ContractRefId
+											, FixCost
+											, SecTeamMembersUsd24
+											, SecTeamDays
+											, SecTeamStandByMemberUsd24
+											, SecTeamStandbyDays
+											, SecTeamSum
+											, SecTeamPriceUp2Days
+											, MobiliSum
+											, DemobiliSum
+											, Other1Text
+											, Other1
+											, Other2Text
+											, Other2
+											, Other3Text
+											, Other3
+											, Other4Text
+											, Other4
+											, OtherSum
+											, FinalAddText1
+											, FinalAddSum1
+											, TaxExemption
+											, TaxDutyText
+											, TaxDutyPercent
+											, TaxDutySum
+											, GrandTotal
+											, UserIdLastChange
+											, Remarks
+											, TermsCondition
+											, TermsId1
+											, TermsId2
+											, TermsId3
+											, TermsChanged
+											, EmbarkationPoint
+											, DisembarkationPoint
+											, BoardingDateTime
+											, DropOffDateTime
+										)
+										VALUES
+										(
+											5407
+											, 7393
+											, 3700.00
+											, 150.00
+											, NULL
+											, 150.00
+											, NULL
+											, 3700.00
+											, 7
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, 'Free of Tax'
+											, 'N/A'
+											, NULL
+											, 0
+											, 3700.00
+											, 264
+											, ''
+											, '3'
+											, 133
+											, 52
+											, 
+											, 0
+											, 'Red Sea FA'
+											, 'OPL Fujairah'
+											, '2019-01-02 03:40:00'
+											, '2019-01-07 15:05:00'
+										)
+							;)
+16.01.2019 - 01:07:47 FinalInvoiceAddSave()	 896 - FinalInvoiceAdd: Problems occurred when saving=(	INSERT INTO InvoiceFinal
+										(
+											PricingID
+											, ContractRefId
+											, FixCost
+											, SecTeamMembersUsd24
+											, SecTeamDays
+											, SecTeamStandByMemberUsd24
+											, SecTeamStandbyDays
+											, SecTeamSum
+											, SecTeamPriceUp2Days
+											, MobiliSum
+											, DemobiliSum
+											, Other1Text
+											, Other1
+											, Other2Text
+											, Other2
+											, Other3Text
+											, Other3
+											, Other4Text
+											, Other4
+											, OtherSum
+											, FinalAddText1
+											, FinalAddSum1
+											, TaxExemption
+											, TaxDutyText
+											, TaxDutyPercent
+											, TaxDutySum
+											, GrandTotal
+											, UserIdLastChange
+											, Remarks
+											, TermsCondition
+											, TermsId1
+											, TermsId2
+											, TermsId3
+											, TermsChanged
+											, EmbarkationPoint
+											, DisembarkationPoint
+											, BoardingDateTime
+											, DropOffDateTime
+										)
+										VALUES
+										(
+											5407
+											, 7393
+											, 3700.00
+											, 150.00
+											, NULL
+											, 150.00
+											, NULL
+											, 3700.00
+											, 7
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, 'Free of Tax'
+											, 'N/A'
+											, NULL
+											, 0
+											, 3700.00
+											, 264
+											, ''
+											, '3'
+											, 133
+											, 52
+											, 
+											, 0
+											, 'Red Sea FA'
+											, 'OPL Fujairah'
+											, '2019-01-02 03:40:00'
+											, '2019-01-07 15:05:00'
+										)
+							;)
+16.01.2019 - 08:45:56 FinalInvoiceAddSave()	 896 - FinalInvoiceAdd: Problems occurred when saving=(	INSERT INTO InvoiceFinal
+										(
+											PricingID
+											, ContractRefId
+											, FixCost
+											, SecTeamMembersUsd24
+											, SecTeamDays
+											, SecTeamStandByMemberUsd24
+											, SecTeamStandbyDays
+											, SecTeamSum
+											, SecTeamPriceUp2Days
+											, MobiliSum
+											, DemobiliSum
+											, Other1Text
+											, Other1
+											, Other2Text
+											, Other2
+											, Other3Text
+											, Other3
+											, Other4Text
+											, Other4
+											, OtherSum
+											, FinalAddText1
+											, FinalAddSum1
+											, TaxExemption
+											, TaxDutyText
+											, TaxDutyPercent
+											, TaxDutySum
+											, GrandTotal
+											, UserIdLastChange
+											, Remarks
+											, TermsCondition
+											, TermsId1
+											, TermsId2
+											, TermsId3
+											, TermsChanged
+											, EmbarkationPoint
+											, DisembarkationPoint
+											, BoardingDateTime
+											, DropOffDateTime
+										)
+										VALUES
+										(
+											5407
+											, 7393
+											, 3700.00
+											, 150.00
+											, NULL
+											, 150.00
+											, NULL
+											, 3700.00
+											, 7
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, 'Free of Tax'
+											, 'N/A'
+											, NULL
+											, 0
+											, 3700.00
+											, 264
+											, ''
+											, '3'
+											, 133
+											, 52
+											, 
+											, 0
+											, 'Red Sea FA'
+											, 'OPL Fujairah'
+											, '2019-01-02 03:40:00'
+											, '2019-01-07 15:05:00'
+										)
+							;)
+16.01.2019 - 09:27:34 FinalInvoiceAddSave()	 896 - FinalInvoiceAdd: Problems occurred when saving=(	INSERT INTO InvoiceFinal
+										(
+											PricingID
+											, ContractRefId
+											, FixCost
+											, SecTeamMembersUsd24
+											, SecTeamDays
+											, SecTeamStandByMemberUsd24
+											, SecTeamStandbyDays
+											, SecTeamSum
+											, SecTeamPriceUp2Days
+											, MobiliSum
+											, DemobiliSum
+											, Other1Text
+											, Other1
+											, Other2Text
+											, Other2
+											, Other3Text
+											, Other3
+											, Other4Text
+											, Other4
+											, OtherSum
+											, FinalAddText1
+											, FinalAddSum1
+											, TaxExemption
+											, TaxDutyText
+											, TaxDutyPercent
+											, TaxDutySum
+											, GrandTotal
+											, UserIdLastChange
+											, Remarks
+											, TermsCondition
+											, TermsId1
+											, TermsId2
+											, TermsId3
+											, TermsChanged
+											, EmbarkationPoint
+											, DisembarkationPoint
+											, BoardingDateTime
+											, DropOffDateTime
+										)
+										VALUES
+										(
+											5407
+											, 7393
+											, 3700.00
+											, 150.00
+											, NULL
+											, 150.00
+											, NULL
+											, 3700.00
+											, 7
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, ''
+											, NULL
+											, NULL
+											, ''
+											, NULL
+											, 'Free of Tax'
+											, 'N/A'
+											, NULL
+											, 0
+											, 3700.00
+											, 11
+											, ''
+											, '3'
+											, 133
+											, 52
+											, 
+											, 0
+											, 'Red Sea FA'
+											, 'OPL FUJAIRAH'
+											, '2019-01-02 03:40:00'
+											, '2019-01-07 15:05:00'
+										)
+							;)

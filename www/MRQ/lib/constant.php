@@ -62,10 +62,8 @@
 //-					- $sMailPcaspCheck zugefuegt							-
 //---------------------------------------------------------------------------
 
-//error_reporting(E_ALL ^ E_NOTICE ^ E_DEPRECATED);
+// error_reporting(E_ALL ^ E_NOTICE ^ E_DEPRECATED);
 // ini_set('display_errors', 1);
-error_reporting(E_ALL ^ E_NOTICE);
-ini_set('display_errors', 1);
 
 require_once ('lib/cl_db_mysqli.php');
 require_once ('lib/cl_dbi.php');

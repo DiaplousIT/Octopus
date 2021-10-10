@@ -45,13 +45,13 @@ $sJSFileName		= "";											// JavaScript File
 $sBodyJSFileName	= "wz_tooltip";									// JavaScript File
 $sHelpFile			= "GenRemark2Contract";							// Hilfedatei
 $sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= isset($_GET['mode']) ?  $_GET['mode'] : "";	// Modus uebernehmen
-$sStep 				= isset($_GET['step']) ?  $_GET['step'] : "";	// Blaetterfunktion
-$sDsId				= isset($_GET['key']) ?  $_GET['key'] : "";		// Datensatznummer
+$sMode 				= $_GET['mode'];								// Modus uebernehmen
+$sStep 				= $_GET['step'];								// Blaetterfunktion
+$sDsId				= $_GET['key'];									// Datensatznummer
 $sTitle				= "Send general remark";						// Fenstertitel
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$sRemarkText		= "";											// Remark Text
+
 
 //---
 //- BerechtigungsID ermitteln

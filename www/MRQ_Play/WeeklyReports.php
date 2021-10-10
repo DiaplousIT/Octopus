@@ -1,0 +1,520 @@
+<?php
+
+//---------------------------------------------------------------------------
+//- Name	: 	WeeklyReports.php											-
+//- Descript:	Aufbau der HTML Page Weekly Reports							-
+//- created	:	11.06.2015 - B.Fischer										-
+//- change	:																-
+//---------------------------------------------------------------------------
+
+//---
+//- In diesem Modul enthaltene Funktionen
+//---
+
+/*
+WeeklyReportsOut();
+DeleteWeeklyReport();
+GetWeeklyReportData();
+SaveWeeklyReport();
+SearchForExist();
+ShowFilter();
+*/
+
+
+require_once ('lib/constant.php');  								// Datenbankverbindung aufbauen
+require_once ('lib/wuerth.php');									// Lib Funktionen
+require_once ('lib/functions.php');									// Lib Funktionen
+
+
+// ShowGET();
+// ShowPOST();
+
+
+$bSqlExecAUS = false;												// speichern der Datensaetze
+
+
+//---
+//- Vars belegen
+//---
+$nUID			= $_SESSION['UID'];									// User ID
+$aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
+$nMenuID		= $_GET['B'];										// MenuID
+$nBerID			= -1;												// BerechtigungsID
+$sName			= "WeeklyReports";									// Name HTML Funktion
+$sHelpFile		= "WeeklyReports";									// Hilfedatei
+$sOriginalFile  = basename(__FILE__);								// Original Filename
+$sMode 			= $_GET["mode"];									// Modus uebernehmen
+$nDsnr			= $_GET["key"];										// Datensatznummer
+$sTitle			= "Weekly Reports";									// Tabellentitel
+$bReadOnly		= true;												// Default nur Tabelle anzeigen
+$sStartDate		= date('d.m.Y', mktime(0, 0, 0, (date("m") - 2), 1, date("Y")));	// 1 des Monats - 2 Monat als Timestamp
+
+
+//---
+//- BerechtigungsID ermitteln
+//---
+if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
+	die("Not authorized to use!!");
+
+
+//---
+//- Userdaten festhalten
+//---
+$aUserData	= GetUserDetailsByUserId($_SESSION['UID']);				// Userdaten in Array ablegen
+$sRoleID	= $_SESSION['Role'];									// Role ID merken
+
+
+//---
+//- HTML Ueberparameter auswerten
+//---
+isset($_POST['RepDateFrom'])	&& $_POST['RepDateFrom'] 	!= ""	? $sDateFrom	= SecureInput($_POST['RepDateFrom'])	: $sDateFrom 	= "";
+isset($_POST['SearchFor'])		&& $_POST['SearchFor'] 		!= ""	? $sSearchFor	= SecureInput($_POST['SearchFor'])		: $sSearchFor 	= "";
+
+isset($_GET['RepDateFrom'])		&& $_GET['RepDateFrom'] 	!= ""	? $sDateFrom	= $_GET['RepDateFrom']		: "";
+
+$sDateFrom = $sDateFrom == "" ? $sStartDate : $sDateFrom;
+
+switch ($sMode)
+{
+	case "delete":
+		$sMsg = DeleteWeeklyReport($_POST, $nDsnr);
+		$nDsnr = 0;
+		break;
+
+	case "save":
+		$sMsg = SaveWeeklyReport($_POST, $nDsnr);
+		$nDsnr = 0;
+		break;
+} // switch
+
+
+//---
+//- JavaScript
+//---
+$sJs =  "
+
+			function funOpenUpload(nMenuId, sFileKat, nClientId, sOriginalfile)
+			{
+				//alert('funOpenUpload - nMenuId=('+nMenuId+'), sFileKat=('+sFileKat+'), nClientId=('+nClientId+'), sOriginalfile=('+sOriginalfile+')');
+
+				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nClientId+'', '_blank', 'dependent=no, resizable=no, left=80, width=660, height=240');
+			} // funOpenUpload()
+
+
+			function OpenWindowShowFile(sPath, sFile)
+			{
+				//alert('sPath=('+sPath+'), sFile=('+sFile+')');
+		
+				if (sPath.lastIndexOf('/') == sPath.length - 1)
+					sOpenFile = sPath+sFile;
+				else
+					sOpenFile = sPath+'/'+sFile;
+
+				window.open(sOpenFile, 'Name');
+			} // OpenWindowShowFile()
+
+
+			function Perform(nMenuId, sMode, nId)
+			{
+				//alert('Perform - nMenuId=('+nMenuId+'), sMode=('+sMode+'), nId=('+nId+')');
+
+				switch (sMode)
+				{
+					case 'cancel':
+					case 'delete':
+					case 'edit':
+					case 'save':
+						document.data.action='". $sOriginalFile ."?B='+nMenuId+'&mode='+sMode+'&key='+nId+'';
+						break;
+				} // switch
+
+				document.data.submit();
+			} // Perform()
+
+
+			function ShowFromTo(nMenuId)
+			{
+				document.data.action='". $sOriginalFile ."?B='+nMenuId+'';
+				document.data.submit();
+			} // ShowFromTo()
+
+
+			function ShowSearchInfo(nFlag)
+			{
+				//alert('nFlag=('+nFlag+')');
+
+				if (parseInt(nFlag, 10) == 0)
+				{
+					var o = document.getElementById('searchinfo');
+
+					if (o)
+						o.innerHTML = 'Keyword not found ...';
+				}
+			} // ShowSearchInfo()
+
+		";
+
+
+//---
+//- HTML Start Bereich erzeugen
+//---
+HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);	// HTML Header aufbauen (lib)
+HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, "", $nDsnr, "", "", "", "", 70, $aTmpArg);
+
+ShowFilter($nMenuID, $sRoleID, $sDateFrom, $sSearchFor);
+WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $nDsnr,$sDateFrom, $sSearchFor);
+
+
+//---
+//- HTML End Bereich erzeugen
+//---
+HtmlBodyFoot($sName);												// HTML Bodyende (lib)
+HtmlFoot($sName);													// HTML Seitenende (lib)
+
+
+
+//---
+//- Funktionen ----------------------------------------
+//---
+
+
+
+//---------------------------------------------------------------------------
+//- Name		:	WeeklyReportsOut										-
+//- Descript	:	Ausgabe der Weekly Reports								-
+//- Args		:	(array)	 $aBerechtigung	- Berechtigungsarray			-
+//-					(int)	 $nBerID		- Berechtigungs ID				-
+//-					(int) 	 $nMenuID		- Menue ID						-
+//-					(string) $sName			- Name der HTML Page/Funktion...-
+//-					(string) $sOriginalFile	- Original Dateiname			-
+//-					(string) $sRoleID		- Role ID						-
+//-					(string) $sMode			- Modus							-
+//-					(string) $sDateFrom		- Liste ab Datum				-
+//-					(string) $sSearchFor	- Suchstring					-
+//- Ret-Values	:	keine (void)											-
+//- created		:	11.06.2015 - B. Fischer									-
+//- change		:															-
+//---------------------------------------------------------------------------
+
+function WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $nDsnr, $sDateFrom, $sSearchFor)
+{
+	$bSearchExist = true;
+
+	if ($sRoleID == CLIENT_MRQ)										// MRQ Header
+	{
+		$aColumnheader	= array("Contents", "Date", 		"uploaded", 	"by", 			"Keywords");
+		$aDbFields		= array("Contents", "ReportDate",	"UploadedDate", "UploadedBy",	"Keywords");
+	}
+	else															// SO + PMSC Header
+	{
+		$aColumnheader	= array("Contents", "Date");
+		$aDbFields		= array("Contents", "ReportDate");
+	}
+
+	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);	// Tab Header erzeugen
+
+	$bSearchExist = SearchForExist($sSearchFor);						// Pruefen, ob Keyword existiert
+
+	if ($bSearchExist == false)
+		echo "<script type='text/javascript'> ShowSearchInfo('". $bSearchExist ."'); </script>";
+
+	$aReports = GetWeeklyReportData($sDateFrom, $sSearchFor);		// Daten aus DB holen
+
+	foreach ($aReports AS $aReportEntry)
+	{
+		HtmlTrOpen();												// TR Oeffnen
+		$nId = $aReportEntry['ID'];									// Datensatz ID
+
+		foreach ($aDbFields as $nKey => $sFn)
+		{
+			$sText		= "";										// Ausgabetext
+			$sStyle2 	= "";										// Style
+			$sOption 	= "";										// Option
+			$nShowArt	= 1;										// 0 = Anzeige, 1 = Inputfield
+
+			if ($nZeile % 2 == 0)
+				$sStyleFirst = "";									// Leerer Hintergrund
+			else
+				$sStyleFirst = "background-color:Gainsboro;";		// Farbiger Hintergrund
+
+			$sText 		= $aReportEntry[$sFn];						// Tabellentext uebernehmen
+
+			switch ($sFn)
+			{
+				case "Keywords":
+					$sStyle2 = "width:300px;";
+					break;
+
+				case "UploadedBy":
+					$sText = GetUserNameById($aReportEntry['UploadedBy']);	// Namen aus ID erzeugen
+					$nShowArt = 0;											// Nicht editierbar
+					break;
+
+				case "UploadedDate":
+					$nShowArt = 0;											// Nicht editierbar
+					break;
+				default:
+					break;
+			} // switch $sFn
+
+			$sStyle 	= $sStyleFirst . "white-space:nowrap;" . $sStyle2;
+
+			if (($nDsnr == $nId) &&									// ID identisch
+					($sMode == "edit") &&								// Schreibmodus
+					($nShowArt == 1))									// Editfeld ?
+				HtmlMakeInputField($sFn, "text", "", $sText, false, $sStyle, "", $sJS, 1, "style='". $sStyle ."'");	// Editieren
+			else
+				HtmlMakeLabel($sText, "norm_text", $sStyle);		// Anzeigen
+		} // foreach
+
+
+//---
+//-	Buttons
+//---
+		if ($sMode == "edit")
+		{
+			if ($aBerechtigung[$nBerID]['RW'] == 1) 				// Berechtigungung
+			{
+				if ($nDsnr == $nId)									// Identische ID
+				{
+					HtmlMakeInputField("Cancel", "button", "button_border", "Cancel", false, "", "", "onclick=\"javascript:Perform('". $nMenuID ."', 'cancel', '0');\"", 1, "style='". $sStyle ."'");
+					HtmlMakeInputField("Save",   "button", "button_border", "Save",   false, "", "", "onclick=\"javascript:Perform('". $nMenuID ."', 'save',   '". $nId ."');\"", 1, "style='". $sStyle ."'");
+				}
+				else
+				{
+					HtmlLeerTd(2, "ohne_rahmen", $sStyle);			// Leere Tab Spalten
+				}
+			}
+		}
+		else
+		{
+			if ($aBerechtigung[$nBerID]['RW'] == 1) 				// Berechtigungung
+			{
+				if ($nDsnr != $nId)									// ID nicht identisch
+				{
+					HtmlMakeInputField("Edit", 	 "button", "button_border", "Edit",   false, "", "", "onclick=\"javascript:Perform('". $nMenuID ."', 'edit',   '". $nId ."');\"", 1, "style='". $sStyle ."'");
+					HtmlMakeInputField("Delete", "button", "button_border", "Delete", false, "", "", "onclick=\"javascript:Perform('". $nMenuID ."', 'delete', '". $nId ."');\"", 1, "style='". $sStyle ."'");
+				}
+			}
+
+			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[Path] ."', '". $aReportEntry[Filename]." ');\"", 1, "style='". $sStyle ."'");
+		}
+
+		HtmlTrClose();												// TR Schliessen
+		$nZeile++;													// Zeilenzaehler erhoehen
+	} // foreach
+
+	HtmlTabHeaderFoot();											// Tabelle schliessen
+} // WeeklyReportsOut()
+
+
+//---------------------------------------------------------------------------
+//- Name		:	DeleteWeeklyReport										-
+//- Descript	:	Weekly Report loeschen (deaktivieren)					-
+//- Args		:	(array)	 $aPostData		- POST Daten					-
+//-					(int)	 $nDsnr			- Datensatz ID 					-
+//- Ret-Values	:	(string) $sMsg			- Fehlertext					-
+//- created		:	11.06.2015 - B. Fischer									-
+//- change		:															-
+//---------------------------------------------------------------------------
+
+function DeleteWeeklyReport($aPostData, $nDsnr)
+{
+	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sMsg = "";														// Fehler Message
+
+	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
+	{
+		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
+		DebugArray($aPostData, "WeeklyReports - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+	}
+
+	$sSql = "	UPDATE 	WeeklyReports
+ 				SET 	Aktiv	= 0
+ 				WHERE 	ID		= ". $nDsnr ."
+ 			;";
+
+	if ($bSqlExecAUS == false)										// Speichern aktiviert ?
+	{
+		$db 		= new db();
+		$aDbResult	= $db->execute($sSql);
+		unset($db);
+
+		if ($aDbResult == false)
+		{
+			ProtocN("WeeklyReports: Problems occurred when deleting", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
+			$sMsg .= "WeeklyReports: Problems occurred when deleting <br>";
+		}
+	}
+	else
+		ProtocN("WeeklyReports: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
+	return $sMsg;
+} // DeleteWeeklyReport()
+
+
+//---------------------------------------------------------------------------
+//- Name		:	GetWeeklyReportData										-
+//- Descript	:	Weekly Report Daten aus DB lesen						-
+//- Args		:	(string) $sDateFrom		- Liste ab Datum				-
+//-					(string) $sSearchFor	- Suchstring					-
+//- Ret-Values	:	(array)	 $aReports		- Array mit Report Daten		-
+//- created		:	11.06.2015 - B. Fischer									-
+//- change		:															-
+//---------------------------------------------------------------------------
+
+function GetWeeklyReportData($sDateFrom, $sSearchFor)
+{
+	$aReports  = array();
+	$sAddWhere = "";
+
+	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper($sSearchFor) ."%' " : "";
+
+	$sSql = "	SELECT 		r.*
+							, DATE_FORMAT(r.ReportDate, '%d.%m.%Y')		AS	ReportDate
+							, DATE_FORMAT(r.UploadedDate, '%d.%m.%Y')	AS	UploadedDate
+				FROM 		WeeklyReports								AS	r
+				WHERE 		DATE_FORMAT(r.ReportDate, '%Y%m%d')	>= ". Date2SearchDate($sDateFrom) ."
+							". $sAddWhere ."
+							AND r.Aktiv = 1
+				ORDER BY	r.ReportDate
+			;";
+	//ProtocN("WeeklyReports: SqlSearch", $sSqlSearch, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+	$db  		= new db();											// Neues DB Object
+	$aReports	= $db->GetDBAssoc($sSql);							// Query
+	unset($db);														// Object zerstoeren
+
+	return $aReports;
+} // GetWeeklyReportData()
+
+
+//---------------------------------------------------------------------------
+//- Name		:	SaveWeeklyReport										-
+//- Descript	:	Speichern der Weekly Reports							-
+//- Args		:	(array)  $aPostData		- POST Daten					-
+//-					(int) 	 $nDsnr			- Datensatz ID					-
+//- Ret-Values	:	(string) $sMsg			- Fehlertext					-
+//- created		:	11.06.2015 - B. Fischer									-
+//- changes		:															-
+//---------------------------------------------------------------------------
+
+function SaveWeeklyReport($aPostData, $nDsnr)
+{
+	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sMsg = "";														// Fehler Message
+
+	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
+	{
+		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
+		DebugArray($aPostData, "WeeklyReports - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+	}
+
+	$sContents	 = SecureInput($aPostData['Contents']);						// Content Text uebernehmen
+	$sKeywords 	 = strtoupper(SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
+	$sReportDate = SecureInput(sqlPrepareDate($aPostData['ReportDate']));	// Report Date uebernehmen
+
+	$sSql = "	UPDATE 	WeeklyReports
+ 				SET 	  Contents 	 = '". $sContents ."'
+ 						, ReportDate = ". $sReportDate ."
+ 						, Keywords	 = '". $sKeywords ."'
+ 				WHERE 	ID	= ". $nDsnr ."
+ 			;";
+
+	if ($bSqlExecAUS == false)										// Speichern aktiviert ?
+	{
+		$db 		= new db();
+		$aDbResult	= $db->execute($sSql);
+		unset($db);
+
+		if ($aDbResult == false)
+		{
+			ProtocN("WeeklyReports: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
+			$sMsg .= "WeeklyReports: Problems occurred when saving <br>";
+		}
+	}
+	else
+		ProtocN("WeeklyReports: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
+	return $sMsg;
+} // SaveWeeklyReport()
+
+
+//---------------------------------------------------------------------------
+//- Name		:	SearchForExist											-
+//- Descript	:	Pruefen, ob Eintrag ueber Keyword gefunden werden kann	-
+//- Args		:	(string) $sSearchFor	- Suchstring					-
+//- Ret-Values	:	(bool)	 $nGefunden		- True gefunden sonst false		-
+//- created		:	11.06.2015 - B. Fischer									-
+//- change		:															-
+//---------------------------------------------------------------------------
+
+function SearchForExist($sSearchFor)
+{
+	$nGefunden = 0;													// Flag vorbelegen
+
+	if ($sSearchFor == "")
+		return 1;
+
+	$sSql = "	SELECT 		r.Keywords
+				FROM 		WeeklyReports		AS	r
+				WHERE 		r.Keywords like '%". strtoupper($sSearchFor) ."%'
+							AND r.Aktiv = 1
+			;";
+	//ProtocN("WeeklyReports: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+	$db 	= new db();												// Neues Datenbankobjekt
+	$aDummy = $db->execute($sSql);									// Query
+
+	if ($db->num_rows() > 0)										// Passenden Datenbankeintrag gefunden
+		$nGefunden = 1;												// Keyword gefunden
+
+	unset($db);														// Object zerstoeren
+
+	return $nGefunden;												// Keyword existiert nicht
+} // SearchForExist()
+
+
+//---------------------------------------------------------------------------
+//- Name		:	ShowFilter												-
+//- Descript	:	Anzeigen der Dropdown / Select Filter					-
+//- Args		:	(int)	 $nMenuID		- Menu ID						-
+//-					(string) $sRoleID		- Role ID						-
+//-					(string) $sDateFrom		- Liste ab Datum				-
+//-					(string) $sDateTo		- Liste bis Datum				-
+//-					(string) $sSearchFor	- Suchstring					-
+//- Ret-Values	:	keine (void)											-
+//- created		:	11.06.2015 - B. Fischer									-
+//- change		:															-
+//---------------------------------------------------------------------------
+
+function ShowFilter($nMenuID, $sRoleID, $sDateFrom, $sSearchFor)
+{
+	$nAnzTabs = 7;													// Spalten Anzahl
+
+	HtmlSubTableStart($nAnzTabs, "width_100pr");					// Sub Table oeffnen
+	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");					// Spalten formatieren
+
+	HtmlTrOpen();													// TR oeffnen
+
+
+//---
+//- Date From
+//---
+	HtmlMakeLabel("Show from", "ohne_rahmen text_norm", "", 1);
+	HtmlMakeInputField("RepDateFrom", "text", "width_70px", $sDateFrom, false, "", "", "onchange=\"javascript:ShowFromTo('". $nMenuID ."');\"", 1, "class='ohne_rahmen'",
+	"<a href=\"javascript:OpenKalender('RepDateFrom')\"><img src='images/calendar.png' border='0'></a>");
+
+
+//---
+//- Search for
+//---
+	HtmlMakeLabel("Search for", "ohne_rahmen text_norm", "text-align:right;", 1);
+	HtmlMakeInputField("SearchFor",   "text", "width_200px", $sSearchFor,   false, "", "", "onchange=\"javascript:ShowFromTo('". $nMenuID ."');\"", 2, "class='ohne_rahmen'");
+
+	echo "<TD class='ohne_rahmen info' colspan='2'><SPAN id='searchinfo'>&nbsp;</SPAN></TD>\n";
+	echo "</SELECT></TD>\n";
+
+	HtmlTrClose();													// TR schliessen
+	HtmlSubTableEnd();												// Sub Table Ende
+} // ShowFilter()
+
+?>

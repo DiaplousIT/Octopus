@@ -1,0 +1,2368 @@
+12.10.2018 - 21:46:35 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+12.10.2018 - 21:46:35 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+12.10.2018 - 21:46:35 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+12.10.2018 - 21:46:35 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+12.10.2018 - 21:46:35 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+12.10.2018 - 21:46:35 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+12.10.2018 - 21:46:35 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:46:35 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+12.10.2018 - 21:46:35 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+12.10.2018 - 21:46:35 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:46:35 PostMail()	 317 - eMail: sCcEmpaenger=()
+12.10.2018 - 21:46:35 PostMail()	 318 - eMail: sBccEmpfaenger=()
+12.10.2018 - 21:46:36 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+12.10.2018 - 21:46:36 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+12.10.2018 - 21:46:36 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+
+12.10.2018 21:46:35 - J kaplan: Dear Soren, good evening. Further to our correspondence, and after doing our utmost looking for an available team in place, I regret to inform that we remain fully booked for this ETA in Fujairah and therefore will not be able to assist this time. Hope you find a decent solution and looking forward to our next chance to cooperate. Brgds.
+
+
+)
+12.10.2018 - 21:46:36 SendEmailAlert()	 8420 - LIB: sPath=()
+12.10.2018 - 21:46:36 SendEmailAlert()	 8421 - LIB: sFileName=()
+12.10.2018 - 21:46:36 SendEmailAlert()	 8422 - LIB: Attachment=()
+12.10.2018 - 21:46:36 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+12.10.2018 - 21:49:01 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+12.10.2018 - 21:49:01 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+12.10.2018 - 21:49:01 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+12.10.2018 - 21:49:01 SendEmailAlert()	 7902 - LIB: nMailId=(13)
+12.10.2018 - 21:49:01 SendEmailAlert()	 7903 - LIB: sMailTyp=(WithdrawnBySm)
+12.10.2018 - 21:49:01 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+12.10.2018 - 21:49:01 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:49:01 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+12.10.2018 - 21:49:01 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+12.10.2018 - 21:49:01 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:49:01 PostMail()	 317 - eMail: sCcEmpaenger=()
+12.10.2018 - 21:49:01 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+12.10.2018 - 21:49:02 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+12.10.2018 - 21:49:02 SendEmailAlert()	 8418 - LIB: sSubject=(Withdrawn - HAPPY BEAR)
+12.10.2018 - 21:49:02 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been withdrawn by Ship Manager
+
+ Contract: HAPPY BEAR 
+)
+12.10.2018 - 21:49:02 SendEmailAlert()	 8420 - LIB: sPath=()
+12.10.2018 - 21:49:02 SendEmailAlert()	 8421 - LIB: sFileName=()
+12.10.2018 - 21:49:02 SendEmailAlert()	 8422 - LIB: Attachment=()
+12.10.2018 - 21:49:02 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+12.10.2018 - 21:50:35 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+12.10.2018 - 21:50:35 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+12.10.2018 - 21:50:35 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+12.10.2018 - 21:50:35 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+12.10.2018 - 21:50:35 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+12.10.2018 - 21:50:35 SendEmailAlert()	 7904 - LIB: nContrRefId=(6808)
+12.10.2018 - 21:50:35 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:50:35 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+12.10.2018 - 21:50:35 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+12.10.2018 - 21:50:35 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+12.10.2018 - 21:50:35 PostMail()	 317 - eMail: sCcEmpaenger=()
+12.10.2018 - 21:50:35 PostMail()	 318 - eMail: sBccEmpfaenger=(s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+12.10.2018 - 21:50:36 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+12.10.2018 - 21:50:36 SendEmailAlert()	 8418 - LIB: sSubject=(--URGENT-- New Transit - HAPPY BEAR)
+12.10.2018 - 21:50:36 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: HAPPY BEAR 
+)
+12.10.2018 - 21:50:36 SendEmailAlert()	 8420 - LIB: sPath=()
+12.10.2018 - 21:50:36 SendEmailAlert()	 8421 - LIB: sFileName=()
+12.10.2018 - 21:50:36 SendEmailAlert()	 8422 - LIB: Attachment=()
+12.10.2018 - 21:50:36 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+12.10.2018 - 22:46:50 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+12.10.2018 - 22:46:50 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+12.10.2018 - 22:46:50 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+12.10.2018 - 22:46:50 SendEmailAlert()	 7904 - LIB: nContrRefId=(6805)
+12.10.2018 - 22:46:50 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+12.10.2018 - 22:46:50 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+12.10.2018 - 22:46:50 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+12.10.2018 - 22:46:50 PostMail()	 317 - eMail: sCcEmpaenger=()
+12.10.2018 - 22:46:50 PostMail()	 318 - eMail: sBccEmpfaenger=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+12.10.2018 - 22:46:50 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/59 - HAPPY BEAR 
+
+12.10.2018 22:46:50 - J Tiram: Good evening, please note that at the moment we are fully booked in OPL Fujairah for this urgent ETA and will not be able to assist, unfortunately. Should ETA change kindly update and we will be happy to reassess. Looking forward and brgds.
+
+
+)
+12.10.2018 - 22:46:50 SendEmailAlert()	 8420 - LIB: sPath=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8421 - LIB: sFileName=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8422 - LIB: Attachment=()
+12.10.2018 - 22:46:50 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 03:05:47 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 03:05:47 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+13.10.2018 - 03:05:47 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+13.10.2018 - 03:05:47 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+13.10.2018 - 03:05:47 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+13.10.2018 - 03:05:47 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+13.10.2018 - 03:05:47 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+13.10.2018 - 03:05:47 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 03:05:47 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 03:05:47 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+13.10.2018 - 03:05:47 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 03:05:47 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 03:05:48 PostMail()	 415 - email: sErr=(0)
+13.10.2018 - 03:05:48 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 03:05:48 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+13.10.2018 - 03:05:48 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 13.10.2018
+)
+13.10.2018 - 03:05:48 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 03:05:48 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 03:05:48 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181013_Completely_9473.pdf
+)
+)
+13.10.2018 - 03:05:48 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 04:41:27 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 04:41:27 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+13.10.2018 - 04:41:27 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+13.10.2018 - 04:41:27 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+13.10.2018 - 04:41:27 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+13.10.2018 - 04:41:27 SendEmailAlert()	 7904 - LIB: nContrRefId=(6788)
+13.10.2018 - 04:41:27 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 04:41:27 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 04:41:27 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 04:41:27 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 04:41:27 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 04:41:27 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 04:41:28 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 04:41:28 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - INDUSTRIAL FORCE)
+13.10.2018 - 04:41:28 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9506746/A71/201810/140 - INDUSTRIAL FORCE 
+)
+13.10.2018 - 04:41:28 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 04:41:28 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 04:41:28 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 04:41:28 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+13.10.2018 - 06:57:43 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+13.10.2018 - 06:57:43 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+13.10.2018 - 06:57:43 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+13.10.2018 - 06:57:43 SendEmailAlert()	 7904 - LIB: nContrRefId=(6792)
+13.10.2018 - 06:57:43 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 06:57:43 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 06:57:43 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 06:57:43 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 06:57:43 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - INDUSTRIAL FORCE)
+13.10.2018 - 06:57:43 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9506746/A71/201810/144 - INDUSTRIAL FORCE 
+)
+13.10.2018 - 06:57:43 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 06:57:43 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 06:57:44 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 06:57:44 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 08:17:53 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 08:17:53 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+13.10.2018 - 08:17:53 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+13.10.2018 - 08:17:53 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+13.10.2018 - 08:17:53 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+13.10.2018 - 08:17:53 SendEmailAlert()	 7904 - LIB: nContrRefId=(6802)
+13.10.2018 - 08:17:53 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 08:17:53 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 08:17:53 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 08:17:53 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 08:17:53 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 08:17:53 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 08:17:54 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 08:17:54 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - HAPPY BEAR)
+13.10.2018 - 08:17:54 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9131096/A22/201810/56 - HAPPY BEAR 
+)
+13.10.2018 - 08:17:54 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 08:17:54 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 08:17:54 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 08:17:54 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 08:19:54 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 08:19:54 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+13.10.2018 - 08:19:54 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+13.10.2018 - 08:19:54 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+13.10.2018 - 08:19:54 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+13.10.2018 - 08:19:54 SendEmailAlert()	 7904 - LIB: nContrRefId=(6790)
+13.10.2018 - 08:19:54 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 08:19:54 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 08:19:54 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 08:19:54 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 08:19:54 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 08:19:54 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 08:19:55 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 08:19:55 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - INDUSTRIAL FORCE)
+13.10.2018 - 08:19:55 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9506746/A71/201810/142 - INDUSTRIAL FORCE 
+)
+13.10.2018 - 08:19:55 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 08:19:55 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 08:19:55 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 08:19:55 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+13.10.2018 - 09:16:49 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+13.10.2018 - 09:16:49 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+13.10.2018 - 09:16:49 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+13.10.2018 - 09:16:49 SendEmailAlert()	 7904 - LIB: nContrRefId=(6805)
+13.10.2018 - 09:16:49 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:16:49 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:16:49 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:16:49 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:16:49 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+13.10.2018 - 09:16:49 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/59 - HAPPY BEAR 
+
+13.10.2018 09:16:49 - J Tiram: Good morning. was just updated that team is in place and available. Please see our offer. Awaiting your kind confirmation. Brgds.
+
+
+)
+13.10.2018 - 09:16:49 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:16:49 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:17:37 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:17:37 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+13.10.2018 - 09:17:37 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+13.10.2018 - 09:17:37 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+13.10.2018 - 09:17:37 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+13.10.2018 - 09:17:37 SendEmailAlert()	 7904 - LIB: nContrRefId=(6805)
+13.10.2018 - 09:17:37 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:17:37 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:17:37 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:17:37 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:17:37 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:17:37 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - HAPPY BEAR)
+13.10.2018 - 09:17:38 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9131096/A22/201810/59 - HAPPY BEAR 
+)
+13.10.2018 - 09:17:38 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:17:38 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+13.10.2018 - 09:17:39 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+13.10.2018 - 09:17:39 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+13.10.2018 - 09:17:39 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+13.10.2018 - 09:17:39 SendEmailAlert()	 7904 - LIB: nContrRefId=(6805)
+13.10.2018 - 09:17:39 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:17:39 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:17:39 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:17:39 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:17:39 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+13.10.2018 - 09:17:39 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/59 - HAPPY BEAR 
+
+13.10.2018 09:17:38 - J Tiram: Good morning. was just updated that team is in place and available. Please see our offer. Awaiting your kind confirmation. Brgds.
+
+
+)
+13.10.2018 - 09:17:39 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:17:39 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+13.10.2018 - 09:21:50 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+13.10.2018 - 09:21:50 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+13.10.2018 - 09:21:50 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+13.10.2018 - 09:21:50 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 09:21:50 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:21:50 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:21:50 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:21:50 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:21:50 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+13.10.2018 - 09:21:50 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+
+13.10.2018 09:21:50 - J Kaplan: Good morning - Team in place, awaiting your kind confirmation.
+
+
+)
+13.10.2018 - 09:21:50 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:21:50 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7901 - LIB: nAusZeile=(3747)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7902 - LIB: nMailId=(5)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeBySm)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:23:34 PostMail()	 316 - eMail: sEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:34 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:23:34 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by Shipmanager)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8419 - LIB: sMailText=(	Congratulations on winning this contract, please now conclude from your side as soon as possible.
+			 				
+							URGENT To remain highly transparent and also compliant with industry standards and contracts please complete the following As Soon As Possible:
+							Upload Weapons list for this transit into the transit folder accompanied by 
+							1. Purchase documentation 
+							2. EUC/Export Licence  
+							3. Any licencing documentation e.g. OGTCL
+							Once a team has been allocated please feed them into the OCTOPUS transit folder and also print, stamp and sign Guardcon then scan an initialled copy into the transit folder.
+
+							Kind regards
+
+							Your OCTOPUS team
+						
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:23:34 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+13.10.2018 - 09:23:34 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+13.10.2018 - 09:23:34 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:23:34 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:34 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:23:34 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+13.10.2018 - 09:23:35 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:23:35 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+13.10.2018 - 09:23:35 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: HAPPY BEAR 
+)
+13.10.2018 - 09:23:35 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:23:35 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:23:35 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:23:35 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:23:49 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:23:49 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+13.10.2018 - 09:23:49 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+13.10.2018 - 09:23:49 SendEmailAlert()	 7902 - LIB: nMailId=(13)
+13.10.2018 - 09:23:49 SendEmailAlert()	 7903 - LIB: sMailTyp=(WithdrawnBySm)
+13.10.2018 - 09:23:49 SendEmailAlert()	 7904 - LIB: nContrRefId=(6796)
+13.10.2018 - 09:23:49 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:49 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+13.10.2018 - 09:23:49 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:23:49 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:23:49 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:23:49 PostMail()	 318 - eMail: sBccEmpfaenger=(s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+13.10.2018 - 09:23:50 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:23:50 SendEmailAlert()	 8418 - LIB: sSubject=(Withdrawn - HAPPY BEAR)
+13.10.2018 - 09:23:50 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been withdrawn by Ship Manager
+
+ Contract: HAPPY BEAR 
+)
+13.10.2018 - 09:23:50 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:23:50 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:23:50 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:23:50 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:25:13 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:25:13 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+13.10.2018 - 09:25:13 SendEmailAlert()	 7901 - LIB: nAusZeile=(3770)
+13.10.2018 - 09:25:13 SendEmailAlert()	 7902 - LIB: nMailId=(6)
+13.10.2018 - 09:25:13 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeByPmsc)
+13.10.2018 - 09:25:13 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 09:25:13 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:25:13 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:25:13 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:25:13 PostMail()	 316 - eMail: sEmpfaenger=(Handyops@ultragas.dk; soeren.vest@ultraship.dk;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:25:13 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:25:13 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:25:14 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:25:14 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by PMSC)
+13.10.2018 - 09:25:14 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been concluded.
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+)
+13.10.2018 - 09:25:14 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:25:14 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:25:14 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:25:14 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+13.10.2018 - 09:34:49 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+13.10.2018 - 09:34:49 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+13.10.2018 - 09:34:49 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+13.10.2018 - 09:34:49 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 09:34:49 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:34:49 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 09:34:49 PostMail()	 316 - eMail: sEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 09:34:49 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 09:34:49 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+13.10.2018 - 09:34:49 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+
+13.10.2018 09:34:49 - S Vest: James, your immediate response is highly appreciated. Please be advised that the vessels ETD from Fujairah is presently at 1400 hrs LT.
+
+
+)
+13.10.2018 - 09:34:49 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 09:34:49 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+13.10.2018 - 20:43:54 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+13.10.2018 - 20:43:54 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+13.10.2018 - 20:43:54 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+13.10.2018 - 20:43:54 SendEmailAlert()	 7904 - LIB: nContrRefId=(6783)
+13.10.2018 - 20:43:54 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 20:43:54 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+13.10.2018 - 20:43:54 PostMail()	 316 - eMail: sEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;octopus-info-operations@mrquality.de;)
+13.10.2018 - 20:43:54 PostMail()	 317 - eMail: sCcEmpaenger=()
+13.10.2018 - 20:43:54 PostMail()	 318 - eMail: sBccEmpfaenger=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - HAPPY BEAR)
+13.10.2018 - 20:43:54 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9131096/A22/201810/49 - HAPPY BEAR 
+
+13.10.2018 20:43:54 - S Vest: James, I am out of office for next week. Is it ok for you to wait for the scanned signed Guardcon until my return to CPH next Monday on the 22/10?
+
+
+)
+13.10.2018 - 20:43:54 SendEmailAlert()	 8420 - LIB: sPath=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8421 - LIB: sFileName=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8422 - LIB: Attachment=()
+13.10.2018 - 20:43:54 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+14.10.2018 - 03:05:46 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+14.10.2018 - 03:05:46 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+14.10.2018 - 03:05:46 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+14.10.2018 - 03:05:46 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+14.10.2018 - 03:05:46 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+14.10.2018 - 03:05:46 PostMail()	 317 - eMail: sCcEmpaenger=()
+14.10.2018 - 03:05:46 PostMail()	 318 - eMail: sBccEmpfaenger=()
+14.10.2018 - 03:05:46 PostMail()	 415 - email: sErr=(0)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 14.10.2018
+)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8420 - LIB: sPath=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 8421 - LIB: sFileName=()
+14.10.2018 - 03:05:46 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181014_Completely_2480.pdf
+)
+)
+14.10.2018 - 03:05:46 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+15.10.2018 - 03:05:11 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+15.10.2018 - 03:05:11 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+15.10.2018 - 03:05:11 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+15.10.2018 - 03:05:11 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 03:05:11 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+15.10.2018 - 03:05:11 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 03:05:11 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 03:05:11 PostMail()	 415 - email: sErr=(0)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 15.10.2018
+)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 03:05:11 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181015_Completely_8714.pdf
+)
+)
+15.10.2018 - 03:05:11 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SendInvoice)
+15.10.2018 - 07:59:58 SendEmailAlert()	 7901 - LIB: nAusZeile=(480)
+15.10.2018 - 07:59:58 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+15.10.2018 - 07:59:58 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+15.10.2018 - 07:59:58 SendEmailAlert()	 7904 - LIB: nContrRefId=(6543)
+15.10.2018 - 07:59:58 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operations@hansaheavylift.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 07:59:58 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 07:59:58 PostMail()	 316 - eMail: sEmpfaenger=(operations@hansaheavylift.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 07:59:58 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 07:59:58 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - HHL RICHARDS BAY)
+15.10.2018 - 07:59:58 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9448308/A16/201809/362 - HHL RICHARDS BAY 
+)
+15.10.2018 - 07:59:58 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 07:59:58 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Contracts/6543/INV_6543_2594.pdf
+)
+)
+15.10.2018 - 07:59:58 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 08:00:10 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 08:00:10 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SendInvoice)
+15.10.2018 - 08:00:10 SendEmailAlert()	 7901 - LIB: nAusZeile=(480)
+15.10.2018 - 08:00:10 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+15.10.2018 - 08:00:10 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+15.10.2018 - 08:00:10 SendEmailAlert()	 7904 - LIB: nContrRefId=(6594)
+15.10.2018 - 08:00:10 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Stephan.Glander@bbc-chartering.com; Christian.Meyer@bbc-chartering.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 08:00:10 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 08:00:10 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 08:00:10 PostMail()	 316 - eMail: sEmpfaenger=(Stephan.Glander@bbc-chartering.com; Christian.Meyer@bbc-chartering.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 08:00:10 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 08:00:10 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 08:00:11 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 08:00:11 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - BBC SAPPHIRE)
+15.10.2018 - 08:00:11 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9504798/A60/201809/1673 - BBC SAPPHIRE  - Internal Reference No: 4010017
+)
+15.10.2018 - 08:00:11 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 08:00:11 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 08:00:11 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Contracts/6594/INV_6594_9253.pdf
+)
+)
+15.10.2018 - 08:00:11 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 08:00:23 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 08:00:23 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SendInvoice)
+15.10.2018 - 08:00:23 SendEmailAlert()	 7901 - LIB: nAusZeile=(480)
+15.10.2018 - 08:00:23 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+15.10.2018 - 08:00:23 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+15.10.2018 - 08:00:23 SendEmailAlert()	 7904 - LIB: nContrRefId=(6662)
+15.10.2018 - 08:00:23 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Stephan.Glander@bbc-chartering.com; Christian.Meyer@bbc-chartering.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 08:00:23 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 08:00:23 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 08:00:23 PostMail()	 316 - eMail: sEmpfaenger=(Stephan.Glander@bbc-chartering.com; Christian.Meyer@bbc-chartering.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 08:00:23 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 08:00:23 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 08:00:24 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 08:00:24 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - BBC MISSISSIPPI)
+15.10.2018 - 08:00:24 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9347061/A60/201809/1716 - BBC MISSISSIPPI  - Internal Reference No: 1103043
+)
+15.10.2018 - 08:00:24 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 08:00:24 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 08:00:24 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Contracts/6662/INV_6662_2387.pdf
+)
+)
+15.10.2018 - 08:00:24 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:00:23 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:00:23 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 10:00:23 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 10:00:23 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 10:00:23 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 10:00:23 SendEmailAlert()	 7904 - LIB: nContrRefId=(6628)
+15.10.2018 - 10:00:23 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:00:23 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:00:23 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:00:23 PostMail()	 316 - eMail: sEmpfaenger=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:00:23 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:00:23 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:00:24 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:00:24 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL DART)
+15.10.2018 - 10:00:24 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9360207/A71/201809/135 - INDUSTRIAL DART  - Internal Reference No: 01421
+
+15.10.2018 10:00:23 - Intermarine: Owners are URGENTLY requesting to provide them with the flag LOI letter as well.
+Kindly forward the same immediately.
+
+
+)
+15.10.2018 - 10:00:24 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:00:24 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:00:24 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:00:24 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:32:32 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:32:32 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 10:32:32 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 10:32:32 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 10:32:32 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 10:32:32 SendEmailAlert()	 7904 - LIB: nContrRefId=(6628)
+15.10.2018 - 10:32:32 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:32:32 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:32:32 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:32:32 PostMail()	 316 - eMail: sEmpfaenger=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:32:32 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:32:32 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:32:33 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:32:33 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL DART)
+15.10.2018 - 10:32:33 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9360207/A71/201809/135 - INDUSTRIAL DART  - Internal Reference No: 01421
+
+15.10.2018 10:32:32 - intermarine: Last we checked the embarkation was from Moroni, Has it changed now to Mtwara ?
+Please advise ?
+
+
+)
+15.10.2018 - 10:32:33 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:32:33 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:32:33 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:32:33 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+15.10.2018 - 10:47:54 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+15.10.2018 - 10:47:54 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+15.10.2018 - 10:47:54 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+15.10.2018 - 10:47:54 SendEmailAlert()	 7904 - LIB: nContrRefId=(6779)
+15.10.2018 - 10:47:54 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:47:54 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:47:54 PostMail()	 316 - eMail: sEmpfaenger=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:47:54 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:47:54 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - BBC HAREN)
+15.10.2018 - 10:47:54 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9511636/A60/201810/1777 - BBC HAREN  - Internal Reference No: 1213006
+)
+15.10.2018 - 10:47:54 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:47:54 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+15.10.2018 - 10:49:33 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+15.10.2018 - 10:49:33 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+15.10.2018 - 10:49:33 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+15.10.2018 - 10:49:33 SendEmailAlert()	 7904 - LIB: nContrRefId=(6793)
+15.10.2018 - 10:49:33 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:49:33 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:49:33 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:49:33 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:49:33 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - INDUSTRIAL FORCE)
+15.10.2018 - 10:49:33 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9506746/A71/201810/145 - INDUSTRIAL FORCE 
+)
+15.10.2018 - 10:49:33 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:49:33 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 10:52:06 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 10:52:06 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 10:52:06 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 10:52:06 SendEmailAlert()	 7904 - LIB: nContrRefId=(6793)
+15.10.2018 - 10:52:06 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:52:06 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:52:06 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:52:06 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:52:06 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL FORCE)
+15.10.2018 - 10:52:06 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9506746/A71/201810/145 - INDUSTRIAL FORCE 
+
+15.10.2018 10:52:06 - J Tiram: Dear Sirs, Please advise if you have any updates on the subject task. we wish to keep our good relationship with your good company, as such we have managed to secure for you our best quotation, and reduce 200 USD from the Lump sum. 
+Thank you. 
+
+
+)
+15.10.2018 - 10:52:06 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:52:06 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:54:40 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:54:40 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 10:54:40 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 10:54:40 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 10:54:40 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 10:54:40 SendEmailAlert()	 7904 - LIB: nContrRefId=(6570)
+15.10.2018 - 10:54:40 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Manoj.mittra@bs-shipmanagement.com;William.Wei@bs-shipmanagement.com; manish.thapa@bs-shipmanagement.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:54:40 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:54:40 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:54:40 PostMail()	 316 - eMail: sEmpfaenger=(Manoj.mittra@bs-shipmanagement.com;William.Wei@bs-shipmanagement.com; manish.thapa@bs-shipmanagement.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:54:40 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:54:40 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:54:41 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:54:41 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - GERHARD SCHULTE)
+15.10.2018 - 10:54:41 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9328481/A39/201809/28 - GERHARD SCHULTE 
+
+15.10.2018 10:54:40 - J Tiram: Dear Manish, Kindly advise if you have any updates on the subject task so we could arrange accordingly. 
+Thank you. 
+
+
+)
+15.10.2018 - 10:54:41 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:54:41 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:54:41 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:54:41 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 10:56:58 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 10:56:58 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 10:56:58 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 10:56:58 SendEmailAlert()	 7904 - LIB: nContrRefId=(6471)
+15.10.2018 - 10:56:58 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(LR@marship.de; DL@marship.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:56:58 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 10:56:58 PostMail()	 316 - eMail: sEmpfaenger=(LR@marship.de; DL@marship.de;octopus-info-operations@mrquality.de;)
+15.10.2018 - 10:56:58 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 10:56:58 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - BBC NAPLES )
+15.10.2018 - 10:56:58 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9484223/A61/201809/61 - BBC NAPLES  
+
+15.10.2018 10:56:58 - J Tiram: Dear Laura, Please advise if you have any updates on the subject task. 
+Thank you. 
+
+
+)
+15.10.2018 - 10:56:58 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 10:56:58 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 11:01:54 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 11:01:54 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 11:01:54 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 11:01:54 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 11:01:54 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 11:01:54 SendEmailAlert()	 7904 - LIB: nContrRefId=(6628)
+15.10.2018 - 11:01:54 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:01:54 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 11:01:54 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 11:01:54 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:01:54 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 11:01:54 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 11:01:55 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 11:01:55 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL DART)
+15.10.2018 - 11:01:55 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9360207/A71/201809/135 - INDUSTRIAL DART  - Internal Reference No: 01421
+
+15.10.2018 11:01:54 - Martin Norman: Good Day Intermarine,
+I trust this message finds you in good health and hope you have had a pleasant weekend.
+There has been no change and embarkation will take place from Moroni.
+The Flag LOI is obtained by the Client and uploaded to the MRQ platform where we can download, sign and stamp for the final approval.  Please advise if you are able to obtain the LOI?
+Any queries, concerns or further enquiries then please let us know. 
+Many Thanks & Best Regards,
+Martin,
+
+
+)
+15.10.2018 - 11:01:55 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 11:01:55 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 11:01:55 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 11:01:55 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+15.10.2018 - 11:05:11 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+15.10.2018 - 11:05:11 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+15.10.2018 - 11:05:11 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+15.10.2018 - 11:05:11 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+15.10.2018 - 11:05:11 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:05:11 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 11:05:11 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:05:11 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 11:05:11 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - INDUSTRIAL FORCE)
+15.10.2018 - 11:05:11 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+)
+15.10.2018 - 11:05:11 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 11:05:11 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 11:19:22 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 11:19:22 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 11:19:22 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 11:19:22 SendEmailAlert()	 7904 - LIB: nContrRefId=(6742)
+15.10.2018 - 11:19:22 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:19:22 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 11:19:22 PostMail()	 316 - eMail: sEmpfaenger=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:19:22 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 11:19:22 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+15.10.2018 - 11:19:22 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/74 - SOPHIA 
+
+15.10.2018 11:19:22 - J Kaplan: Dear Britta, Please advise if you have any updates on the subject voyage, as we need to arrange accordingly if concluded. 
+Thank you. 
+
+
+)
+15.10.2018 - 11:19:22 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 11:19:22 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 11:40:08 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 11:40:08 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 11:40:08 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 11:40:08 SendEmailAlert()	 7904 - LIB: nContrRefId=(6773)
+15.10.2018 - 11:40:08 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:40:08 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 11:40:08 PostMail()	 316 - eMail: sEmpfaenger=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:40:08 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 11:40:08 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - BBC HAREN)
+15.10.2018 - 11:40:08 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9511636/A60/201810/1771 - BBC HAREN  - Internal Reference No: 1213006
+
+15.10.2018 11:40:08 - Quincy: Hi Christian,
+
+Due to operational changes, we have to withdrawn our proposal for the vessel 'BBC Haren'.
+
+My apologies for the inconvenience.
+
+Kind regards,
+
+Quincy Liesdek
+ESS&SA
+
+
+
+
+
+
+)
+15.10.2018 - 11:40:08 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 11:40:08 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 11:40:23 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 11:40:23 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+15.10.2018 - 11:40:23 SendEmailAlert()	 7901 - LIB: nAusZeile=(5651)
+15.10.2018 - 11:40:23 SendEmailAlert()	 7902 - LIB: nMailId=(7)
+15.10.2018 - 11:40:23 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedByPmsc)
+15.10.2018 - 11:40:23 SendEmailAlert()	 7904 - LIB: nContrRefId=(6773)
+15.10.2018 - 11:40:23 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:40:23 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 11:40:23 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 11:40:23 PostMail()	 316 - eMail: sEmpfaenger=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 11:40:23 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 11:40:23 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 11:40:24 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 11:40:24 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by PMSC)
+15.10.2018 - 11:40:24 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been declined.
+
+ Contract: 9511636/A60/201810/1771 - BBC HAREN  - Internal Reference No: 1213006
+)
+15.10.2018 - 11:40:24 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 11:40:24 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 11:40:24 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 11:40:24 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 16:29:34 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 16:29:34 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 16:29:34 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 16:29:34 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 16:29:34 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 16:29:34 SendEmailAlert()	 7904 - LIB: nContrRefId=(6616)
+15.10.2018 - 16:29:34 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 16:29:34 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 16:29:34 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 16:29:34 PostMail()	 316 - eMail: sEmpfaenger=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 16:29:34 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 16:29:34 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 16:29:35 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 16:29:35 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - THORCO RIO)
+15.10.2018 - 16:29:35 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9430222/A69/201809/336 - THORCO RIO  - Internal Reference No: 1800310002
+
+15.10.2018 16:29:34 - R Kaemena: Dear Martin, please advise costs for calling Dar Es Salaam. Many thanks.
+
+
+)
+15.10.2018 - 16:29:35 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 16:29:35 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 16:29:35 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 16:29:35 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+15.10.2018 - 16:51:43 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+15.10.2018 - 16:51:43 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+15.10.2018 - 16:51:43 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+15.10.2018 - 16:51:43 SendEmailAlert()	 7904 - LIB: nContrRefId=(6616)
+15.10.2018 - 16:51:43 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(security@thorcoprojects.com; tjo@thorcoprojects.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 16:51:43 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 16:51:43 PostMail()	 316 - eMail: sEmpfaenger=(security@thorcoprojects.com; tjo@thorcoprojects.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 16:51:43 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 16:51:43 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - THORCO RIO)
+15.10.2018 - 16:51:43 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9430222/A69/201809/336 - THORCO RIO  - Internal Reference No: 1800310002
+
+15.10.2018 16:51:43 - Martin Norman: Dear Roman,
+I trust this message finds you in good health and hope you are having a pleasant day. 
+Dar Es Salaam Port Call will equate to $4,500 agency fees.  Should vessel call for SPM, additional costs will incur as a shuttle will be required.
+Any queries, concerns or further enquiries then please let us know. 
+Martin N.
+Senior Operations Manager.
+
+
+)
+15.10.2018 - 16:51:43 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 16:51:43 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+15.10.2018 - 18:46:36 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+15.10.2018 - 18:46:36 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+15.10.2018 - 18:46:36 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+15.10.2018 - 18:46:36 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+15.10.2018 - 18:46:36 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+15.10.2018 - 18:46:36 SendEmailAlert()	 7904 - LIB: nContrRefId=(6782)
+15.10.2018 - 18:46:36 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 18:46:36 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+15.10.2018 - 18:46:36 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+15.10.2018 - 18:46:36 PostMail()	 316 - eMail: sEmpfaenger=(Janos.Kubica@bbc-chartering.com;clara.thiemens@briese.de;Stephan.Glander@bbc-chartering.com;Christian.Meyer@bbc-chartering.com;octopus-info-operations@mrquality.de;)
+15.10.2018 - 18:46:36 PostMail()	 317 - eMail: sCcEmpaenger=()
+15.10.2018 - 18:46:36 PostMail()	 318 - eMail: sBccEmpfaenger=()
+15.10.2018 - 18:46:37 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+15.10.2018 - 18:46:37 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - BBC HAREN)
+15.10.2018 - 18:46:37 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9511636/A60/201810/1780 - BBC HAREN  - Internal Reference No: 1213006
+)
+15.10.2018 - 18:46:37 SendEmailAlert()	 8420 - LIB: sPath=()
+15.10.2018 - 18:46:37 SendEmailAlert()	 8421 - LIB: sFileName=()
+15.10.2018 - 18:46:37 SendEmailAlert()	 8422 - LIB: Attachment=()
+15.10.2018 - 18:46:37 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+16.10.2018 - 03:05:48 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+16.10.2018 - 03:05:48 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+16.10.2018 - 03:05:48 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+16.10.2018 - 03:05:48 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 03:05:48 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+16.10.2018 - 03:05:48 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 03:05:48 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 03:05:48 PostMail()	 415 - email: sErr=(0)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 16.10.2018
+)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 03:05:48 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181016_Completely_4650.pdf
+)
+)
+16.10.2018 - 03:05:48 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SendInvoice)
+16.10.2018 - 08:44:19 SendEmailAlert()	 7901 - LIB: nAusZeile=(480)
+16.10.2018 - 08:44:19 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+16.10.2018 - 08:44:19 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+16.10.2018 - 08:44:19 SendEmailAlert()	 7904 - LIB: nContrRefId=(6576)
+16.10.2018 - 08:44:19 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(dimitris.andreikos@bs-shipmanagement.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 08:44:19 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 08:44:19 PostMail()	 316 - eMail: sEmpfaenger=(dimitris.andreikos@bs-shipmanagement.com;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 08:44:19 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 08:44:19 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - MARLIN AMETRINE)
+16.10.2018 - 08:44:19 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9697234/A36/201809/62 - MARLIN AMETRINE 
+)
+16.10.2018 - 08:44:19 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 08:44:19 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Contracts/6576/INV_6576_7423.pdf
+)
+)
+16.10.2018 - 08:44:19 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+16.10.2018 - 11:36:40 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+16.10.2018 - 11:36:40 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+16.10.2018 - 11:36:40 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+16.10.2018 - 11:36:40 SendEmailAlert()	 7904 - LIB: nContrRefId=(6616)
+16.10.2018 - 11:36:40 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 11:36:40 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 11:36:40 PostMail()	 316 - eMail: sEmpfaenger=(bfr@zeal-gms.com; operations@zeal-gms.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 11:36:40 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 11:36:40 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - THORCO RIO)
+16.10.2018 - 11:36:40 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9430222/A69/201809/336 - THORCO RIO  - Internal Reference No: 1800310002
+
+16.10.2018 11:36:40 - R Kaemena: Thanks Martin, 
+we will not call Dar Es Salaam this time.
+Thanks for the indication anyway!
+BRGDS, Roman
+
+
+)
+16.10.2018 - 11:36:40 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 11:36:40 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+16.10.2018 - 12:55:56 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+16.10.2018 - 12:55:56 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+16.10.2018 - 12:55:56 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+16.10.2018 - 12:55:56 SendEmailAlert()	 7904 - LIB: nContrRefId=(6616)
+16.10.2018 - 12:55:56 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(security@thorcoprojects.com; tjo@thorcoprojects.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 12:55:56 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 12:55:56 PostMail()	 316 - eMail: sEmpfaenger=(security@thorcoprojects.com; tjo@thorcoprojects.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 12:55:56 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 12:55:56 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - THORCO RIO)
+16.10.2018 - 12:55:56 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9430222/A69/201809/336 - THORCO RIO  - Internal Reference No: 1800310002
+
+16.10.2018 12:54:34 - Martin Norman: Dear Roman,
+I trust this message finds you in good health and hope you are having a pleasant day. 
+Confirm safe receipt of your last with thanks.  Will proceed with initial arrangement of disembarking at Moroni.
+Any queries, concerns or further enquiries then please let us know. 
+Many Thanks & Best Regards,
+Martin.
+
+
+)
+16.10.2018 - 12:55:56 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 12:55:56 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:21:25 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:21:25 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:21:25 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:21:25 SendEmailAlert()	 7904 - LIB: nContrRefId=(6744)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(inquiry@escgs.com; ops@escgs.com;)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:21:25 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:25 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:21:25 PostMail()	 318 - eMail: sBccEmpfaenger=(inquiry@escgs.com; ops@escgs.com;)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:21:25 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:21:25 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:21:45 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:21:45 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:21:45 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:21:45 SendEmailAlert()	 7904 - LIB: nContrRefId=(6747)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(operations@lss-sapu.com;;)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:21:45 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:45 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:21:45 PostMail()	 318 - eMail: sBccEmpfaenger=(operations@lss-sapu.com;;)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:21:45 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:21:45 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:21:56 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:21:56 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:21:56 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:21:56 SendEmailAlert()	 7904 - LIB: nContrRefId=(6748)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:21:56 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:21:56 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:21:56 PostMail()	 318 - eMail: sBccEmpfaenger=(muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:21:56 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:21:56 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:22:07 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:22:07 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:22:07 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:22:07 SendEmailAlert()	 7904 - LIB: nContrRefId=(6752)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:22:07 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:22:07 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:22:07 PostMail()	 318 - eMail: sBccEmpfaenger=(paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:22:07 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:22:07 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:22:55 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:22:55 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:22:55 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:22:55 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:22:55 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:22:55 SendEmailAlert()	 7904 - LIB: nContrRefId=(6753)
+16.10.2018 - 14:22:55 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:22:55 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+16.10.2018 - 14:22:55 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:22:55 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:22:55 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:22:55 PostMail()	 318 - eMail: sBccEmpfaenger=(pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+16.10.2018 - 14:22:56 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:22:56 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:22:56 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:22:56 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:22:56 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:22:56 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:22:56 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:23:10 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:23:10 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:23:10 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:23:10 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:23:10 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:23:10 SendEmailAlert()	 7904 - LIB: nContrRefId=(6754)
+16.10.2018 - 14:23:10 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:23:10 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(bfr@zeal-gms.com; operations@zeal-gms.com ;)
+16.10.2018 - 14:23:10 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:23:10 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:23:10 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:23:10 PostMail()	 318 - eMail: sBccEmpfaenger=(bfr@zeal-gms.com; operations@zeal-gms.com ;)
+16.10.2018 - 14:23:11 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:23:11 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:23:11 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:23:11 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:23:11 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:23:11 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:23:11 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:23:21 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:23:21 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:23:21 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:23:21 SendEmailAlert()	 7904 - LIB: nContrRefId=(6750)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(ops@salama-fikira.com; dan.fearon@salama-fikira.com;)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:23:21 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:23:21 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:23:21 PostMail()	 318 - eMail: sBccEmpfaenger=(ops@salama-fikira.com; dan.fearon@salama-fikira.com;)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:23:21 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:23:21 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 14:27:25 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 14:27:25 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 14:27:25 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 14:27:25 SendEmailAlert()	 7904 - LIB: nContrRefId=(6751)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:27:25 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:27:25 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:27:25 PostMail()	 318 - eMail: sBccEmpfaenger=(valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 14:27:25 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:27:25 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+16.10.2018 - 14:36:27 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+16.10.2018 - 14:36:27 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+16.10.2018 - 14:36:27 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+16.10.2018 - 14:36:27 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+16.10.2018 - 14:36:27 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:36:27 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 14:36:27 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+16.10.2018 - 14:36:27 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 14:36:27 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+16.10.2018 - 14:36:27 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+16.10.2018 14:36:27 - B Pittwald: Hi Qincy,
+vessel will not call Port Klang. Is there a kind of Floating Armoury outside, where you can drop the guards incl equipment?
+brgds
+Britta
+
+
+)
+16.10.2018 - 14:36:27 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 14:36:27 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 15:30:10 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 15:30:10 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+16.10.2018 - 15:30:10 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+16.10.2018 - 15:30:10 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+16.10.2018 - 15:30:10 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+16.10.2018 - 15:30:10 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+16.10.2018 - 15:30:10 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 15:30:10 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 15:30:10 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 15:30:10 PostMail()	 316 - eMail: sEmpfaenger=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 15:30:10 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 15:30:10 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 15:30:11 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 15:30:11 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+16.10.2018 - 15:30:11 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+16.10.2018 15:30:10 - Quincy: Hi Britta,
+
+If the vessel will sail to Asia via the Strait of Malacca, we prefer to disembark at OPL Port Klang because that is cheaper than Galle. Please note that security team and equipment will not disembark in port but at OPL
+
+But if the vessel will not sail through the Strait of Malacca and Galle is the only option, I can prepare a proposal for the route: Red Sea - Galle.
+
+Hope to hear from you.
+
+Thank you in advance.
+
+Regards,
+
+Quincy Liesdek - ESS&SA
+
+
+)
+16.10.2018 - 15:30:11 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 15:30:11 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 15:30:11 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 15:30:11 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+16.10.2018 - 15:39:38 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+16.10.2018 - 15:39:38 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 15:39:38 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 15:39:38 SendEmailAlert()	 7904 - LIB: nContrRefId=(6749)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(ben.stewart@mast-security.com; operations@mast-security.co.uk;)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 15:39:38 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 15:39:38 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 15:39:38 PostMail()	 318 - eMail: sBccEmpfaenger=(ben.stewart@mast-security.com; operations@mast-security.co.uk;)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+16.10.2018 - 15:39:38 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 15:39:38 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7901 - LIB: nAusZeile=(3747)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7902 - LIB: nMailId=(5)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeBySm)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 17:26:57 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:26:57 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 17:26:57 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by Shipmanager)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8419 - LIB: sMailText=(	Congratulations on winning this contract, please now conclude from your side as soon as possible.
+			 				
+							URGENT To remain highly transparent and also compliant with industry standards and contracts please complete the following As Soon As Possible:
+							Upload Weapons list for this transit into the transit folder accompanied by 
+							1. Purchase documentation 
+							2. EUC/Export Licence  
+							3. Any licencing documentation e.g. OGTCL
+							Once a team has been allocated please feed them into the OCTOPUS transit folder and also print, stamp and sign Guardcon then scan an initialled copy into the transit folder.
+
+							Kind regards
+
+							Your OCTOPUS team
+						
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 17:26:57 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+16.10.2018 - 17:26:57 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+16.10.2018 - 17:26:57 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 17:26:57 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:26:57 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 17:26:58 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+16.10.2018 - 17:26:59 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 17:26:59 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+16.10.2018 - 17:26:59 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: INDUSTRIAL FORCE 
+)
+16.10.2018 - 17:26:59 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 17:26:59 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 17:26:59 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 17:26:59 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 17:33:31 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 17:33:31 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+16.10.2018 - 17:33:31 SendEmailAlert()	 7901 - LIB: nAusZeile=(3770)
+16.10.2018 - 17:33:31 SendEmailAlert()	 7902 - LIB: nMailId=(6)
+16.10.2018 - 17:33:31 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeByPmsc)
+16.10.2018 - 17:33:31 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+16.10.2018 - 17:33:31 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:33:31 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 17:33:31 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 17:33:31 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:33:31 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 17:33:31 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 17:33:32 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 17:33:32 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by PMSC)
+16.10.2018 - 17:33:32 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been concluded.
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+)
+16.10.2018 - 17:33:32 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 17:33:32 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 17:33:32 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 17:33:32 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+16.10.2018 - 17:38:07 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+16.10.2018 - 17:38:07 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+16.10.2018 - 17:38:07 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+16.10.2018 - 17:38:07 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+16.10.2018 - 17:38:07 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+16.10.2018 - 17:38:07 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+16.10.2018 - 17:38:07 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:38:07 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+16.10.2018 - 17:38:07 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+16.10.2018 - 17:38:07 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+16.10.2018 - 17:38:07 PostMail()	 317 - eMail: sCcEmpaenger=()
+16.10.2018 - 17:38:07 PostMail()	 318 - eMail: sBccEmpfaenger=()
+16.10.2018 - 17:38:08 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+16.10.2018 - 17:38:08 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL FORCE)
+16.10.2018 - 17:38:08 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+
+16.10.2018 17:38:07 - Quincy: Dear Sir/Madam,
+
+Thank you for nominating ESS&SA for protecting the vessel 'Industrial Force' with the route: Red Sea - Hazira - OPL Fujairah.
+
+I will sign the contract and our OPS department will start with all arrangements for a smooth embarkation at the Red Sea.
+Please send us the vessel's email in order to contact the Master for ETA updates.
+
+If you still have any quesitons, please do not hesitate to contact us.
+
+Kind regards,
+
+Quincy Liesdek
+ESS&SA
+
+
+)
+16.10.2018 - 17:38:08 SendEmailAlert()	 8420 - LIB: sPath=()
+16.10.2018 - 17:38:08 SendEmailAlert()	 8421 - LIB: sFileName=()
+16.10.2018 - 17:38:08 SendEmailAlert()	 8422 - LIB: Attachment=()
+16.10.2018 - 17:38:08 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 03:05:48 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 03:05:48 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+17.10.2018 - 03:05:48 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+17.10.2018 - 03:05:48 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+17.10.2018 - 03:05:48 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+17.10.2018 - 03:05:48 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+17.10.2018 - 03:05:48 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+17.10.2018 - 03:05:48 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 03:05:48 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 03:05:48 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+17.10.2018 - 03:05:48 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 03:05:48 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 03:05:49 PostMail()	 415 - email: sErr=(0)
+17.10.2018 - 03:05:49 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 03:05:49 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+17.10.2018 - 03:05:49 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 17.10.2018
+)
+17.10.2018 - 03:05:49 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 03:05:49 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 03:05:49 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181017_Completely_1796.pdf
+)
+)
+17.10.2018 - 03:05:49 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 08:42:58 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 08:42:58 SendEmailAlert()	 7900 - LIB: sAusFunktion=(DeclineContract)
+17.10.2018 - 08:42:58 SendEmailAlert()	 7901 - LIB: nAusZeile=(5643)
+17.10.2018 - 08:42:58 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+17.10.2018 - 08:42:58 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+17.10.2018 - 08:42:58 SendEmailAlert()	 7904 - LIB: nContrRefId=(6742)
+17.10.2018 - 08:42:58 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 08:42:58 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+17.10.2018 - 08:42:58 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 08:42:58 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 08:42:58 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 08:42:58 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;)
+17.10.2018 - 08:42:59 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 08:42:59 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+17.10.2018 - 08:42:59 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+17.10.2018 - 08:42:59 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 08:42:59 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 08:42:59 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 08:42:59 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 08:44:16 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 08:44:16 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 08:44:16 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 08:44:16 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 08:44:16 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 08:44:16 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 08:44:16 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 08:44:16 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 08:44:16 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 08:44:16 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 08:44:16 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 08:44:16 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 08:44:17 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 08:44:17 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+17.10.2018 - 08:44:17 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+17.10.2018 08:44:16 - B Pittwald: Hi Qincy,
+understand no additional costs beside the offered USD 6.200,00 will apply. pls reconfirm
+
+tks & brgds
+Britta
+
+
+)
+17.10.2018 - 08:44:17 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 08:44:17 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 08:44:17 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 08:44:17 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 09:36:41 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 09:36:41 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 09:36:41 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+17.10.2018 - 09:36:41 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+17.10.2018 - 09:36:41 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+17.10.2018 - 09:36:41 SendEmailAlert()	 7904 - LIB: nContrRefId=(6816)
+17.10.2018 - 09:36:41 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:36:41 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+17.10.2018 - 09:36:41 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 09:36:41 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:36:41 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 09:36:41 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+17.10.2018 - 09:36:42 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 09:36:42 SendEmailAlert()	 8418 - LIB: sSubject=(New Transit - CHEMTRANS SKY)
+17.10.2018 - 09:36:42 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: CHEMTRANS SKY 
+)
+17.10.2018 - 09:36:42 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 09:36:42 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 09:36:42 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 09:36:42 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 09:53:19 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 09:53:19 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 09:53:19 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 09:53:19 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 09:53:19 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 09:53:19 SendEmailAlert()	 7904 - LIB: nContrRefId=(6809)
+17.10.2018 - 09:53:19 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:53:19 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 09:53:19 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 09:53:19 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:53:19 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 09:53:19 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 09:53:20 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 09:53:20 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 09:53:20 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/155 - CHEMTRANS SKY 
+)
+17.10.2018 - 09:53:20 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 09:53:20 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 09:53:20 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 09:53:20 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 09:59:55 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 09:59:55 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 09:59:55 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 09:59:55 SendEmailAlert()	 7904 - LIB: nContrRefId=(6814)
+17.10.2018 - 09:59:55 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:59:55 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 09:59:55 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:59:55 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 09:59:55 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 09:59:55 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/160 - CHEMTRANS SKY 
+)
+17.10.2018 - 09:59:55 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 09:59:55 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 09:59:57 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 09:59:57 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 09:59:57 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 09:59:57 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 09:59:57 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 09:59:57 SendEmailAlert()	 7904 - LIB: nContrRefId=(6812)
+17.10.2018 - 09:59:57 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:59:57 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 09:59:57 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 09:59:57 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 09:59:57 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 09:59:57 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 09:59:58 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 09:59:58 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - CHEMTRANS SKY)
+17.10.2018 - 09:59:58 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9185504/A10/201810/158 - CHEMTRANS SKY 
+
+17.10.2018 09:59:57 - O Elad: Dear Niall, hope all is well? kindly advise if it is going to be 15 days transit? my understanding is that it's going to be direct route?
+
+
+)
+17.10.2018 - 09:59:58 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 09:59:58 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 09:59:58 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 09:59:58 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 10:06:36 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 10:06:36 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 10:06:36 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 10:06:36 SendEmailAlert()	 7904 - LIB: nContrRefId=(6812)
+17.10.2018 - 10:06:36 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:06:36 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 10:06:36 PostMail()	 316 - eMail: sEmpfaenger=(operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:06:36 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 10:06:36 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - CHEMTRANS SKY)
+17.10.2018 - 10:06:36 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9185504/A10/201810/158 - CHEMTRANS SKY 
+
+17.10.2018 10:06:36 - N Mushet : Hi Ofer,  All well here.  How are you?  Please note that there are two intermediate ports in India (Mundra and Cochin)
+
+
+)
+17.10.2018 - 10:06:36 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 10:06:36 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 10:17:45 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 10:17:45 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 10:17:45 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 10:17:45 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 10:17:45 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 10:17:45 SendEmailAlert()	 7904 - LIB: nContrRefId=(6815)
+17.10.2018 - 10:17:45 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:17:45 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 10:17:45 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 10:17:45 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:17:45 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 10:17:45 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 10:17:46 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 10:17:46 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 10:17:46 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/161 - CHEMTRANS SKY 
+)
+17.10.2018 - 10:17:46 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 10:17:46 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 10:17:46 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 10:17:46 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 10:19:18 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 10:19:18 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 10:19:18 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 10:19:18 SendEmailAlert()	 7904 - LIB: nContrRefId=(6812)
+17.10.2018 - 10:19:18 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:19:18 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 10:19:18 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:19:18 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 10:19:18 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 10:19:18 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/158 - CHEMTRANS SKY 
+)
+17.10.2018 - 10:19:18 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 10:19:18 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 10:20:07 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 10:20:07 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 10:20:07 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 10:20:07 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 10:20:07 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 10:20:07 SendEmailAlert()	 7904 - LIB: nContrRefId=(6812)
+17.10.2018 - 10:20:07 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:20:07 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 10:20:07 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 10:20:07 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:20:07 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 10:20:07 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 10:20:08 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 10:20:08 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - CHEMTRANS SKY)
+17.10.2018 - 10:20:08 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9185504/A10/201810/158 - CHEMTRANS SKY 
+
+17.10.2018 10:20:07 - O Elad: Many thanks, i quoted accordingly
+
+
+)
+17.10.2018 - 10:20:08 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 10:20:08 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 10:20:08 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 10:20:08 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 10:25:35 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 10:25:35 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 10:25:35 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 10:25:35 SendEmailAlert()	 7904 - LIB: nContrRefId=(6810)
+17.10.2018 - 10:25:35 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:25:35 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 10:25:35 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 10:25:35 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 10:25:35 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 10:25:35 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/156 - CHEMTRANS SKY 
+)
+17.10.2018 - 10:25:35 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 10:25:35 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 11:10:37 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 11:10:37 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 11:10:37 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 11:10:37 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 11:10:37 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 11:10:37 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 11:10:37 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:10:37 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 11:10:37 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 11:10:37 PostMail()	 316 - eMail: sEmpfaenger=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:10:37 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 11:10:37 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 11:10:38 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 11:10:38 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+17.10.2018 - 11:10:38 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+17.10.2018 11:10:37 - Quincy: Hi Britta,
+
+Hereby I confirm that there are no additional costs beside the offered USD 6,200 regarding disembarkation at Port Klang, because we will stop counting the transit days at latitude of Galle. The transit days between Galle - Port Klang will not be charged. 
+
+We will only apply an exceeding day rate of USD 225, if the vessel exceeds the 9 transit days, as stated in the request.
+
+Further regarding disembarkation at OPL Port Klang, this are the coordinates of the disembarkation point: OPL Port Klang (RV 02 39.2N, 101 17.9E).
+
+Hoping to have informed you sufficiently, yet I am always available in case of any questions.
+
+Kind regards,
+
+Quincy Liesdek
+ESS&SA
+
+
+
+
+)
+17.10.2018 - 11:10:38 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 11:10:38 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 11:10:38 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 11:10:38 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 11:17:22 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 11:17:22 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 11:17:22 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 11:17:22 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 11:17:22 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 11:17:22 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+17.10.2018 - 11:17:22 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:17:22 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 11:17:22 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 11:17:22 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:17:22 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 11:17:22 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 11:17:23 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 11:17:23 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL FORCE)
+17.10.2018 - 11:17:23 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+
+17.10.2018 11:17:22 - Diego: Dear Sir/Madam,
+
+Could you please provide the email of the vessel/master, so we can arrange a smooth embarkation of the team & security eqiupment?
+
+I look forward to your reply.
+
+Kind regards,
+
+Chano Ko
+Operations Coordinator
+
+
+)
+17.10.2018 - 11:17:23 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 11:17:23 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 11:17:23 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 11:17:23 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 11:29:39 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 11:29:39 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+17.10.2018 - 11:29:39 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+17.10.2018 - 11:29:39 SendEmailAlert()	 7902 - LIB: nMailId=(13)
+17.10.2018 - 11:29:39 SendEmailAlert()	 7903 - LIB: sMailTyp=(WithdrawnBySm)
+17.10.2018 - 11:29:39 SendEmailAlert()	 7904 - LIB: nContrRefId=(6769)
+17.10.2018 - 11:29:39 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:29:39 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+17.10.2018 - 11:29:39 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 11:29:39 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:29:39 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 11:29:39 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+17.10.2018 - 11:29:40 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 11:29:40 SendEmailAlert()	 8418 - LIB: sSubject=(Withdrawn - BBC HAREN)
+17.10.2018 - 11:29:40 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been withdrawn by Ship Manager
+
+ Contract: BBC HAREN  - Internal Reference No: 1213006
+)
+17.10.2018 - 11:29:40 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 11:29:40 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 11:29:40 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 11:29:40 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7901 - LIB: nAusZeile=(3747)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7902 - LIB: nMailId=(5)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeBySm)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 11:33:27 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:33:27 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 11:33:27 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by Shipmanager)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8419 - LIB: sMailText=(	Congratulations on winning this contract, please now conclude from your side as soon as possible.
+			 				
+							URGENT To remain highly transparent and also compliant with industry standards and contracts please complete the following As Soon As Possible:
+							Upload Weapons list for this transit into the transit folder accompanied by 
+							1. Purchase documentation 
+							2. EUC/Export Licence  
+							3. Any licencing documentation e.g. OGTCL
+							Once a team has been allocated please feed them into the OCTOPUS transit folder and also print, stamp and sign Guardcon then scan an initialled copy into the transit folder.
+
+							Kind regards
+
+							Your OCTOPUS team
+						
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 11:33:27 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7902 - LIB: nMailId=(8)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7903 - LIB: sMailTyp=(DeclinedBySm)
+17.10.2018 - 11:33:27 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+17.10.2018 - 11:33:27 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 11:33:27 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+17.10.2018 - 11:33:27 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 11:33:27 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+17.10.2018 - 11:33:28 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 11:33:28 SendEmailAlert()	 8418 - LIB: sSubject=(Declined by Shipmanager)
+17.10.2018 - 11:33:28 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, thank you for your time and effort, unfortunately on this occasion your proposal has been declined.
+
+ Contract: SOPHIA 
+)
+17.10.2018 - 11:33:28 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 11:33:28 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 11:33:28 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 11:33:28 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ConcludeContract)
+17.10.2018 - 12:37:18 SendEmailAlert()	 7901 - LIB: nAusZeile=(3770)
+17.10.2018 - 12:37:18 SendEmailAlert()	 7902 - LIB: nMailId=(6)
+17.10.2018 - 12:37:18 SendEmailAlert()	 7903 - LIB: sMailTyp=(ConcludeByPmsc)
+17.10.2018 - 12:37:18 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 12:37:18 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 12:37:18 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 12:37:18 PostMail()	 316 - eMail: sEmpfaenger=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 12:37:18 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 12:37:18 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8418 - LIB: sSubject=(Concluded by PMSC)
+17.10.2018 - 12:37:18 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been concluded.
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+)
+17.10.2018 - 12:37:18 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 12:37:18 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 12:44:04 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 12:44:04 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 12:44:04 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 12:44:04 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 12:44:04 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 12:44:04 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 12:44:04 PostMail()	 316 - eMail: sEmpfaenger=(operating@dship-carriers.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 12:44:04 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 12:44:04 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+17.10.2018 - 12:44:04 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+17.10.2018 12:44:04 - Quincy: Hi Britta,
+
+Thank you for nominating ESS&SA for protecting the vessel 'Sophia' with the route: Red Sea - Pot Klang.
+
+I will sign and upload the contract into the system. Our OPS department will start all preparations to arrange a smooth embarkation at Red Sea.
+Please send us the vessel's email in order to liaise with the Master.
+
+Hoping to have informed you sufficiently. If you still have any questions, you can also reach me by phone: +31 6 3010 7478.
+
+Kind regards,
+
+Quincy Liesdek
+ESS&SA
+
+
+)
+17.10.2018 - 12:44:04 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 12:44:04 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 13:49:24 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 13:49:24 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 13:49:24 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 13:49:24 SendEmailAlert()	 7904 - LIB: nContrRefId=(6745)
+17.10.2018 - 13:49:24 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 13:49:24 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 13:49:24 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 13:49:24 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 13:49:24 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - SOPHIA)
+17.10.2018 - 13:49:24 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9467017/A77/201810/77 - SOPHIA 
+
+17.10.2018 13:49:24 - B Pittwald: HI Qincy,
+pls note vsls email as fllws: charterer.hs-sophia@speedmailplus.com
+kindly ask you to always copy operating@dship-carriers.com
+
+tks & brgds
+Britta
+
+
+)
+17.10.2018 - 13:49:24 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 13:49:24 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+17.10.2018 - 15:08:28 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+17.10.2018 - 15:08:28 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+17.10.2018 - 15:08:28 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+17.10.2018 - 15:08:28 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+17.10.2018 - 15:08:28 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 15:08:28 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 15:08:28 PostMail()	 316 - eMail: sEmpfaenger=(quincyliesdek@ess-sa.eu; operations@ess-sa.eu;octopus-info-operations@mrquality.de;)
+17.10.2018 - 15:08:28 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 15:08:28 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL FORCE)
+17.10.2018 - 15:08:28 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+
+17.10.2018 15:08:28 - Intermarine: Pls see below email of master
+MV RAN J (master.RAN-J@juengerhans-fleet.com) 
+Kindly let us have all docs, Guardcon, LOI, payment letter, team composition, EUC, equipment list etc
+Thanks
+
+
+)
+17.10.2018 - 15:08:28 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 15:08:28 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+17.10.2018 - 17:19:38 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+17.10.2018 - 17:19:38 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+17.10.2018 - 17:19:38 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+17.10.2018 - 17:19:38 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+17.10.2018 - 17:19:38 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+17.10.2018 - 17:19:38 SendEmailAlert()	 7904 - LIB: nContrRefId=(6816)
+17.10.2018 - 17:19:38 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 17:19:38 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+17.10.2018 - 17:19:38 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+17.10.2018 - 17:19:38 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+17.10.2018 - 17:19:38 PostMail()	 317 - eMail: sCcEmpaenger=()
+17.10.2018 - 17:19:38 PostMail()	 318 - eMail: sBccEmpfaenger=()
+17.10.2018 - 17:19:39 PostMail()	 415 - email: sErr=(0)
+17.10.2018 - 17:19:39 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+17.10.2018 - 17:19:39 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+17.10.2018 - 17:19:39 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/162 - CHEMTRANS SKY 
+)
+17.10.2018 - 17:19:39 SendEmailAlert()	 8420 - LIB: sPath=()
+17.10.2018 - 17:19:39 SendEmailAlert()	 8421 - LIB: sFileName=()
+17.10.2018 - 17:19:39 SendEmailAlert()	 8422 - LIB: Attachment=()
+17.10.2018 - 17:19:39 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 7900 - LIB: sAusFunktion=(AnalyzeResult)
+18.10.2018 - 03:05:45 SendEmailAlert()	 7901 - LIB: nAusZeile=(306)
+18.10.2018 - 03:05:45 SendEmailAlert()	 7902 - LIB: nMailId=(14)
+18.10.2018 - 03:05:45 SendEmailAlert()	 7903 - LIB: sMailTyp=(Report)
+18.10.2018 - 03:05:45 SendEmailAlert()	 7904 - LIB: nContrRefId=(0)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-operations@mrquality.de;)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 03:05:45 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-operations@mrquality.de;)
+18.10.2018 - 03:05:45 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 03:05:45 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 03:05:45 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 8418 - LIB: sSubject=(Report)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check the attached reports
+
+ PCASP Report - 18.10.2018
+)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 03:05:45 SendEmailAlert()	 8422 - LIB: Attachment=(Array
+(
+    [0] => Documents/Reports/REPORT_20181018_Completely_9492.pdf
+)
+)
+18.10.2018 - 03:05:45 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 08:50:48 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 08:50:48 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractPricingSave)
+18.10.2018 - 08:50:48 SendEmailAlert()	 7901 - LIB: nAusZeile=(970)
+18.10.2018 - 08:50:48 SendEmailAlert()	 7902 - LIB: nMailId=(2)
+18.10.2018 - 08:50:48 SendEmailAlert()	 7903 - LIB: sMailTyp=(ProposalIn)
+18.10.2018 - 08:50:48 SendEmailAlert()	 7904 - LIB: nContrRefId=(6813)
+18.10.2018 - 08:50:48 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+18.10.2018 - 08:50:48 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 08:50:48 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 08:50:48 PostMail()	 316 - eMail: sEmpfaenger=(N.Mushet@cst-shipping.com;octopus-info-operations@mrquality.de;)
+18.10.2018 - 08:50:48 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 08:50:48 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 08:50:50 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 08:50:50 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 08:50:50 SendEmailAlert()	 8418 - LIB: sSubject=(New Proposal - CHEMTRANS SKY)
+18.10.2018 - 08:50:50 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Proposal!
+
+ Contract: 9185504/A10/201810/159 - CHEMTRANS SKY 
+)
+18.10.2018 - 08:50:50 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 08:50:50 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 08:50:50 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 08:50:50 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+18.10.2018 - 11:22:46 SendEmailAlert()	 7901 - LIB: nAusZeile=(4463)
+18.10.2018 - 11:22:46 SendEmailAlert()	 7902 - LIB: nMailId=(4)
+18.10.2018 - 11:22:46 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewRemark)
+18.10.2018 - 11:22:46 SendEmailAlert()	 7904 - LIB: nContrRefId=(6787)
+18.10.2018 - 11:22:46 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:22:46 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 11:22:46 PostMail()	 316 - eMail: sEmpfaenger=(opsww@intermarine.com;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:22:46 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 11:22:46 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 11:22:46 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 11:22:46 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 8418 - LIB: sSubject=(New Remark - INDUSTRIAL FORCE)
+18.10.2018 - 11:22:46 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new Remark!
+
+ Contract: 9506746/A71/201810/139 - INDUSTRIAL FORCE 
+
+18.10.2018 11:22:46 - Quincy: Dear Sir/Madam,
+
+I have just uploaded the signed contract into the system.
+
+Could you please countersign the contract?
+
+If you still have any questions, please do not hesitate to contact us.
+
+Regards,
+
+Quincy Liesdek
+ESS&SA
+
+
+)
+18.10.2018 - 11:22:46 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 11:22:46 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetIssue2Invoice)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7901 - LIB: nAusZeile=(8722)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7902 - LIB: nMailId=(10)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewCreditNote)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7904 - LIB: nContrRefId=(6594)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(admin@ess-sa.eu;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 11:25:03 PostMail()	 316 - eMail: sEmpfaenger=(admin@ess-sa.eu;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:25:03 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 11:25:03 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 11:25:03 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 8418 - LIB: sSubject=(New Credit Note)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9504798/A60/201809/1673 - BBC SAPPHIRE  - Internal Reference No: 4010017
+)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8420 - LIB: sPath=(Documents/Contracts/6594)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8421 - LIB: sFileName=(PA_614_6750.pdf)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 7900 - LIB: sAusFunktion=(InvoicePrint)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7901 - LIB: nAusZeile=(6941)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+18.10.2018 - 11:25:03 SendEmailAlert()	 7904 - LIB: nContrRefId=(6594)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:25:03 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 11:25:03 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 11:25:03 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:25:03 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 11:25:03 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 11:25:04 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 11:25:04 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - BBC SAPPHIRE)
+18.10.2018 - 11:25:04 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9504798/A60/201809/1673 - BBC SAPPHIRE  - Internal Reference No: 4010017
+)
+18.10.2018 - 11:25:04 SendEmailAlert()	 8420 - LIB: sPath=(Documents/Contracts/6594)
+18.10.2018 - 11:25:04 SendEmailAlert()	 8421 - LIB: sFileName=(MRQ_614_7826.pdf)
+18.10.2018 - 11:25:04 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 11:25:04 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetIssue2Invoice)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7901 - LIB: nAusZeile=(8722)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7902 - LIB: nMailId=(10)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewCreditNote)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7904 - LIB: nContrRefId=(5825)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(admin@ess-sa.eu;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 11:30:33 PostMail()	 316 - eMail: sEmpfaenger=(admin@ess-sa.eu;octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:30:33 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 11:30:33 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 11:30:33 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 8418 - LIB: sSubject=(New Credit Note)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9265756/A37/201807/194 - SOPHIE SCHULTE 
+)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8420 - LIB: sPath=(Documents/Contracts/5825)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8421 - LIB: sFileName=(PA_548_4400.pdf)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 7900 - LIB: sAusFunktion=(InvoicePrint)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7901 - LIB: nAusZeile=(6941)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7902 - LIB: nMailId=(9)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7903 - LIB: sMailTyp=(NewFinalInvoice)
+18.10.2018 - 11:30:33 SendEmailAlert()	 7904 - LIB: nContrRefId=(5825)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:30:33 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=()
+18.10.2018 - 11:30:33 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 11:30:33 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-buchhaltung@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 11:30:33 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 11:30:33 PostMail()	 318 - eMail: sBccEmpfaenger=()
+18.10.2018 - 11:30:34 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 11:30:34 SendEmailAlert()	 8418 - LIB: sSubject=(New Final Invoice - SOPHIE SCHULTE)
+18.10.2018 - 11:30:34 SendEmailAlert()	 8419 - LIB: sMailText=(Please check the attachment. There is a new Invoice for you.
+
+ Contract: 9265756/A37/201807/194 - SOPHIE SCHULTE 
+)
+18.10.2018 - 11:30:34 SendEmailAlert()	 8420 - LIB: sPath=(Documents/Contracts/5825)
+18.10.2018 - 11:30:34 SendEmailAlert()	 8421 - LIB: sFileName=(MRQ_548_1281.pdf)
+18.10.2018 - 11:30:34 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 11:30:34 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 12:05:17 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 12:05:17 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+18.10.2018 - 12:05:17 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+18.10.2018 - 12:05:17 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+18.10.2018 - 12:05:17 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+18.10.2018 - 12:05:17 SendEmailAlert()	 7904 - LIB: nContrRefId=(6825)
+18.10.2018 - 12:05:17 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:05:17 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 12:05:17 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 12:05:17 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:05:17 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 12:05:17 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 12:05:18 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 12:05:18 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 12:05:18 SendEmailAlert()	 8418 - LIB: sSubject=(New Transit - HHL RICHARDS BAY)
+18.10.2018 - 12:05:18 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: HHL RICHARDS BAY 
+)
+18.10.2018 - 12:05:18 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 12:05:18 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 12:05:18 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 12:05:18 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+18.10.2018 - 12:07:32 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+18.10.2018 - 12:07:32 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+18.10.2018 - 12:07:32 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+18.10.2018 - 12:07:32 SendEmailAlert()	 7904 - LIB: nContrRefId=(6834)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 12:07:32 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:07:32 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 12:07:32 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 12:07:32 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 8418 - LIB: sSubject=(New Transit - HHL RICHARDS BAY)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: HHL RICHARDS BAY 
+)
+18.10.2018 - 12:07:32 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 12:07:32 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+18.10.2018 - 12:11:41 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+18.10.2018 - 12:11:41 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+18.10.2018 - 12:11:41 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+18.10.2018 - 12:11:41 SendEmailAlert()	 7904 - LIB: nContrRefId=(6845)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 12:11:41 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 12:11:41 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 12:11:41 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;ben.stewart@mast-security.com; operations@mast-security.co.uk;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+18.10.2018 - 12:11:41 PostMail()	 415 - email: sErr=(0)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 8418 - LIB: sSubject=(New Transit - MAPLE LOTTA)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: MAPLE LOTTA  - Internal Reference No: 1800780004
+)
+18.10.2018 - 12:11:41 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 12:11:41 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 13:04:46 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 13:04:46 SendEmailAlert()	 7900 - LIB: sAusFunktion=(SetzeContractsMitSameContrIdWithdrawn)
+18.10.2018 - 13:04:46 SendEmailAlert()	 7901 - LIB: nAusZeile=(8596)
+18.10.2018 - 13:04:46 SendEmailAlert()	 7902 - LIB: nMailId=(13)
+18.10.2018 - 13:04:46 SendEmailAlert()	 7903 - LIB: sMailTyp=(WithdrawnBySm)
+18.10.2018 - 13:04:46 SendEmailAlert()	 7904 - LIB: nContrRefId=(6809)
+18.10.2018 - 13:04:46 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 13:04:46 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 13:04:46 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 13:04:46 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 13:04:46 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 13:04:46 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;)
+18.10.2018 - 13:04:47 PostMail()	 358 - eMail: sMailAbsender=(octopus-info-contract@mrquality.de)
+18.10.2018 - 13:04:47 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 13:04:47 SendEmailAlert()	 8418 - LIB: sSubject=(Withdrawn - CHEMTRANS SKY)
+18.10.2018 - 13:04:47 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, the transit has been withdrawn by Ship Manager
+
+ Contract: CHEMTRANS SKY 
+)
+18.10.2018 - 13:04:47 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 13:04:47 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 13:04:47 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 13:04:47 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 7899 - LIB: A -------------------------------------->=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 7900 - LIB: sAusFunktion=(ContractsSave)
+18.10.2018 - 13:37:55 SendEmailAlert()	 7901 - LIB: nAusZeile=(4895)
+18.10.2018 - 13:37:55 SendEmailAlert()	 7902 - LIB: nMailId=(1)
+18.10.2018 - 13:37:55 SendEmailAlert()	 7903 - LIB: sMailTyp=(TransitIn)
+18.10.2018 - 13:37:55 SendEmailAlert()	 7904 - LIB: nContrRefId=(6859)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8390 - LIB: sMailEmpfAdr=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8391 - LIB: sBccEmpfAdr=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8400 - LIB: vor -------------------> PostMail=()
+18.10.2018 - 13:37:55 PostMail()	 316 - eMail: sEmpfaenger=(octopus-info-contract@mrquality.de;octopus-info-operations@mrquality.de;)
+18.10.2018 - 13:37:55 PostMail()	 317 - eMail: sCcEmpaenger=()
+18.10.2018 - 13:37:55 PostMail()	 318 - eMail: sBccEmpfaenger=(kobi.buchris@bowlinedefence.com;Oleksandr.Vladyko@bowlinedefence.com; Mark.kushnir@bowlinedefence.com; enquiry@bowlinedefence.com; ops@bowlinedefence.com;;s.niven@britanniamaritimesecurity.com; nikbailey@britanniamaritimesecurity.com;Ops@castorvali.com; commercial@seagullsecurity.com;inquiry@escgs.com; ops@escgs.com;quincyliesdek@ess-sa.eu; operations@ess-sa.eu;operations@hrmaritime.com;Ofer.elad@hrmaritime.com;Debora.balila@hrmaritime.com;Iftikhar.khan@hrmaritime.com;office@hrmaritime.com;operations@lss-sapu.com;;muhseen@marinelanka.lk; anuruddha@marinelanka.lk; operations@marinelanka.lk;ben.stewart@mast-security.com; operations@mast-security.co.uk;ops@salama-fikira.com; dan.fearon@salama-fikira.com;valentina@seagullsecurity.com;niels@seagullsecurity.com;rachel@seagullsecurity.com;kfir@seagullsecurity.com;jonathan@seagullsecurity.com;ops@seagullsecurity.com;paul@secureaship.com; commercial.sales@secureaship.com; gary@secureaship.com;pqueen@solaceglobal.com; ctravers@solaceglobal.com; cgwynne@solaceglobal.com; jNewlin@solaceglobal.com; rharber@solaceglobal.com; CCollins@solaceglobal.com ;bfr@zeal-gms.com; operations@zeal-gms.com ;)
+18.10.2018 - 13:37:55 PostMail()	 358 - eMail: sMailAbsender=(octopus-info-contract@mrquality.de)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8402 - LIB: nach ------------------> PostMail=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 8418 - LIB: sSubject=(New Transit - PABAL)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8419 - LIB: sMailText=(Please Check OCTOPUS, there is a new transit!
+
+ Contract: PABAL  - Internal Reference No: 80-2018
+)
+18.10.2018 - 13:37:55 SendEmailAlert()	 8420 - LIB: sPath=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 8421 - LIB: sFileName=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 8422 - LIB: Attachment=()
+18.10.2018 - 13:37:55 SendEmailAlert()	 8425 - LIB: E -------------------------------------->=()

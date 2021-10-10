@@ -1,4 +1,4 @@
 
-cd /home/fischer/var/Entwicklung/workspace/MRQ/branches/MRQ_Invoice
-php Reports.php -Vaccination -OneFile
+cd /home/administrator/var/MRQ
+php Reports.php -Vaccination -mail -OneFile -se
 

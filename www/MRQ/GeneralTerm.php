@@ -213,9 +213,6 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 function GetFileName($sKat, $nFileId, $nRegionId)
 {
 	$nDefIdx	= 1;
-	$sSql		= "";
-	$aDbData	= array();
-
 	//protoc("GeneralTerm - GetFileName: nRegionId", $nRegionId, DEBUG_LOGFILE);
 	$nRegionId > 0 ? $sWhereAdd =" AND RegionID = ". $nRegionId ."" : $sWhereAdd = "";
 
@@ -239,19 +236,16 @@ function GetFileName($sKat, $nFileId, $nRegionId)
 									". $sWhereAdd ."
 						LIMIT		1
 				;";
+
 			break;
 
 		default:
 			break;
 	} // switch
-
-	//ProtocN("GeneralTerm: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
-	if ($sSql != "")
-	{
-		$db  	 = new db();
-		$aDbData = $db->GetDBAssoc($sSql);
-		unset($db);
-	}
+	//ProtocN("GeneralTerm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+	$db  	 = new db();
+	$aDbData = $db->GetDBAssoc($sSql);
+	unset($db);
 
 	return $aDbData;
 //	return $aDbData[$nDefIdx]['PathName'].$aDbData[$nDefIdx]['UplFileName']; 

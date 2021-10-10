@@ -650,16 +650,16 @@ $bEmailAUS 	 = false;												// email versand(Global)
 //- Vars belegen
 //---
 $aBerechtigung		= $_SESSION['Auth'];							// Berechtigungsarray
-$nMenuID			= isset($_GET['B']) ?  $_GET['B'] : 0;			// MenuID
+$nMenuID			= $_GET['B'];									// MenuID
 $nBerID				= -1;											// BerechtigungsID
 $sName				= "Contracts";									// Name HTML Funktion
 $sJSFileName		= "Contracts";									// JavaScript File
 $sBodyJSFileName	= "wz_tooltip";									// JavaScript File
 $sHelpFile			= "Contracts";									// Hilfedatei
 $sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= isset($_GET['mode']) ?  $_GET['mode'] : "";	// Modus uebernehmen
-$sStep 				= isset($_GET['step']) ?  $_GET['step'] : "";	// Blaetterfunktion
-$sCoId				= isset($_GET['key']) ?  $_GET['key'] : "";		// DatDebugArray($aMsg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aMsg");ensatznummer
+$sMode 				= $_GET['mode'];								// Modus uebernehmen
+$sStep 				= $_GET['step'];								// Blaetterfunktion
+$sCoId				= $_GET['key'];									// DatDebugArray($aMsg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aMsg");ensatznummer
 $sTitle				= "Contract";									// Fenstertitel
 $bBack				= true;											// Ruecksprung / close
 $bExport 			= false;										// Export -> csv File
@@ -676,10 +676,7 @@ $sDbOrder			= "";											// Sort Option
 $nTogglePmscNoPmsc	= -1;											// Schalter PMSC / NO PMSC
 $sStartDate			= date('d.m.Y', mktime(0, 0, 0, (date("m") - 6), date("d"), date("Y")));	// Heute - 6 Monat als Timestamp
 $aAccess4			= array();										// Leeres Array Access for
-$aSmReg				= array();
 $nRegFilterId		= 0;											// Region Filder Default 0
-$nCDBID				= "";
-$nReederID 			= 0;
 
 //DebugArray($_SESSION, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - _SESSION", DEBUG_LOGFILE);
 
@@ -706,9 +703,9 @@ if ($sRoleID == CLIENT_PMSC)
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_GET['df']) 		&& $_GET['df'] 		== "undefined" 		? $_GET['df'] = "" : "";	// Es gibt Browser, die setzen einfach undefined
-isset($_GET['dt']) 		&& $_GET['dt'] 		== "undefined" 		? $_GET['dt'] = "" : "";	//		i.E. Chromium
-isset($_GET['orderby']) && $_GET['orderby'] == "undefined" ? $_GET['orderby'] = "" : "";
+$_GET['df'] == "undefined" 		? $_GET['df'] = "" 		: "";		// Es gibt Browser, die setzen einfach undefined
+$_GET['dt'] == "undefined" 		? $_GET['dt'] = "" 		: "";		//		i.E. Chromium
+$_GET['orderby'] == "undefined" ? $_GET['orderby'] = "" : "";
 
 isset($_GET['cf'])		&& $_GET['cf'] 		!= "" 	? $nCancelFilter	 = $_GET['cf']		: "";								// Cancel Filter
 isset($_GET['cl'])		&& $_GET['cl'] 		== "0"	? $bBack			 = false			: $bBack			= true;			// Back Button (Close / Back)
@@ -851,16 +848,16 @@ if ($nList == NEW_VOYAGE)
 		$aSmReg = GetShipManagerOceanRegionBySmId($nReederID);
 		//DebugArray($aSmReg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aSmReg", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-		if ((isset($aSmReg[$nDefIdx]['Westafrica']) && $aSmReg[$nDefIdx]['Westafrica'] == 1) && ($aSmReg[$nDefIdx]['IndianOcean'] == 1))
+		if (($aSmReg[$nDefIdx]['Westafrica'] == 1) && ($aSmReg[$nDefIdx]['IndianOcean'] == 1))
 		{
 			$nWaIoRegion = $nRegFilterId;
 		}
-		elseif ((isset($aSmReg[$nDefIdx]['Westafrica']) && $aSmReg[$nDefIdx]['Westafrica'] == 1) && ($aSmReg[$nDefIdx]['IndianOcean'] == 0))
+		elseif (($aSmReg[$nDefIdx]['Westafrica'] == 1) && ($aSmReg[$nDefIdx]['IndianOcean'] == 0))
 		{
 			$nWaIoRegion = WESTAFRICA;
 			$nRegFilterId = WESTAFRICA;
 		}
-		elseif ((isset($aSmReg[$nDefIdx]['Westafrica']) && $aSmReg[$nDefIdx]['Westafrica'] == 0) && ($aSmReg[$nDefIdx]['IndianOcean'] == 1))
+		elseif (($aSmReg[$nDefIdx]['Westafrica'] == 0) && ($aSmReg[$nDefIdx]['IndianOcean'] == 1))
 		{
 			$nWaIoRegion = INDIANOCEAN;
 			$nRegFilterId = INDIANOCEAN;
@@ -1452,7 +1449,6 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 	$nTabIndex		= 0;
 	$nGuardconBox3Typ = 0;
 	$aContractData 	= array();
-	$aViaPorts		= array();
 	$bExport		= false;
 	$sReadOnly		= true;
 	$bMandatory 	= false;
@@ -1618,7 +1614,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 		HtmlLeerTd(($nAnzTabs - 6), "ohne_rahmen");					// Leeres Tab
 	}
 
-	HtmlMakeInputField("CtrWithoutPmsc", "hidden", "", $nCtrWithoutPmsc, true, "", "", "", 1);
+	HtmlMakeInputField(CtrWithoutPmsc, "hidden", "", $nCtrWithoutPmsc, true, "", "", "", 1);
 	HtmlTrClose();													// TR Schliessen
 
 
@@ -2223,20 +2219,21 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
 			if (($sReadOnly == false) || ($sMode == "edit"))
 			{
-				$sJsDate = "onchange=\"javascript:CheckDatum(this.value, this, 0); CalcBordingTimeDiff();\"";
-				$sJsTime = "onchange=\"javascript:CheckZeit(this.value, this); CalcBordingTimeDiff();\"";
+				$sJsDate		= "onchange=\"javascript:CheckDatum(this.value, this, 0); CalcBordingTimeDiff();\"";
+				$sJsTime		= "onchange=\"javascript:CheckZeit(this.value, this); CalcBordingTimeDiff();\"";
+				$sJsContrDate	= "onchange=\"javascript:CheckEntryDate(this.value, this, 1); CalcBordingTimeDiff();\"";
 			}
 			else
 				$sJsDate = $sJsTime = "";
 
 			HtmlTrOpen();											// TR Oeffnen
 			HtmlLeerTd(1, "ohne_rahmen");							// Leere Tabfelder
-			HtmlMakeInputField("BoardingPoint",	"text",   "width_140px", $sBoardingPoint,	$sReadOnly, "", "", "",			1, "class='ohne_rahmen'");
-			HtmlMakeInputField("BoardingEta",	"text",   "width_80px",  $sBoardingEta,		$sReadOnly, "", "", $sJsDate,	1, "class='ohne_rahmen'");
-			HtmlMakeInputField("BoardingTime",	"text",   "width_50px",  $sBoardingTime,	$sReadOnly, "", "", $sJsTime,	1, "class='ohne_rahmen'");
-			HtmlMakeInputField("DropOffPoint",	"text",   "width_140px", $sDropOffPoint,	$sReadOnly, "", "", "",			1, "class='ohne_rahmen'");
-			HtmlMakeInputField("DropOffEta",	"text",   "width_80px",  $sDropOffEta,		$sReadOnly, "", "", $sJsDate,	1, "class='ohne_rahmen'");
-			HtmlMakeInputField("DropOffTime",	"text",   "width_50px",  $sDropOffTime,		$sReadOnly, "", "", $sJsTime,	1, "class='ohne_rahmen'");
+			HtmlMakeInputField("BoardingPoint",	"text",   "width_140px", $sBoardingPoint,	$sReadOnly, "", "", "",				1, "class='ohne_rahmen'");
+			HtmlMakeInputField("BoardingEta",	"text",   "width_80px",  $sBoardingEta,		$sReadOnly, "", "", $sJsContrDate,	1, "class='ohne_rahmen'");
+			HtmlMakeInputField("BoardingTime",	"text",   "width_50px",  $sBoardingTime,	$sReadOnly, "", "", $sJsTime,		1, "class='ohne_rahmen'");
+			HtmlMakeInputField("DropOffPoint",	"text",   "width_140px", $sDropOffPoint,	$sReadOnly, "", "", "",				1, "class='ohne_rahmen'");
+			HtmlMakeInputField("DropOffEta",	"text",   "width_80px",  $sDropOffEta,		$sReadOnly, "", "", $sJsDate,		1, "class='ohne_rahmen'");
+			HtmlMakeInputField("DropOffTime",	"text",   "width_50px",  $sDropOffTime,		$sReadOnly, "", "", $sJsTime,		1, "class='ohne_rahmen'");
 			$aOnBoardTime = CalculateTimeDiff($sBoardingEta, $sBoardingTime, $sDropOffEta, $sDropOffTime);
 			$sOnBoardTime = ($aOnBoardTime['Std'] < 0) ? "" : $aOnBoardTime['Std'].":".$aOnBoardTime['Min'];
 			HtmlMakeInputField("TotalTime",		"text",   "width_50px", $sOnBoardTime,	true, "", "", "", 1, "class='ohne_rahmen'");
@@ -2285,18 +2282,19 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
 			if (($sReadOnly == false) || ($sMode == "edit"))
 			{
-				$sJsDate = "onchange=\"javascript:CheckDatum(this.value, this, 0); CalcBordingTimeDiff();\"";
-				$sJsTime = "onchange=\"javascript:CheckZeit(this.value, this); CalcBordingTimeDiff();\"";
+				$sJsDate		= "onchange=\"javascript:CheckDatum(this.value, this, 0); CalcBordingTimeDiff();\"";
+				$sJsTime		= "onchange=\"javascript:CheckZeit(this.value, this); CalcBordingTimeDiff();\"";
+				$sJsContrDate	= "onchange=\"javascript:CheckEntryDate(this.value, this, 1); CalcBordingTimeDiff();\"";
 			}
 			else
 				$sJsDate = $sJsTime = "";
 
 			HtmlTrOpen();											// TR Oeffnen
 			HtmlLeerTd(1, "ohne_rahmen");							// Leere Tabfelder
-			HtmlMakeInputField("BoardingPoint",	"text",   "width_140px", $sBoardingPoint,	$sReadOnly, "", "", "",			1, "class='ohne_rahmen'");
-			HtmlMakeInputField("BoardingEta",	"text",   "width_80px",  $sBoardingEta,		$sReadOnly, "", "", $sJsDate,	1, "class='ohne_rahmen'");
-			HtmlMakeInputField("DropOffPoint",	"text",   "width_140px", $sDropOffPoint,	$sReadOnly, "", "", "",			1, "class='ohne_rahmen'");
-			HtmlMakeInputField("DropOffEta",	"text",   "width_80px",  $sDropOffEta,		$sReadOnly, "", "", $sJsDate,	1, "class='ohne_rahmen'");
+			HtmlMakeInputField("BoardingPoint",	"text",   "width_140px", $sBoardingPoint,	$sReadOnly, "", "", "",				1, "class='ohne_rahmen'");
+			HtmlMakeInputField("BoardingEta",	"text",   "width_80px",  $sBoardingEta,		$sReadOnly, "", "", $sJsContrDate,	1, "class='ohne_rahmen'");
+			HtmlMakeInputField("DropOffPoint",	"text",   "width_140px", $sDropOffPoint,	$sReadOnly, "", "", "",				1, "class='ohne_rahmen'");
+			HtmlMakeInputField("DropOffEta",	"text",   "width_80px",  $sDropOffEta,		$sReadOnly, "", "", $sJsDate,		1, "class='ohne_rahmen'");
 			$aOnBoardTime = CalculateTimeDiff($sBoardingEta, "00:00", $sDropOffEta, "00:00", array(), true);
 			$sOnBoardTime = $aOnBoardTime['Tag'];
 			//ProtocN("Contracts: sOnBoardTime", $sOnBoardTime, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -5921,7 +5919,7 @@ function GetContractData($sRoleID, $nCompanyID, $aAccess4, $sCoId, $nCDBID, $sMo
 			break;
 
 		case CLIENT_REEDER:
-		case CLIENT_BROKER:
+		case ClIENT_BROKER:
 			if (count($aAccess4) > 0)
 			{
 				$sCompanies = $nCompanyID.",";
@@ -6297,7 +6295,7 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $aAccess4, $nReederID, 
 			break;
 
 		case CLIENT_REEDER:
-		case CLIENT_BROKER:
+		case ClIENT_BROKER:
 			if (count($aAccess4) > 0)
 			{
 				$sCompanies = $nCompanyID.",";
@@ -6526,7 +6524,7 @@ function GetListSameContractNo($nList, $sRoleID, $nCompanyID, $aAccess4, $nReede
 			break;
 
 		case CLIENT_REEDER:
-		case CLIENT_BROKER:
+		case ClIENT_BROKER:
 			if (count($aAccess4) > 0)
 			{
 				$sCompanies = $nCompanyID.",";
@@ -6927,7 +6925,7 @@ function GetTmpContracts($sRoleID, $nCompanyID, $nReederID, $nCancelFilter, $sDa
 	switch ($sRoleID)
 	{
 		case CLIENT_REEDER:
-		case CLIENT_BROKER:
+		case ClIENT_BROKER:
 			$sWhere = "WHERE c.CompanyID = ". $nCompanyID ." ";
 			break;
 
@@ -7622,9 +7620,6 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 	global $bMrqHelp;
 	global $bPmscHelp;
 	global $bSmHelp;
-
-	$nTabPlus	= 0;
-	$nDefIdx	= 1;
 
 	//DebugArray($aTmpArg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTmpArg", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	//ProtocN("Contracts: aTmpArg['SCNo']", $aTmpArg['SCNo'], true, __FUNCTION__, __LINE__, DEBUG_LOGFILE);

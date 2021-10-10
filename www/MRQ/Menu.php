@@ -91,12 +91,12 @@ define('TABLEWIDTH5', 	77);
 $nUID			= $_SESSION['UID'];									// User ID
 $aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
 $nBerID			= -1;												// BerechtigungsID
-$nMenuID		= isset($_GET['B']) ?  $_GET['B'] : 0;				// MenuID
+$nMenuID		= $_GET['B'];										// MenuID
 $sName			= "Menu";											// Name HTML Funktion
 $sHelpFile		= "";												// Hilfedatei
 $sOriginalFile  = basename(__FILE__);								// Original Filename
-$sMode 			= isset($_GET['mode']) ?  $_GET['mode'] : "";		// Modus uebernehmen
-$sKey			= isset($_GET['key']) ?  $_GET['key'] : "";			// Datensatznummer
+$sMode 			= $_GET['mode'];									// Modus uebernehmen
+$sKey			= $_GET['key'];										// Datensatznummer
 $sTable			= "Menu";											// DB Tabellenname
 $sTitle			= "Menu";											// Fenstertitel
 $sMsg			= "";												// Feld fuer Messages
@@ -368,8 +368,6 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	$aLinkCheck = array();
 	$nDefIdx	= 1;
 	$sTestLabel = "";
-	$sLinkAdr	= "";
-	$sTemp		= "";
 
 	$sButtonBgColor 	= $sMainMenuButtonBg == "" ? "Transparent" : $sMainMenuButtonBg;
 	$sButtonFont		= $sMainMenuButtonFont != "" ? "font-family:". $sMainMenuButtonFont .";" : "";
@@ -569,7 +567,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 						}
 						else
 						{
-							list ($sLinkAdr, $sTemp) = explode('?', $sEntry['Link'] . '?', 2);		// POST Var Zerlegen Link Adr + Arg
+							list ($sLinkAdr, $sTemp) = explode('?', $sEntry['Link'], 2);	// POST Var Zerlegen Link Adr + Arg
 
 
 //---
@@ -818,7 +816,7 @@ function ExistNews($nUID, $sRoleID)
 {
 	$aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
 	//DebugArray($aNews, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);	// Debugausgabe des Arrays
-	$aNewsTexte = GetNewsUnSeen($nUID, $sRoleID, HTML_TXT_NEWS, $aNews);
+	$aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
 	//DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
 	if (count($aNewsTexte) > 0)

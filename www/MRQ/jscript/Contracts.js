@@ -206,6 +206,7 @@ CancelFilter();
 ChangeGuardconContact();
 CheckConcludeWithProposal();
 CheckContractDate();
+CheckEntryDate();
 CheckFreeboard();
 CheckNumeric();
 CheckSpeed();
@@ -733,7 +734,7 @@ function CalcBordingTimeDiff()
 
 		if (EndDate < StartDate)
 		{
-			alert('Incorrect time order.');							// Fehlerhinweis
+			alert('Incorrect date/time order.');					// Fehlerhinweis
 		}
 		else
 		{
@@ -878,6 +879,50 @@ function CheckContractDate(nDate, Dieses)
 	}
 	return true;
 } // CheckContractDate()
+
+
+function CheckEntryDate(nDate, Dieses, nWithFuture, bDelField)
+{
+	var bDelField = (bDelField == null) ? true : bDelField;			// es gibt in JS kein default, deshalb hier (true) setzen, wenn nicht uebergeben
+
+	if (nDate.length < 9)											// Falsches Format
+	{
+		alert('Wrong form of Date. Please use DD.MM.YYYY');			// Hinweis ausgeben
+		if (Dieses != '')
+			document.getElementById(Dieses.id).value = "";			// Feld loeschen
+		return false;												// + zurueck
+	}
+
+	if (nDate.indexOf(':', 0) > -1)									// Datum mit : getrennt
+	{
+		nDate = nDate.replace(/:/g, '.');							// Alle : gegen . austauschen
+		document.getElementById(Dieses.id).value = nDate;
+	}
+
+	Datum = nDate.split('.');										// Datum zerlegen
+	Datum[0] = parseInt(Datum[0], 10);								// Tag erzeugen
+	Datum[1] = parseInt(Datum[1], 10) - 1;							// Monat korrigieren + erzeugen
+
+	NewDate = new Date(Datum[2], Datum[1], Datum[0]);				// Neues Datumsobjekt
+	if (NewDate.getDate() == Datum[0] && NewDate.getMonth() == Datum[1] && NewDate.getFullYear() == Datum[2])
+	{
+		if (nWithFuture == 1)										// Auf Zukunft pruefen
+		{
+			Jetzt = new Date();										// Aktuelles Daten 
+			if (Jetzt > NewDate)									// Datum > akt. Datum
+				alert('Must be Future Date.');						// Zukunft
+		}
+	}
+	else															// Ungueltiges Datum
+	{
+		alert('Wrong Date');										// Hinweis ausgeben
+		if ((Dieses != '') && (bDelField == true))
+			document.getElementById(Dieses.id).value = "";			// Feld loeschen
+		return false;												// zurueck Fehler
+	}
+
+	return true;													// zurueck Ok
+} // CheckEntryDate()
 
 
 function CheckFreeboard(value, id)

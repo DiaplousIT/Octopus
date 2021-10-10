@@ -1603,7 +1603,7 @@ function GetBerechtigungsID($aBerechtigung, $nMenuID)
 		{
  			if (($sKey == "MenuID") && 
  				($nMenuID == $sValue) &&
- 				($aAuth['Activ'] == 1))
+ 				($aAuth[Activ] == 1))
 			{
 				return $nBerKey;
 			}
@@ -5956,9 +5956,6 @@ function HtmlLeerTd($nColspan, $sClass = "", $sStyle = "", $sTdAdd = "")
 
 function HtmlMakeInputField($sName, $sType, $sValueClass, $sValue, $bReadOnly = false, $sStyle = "", $sInputAdd = "", $sJS = "", $nColspan = 1, $sTdAdd = "", $sAddText = "", $bExport = false, $nTabIndex = 0, $bWithTitle = true, $bRadioValue = true, $sVorText = "")
 {
-	$sTabindex = "";
-	$sReadOnly = "";
-
 	if ($sType != "button")
 	{
 		$bReadOnly == true ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
