@@ -1,4 +1,4 @@
 
-cd /home/administrator/var/MRQ
+cd /home/www/html-data/MRQ
 php Reports.php -Vaccination -mail -OneFile -se
 
