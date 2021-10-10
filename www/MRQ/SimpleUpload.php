@@ -2090,9 +2090,9 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
 			$sMsg = "There was an error uploading the file, please try again!";
 		}
 	}
-
+        //error_log($sFileName,0);
 	chmod($sFileName, 0777);										// Schreibrechte festlegen
-	return $sMsg;	
+	return $sMsg;
 } // SaveFile
 
 
