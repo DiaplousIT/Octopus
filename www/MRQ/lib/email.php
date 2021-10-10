@@ -49,7 +49,7 @@ GetMailAbsenderByTyp();
 */
 
 
-define("EMAILABSENDER", 	'request@lampe-schwartze.de');				// eMail Absenderadresse
+define("EMAILABSENDER", 	'octopus@mrquality.de');			// eMail Absenderadresse
 define("EMAILABS_CONTRACT",	'octopus-info-contract@mrquality.de');		// eMail Absenderadresse Contracts
 define("EMAILABS_SYSTEM",	'octopus-info-system@mrquality.de');		// eMail Absenderadresse System
 define("EMAILABS_LOGIN",	'octopus-info-login@mrquality.de');			// eMail Absenderadresse Login
@@ -57,8 +57,8 @@ define("EMAILABS_TRANSIT",	'octopus-info-transit@mrquality.de');		// eMail Absen
 //define("EMAILVERT_OPERATIONS",	'octopus-info-operations@mrquality.de');		// eMail Verteiler Operations - In Config Mail Operations
 //define("EMAILVERT_BUCHHALTUNG",	'octopus-info-buchhaltung@mrquality.de');		// eMail Verteiler Buchhaltung - In Config Mail Bookkeeping
 
-define("sEMAILSERVER", 	'10.0.0.115');						// smtp_server bei L+S
-define("sEMAILPORT", 	25000);								// smtp_server Port bei L+S
+//define("sEMAILSERVER", 	'10.0.0.115');						// smtp_server bei L+S
+//define("sEMAILPORT", 	25000);								// smtp_server Port bei L+S
 //define("sEMAILSERVER", 	'10.1.0.26');						// smtp_server bei L+S
 //define("sEMAILPORT", 	25);								// smtp_server Port bei L+S
 
@@ -112,9 +112,10 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		$mail->From = GetMailAbsenderByTyp($sTyp);
 	
 	$mail->IsSMTP();                // per SMTP verschicken
-	$mail->Host     = sEMAILSERVER; // SMTP-Server
-	$mail->Port		= sEMAILPORT;	// Server Port
-	$mail->SMTPAuth = false;     	// SMTP OHNE Authentifizierung benutzen
+	//$mail->Host     = sEMAILSERVER; // SMTP-Server
+	//$mail->Port		= sEMAILPORT;	// Server Port
+	//$mail->SMTPAuth = false;     	// SMTP OHNE Authentifizierung benutzen
+	$mail->Mailer = "sendmail";
 	$mail->FromName = "Don't reply to this mail";
 
 
