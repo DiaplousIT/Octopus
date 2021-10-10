@@ -140,7 +140,7 @@ class PHPMailer {
    * Method to send mail: ("mail", "sendmail", or "smtp").
    * @var string
    */
-  public $Mailer            = 'mail';
+  public $Mailer            = 'sendmail';
 
   /**
    * Sets the path of the sendmail program.
