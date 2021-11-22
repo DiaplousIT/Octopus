@@ -141,19 +141,19 @@ function PersContInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 //---
 //- Contact Daten Array
 //---
-	$aPersContact[0]['Pic'] 	= "Sebastian7.jpg";
-	$aPersContact[0]['Name']	= "Sebastian Hons";
+	$aPersContact[0]['Pic'] 	= "tsetsos.jpg";
+	$aPersContact[0]['Name']	= "Konstantinos Tsetsos";
 	$aPersContact[0]['Titel']	= "General Enquiries + Vetting";
-	$aPersContact[0]['Phone']	= "Phone: +49 (0) 421 5907 140";
-	$aPersContact[0]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:s.hons@mrquality.de'> s.hons@mrquality.de </a>";
+	$aPersContact[0]['Phone']	= "Phone: +49 (0) 151 113 484 77";
+	$aPersContact[0]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:k.tsetsos@mrquality.de'> k.tsetsos@mrquality.de </a>";
 	$aPersContact[0]['Info1']	= "";	//(answer within 24 h)";
 	$aPersContact[0]['Info2']	= "";
 
-	$aPersContact[1]['Pic'] 	= "Vanessa3.jpg";
-	$aPersContact[1]['Name']	= "Vanessa Ravens";
+	$aPersContact[1]['Pic'] 	= "fakie.jpg";
+	$aPersContact[1]['Name']	= "Youssef Fakie";
 	$aPersContact[1]['Titel']	= "General Enquiries + Bookkeeping";
-	$aPersContact[1]['Phone']	= "Phone: +49 (0) 421 5907 258";
-	$aPersContact[1]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:v.ravens@mrquality.de'> v.ravens@mrquality.de </a>";
+	$aPersContact[1]['Phone']	= "Phone: +49 (0) 151 571 674 51";
+	$aPersContact[1]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:y.fakie@mrquality.de'> y.fakie@mrquality.de </a>";
 	$aPersContact[1]['Info1']	= "";	//(answer within 24 h)";
 	$aPersContact[1]['Info2']	= "";
 
@@ -180,7 +180,7 @@ function ShowPersContPics($aPersContact)
 	$nDefIdx		= 1;											// Default Index
 	$sPath			= "images/";									// Pfad mit Bildern
 	$nWidth  		= 200;											// Bild Breite
-	$nHeight		= 133;											// Bild Hoehe
+	$nHeight		= 200;											// Bild Hoehe
 
 	HtmlTrOpen();													// TR oeffnen
 	foreach ($aPersContact AS $nPicKey => $aPersContactEntryPic)	// Ueber alle Bilder
@@ -192,7 +192,7 @@ function ShowPersContPics($aPersContact)
 			HtmlTrOpen();											// TR oeffnen
 			HTMLSpaceline("or", 3, 0, 10);							// Abstand
 		}
-	
+
 		$aPersDetails[$nPicKey] = $aPersContact[$nPicKey];			// Array Daten uebernehmen
 		$sPicFile = ($aPersContactEntryPic['Pic'] != "") ? $sPath.$aPersContactEntryPic['Pic'] : "images/spacer.gif";
 		$sPic = "<img alt='' src='". $sPicFile ."' width='". $nWidth ."' height='". $nHeight ."' border='1'>";
