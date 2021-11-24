@@ -100,7 +100,7 @@ class PDF extends FPDI
         $nZeile = $this->GetY();
         $this->SetFont($sSchriftart, '', $nFontSizeFooter);
         $this->SetXY($nDefLSpPos - 3, $nZeile);
-        $this->Write(0,  "Managing Directors: Dr. Konstantinos Tsetsos ". chr(149) ." Phone: +49 (0) 151 113 484 77 ". chr(149) ." Fax: +49 (0) 421 5907 4140");
+        $this->Write(0,  "Managing Directors: Dr. Konstantinos Tsetsos ". chr(149) ." Phone: +49 (0) 151 113 484 77");
         $nZeile += 3;
         $this->SetXY($nDefLSpPos - 3, $nZeile);
         if ($nWithBankData == 1)
@@ -108,7 +108,8 @@ class PDF extends FPDI
             $this->Write(0,  "Mail: contact@mrquality.de");
             $nZeile += 3;
             $this->SetXY($nDefLSpPos - 3, $nZeile);
-            $this->Write(0,  "Ostfriesische Volksbank eG, Germany ". chr(149) ." IBAN: DE92285900750033496000 (EUR) / DE31285900750033496031 (USD)". chr(149) ." SWIFT/BIC: GENODEF1LER ". chr(149) ." Amtsgericht Bremen ". chr(149) ." Umsatzsteuer-ID: i.V.");
+            $this->Write(0,  "Ostfriesische Volksbank eG, Germany ". chr(149) ." IBAN: DE31285900750033496031". chr(149) ." SWIFT/BIC: GENODEF1LER ". chr(149) ." Amtsgericht Bremen ". chr(149) ." Umsatzsteuer-ID: i.V.");
+            $nZeile += 3;
         }
         else
         {
