@@ -726,7 +726,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 
 		if (trim($aICAdrEntry['Web']) != "")
 		{
-			$sLink = "http://".$aICAdrEntry['Web'];
+			$sLink = "https://".$aICAdrEntry['Web'];
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Web ", "ohne_rahmen text_norm", "", 1);
 			echo "<TD colspan='3' class='ohne_rahmen text_norm' >  <a href='". $sLink ."' target='blank'> ". $aICAdrEntry['Web'] ." </a></TD>\n";
