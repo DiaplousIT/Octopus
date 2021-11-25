@@ -21,6 +21,6 @@
 	if ($hostname == "localhost")
 		header('Location: http:login.php?'. $sTimestamp .'');
 	else
-		header('Location: http://'.$hostname.($path == '/' ? '' : $path).'/login.php');
+		header('Location: https://'.$hostname.($path == '/' ? '' : $path).'/login.php');
 
 ?>
