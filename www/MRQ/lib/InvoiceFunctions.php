@@ -2176,7 +2176,7 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
         $sBankdetails6 = $sReference.$sStornoAdd;
     }
 
-    $nNewColor = 0;                                                 // Schwarz | 255 = rot;
+    $nNewColor = 255;                                                 // Schwarz | 255 = rot;
 
     $pdf->SetFont($sSchriftart, '', $nBankdetailSize);              // Normalschrift
     $pdf->SetTextColor(0, 0, 0);                                    // Textfarbe einstellen
