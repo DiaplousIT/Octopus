@@ -657,6 +657,10 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
     HtmlMakeLabel('Allowed Files are:', 'ohne_rahmen text_norm_rot');   // Text ausgeben
     HtmlMakeLabel($sAllowedExt, 'ohne_rahmen text_norm_rot');           // Text ausgeben
     HtmlTrClose();                                                  // TR Tag schliessen
+    HtmlTrOpen();
+    HtmlMakeLabel('','ohne_rahmen');
+    HtmlMakeLabel('<br><span class="text_norm_rot">(max. filename length: 80 characters)</span>', 'ohne_rahmen text_norm_rot');
+    HtmlTrClose();
 
     echo "</TABLE>\n";
     echo '</form>';
