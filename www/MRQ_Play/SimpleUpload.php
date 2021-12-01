@@ -1980,8 +1980,8 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
 				if ($aDbResult === false)
 				{
 					unset($dbEx);
-					ProtocN("SimpleUpload: There was an error saving the updload data in database, please inform your system administrator! sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
-					return 'There was an error saving the updload data in database, please inform your system administrator!';
+					ProtocN("SimpleUpload: There was an error saving the upload data in database, please inform your system administrator! sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
+					return 'There was an error saving the upload data in database, please inform your system administrator!';
 				}
 
 				if ($bInsert == true)
@@ -2059,8 +2059,8 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
 						if ($aDbResult === false)
 						{
 							unset($dbEx);
-							ProtocN("SimpleUpload: There was an error saving the updload data in database, please inform your system administrator! sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
-							return 'There was an error saving the updload data in database, please inform your system administrator!';
+							ProtocN("SimpleUpload: There was an error saving the upload data in database, please inform your system administrator! sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
+							return 'There was an error saving the upload data in database, please inform your system administrator!';
 						}
 
 						unset($dbEx);
