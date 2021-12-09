@@ -2457,9 +2457,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
     $nRZeile += $nZeileSmall;
     WritePdf($pdf, $nSpalte3, $nRZeile, "Konto-Nr.: 0033496000 ".chr(149)." BLZ 285 900 75");
     $nRZeile += $nZeileSmall;
-    WritePdf($pdf, $nSpalte3, $nRZeile, "IBAN (EUR): DE92 2859 0075 0033 4960 00");
-    $nRZeile += $nZeileSmall;
-    WritePdf($pdf, $nSpalte3, $nRZeile, "IBAN (USD): DE31 2859 0075 0033 4960 31");
+    WritePdf($pdf, $nSpalte3, $nRZeile, "IBAN: DE31 2859 0075 0033 4960 31");
     $nRZeile += $nZeileSmall;
     WritePdf($pdf, $nSpalte3, $nRZeile, "BIC: GENODEF1LER");
     $nRZeile += $nZeileSmall;
