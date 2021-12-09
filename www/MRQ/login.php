@@ -406,49 +406,11 @@ if ($bHtmlAusgabe)
         echo "<td class='ohne_rahmen' width='60%' align='center'><img src='". $sFile ."' width='70%' border='0'></td>\n";
         echo "<td class='ohne_rahmen text_norm' width='20%' > &nbsp; </td>\n";
         echo "</tr>\n";
-    }
-    else
-    {
-        echo "<table width='98%' border='0' style='border-spacing:0pt;'>\n";
-
-//---
-//- Logo Zeile 1
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/CastorValiLogo2.png'                   width='50%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/BowlineDefenceNewLogoWeb.png'          width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/PVI_logo_4c_CS-01.jpg'                 width='50%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/163105-SalamaFikira-Logo-Large.png'    width='40%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/SeagullLogo.png'                       width='45%' border='0'></a></td>\n";
-        echo "</tr>\n";
-
-//---
-//- Logo Zeile 2
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/SAS_Logo.png'                          width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/ESC_GlobalSecurity_logo.png'           width='40%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/MAST_Logo.png'                         width='30%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/EOS_Risk_Group_Logo.jpg'               width='60%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/DiaplousLogo.jpg'                      width='50%' border='0'></a></td>\n";
-        echo "</tr>\n";
-
-//---
-//- Logo Zeile 3
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/zeal-logo.jpg'                         width='45%' border='0'></a></td>\n";
-//      echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/HRMC_Logo.jpg'                         width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/Nico.png'                              width='60%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/LGS_LOGO.png'                          width='65%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/Securewest_Logo.jpg'                   width='55%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'></td>\n";
-        echo "</tr>\n";
+        echo "</table>";
     }
 
 ?>
 
-    </table>
 </div>
 </body>
 </html>
