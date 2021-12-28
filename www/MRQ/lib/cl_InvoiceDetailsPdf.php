@@ -108,12 +108,12 @@ class PDF extends FPDI
             $this->Write(0,  "Mail: contact@mrquality.de");
             $nZeile += 3;
             $this->SetXY($nDefLSpPos - 3, $nZeile);
-            $this->Write(0,  "Ostfriesische Volksbank eG, Germany ". chr(149) ." IBAN: DE31285900750033496031". chr(149) ." SWIFT/BIC: GENODEF1LER ". chr(149) ." Amtsgericht Bremen ". chr(149) ." Umsatzsteuer-ID: i.V.");
+            $this->Write(0,  "Ostfriesische Volksbank eG, Germany ". chr(149) ." IBAN: DE31285900750033496031". chr(149) ." SWIFT/BIC: GENODEF1LER ". chr(149) ." Amtsgericht Bremen ". chr(149) ." USt-ID: DE348336825");
             $nZeile += 3;
         }
         else
         {
-            $this->Write(0,  "Mail: contact@mrquality.de ". chr(149) ." Amtsgericht Bremen ". chr(149) ." Umsatzsteuer-ID: i.V.");
+            $this->Write(0,  "Mail: contact@mrquality.de ". chr(149) ." Amtsgericht Bremen ". chr(149) ." USt-ID: DE348336825");
         }
     } // MrqFooter()
 
@@ -181,7 +181,7 @@ class PDF extends FPDI
             WritePdf($this, $nSpalte1,  $nBl2Zeile, "Registergericht: Amtsgericht Bremen ".chr(149)." HRB 37073");
             $nBl2Zeile += 3;
             $nBl2Zeile += 3;
-            WritePdf($this, $nSpalte1,  $nBl2Zeile, "USt-ID-Nr. i.V.");
+            WritePdf($this, $nSpalte1,  $nBl2Zeile, "USt-ID: DE348336825");
             $nBl2Zeile += 3;
             $nBl2Zeile += 3;
             WritePdf($this, $nSpalte1,  $nBl2Zeile, utf8_decode("Geschäftsführer:"));

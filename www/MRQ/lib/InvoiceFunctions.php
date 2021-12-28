@@ -2442,7 +2442,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
 //---
     WritePdf($pdf, $nSpalte2, $nMZeile, "Registergericht: Amtsgericht Bremen ".chr(149)." HRB 37073");
     $nMZeile += $nZeileSmall * 2;
-    WritePdf($pdf, $nSpalte2, $nMZeile, "USt-ID-Nr. i.V.");
+    WritePdf($pdf, $nSpalte2, $nMZeile, "USt-ID: DE348336825");
     $nMZeile += $nZeileSmall * 2;
     WritePdf($pdf, $nSpalte2, $nMZeile, utf8_decode(Geschäftsführer));
     $nMZeile += $nZeileSmall;
