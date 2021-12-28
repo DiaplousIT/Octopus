@@ -2440,11 +2440,11 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
 //---
 //- Footer Block Mitte
 //---
-    WritePdf($pdf, $nSpalte2, $nMZeile, "Registergericht: Amtsgericht Bremen ".chr(149)." HRB 37073");
+    WritePdf($pdf, $nSpalte2, $nMZeile, "Registry court: Amtsgericht Bremen ".chr(149)." HRB 37073");
     $nMZeile += $nZeileSmall * 2;
-    WritePdf($pdf, $nSpalte2, $nMZeile, "USt-ID: DE348336825");
+    WritePdf($pdf, $nSpalte2, $nMZeile, "VAT-ID: DE348336825");
     $nMZeile += $nZeileSmall * 2;
-    WritePdf($pdf, $nSpalte2, $nMZeile, utf8_decode(Geschäftsführer));
+    WritePdf($pdf, $nSpalte2, $nMZeile, "Managing director:");
     $nMZeile += $nZeileSmall;
     WritePdf($pdf, $nSpalte2, $nMZeile, "Dr. Konstantinos Tsetsos ");
     $nMZeile += $nZeileSmall;
