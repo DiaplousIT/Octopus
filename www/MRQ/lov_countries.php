@@ -193,7 +193,7 @@ $sJs =  "
 			function UploadFsDetail(nMenuID, nId)
 			{
 				//alert('upload Details nId=('+nId+')');
-				return window.open('SimpleUpload.php?B='+nMenuID+'&lst=". $sOriginalFile ."&filekat=FSREG&key='+nId+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuID+'&lst=". $sOriginalFile ."&filekat=FSREG&key='+nId+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 			} // UploadFsDetail()
 
 

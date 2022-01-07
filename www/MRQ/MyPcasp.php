@@ -478,7 +478,7 @@ $sJs =  "
 			function funOpenUpload(nMenuId, sFileKat, nKey, sOriginalfile, nPcaspId, nQualiTypId) 
 			{
 				//alert('funOpenUpload. nMenuId=('+nMenuId+'), sFileKat=('+sFileKat+'), nKey=('+nKey+'), sOriginalfile=('+sOriginalfile+'), nPcaspId=('+nPcaspId+'), nQualiTypId=('+nQualiTypId+')');
-				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&key='+nKey+'&client=". $nPmscId ."&pc='+nPcaspId+'&qt='+nQualiTypId+'&t=PCASP', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&key='+nKey+'&client=". $nPmscId ."&pc='+nPcaspId+'&qt='+nQualiTypId+'&t=PCASP', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 			} // funOpenUpload()
 
 

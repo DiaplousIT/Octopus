@@ -142,7 +142,7 @@ $sJs =  "
 			function CprUpload(nMenuID, nListe, sFileKat, PcaspId, nContractId, sOriginalfile)
 			{
 				//alert('ToDo! Upload zur PCASP ID ('+PcaspId+') / Contract ID ('+nContractId+'). nMenuID=('+nMenuID+'), nListe=('+nListe+'), sOriginalfile=('+sOriginalfile+')');
-				return window.open('SimpleUpload.php?B='+nMenuID+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nContractId+'&pc='+PcaspId+'&li='+nListe+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuID+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nContractId+'&pc='+PcaspId+'&li='+nListe+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 			} // MfPcaspUpload()
 
 

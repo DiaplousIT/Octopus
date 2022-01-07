@@ -82,7 +82,7 @@ $sJs =  "
 			function BlankFormUpload(nMenuId, sOriginalFile)
 			{
 				//alert('BlankFormUpload: nMenuId=('+nMenuId+'), sOriginalFile=('+sOriginalFile+')');
-				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalFile+'&filekat=BlankForm', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalFile+'&filekat=BlankForm', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 			} // BlankFormUpload()
 
 

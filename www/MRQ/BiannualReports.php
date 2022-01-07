@@ -102,7 +102,7 @@ $sJs =  "
 			{
 				//alert('funOpenUpload - nMenuId=('+nMenuId+'), sFileKat=('+sFileKat+'), nClientId=('+nClientId+'), sOriginalfile=('+sOriginalfile+')');
 
-				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nClientId+'', '_blank', 'dependent=no, resizable=no, left=80, width=660, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nClientId+'', '_blank', 'dependent=no, resizable=no, left=80, width=660, height=300');
 			} // funOpenUpload()
 
 

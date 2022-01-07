@@ -160,7 +160,7 @@ $sJs =  "
 						break;
 
 					case 'upload':
-						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=PuI&key=". $nDsnr ."&client=". $nReederID ."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=PuI&key=". $nDsnr ."&client=". $nReederID ."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 						break;
 				} // switch
 			
