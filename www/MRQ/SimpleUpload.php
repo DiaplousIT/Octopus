@@ -659,7 +659,7 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
     HtmlTrClose();                                                  // TR Tag schliessen
     HtmlTrOpen();
     HtmlMakeLabel('','ohne_rahmen');
-    HtmlMakeLabel('<br><span class="text_norm_rot">(max. filename length: 80 characters)</span>', 'ohne_rahmen text_norm_rot');
+    HtmlMakeLabel('<br><span class="text_norm_rot">(max. filename length: 80 characters. No whitespace in filenames allowed.)</span>', 'ohne_rahmen text_norm_rot');
     HtmlTrClose();
 
     echo "</TABLE>\n";
