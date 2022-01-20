@@ -2455,7 +2455,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
 //---
     WritePdf($pdf, $nSpalte3, $nRZeile, "Ostfriesische Volksbank eG, Germany");
     $nRZeile += $nZeileSmall;
-    WritePdf($pdf, $nSpalte3, $nRZeile, "Konto-Nr.: 0033496000 ".chr(149)." BLZ 285 900 75");
+    WritePdf($pdf, $nSpalte3, $nRZeile, "Konto-Nr.: 0033496031 ".chr(149)." BLZ 285 900 75");
     $nRZeile += $nZeileSmall;
     WritePdf($pdf, $nSpalte3, $nRZeile, "IBAN: DE31 2859 0075 0033 4960 31");
     $nRZeile += $nZeileSmall;

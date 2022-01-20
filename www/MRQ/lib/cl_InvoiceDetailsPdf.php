@@ -194,7 +194,7 @@ class PDF extends FPDI
 //---
             WritePdf($this, $nSpalte2,  $nBl3Zeile, "Ostfriesische Volksbank eG, Germany");
             $nBl3Zeile += 3;
-            WritePdf($this, $nSpalte2,  $nBl3Zeile, "Konto-Nr.: 0033496000 ".chr(149)." BLZ 285 900 75");
+            WritePdf($this, $nSpalte2,  $nBl3Zeile, "Konto-Nr.: 0033496031 ".chr(149)." BLZ 285 900 75");
             $nBl3Zeile += 3;
             WritePdf($this, $nSpalte2,  $nBl3Zeile, "IBAN: DE31285900750033496031");
             $nBl3Zeile += 3;
