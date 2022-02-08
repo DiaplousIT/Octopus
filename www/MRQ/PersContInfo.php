@@ -145,7 +145,7 @@ function PersContInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	$aPersContact[0]['Name']	= "Konstantinos Tsetsos";
 	$aPersContact[0]['Titel']	= "General Enquiries + Vetting";
 	$aPersContact[0]['Phone']	= "Phone: +49 (0) 151 113 484 77";
-	$aPersContact[0]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:k.tsetsos@mrquality.de'> k.tsetsos@mrquality.de </a>";
+	$aPersContact[0]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:support@mrquality.de'> support@mrquality.de </a>";
 	$aPersContact[0]['Info1']	= "";	//(answer within 24 h)";
 	$aPersContact[0]['Info2']	= "";
 
@@ -153,7 +153,7 @@ function PersContInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	$aPersContact[1]['Name']	= "Youssef Fakie";
 	$aPersContact[1]['Titel']	= "General Enquiries + Bookkeeping";
 	$aPersContact[1]['Phone']	= "Phone: +49 (0) 151 571 674 51";
-	$aPersContact[1]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:y.fakie@mrquality.de'> y.fakie@mrquality.de </a>";
+	$aPersContact[1]['eMail']	= "E-mail: <a class='footermaillink' href='mailto:support@mrquality.de'> support@mrquality.de </a>";
 	$aPersContact[1]['Info1']	= "";	//(answer within 24 h)";
 	$aPersContact[1]['Info2']	= "";
 
