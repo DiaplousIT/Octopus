@@ -102,7 +102,7 @@
                 <tr><td class=impr_text_headline>   Responsible for Editorial Layout:               </td></tr>
                 <tr><td class=impr_text_norm>       Y.Fakie                                </td></tr>
                 <tr><td class=impr_text_norm>       Phone.: +49 151 113 484 77                        </td></tr>
-                <tr><td class=impr_text_norm><a href="mailto:y.fakie@mrquality.de;">y.fakie@mrquality.de</a></td></tr>
+                <tr><td class=impr_text_norm><a href="mailto:contact@mrquality.de;">contact@mrquality.de</a></td></tr>
             </table>
         </td>
 
