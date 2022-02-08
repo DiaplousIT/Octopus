@@ -2374,7 +2374,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
     WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Youssef Fakie");
     WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += ($nZeileBankDetails * 2), "Tel.: +49 (0)151 571 674 51");
     //~ WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "Fax.: +49 (0)421 5907-4144");
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "y.fakie@mrquality.de");
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "billing@mrquality.de");
     WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "www.mrquality.de");
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normalschrift
     WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += ($nZeileBankDetails * 4), "Bremen, ".date('d.m.Y'));
@@ -2695,7 +2695,7 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
     WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "Project Management");
     WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  5, "Tel. +49 (0)151 571 674 51");
     //~ WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "Fax +49 (0)421 5907-4144");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "y.fakie@mrquality.de");
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "billing@mrquality.de");
     WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "www.mrquality.de");
     WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  8, "Bremen, ".date('d.m.Y'));
 
