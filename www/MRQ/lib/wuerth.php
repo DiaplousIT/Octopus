@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 //---------------------------------------------------------------------------
 //- Name	:	wuerth.php													-
@@ -85,7 +85,7 @@ StrImArray();
 //- Beispiel	:   (array) $aArray = ArrayMultiUnique($aMultiArr, "SlKey")	-
 //-						Sucht alle Elemente mit dem Namen "SlKey" im 		-
 //-						aMultiArr und kopiert diese, wenn noch nicht		-
-//-						vorhanden, in ein aUniqueArray.						- 
+//-						vorhanden, in ein aUniqueArray.						-
 //-																			-
 //- Args		:	(array)  $aMultiArray	- Multidimensionales Array		-
 //-					(string) $sKey			- Array	Element (optional)		-
@@ -155,7 +155,7 @@ function assoc_array_search($sSuchString, $aAssArray)
 //---------------------------------------------------------------------------
 //- Name		:   CleanArray												-
 //- Descript	:   Leere Array Elemente entfernen					 		-
-//- Args		:	(array) $aOrig			- Original Array				-	
+//- Args		:	(array) $aOrig			- Original Array				-
 //- Ret-Values	:   (array) $aOrig			- Bereinigtes Array				-
 //- created		:   27.09.2012 - Bernd Fischer								-
 //- change		:															-
@@ -163,9 +163,9 @@ function assoc_array_search($sSuchString, $aAssArray)
 
 function CleanArray($aOrig)
 {
-	foreach ($aOrig as $key => $value) 
+	foreach ($aOrig as $key => $value)
 	{
-		if ($value == '') 
+		if ($value == '')
 			unset($aOrig[$key]);
 	} // foreach
 	return $aOrig;
@@ -198,11 +198,11 @@ function DebugArray($aArray, $sInfoText = "", $sPrFile = "", $nProtUser = 0)
 
 		if ($sInfoText != "")
 			printf("%s\t - %s:\n", date('d.m.Y - H:i:s'), $sInfoText);
-		
+
 		printf("Array=(%s)<br>\n", print_r($aArray));
 		echo "</pre>\n";
 	}
-	else 
+	else
 	{
 		$fp = fopen($sPrFile, 'a+');
 
@@ -249,12 +249,12 @@ function Double2SingleQuotation($sVar)
 
 function FormatCurrency($sAmount, $sHandle0 = "")
 {
-	if ($sAmount == "") 
+	if ($sAmount == "")
 	{
 		if ($sHandle0 == "0")
-			return "0";  
+			return "0";
 	}
-	
+
 	$sZeichen = substr($sAmount, -3, 1);
 	if ($sZeichen == '.' || $sZeichen == ',')
 	{
@@ -281,7 +281,7 @@ function FormatCurrency($sAmount, $sHandle0 = "")
 //-						ACHTUNG: Die Zeit muss aus msSQL mit				-
 //-								   convert(varchar, <variable>, 120)		-
 //-								 gelesen werden, damit sie dem geforderten	-
-//-								Format entspricht.							- 
+//-								Format entspricht.							-
 //-  Args		:   (string) $sDateTime	- ssSQL Datumsstring				-
 //-  Ret-Values	:   (string) Datum / Uhrzeit im Form DD.MM.YYYY MM:SS:ss	-
 //-  created	:   13.07.2009 - B. Fischer									-
@@ -304,7 +304,7 @@ function FormatMssqlDateTime($sDateTime)
 	list ($sStd, $sMin, $sSek) = explode(":", $sZeit);
 	if (($sTag + $sMon + $sJahr) == 0)
 		return "";
-	else 
+	else
 	{
 		setlocale(LC_TIME, array('de_DE', 'German_Germany'));
 		return strftime("%c", mktime($sStd, $sMin, $sSek, $sMon, $sTag, $sJahr));
@@ -355,27 +355,27 @@ function GetFirstWordFromString($sString, $nMaxLen)
 //---------------------------------------------------------------------------
 
 function in_assoc_array($sSuchString, $aAssArray, $sKey = '')
-{ 
+{
 	if (!is_array($aAssArray))
 		return false;
-	
-	foreach ($aAssArray AS $nKey1 => $sValue1) 
-	{ 
-		foreach ($sValue1 AS $nKey2 => $sValue2) 
+
+	foreach ($aAssArray AS $nKey1 => $sValue1)
+	{
+		foreach ($sValue1 AS $nKey2 => $sValue2)
 		{
-			if ($sKey != '') 
+			if ($sKey != '')
 			{
 				if (($sValue2 == $sSuchString) && ($nKey2 == $sKey))
-					return true; 
+					return true;
 			}
 			else
 			{
 				if ($sValue2 == $sSuchString)
-					return true; 
+					return true;
 			}
 		} // foreach
 	} // foreach
-	return false; 
+	return false;
 } // in_assoc_array()
 
 
@@ -383,7 +383,7 @@ function in_assoc_array($sSuchString, $aAssArray, $sKey = '')
 //- Name		:	MakeTimestamp											-
 //- Descript	:	Erzeugt aus einem Datum im Format (dd.mm.yyyy)			-
 //-					einen Zeitstempel im Unix Format (sec seit 1970)		-
-//-																			- 
+//-																			-
 //-	Beispiel	:	echo "-". MakeTimestamp("01.09.2009") ."-";				-
 //-						gibt -1251756000- aus								-
 //-																			-
@@ -401,7 +401,7 @@ function MakeTimestamp($sDate)
 
 	$aDate = explode(".", $sDate, 3);
 	//protoc("aDate", print_r($aDate, true));
-	
+
 	if (checkdate($aDate[1], $aDate[0], $aDate[2]))
 		return (mktime(0, 0, 0, $aDate[1], $aDate[0], $aDate[2]));
 	else
@@ -420,7 +420,7 @@ function MakeTimestamp($sDate)
 //-					$sMyString = MSSqlRealEscapeString($sMyString);			-
 //-					Ergebnis = Inhalt von $sMyString ist Miller''s			-
 //-																			-
-//- Args		:	(string) $sMyString		- String 						-	
+//- Args		:	(string) $sMyString		- String 						-
 //- Ret-Values	:	(string) $sMyString		- Maskierter String				-
 //- created		:	16.10.2014 - B. Fischer									-
 //- change		:															-
@@ -428,7 +428,8 @@ function MakeTimestamp($sDate)
 
 function MSSqlRealEscapeString($sVar)
 {
-	return str_replace("'", "''", $sVar);
+	//return str_replace("'", "''", $sVar);
+    return $sVar;
 } // MSSqlRealEscapeString()
 
 
@@ -442,7 +443,7 @@ function MSSqlRealEscapeString($sVar)
 //-					$sMyString = MyEscapeString($sMyString);				-
 //-					Ergebnis = Inhalt von $sMyString ist Miller''s			-
 //-																			-
-//- Args		:	(string) $sMyString		- String 						-	
+//- Args		:	(string) $sMyString		- String 						-
 //- Ret-Values	:	(string) $sMyString		- Maskierter String				-
 //- created		:	 7.11.2014 - B. Fischer									-
 //- change		:															-
@@ -623,7 +624,7 @@ function SaveGetValues($aGetData)
 
 	foreach($aGetData as $nKey => $sValue)
 	{
-		if (($sValue != "") &&										// Value vorhanden 
+		if (($sValue != "") &&										// Value vorhanden
 			(in_array($sValue, $aCheckArr) == false))				// und noch nicht im String)
 		{
 			$aCheckArr[] = $nKey;
@@ -651,9 +652,9 @@ function SetExportHeader($sTitel = "", $nColspan = 0)
 {
 	header('Pragma: private');
 	header('Cache-control: private, must-revalidate');
-//	header("Content-type: application/octet-stream"); 
-	header("Content-type: application/vnd.ms-excel"); 
-//	header("Content-type: application/msexcel"); 
+//	header("Content-type: application/octet-stream");
+	header("Content-type: application/vnd.ms-excel");
+//	header("Content-type: application/msexcel");
 	header("Content-Disposition: attachment; filename=export.xls"); // xls
 //	header("Content-Transfer-Encoding: binary");
 	header("Expires: 0");
@@ -666,9 +667,9 @@ function SetExportHeader($sTitel = "", $nColspan = 0)
 
 		if ($sTitel == "Declaration")
 			echo "<TR><TD $sColspan><H3> ". $sTitel ." </H3></TD></TR><TR><TD>&nbsp;</TD></TR>\n";
-		else 
+		else
 			echo "<TR><TD $sColspan><H3> ". $sTitel ." </H3></TD></TR>\n";
-	}	
+	}
 } // SetExportHeader()
 
 
@@ -737,7 +738,7 @@ function Str2Hex($sStr)
 		{
 			if ($i > 0)
 				$bound = "-";
-			else 
+			else
 				$bound = "";
 			$xHex .= $bound.str_pad(dechex(ord($sStr[$i])), 2, 0, STR_PAD_LEFT);
 		}
