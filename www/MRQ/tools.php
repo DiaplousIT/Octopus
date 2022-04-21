@@ -25,13 +25,13 @@ require_once('lib/functions.php');
 define('SEKUNDEN_AM_TAG', 86400);
 
 
-function testx($text, $wert) 
+function testx($text, $wert)
 {
 	echo "TESTAUSGABE ".$text." : ".$wert."<br>";
 } // testx()
 
 
-function add_message(&$message,$new) 
+function add_message(&$message,$new)
 {
 	if ($message == "")
 		$message = $new;
@@ -59,26 +59,26 @@ function LocaleDateToGermanDate($d)
 	$x = date_parse($d);											// erst das timestamp ermitteln
 	$x = mktime(0, 0, 0, $x[month], $x[day], $x[year]);
 
-	$sRet = strftime("%d.%m.%Y",$x);								// und jetzt auf deutsch... 
+	$sRet = strftime("%d.%m.%Y",$x);								// und jetzt auf deutsch...
 	return $sRet;
 } // LocaleDateToGermanDate()
 
 
 /*
  * Wandelt den uebergebenen String so um, dass der (hoffentlich) per SQL in die DB geschrieben werden kann.
- * Aktuell vorgenommene Modifikation: Jedes Hochkomma wird gemaess Spezifikation maskiert (verdoppelt). 
+ * Aktuell vorgenommene Modifikation: Jedes Hochkomma wird gemaess Spezifikation maskiert (verdoppelt).
  */
-function sqlPrepareText($sText) 
+function sqlPrepareText($sText)
 {
-	$sText = str_replace("'", "''", $sText);
+	//$sText = str_replace("'", "''", $sText);
 	// ggf. weitere Modifikationen ...
 
-	return $sText;	
+	return $sText;
 } // sqlPrepareText()
 
 
 
-function BlankToNull($s)											// bevor wir in die Datenbank reinschreiben... 
+function BlankToNull($s)											// bevor wir in die Datenbank reinschreiben...
 {
 	if ($s == "")
 		return "NULL";
@@ -124,7 +124,7 @@ function sqlPrepareNumber($number, $handle0 = "NULL")
 //---
 	$number = str_replace(",", ".", $number);
 
-	if ($number == "") 
+	if ($number == "")
 	{
 		if ($handle0 == "")
 			$number = "NULL";
@@ -157,7 +157,7 @@ function date_mssql2german($datum)									// zeigt ein 'auf deutsch' formatiert
 
 	if (($tag + $monat + $jahr) == 0)
 		return "";
-	else 
+	else
 	{
 		setlocale(LC_TIME, array('de_DE','German_Germany'));        // Deutsche Gebietseinstellung waehlen ...
 		return strftime("%x", mktime(0, 0, 0, $monat, $tag, $jahr));
@@ -171,17 +171,17 @@ function date_mssql2german($datum)									// zeigt ein 'auf deutsch' formatiert
 
 function myNumberFormat($sum, $numberOfCommatas, $handle0 = "")
 {
-	if ($sum == "") 
+	if ($sum == "")
 	{
 		if ($handle0 == "0")
-			return "0";  
-		else 
+			return "0";
+		else
 			return "";
 	}
 
-	if (is_numeric($sum)) 
+	if (is_numeric($sum))
 	{
-		if ($sum == 0) 
+		if ($sum == 0)
 		{
 			if ($handle0 == 0)
 				return "0";
@@ -194,15 +194,15 @@ function myNumberFormat($sum, $numberOfCommatas, $handle0 = "")
 
 	$s = number_format($sum, $numberOfCommatas, ",", ".");			// tausenderpunkte,komma als dezimaltrennzeichen
 
-	if ($s != "" ) 
+	if ($s != "" )
 	{
 		return $s;
-	} 
-	else															// s war so wenig... 
-	{ 
-		if ($handle0 == 0) 
+	}
+	else															// s war so wenig...
+	{
+		if ($handle0 == 0)
 			return "0";
-	 	else 
+	 	else
 	 		return $handle0;
 	}
 } // myNumberFormat()
@@ -212,7 +212,7 @@ function myNumberFormat($sum, $numberOfCommatas, $handle0 = "")
 //  ---------- Nuetzliche String-Funktionen
 // ----------------------------------------------------------------
 
-function endsWith($str, $sub) 
+function endsWith($str, $sub)
 {
 	return (substr($str, strlen($str) - strlen($sub)) == $sub);
 } // endsWith()
