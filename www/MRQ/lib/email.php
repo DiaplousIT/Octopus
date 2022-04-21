@@ -105,12 +105,12 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		return;														// direkt zurueck
 
 	$mail = new phpmailer();
-	
-	if ($sTyp == "") 
+
+	if ($sTyp == "")
 		$sTyp = 'NULL';
 	else
 		$mail->From = GetMailAbsenderByTyp($sTyp);
-	
+
 	$mail->IsSMTP();                // per SMTP verschicken
 	//$mail->Host     = sEMAILSERVER; // SMTP-Server
 	//$mail->Port		= sEMAILPORT;	// Server Port
@@ -126,15 +126,15 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 	{
 		$i = strchr($sEmpfaenger, ';');
 
-		if ($i !== false) 
+		if ($i !== false)
 		{
-			$aAddr = explode(';', $sEmpfaenger);	
-		} 
-		else 
+			$aAddr = explode(';', $sEmpfaenger);
+		}
+		else
 		{
 			$i = strchr($sEmpfaenger, ',');
-	
-			if ($i !== false) 
+
+			if ($i !== false)
 				$aAddr = explode(',', $sEmpfaenger);
 			else
 				$aAddr = array($sEmpfaenger);
@@ -142,7 +142,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 
 		if (count($aAddr) > 0)											// Nur wenn Adr vorhanden
 		{
-			for ($i = 0; $i < count($aAddr); $i++) 
+			for ($i = 0; $i < count($aAddr); $i++)
 			{
 				$mail->AddAddress($aAddr[$i]);
 			} // for
@@ -164,7 +164,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		else
 		{
 			$i = strchr($sCcEmpaenger, ',');
-	
+
 			if ($i !== false)
 				$aCcAddr = explode(',', $sCcEmpaenger);
 			else
@@ -195,7 +195,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		else
 		{
 			$i = strchr($sBccEmpfaenger, ',');
-	
+
 			if ($i !== false)
 				$aBccAddr = explode(',', $sBccEmpfaenger);
 			else
@@ -228,17 +228,17 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 	$sMsg = '';
 	$bRet = false;
 
-	if ($bDebug == true) 
+	if ($bDebug == true)
 	{
 		$sMsg = 'DEBUG Mode - no mail sent !';
 		$bRet = true;
-	} 
-	else 
+	}
+	else
 	{
 		$bRet = $mail->Send();
 	}
 
-	if (!$bRet) 
+	if (!$bRet)
 	    $sMsg = 'Error: ' . $mail->ErrorInfo;
 
 	$mail->SmtpClose();
@@ -283,7 +283,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //-						- $bDbProtoc zugefuegt (Datenbankprotokoll)			-
 //---------------------------------------------------------------------------
 
-function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = array(), $bDbProtoc = true) 
+function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = array(), $bDbProtoc = true)
 {
 	global $bDebug;													// Debug Modus
 	global $bSendMail;												// Mail Versand
@@ -319,13 +319,13 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$aMailAttachment[] = CorrectPathName($aAddArgs['Path']).$aAddArgs['FileName'];
 	}
 
-	$sText .= "\n\n <a href='". MY_URL ."'>". MY_URL ."</a>";
+	$sText .= "\n\n <a href=\"". MY_URL ."\">". MY_URL ."</a>";
 
 	$sErr = _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment);
 
 	$sMailAbsender = GetMailAbsenderByTyp($sTyp);
 	ProtocN("eMail: sMailAbsender", $sMailAbsender,	false, __FUNCTION__, __LINE__, "mail.log");
-	
+
 	if ((($sErr == '') ||
 		 ($sErr == 0)) &&											// Fehlerfrei ?
 		($bDbProtoc == true)) 										// Protokollieren ?
@@ -335,14 +335,14 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$sText 	  = sqlPrepareText($sText);
 		$sText 	  = str_replace("\n", "<br>", $sText);
 
-		if ($nContractId == 0) 
+		if ($nContractId == 0)
 			$nContractId = 'NULL';
 
-		if ($sTyp == "") 
+		if ($sTyp == "")
 			$sTyp = 'NULL';
 
 		$sSql = "INSERT INTO postlog
-							(	
+							(
 								dispatched
 								, fk_user
 								, fk_contract
@@ -354,8 +354,8 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 								, Path
 								, FileName
 								, Typ
-							) 
-							VALUES 
+							)
+							VALUES
 							(
 								CURRENT_TIMESTAMP
 								, $nUID
@@ -372,17 +372,17 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 			;";
 		//ProtocN("email: sSql", $sSql, false, __FUNCTION__, __LINE__, "mail.log");
 
-		if (!$bDebug) 
+		if (!$bDebug)
 		{
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-				
-			if ($aDbResult == false) 
+
+			if ($aDbResult == false)
 				ProtocN("eMail: error saving posted mail to ". $sEmpfaenger ." in data base", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
 		}
 	}
-	else 
+	else
 		ProtocN("email: sErr", $sErr, true, __FUNCTION__, __LINE__, "mail.log");
 
 	return $sErr;
