@@ -542,7 +542,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                     break;
 
                 case "InvoiceTo":
-                    $sInputAdd = "size='90' maxlength='159'";
+                    $sInputAdd = "size='90' maxlength='1024'";
                     break;
 
                 default:
