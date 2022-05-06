@@ -202,12 +202,12 @@ function RegistOut($sSeitenbreite, $sMsg, $aPostData)
 //- Terms
 //---
 	$sTermHeader = "Terms and Conditions:";
-	$sText1 = "Software Licence Agreement for Marine Risk &amp; Quality (MRQ) Web based Programs";
+	$sText1 = "Software Licence Agreement for MRQ Octopus UG (MRQ) Web based Programs";
 	$sText2 = "By using the login and using this software you shall be deemed to have accepted the terms and conditions set out below:";
 	$sText3 = "<UL><LI>MRQ is making this software available to you free of any cost or charges on the basis 'as-is', without any express or implied warranties whatsoever.</LI>";
 	$sText4 = "<LI>MRQ shall use best reasonable efforts to ensure data safety and availability of the system at all times.	Necessary service times will be kept at a reasonable minimum.</LI>";
 	$sText5 = "<LI>You must not alter the software, user licence or installer in any way.</LI>";
-	$sText6 = "<LI>You acknowledge that Marine Risk &amp; Quality owns all associated intellectual property rights relating to the software.</LI>";
+	$sText6 = "<LI>You acknowledge that MRQ Octopus UG owns all associated intellectual property rights relating to the software.</LI>";
 	$sText7 = "<LI>In no event will the authors, partners or contributors be held liable for any damages, claims or other liabilities direct or indirect, arising from the use of this software.</LI></UL>";
 	$sText8 = "This software licence is governed by and construed in accordance with the laws of Germany and you agree to submit to the exclusive jurisdiction of the courts in Bremen, Germany.";
 	
@@ -246,7 +246,7 @@ function RegistOut($sSeitenbreite, $sMsg, $aPostData)
 	echo "</TD>\n";
 
 	echo "<TD class='ohne_rahmen text_norm' colspan='1'>\n";
-	echo "I know and accept the Terms and Conditions of Marine Risk and Quality and I agree in MRQ collecting my personal Data in order to generate on OCTOPUS login for my company\n";
+	echo "I know and accept the Terms and Conditions of MRQ and I agree in MRQ collecting my personal Data in order to generate on OCTOPUS login for my company\n";
 	echo "</TD>\n";
 	HtmlTrClose();													// TR Schliessen
 

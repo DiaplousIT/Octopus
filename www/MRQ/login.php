@@ -332,7 +332,7 @@ if ($bHtmlAusgabe)
             </td>
             <td class='norm_text or'>
             <p><center><strong>
-                Software Licence Agreement for Marine Risk &amp; Quality (MRQ) Web based Programs
+                Software Licence Agreement for MRQ Octopus UG (MRQ) Web based Programs
             </strong></center>
 
             <p>
@@ -351,7 +351,7 @@ if ($bHtmlAusgabe)
                     You must not alter the software, user licence or installer in any way.
                 </li>
                 <li>
-                    You acknowledge that Marine Risk &amp; Quality owns all associated intellectual
+                    You acknowledge that MRQ Octopus UG owns all associated intellectual
                     property rights relating to the software.
                 </li>
                 <li>
