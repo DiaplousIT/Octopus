@@ -295,7 +295,7 @@ function ShowFooter($sUserGroup, $nTableWith)
 	
 	HtmlTrOpen();													// TR oeffnen
 	echo "	<TD class='copyr td_ohneRahmen' colspan=3 align=center>
-			&copy; 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021 Marine Risk &amp Quality  &nbsp; / &nbsp; V. ". $sVersion ."</TD>\n";
+			&copy; 2012-2022 MRQ Octopus UG  &nbsp; / &nbsp; V. ". $sVersion ."</TD>\n";
 	HtmlTrClose();													// TR schliessen
 	echo "</TABLE>\n";
 } // ShowFooter()
