@@ -59,7 +59,7 @@ return static function (RectorConfig $rectorConfig) : void {
     $rectorConfig->skip([]);
     $rectorConfig->autoloadPaths([]);
     $rectorConfig->bootstrapFiles([]);
-    $rectorConfig->parallel(120, 16, 20);
+    $rectorConfig->parallel(6000, 16, 20);
     $rectorConfig->disableImportNames();
     $rectorConfig->importShortClasses();
     $rectorConfig->indent(' ', 4);
