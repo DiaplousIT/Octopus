@@ -30,7 +30,9 @@ return static function (RectorConfig $rectorConfig): void {
         __DIR__ . '/src/MRQ/lib/fpdf/doc',
         __DIR__ . '/src/MRQ/lib/fpdf/tutorial',
 	__DIR__ . '/src/MRQ/lib/cl_db_mysqli.php',
-	__DIR__ . '/src/MRQ/adm/lib/cl_db_mysqli.php'
+	__DIR__ . '/src/MRQ/adm/lib/cl_db_mysqli.php',
+	RemoveExtraParametersRector::class,
+	RemoveUnusedVariableInCatchRector::class
     ]);
 
     // register a single rule
