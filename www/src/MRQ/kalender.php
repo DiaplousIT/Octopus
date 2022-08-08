@@ -49,9 +49,9 @@ for ($i = $nTagVar, $j = 1; $i <= ($nTagVar + 30); $i++, $j++)
 	$tmp = "tag".$i;											// Variablennamen erstellen
 	$$tmp = $tmp;												// zur Variablen machen
 
-	$$tmp  = date("m", mktime(0, 0, 1, $monat,  $j, $jahr));
-	$$tmp  == $monat ? $$tmp  =  $j : $$tmp  = "";
-} // for
+	$tmp  = date("m", mktime(0, 0, 1, $monat,  $j, $jahr));
+	$tmp  == $monat ? $$tmp  =  $j : $$tmp  = "";
+}
 
 
 echo "<!DOCTYPE html>\n";
@@ -65,7 +65,7 @@ echo "	<META name='robots' content='noindex' />\n";
 echo "	<link rel='stylesheet' type='text/css' href='css/lus.css'>\n";
 echo "	<script type=text/javascript>\n";
 echo "	<!--\n";
-echo "	
+echo "
 
 			function close_window()
 			{
