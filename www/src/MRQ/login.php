@@ -187,7 +187,7 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW
             {
                 header("Location:Menu.php");                        // Menu anzeigen
 
-                protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
+                protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../login.log");
 
                 WriteLoginProtokoll($name, $sSaltPW, $aUser[$nDefIdx]['fk_company'], $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], true);   // Login Erfolgreich - Protokoll
             }
@@ -215,13 +215,13 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW
             header("Location:Contracts.php?B=0");                   // Contract anzeigen
         }
 
-        protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
+        protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../login.log");
 
         WriteLoginProtokoll($name, $pw, $aUserShow[$nDefIdx]['CompanyID'], $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], true); // Login Erfolgreich - Protokoll
     }
     else                                                            // Login inkorrekt
     {
-        protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
+        protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../login.log");
         $sAnzFalseLogins = GetAnzahlFalseLogins();                  // Fehlerhafte Logins ermitteln
         //printf("fehlversuch (%s), MaxFalseLogin=(%s)<br>\n", $sAnzFalseLogins, $aConf['MaxFalseLogin']);  // DEBUG
 
