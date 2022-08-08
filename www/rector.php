@@ -7,18 +7,29 @@ use Rector\Config\RectorConfig;
 use Rector\Set\ValueObject\LevelSetList;
 
 return static function (RectorConfig $rectorConfig): void {
-    $rectorConfig->skip([
-        __DIR__ . '/src/MRQ/upload',
-        __DIR__ . '/src/MRQ/jscript',
-        __DIR__ . '/src/MRQ/images',
-        __DIR__ . '/src/MRQ/help',
-        __DIR__ . '/src/MRQ/css',
-        __DIR__ . '/src/MRQ/Documents'
-    ]);
+    $rectorConfig->parallel(2400, 4, 20);
+    //$rectorConfig->disableParallel();
 
     $rectorConfig->paths([
         __DIR__ . '/src/MRQ',
         __DIR__ . '/src/LuSGlobal'
+    ]);
+
+    $rectorConfig->skip([
+        __DIR__ . '/src/MRQ/uploads',
+        __DIR__ . '/src/MRQ/jscript',
+        __DIR__ . '/src/MRQ/images',
+        __DIR__ . '/src/MRQ/help',
+        __DIR__ . '/src/MRQ/css',
+        __DIR__ . '/src/MRQ/Documents',
+        __DIR__ . '/src/MRQ/Save',
+        __DIR__ . '/src/MRQ/PHPMailer/docs',
+        __DIR__ . '/src/MRQ/PHPMailer/examples',
+        __DIR__ . '/src/MRQ/PHPMailer/test',
+        __DIR__ . '/src/MRQ/PHPMailer/test_script',
+        __DIR__ . '/src/MRQ/lib/fpdf/doc',
+        __DIR__ . '/src/MRQ/lib/fpdf/tutorial',
+	__DIR__ . '/src/MRQ/lib/cl_db_mysqli.php'
     ]);
 
     // register a single rule
