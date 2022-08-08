@@ -1,8 +1,8 @@
-www/MRQ/Documents/BlankForms
-www/MRQ/Documents/ContractDetails
-www/MRQ/Documents/Contracts
-www/MRQ/Documents/Reports
-www/MRQ/Documents/tmp
-www/MRQ/uploads
-www/MRQ_Play/uploads
-www/MRQ_Play/Documents
+www/src/MRQ/Documents/BlankForms
+www/src/MRQ/Documents/ContractDetails
+www/src/MRQ/Documents/Contracts
+www/src/MRQ/Documents/Reports
+www/src/MRQ/Documents/tmp
+www/src/MRQ/uploads
+www/src/MRQ_Play/uploads
+www/src/MRQ_Play/Documents
