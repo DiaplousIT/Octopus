@@ -91,11 +91,11 @@ define('TABLEWIDTH5',   77);
 $nUID           = $_SESSION['UID'];                                 // User ID
 $aBerechtigung  = $_SESSION['Auth'];                                // Berechtigungsarray
 $nBerID         = -1;                                               // BerechtigungsID
-isset($_GET['B']) ? $nMenuID = $_GET['B'] : $nMenuID = 0;           // MenuID
+$nMenuID        = isset($_GET['B']) ? $_GET['B'] : 0;               // MenuID
 $sName          = "Menu";                                           // Name HTML Funktion
 $sHelpFile      = "";                                               // Hilfedatei
 $sOriginalFile  = basename(__FILE__);                               // Original Filename
-isset($_GET['mode']) ? $sMode = $_GET['mode'] : $sMode = false;     // Modus uebernehmen
+$sMode          = isset($_GET['mode']) ? $_GET['mode'] : false;     // Modus uebernehmen
 $sTable         = "Menu";                                           // DB Tabellenname
 $sTitle         = "Menu";                                           // Fenstertitel
 $sMsg           = "";                                               // Feld fuer Messages
