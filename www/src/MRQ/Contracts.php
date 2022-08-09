@@ -5919,7 +5919,7 @@ function GetContractData($sRoleID, $nCompanyID, $aAccess4, $sCoId, $nCDBID, $sMo
             break;
 
         case CLIENT_REEDER:
-        case ClIENT_BROKER:
+        case CLIENT_BROKER:
             if (count($aAccess4) > 0)
             {
                 $sCompanies = $nCompanyID.",";
@@ -6295,7 +6295,7 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $aAccess4, $nReederID, 
             break;
 
         case CLIENT_REEDER:
-        case ClIENT_BROKER:
+        case CLIENT_BROKER:
             if (count($aAccess4) > 0)
             {
                 $sCompanies = $nCompanyID.",";
@@ -6524,7 +6524,7 @@ function GetListSameContractNo($nList, $sRoleID, $nCompanyID, $aAccess4, $nReede
             break;
 
         case CLIENT_REEDER:
-        case ClIENT_BROKER:
+        case CLIENT_BROKER:
             if (count($aAccess4) > 0)
             {
                 $sCompanies = $nCompanyID.",";
@@ -6925,7 +6925,7 @@ function GetTmpContracts($sRoleID, $nCompanyID, $nReederID, $nCancelFilter, $sDa
     switch ($sRoleID)
     {
         case CLIENT_REEDER:
-        case ClIENT_BROKER:
+        case CLIENT_BROKER:
             $sWhere = "WHERE c.CompanyID = ". $nCompanyID ." ";
             break;
 
