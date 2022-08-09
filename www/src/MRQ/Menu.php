@@ -91,12 +91,11 @@ define('TABLEWIDTH5',   77);
 $nUID           = $_SESSION['UID'];                                 // User ID
 $aBerechtigung  = $_SESSION['Auth'];                                // Berechtigungsarray
 $nBerID         = -1;                                               // BerechtigungsID
-$nMenuID        = $_GET['B'];                                       // MenuID
+isset($_GET['B']) ? $nMenuID = $_GET['B'] : $nMenuID = 0;           // MenuID
 $sName          = "Menu";                                           // Name HTML Funktion
 $sHelpFile      = "";                                               // Hilfedatei
 $sOriginalFile  = basename(__FILE__);                               // Original Filename
-$sMode          = $_GET['mode'];                                    // Modus uebernehmen
-$sKey           = $_GET['key'];                                     // Datensatznummer
+isset($_GET['mode']) ? $sMode = $_GET['mode'] : $sMode = false;     // Modus uebernehmen
 $sTable         = "Menu";                                           // DB Tabellenname
 $sTitle         = "Menu";                                           // Fenstertitel
 $sMsg           = "";                                               // Feld fuer Messages
@@ -567,7 +566,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
                         }
                         else
                         {
-                            list ($sLinkAdr, $sTemp) = explode('?', $sEntry['Link'], 2);    // POST Var Zerlegen Link Adr + Arg
+                            list ($sLinkAdr, $sTemp) = explode('?', $sEntry['Link'] . '?', 2);    // POST Var Zerlegen Link Adr + Arg
 
 
 //---
@@ -816,7 +815,7 @@ function ExistNews($nUID, $sRoleID)
 {
     $aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
     //DebugArray($aNews, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);  // Debugausgabe des Arrays
-    $aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
+    $aNewsTexte = GetNewsUnSeen($nUID, $sRoleID, HTML_TXT_NEWS, $aNews);
     //DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);    // Debugausgabe des Arrays
 
     if (count($aNewsTexte) > 0)
