@@ -84,11 +84,11 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 
 		if ($this->num_rows() == 0)
 			return array();
@@ -130,11 +130,11 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 
 		if ($this->num_rows() == 0)
 			return array();
@@ -179,11 +179,11 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 	
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 	
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 	
 		if ($this->num_rows() == 0)
 			return array();
@@ -217,11 +217,11 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 		if ($this->num_rows)
 		{
 			$row = mysqli_fetch_array($erg);
@@ -257,12 +257,12 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
-		$aDbData = @mysqli_fetch_array($erg);
+		$this->num_rows = mysqli_num_rows($erg);
+		$aDbData = mysqli_fetch_array($erg);
 		$sRetValue = $aDbData[0];
 		return true;
 	} // GetSqlValue()
@@ -313,7 +313,7 @@ class db_mysqli
 		$erg 	= mysqli_query(self::$con, $sSql);
 		$nFields = mysqli_num_fields($erg);
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 		$table 	= mysqli_field_table($erg, 0);
 
 		for ($i = 0; $i < $nFields; $i++)
