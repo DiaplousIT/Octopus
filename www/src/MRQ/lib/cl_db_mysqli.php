@@ -45,11 +45,11 @@ class db_mysqli
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+		if (gettype($erg) == 'boolean')
+			return $erg;
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+		$this->num_rows = mysqli_num_rows($erg);
 		if ($this->num_rows)
 		{
 			$i = 1;
