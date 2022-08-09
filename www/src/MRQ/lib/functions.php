@@ -1603,7 +1603,7 @@ function GetBerechtigungsID($aBerechtigung, $nMenuID)
 		{
  			if (($sKey == "MenuID") &&
  				($nMenuID == $sValue) &&
- 				($aAuth[Activ] == 1))
+ 				($aAuth['Activ'] == 1))
 			{
 				return $nBerKey;
 			}
