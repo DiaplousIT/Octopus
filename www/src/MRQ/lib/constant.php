@@ -81,7 +81,7 @@ define('VERSION', 		 '2.9-33');
 //---
 define('SALTPW',		 12014);
 define('UNDERCONSTRUCT', 	' under construction');
-define('DEBUG_LOGFILE',  	'');				// test.log  LOGFILENAME EINTRAGEN, WENN BENOETIGT .. LEER DEAKTIVIERT LOGFILE
+define('DEBUG_LOGFILE',  	'../debug.log');				// test.log  LOGFILENAME EINTRAGEN, WENN BENOETIGT .. LEER DEAKTIVIERT LOGFILE
 
 if  (file_exists("mrq_live.par"))
 	define('MY_URL',		 'https://octopus.mrquality.de/MRQ/login.php');
@@ -116,8 +116,8 @@ define('CLIENT_LOGISTIC', 	'D');									// Logistik
 //---
 //- Contract Typen
 //---
-define('NEW_VOYAGE', 			  1);
-define('VIEW_NEW_VOYAGE',		  2);	// unbenutzt
+define('NEW_VOYAGE', 	          1);
+define('VIEW_NEW_VOYAGE',	  2);	// unbenutzt
 define('CONTRACTED_VOYAGES',	  3);
 define('CONCLUDED_CONTRACTS',	  4);
 define('PROPOSED_CONTRACTS',	  3);
@@ -125,7 +125,7 @@ define('ACCEPTED_CONTRACTS',	  6);
 define('COMPLETED_CONTRACTS',	  7);
 define('WITHDRAWN_CONTRACTS',	  8);
 define('DECLINED_CONTRACTS',	  9);
-define('TMP_CONTRACTS',			 10);
+define('TMP_CONTRACTS',		 10);
 define('WITHOUT_PMSC_CONTRACTS', 11);
 
 
@@ -203,7 +203,7 @@ define('HTML_TXT_FRIENDS',	3);										// unbenutzt
 $aHtmlKategorien	= array();
 $aHtmlKategorien[HTML_TXT_NEWS]['ID'] = 1;
 $aHtmlKategorien[HTML_TXT_NEWS]['Kategorie'] = 'News';
-$aHtmlKategorien[HTML_TXT_NEWS]['Aktiv'] = '1';
+$aHtmlKategorien[HTML_TXT_NEWS]['Aktiv'] = 1;
 
 
 if (!defined('CONSOLANWENDUNG'))
