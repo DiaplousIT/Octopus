@@ -265,7 +265,6 @@ class db_mysqli
         $erg = mysqli_query(self::$con, $sSql);
 
         if (gettype($erg) == 'boolean')
-            $sRetValue = null;
             return $erg;
 
         $this->affected_rows = mysqli_affected_rows(self::$con);
