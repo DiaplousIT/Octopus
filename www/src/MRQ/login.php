@@ -111,7 +111,7 @@ $bLogInfoText = true;                                               // Infotext 
 session_start();                                                    // Session starten
 
 
-if ($_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW erfasst?
+if (isset($_POST['user']) && isset($_POST['pw']) && $_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW erfasst?
 {
     $name    = SecureInput($_POST['user']);                         // Usernamen aus HTML Arg uebernehmen
     $pw      = SecureInput($_POST['pw']);                           // PW aus HTML Arg uebernehmen
