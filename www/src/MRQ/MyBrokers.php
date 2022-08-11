@@ -58,16 +58,16 @@ $sMode 			= $_GET["mode"];									// Modus uebernehmen
 $nDsnr			= $_GET["key1"];									// Datensatznummer
 $sLogTable		= "My Brokers";										// Logfile Tabelle
 $sTitle			= "My Brokers";										// Tabellentitel
-$aColumnheader	= array("No", 		"Company Name", 	"Town", "Zip Code", "Street",   "Country",  "Bank", 	"Contact Person",	"Phone",	'Mobile',   "eMail",	'enabled');
-$aDbFields		= array("LfdNr", 	"Name",				"Town",	"ZipCode",	"Street",	"Country",	"Bankname",	"Contact",			"TelNr",	'TelNr2',	"Email",	'deleted');
+$aColumnheader	= ["No", "Company Name", "Town", "Zip Code", "Street", "Country", "Bank", "Contact Person", "Phone", 'Mobile', "eMail", 'enabled'];
+$aDbFields		= ["LfdNr", "Name", "Town", "ZipCode", "Street", "Country", "Bankname", "Contact", "TelNr", 'TelNr2', "Email", 'deleted'];
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
 $nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
 $nAnzahl		= 0;												// Anzahl Datensaetze aus DB
 $nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
-$nClientID		= isset($_GET['u']) ? $_GET['u'] : 0;
+$nFilter		= $_GET['filter'] ?? '';
+$nClientID		= $_GET['u'] ?? 0;
 $bClientFix		= false;
 
 
@@ -86,7 +86,7 @@ if (isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_company'] != '')	// 
 } 
 
 if ($bClientFix && $nClientID > 0)
-	$sTitle = "Brokers of " . htmlentities(ReadReeder($nClientID));
+	$sTitle = "Brokers of " . htmlentities((string) ReadReeder($nClientID));
 
 
 //---
@@ -333,7 +333,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	<TR>\n";
 		$nId1 = $aDbEntry['ID'];									// ID
 		$nId2 = $aDbEntry['fk_client'];								// client ID
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sType 		= "text";									// default Textfeld
@@ -341,14 +341,14 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$sStyle2 	= "";										// Style
 			$sOption 	= "";										// Option
 			$nShowArt	= 0;										// 0 = Anzeige, 1 = Inputfield
-	
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ID":
@@ -361,7 +361,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 					break;
 
 				case "Name":
-					$sText		= htmlentities($sText);
+					$sText		= htmlentities((string) $sText);
 					$sStyle2 	= "width:300px;";
 					break;
 
@@ -375,7 +375,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 				case 'TelNr':
 				case 'TelNr2':
-					$sText = str_replace('/', ' ', $sText);
+					$sText = str_replace('/', ' ', (string) $sText);
 
 				default:
 					$sStyle2 	= "width:100px;white-space:nowrap;";
@@ -396,12 +396,12 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 					echo "<TD ". $sStyle .">". $sText ."</TD>\n";
 					break;
 			} // switch $sFn
-			
+
 		} // foreach
-	
+
 		$sM = isset($_GET['m']) && $_GET['m'] != '' ? $_GET['m'] : '0';
 		$sStyle = "style=". $sStyleFirst . "'";
-		
+
 		// Button Details
 		echo "<TD class='width_button_bordero' ". $sStyle .">\n";
 		echo "<input class='button_border' ". $sStyle ." type='button' value='Details' name='Details' onclick=\"javascript:perform('details', '". $nId1 ."', '". $nId2 ."');\">\n";
@@ -434,7 +434,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 } // DisplayRows()
 
 
@@ -529,7 +529,8 @@ function UnDeleteMe($nDsnr)
 
 function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sWert = "", $sMenu = "", $nReceiveID)
 {
-	global $sBgColor;
+	$sBodyFunction = null;
+ global $sBgColor;
 	global $sBgColor2;
 	global $bMrqHelp;
 	global $bPmscHelp;
@@ -564,26 +565,16 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
 	}
-	
+
 	echo "		</TD>\n";
 	echo "	</TR>\n";
 
@@ -634,7 +625,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
 	echo "<table class='table' style='margin-top:10px' border=". $nBorder .">\n";
  	echo "	<thead ><TR>\n";
 
- 	
+
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
@@ -646,7 +637,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
  				$sFn = $aDbFields[$nKey];
  				break;
  		} // switch
- 		
+
 		echo "<TH class='tabheader' style='vertical-align:top;text-align:left;'>". $sHeader ."";
  		echo "<div  align='right' style='border-top-style:solid;border-top-width:1px;border-top-color:Gainsboro;'>".
 				 "<a href=\"javascript:funOrder_Company('". $sFn ."','". $sFilter ."','". $_GET['m'] ."');\"><img src='images/pfeil_oben_b.gif' border=0></a>".
@@ -660,7 +651,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
 //- Tabellenverlaengerung fuer z.B. Buttons 
 //---
 	echo "	<TH class='tabheader' colspan='$nAnzahlLeer' style='vertical-align: top;'>&nbsp;</TH>\n";
-	
+
 	echo "	</TR></thead>\n";
 } // OwnHtmlTabHeader()
 
@@ -706,8 +697,8 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
 
-	$aData = array('all', 'enabled', 'disabled');
-	
+	$aData = ['all', 'enabled', 'disabled'];
+
 	echo "<TR><TD class='norm_text ohne_rahmen'>Show ". $sWhat .":\n";
 	echo "<SELECT class='width_100px' name='filter' id='filter' onchange='FilterChanged(this);'>\n";
 
@@ -738,7 +729,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat)
 function SelectReeder($nMenuID, $nReederID, $sOriginalFile, $nFilterID, $sWhat)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
 					WHERE		deleted IS NULL 
@@ -767,12 +758,12 @@ function SelectReeder($nMenuID, $nReederID, $sOriginalFile, $nFilterID, $sWhat)
 		else
 			$sSelect = "";
 
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</select>\n";
 
-	$aData = array('all','enabled','disabled');	
+	$aData = ['all', 'enabled', 'disabled'];	
 	echo "&nbsp;&nbsp;Show ". $sWhat .":\n";
 	echo "<SELECT class='width_100px' name='filter' id='filter' onchange='FilterChanged(this);'>\n";
 
@@ -827,7 +818,7 @@ function DisplayReeder($nReederID)
 {
 	echo "<TR>";
 	echo "<TD class='text_bold ohne_rahmen'>";
-	echo htmlentities(ReadReeder($nReederID));
+	echo htmlentities((string) ReadReeder($nReederID));
 	echo "&nbsp;&nbsp;<SPAN id='reading' class='ohne_rahmen info'>&nbsp;</SPAN>\n";
 	echo "</TD>";
 	echo "</TR>\n";

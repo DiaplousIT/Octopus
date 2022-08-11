@@ -81,8 +81,8 @@ if (!isset($_GET['m']) && isset($_POST['m']))						// gemerkte Menuekennung wied
 if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 	die("Not authorized to use!!");
 
-if ((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN") &&
-	(strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "EDIT_INTERN"))
+if ((strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN") &&
+	(strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "EDIT_INTERN"))
 	header("Location:menu.php");
 
 
@@ -159,7 +159,7 @@ $sJs =  "
 		{
 			//sOpenFile = sPath+'/'+sFile;
 			//alert('sPath=('+sPath+'), sFile=('+sFile+')');
-		
+
 			if (sPath.lastIndexOf('/') == sPath.length - 1)
 				sOpenFile = sPath+sFile;
 			else
@@ -167,7 +167,7 @@ $sJs =  "
 			//alert('sOpenFile=('+sOpenFile+')');
 			window.open(sOpenFile, 'Name');
 		} // OpenWindowShowFile()
-		
+
 
 		function OWShowFile(sPath, sFile)
 		{
@@ -252,17 +252,17 @@ function ManageGeneralTermsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $aTerm
 			$bWithRegion = true;
 	} // foreach
 
-	if (count($aDbData) > 0)
+	if ((is_countable($aDbData) ? count($aDbData) : 0) > 0)
 	{
 		if ($bWithRegion == true)
 		{
-			$aColumnheader	= array("Contents",	"Region", 	"uploaded",	"by",			"Valid from",	"approved",	"at",			"by",			"active from");
-			$aDbFields		= array("Comment",	"RegionID", "Uploaded",	"UploadedBy",	"ValidFrom",	"Approved",	"ApprovedAt",	"ApprovedBy",	"ActiveFrom");
+			$aColumnheader	= ["Contents", "Region", "uploaded", "by", "Valid from", "approved", "at", "by", "active from"];
+			$aDbFields		= ["Comment", "RegionID", "Uploaded", "UploadedBy", "ValidFrom", "Approved", "ApprovedAt", "ApprovedBy", "ActiveFrom"];
 		}
 		else
 		{
-			$aColumnheader	= array("Contents",	"uploaded",	"by",			"Valid from",	"approved",	"at",			"by",			"active from");
-			$aDbFields		= array("Comment",	"Uploaded",	"UploadedBy",	"ValidFrom",	"Approved",	"ApprovedAt",	"ApprovedBy",	"ActiveFrom");
+			$aColumnheader	= ["Contents", "uploaded", "by", "Valid from", "approved", "at", "by", "active from"];
+			$aDbFields		= ["Comment", "Uploaded", "UploadedBy", "ValidFrom", "Approved", "ApprovedAt", "ApprovedBy", "ActiveFrom"];
 		}
 		HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 2);
 
@@ -377,7 +377,8 @@ function ManageGeneralTermsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $aTerm
 
 function CreateSortOptions($sDbOrder)
 {
-	switch ($sDbOrder)
+	$aSortOptions = [];
+ switch ($sDbOrder)
 	{
 		case "Line":
 			$aSortOptions[0]['name'] = "Line";
@@ -408,13 +409,14 @@ function CreateSortOptions($sDbOrder)
 
 function GetGeneralTermsArray()
 {
-	$aTerms[0]['ID']	  = "0";
+	$aTerms = [];
+ $aTerms[0]['ID']	  = "0";
 	$aTerms[0]['Name']	  = "MRQ - use of System";
 	$aTerms[0]['KatId']	  = "0";
 	$aTerms[0]['Line']	  = "1";
 	$aTerms[0]['Region']  = "0";
 	$aTerms[0]['Activ']	  = "1";
-	
+
 	$aTerms[1]['ID']	  = "1";
 	$aTerms[1]['Name']	  = "of Business";
 	$aTerms[1]['KatId']	  = "1";
@@ -536,12 +538,13 @@ function GetGeneralTermsArray()
 
 function GetGeneralTermName($aTerms, $nTermId)
 {
-	foreach ($aTerms AS $nKey => $aTermsEntry)
+	$sTermName = null;
+ foreach ($aTerms AS $nKey => $aTermsEntry)
 	{
 		if ($nTermId == $aTermsEntry['KatId'])
 			$sTermName = $aTermsEntry['Name'];
 	} // foreach
-	
+
 	return $sTermName;	
 } // GetGeneralTermName()
 
@@ -568,7 +571,7 @@ function IsTermWithRegion($aTerms, $nTermId)
 				$bRet = true;
 		}
 	} // foreach
-	
+
 	return $bRet;	
 } // GetGeneralTermName()
 
@@ -646,8 +649,8 @@ function SaveManageGeneralTerms($aPostData, $nDsnr, $nTermId, $nUID, $sLogTable)
 
 	isset($aPostData['Approved'])   && $aPostData['Approved']   != "" ? $nApproved = 1 : $nApproved = 0;
 	$sComment		= SecureInput($aPostData['Comment']);
-	$sActivFrom		= trim(sqlPrepareDate(SecureInput($aPostData['ActiveFrom'])));
-	
+	$sActivFrom		= trim((string) sqlPrepareDate(SecureInput($aPostData['ActiveFrom'])));
+
 	if ($nDsnr > 0) 
 	{
 		if ($nApproved == 1)

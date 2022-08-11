@@ -85,18 +85,18 @@ $nDsnr			= SecureInput($_POST['key']);						// Zertifikats ID
 if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 	die("Not authorized to use!!");
 
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
 
 
 //---
 //- Mode Auswerten
 //---
 $sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ? 
-	
+
 if ($sMode == "save")												// Save Modus?
 	$sMsg = ProgConfigSave($_POST, $nDsnr, $sLogTable);	// Aenderungen speichern
 
-	
+
 //---
 //- JavaScript
 //---
@@ -122,7 +122,7 @@ $sJs =  "
 				// alert('value=('+Dieses.value+'), id=('+Dieses.id+'), bgColor=('+bgColor+'), sFeldId=('+sFeldId+')');
 				document.getElementById(sFeldId).style.backgroundColor = bgColor;	
 			} // ChangeColor()
-			
+
 		";
 
 
@@ -198,8 +198,8 @@ function ProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $aDbFields, 
 	$nLabelColumn	= 2;
 	$nTabIndex  	= 0;
 	$nZeile 		= 0;
-	$aColumnheader	= array("System active", "Max. False Login",	"BG Color (RGB)",	"BG Color Gradiant to (RGB)",	"Prg. Headline",   "HeadlineColor (RGB)",	"Button BG Color Main Menu",	"Main Menue Button Font",	"Main Menu Button Font Weight",	"Status Report Refresh",	"Currency decimals",	"Quantity decimals",	"Reminder Days",	"Programm Label",	"Mail Intern1", "Mail Intern2", "Mail Operations",	"Mail Bookkeeping",	"Mail Admin",	"Mail PCASP Check");
-	$aDbFields		= array("system_activ",	 "MaxFalseLogin", 		"BgColor",			"BgColor2",						"ProgramHeadline", "HeadlineColor",			"MainMenuButtonBg",				"MainMenuButtonFont",		"MainMenuButtonFontWeight",		"StatusReportRefresh",		"PostCommaCurrency",	"PostCommaQuantity",	"ReminderDays",		"PrgLabel",		 	"MailIntern1",	"MailIntern2",	"MailOperations",	"MailBookkeeping",	"MailAdmin",	"MailPcaspCheck");
+	$aColumnheader	= ["System active", "Max. False Login", "BG Color (RGB)", "BG Color Gradiant to (RGB)", "Prg. Headline", "HeadlineColor (RGB)", "Button BG Color Main Menu", "Main Menue Button Font", "Main Menu Button Font Weight", "Status Report Refresh", "Currency decimals", "Quantity decimals", "Reminder Days", "Programm Label", "Mail Intern1", "Mail Intern2", "Mail Operations", "Mail Bookkeeping", "Mail Admin", "Mail PCASP Check"];
+	$aDbFields		= ["system_activ", "MaxFalseLogin", "BgColor", "BgColor2", "ProgramHeadline", "HeadlineColor", "MainMenuButtonBg", "MainMenuButtonFont", "MainMenuButtonFontWeight", "StatusReportRefresh", "PostCommaCurrency", "PostCommaQuantity", "ReminderDays", "PrgLabel", "MailIntern1", "MailIntern2", "MailOperations", "MailBookkeeping", "MailAdmin", "MailPcaspCheck"];
 
 
 //---
@@ -271,8 +271,8 @@ function ProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $aDbFields, 
 				case "BgColor":										// Background Color
 				case "BgColor2":									// Background Color Gradiant to
 				case "MainMenuButtonBg":							// Main Menu Button BG Color
-					if ($sText != "" && substr_compare($sText, "#", 0, 1) == 0)
-						$sText = substr($sText, 1);
+					if ($sText != "" && substr_compare((string) $sText, "#", 0, 1) == 0)
+						$sText = substr((string) $sText, 1);
 					$bColField = true;
 					$sInputAdd = "size='10' maxlength='6'";
 					$sJs = "onchange='javascript:ChangeColor(this)'";
@@ -322,7 +322,7 @@ function ProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $aDbFields, 
 					$sInputAdd = "";
 					break;
 			} // switch
-		
+
 			if ($bDontView == false)
 			{
 				HtmlMakeLabel($aColumnheader[$nKey].":", "ohne_rahmen", "", $nLabelColumn);
@@ -388,31 +388,9 @@ function AdditionalProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $a
 	$nTabIndex  	= 0;
 	$nZeile 		= 0;
 
-	$aColumnheader	= array(	"MRQ Help Button",
-								"PMSC Help Button",
-								"SM Help Button",
-								"Advertising",
-								"Test Label",
-								"Send Mail",
-								"Activate Test eMail",
-								"Test eMail address", 
-								"Beta Release",
-								"X-Mas Version",
-								"Layout Test"
-							);
+	$aColumnheader	= ["MRQ Help Button", "PMSC Help Button", "SM Help Button", "Advertising", "Test Label", "Send Mail", "Activate Test eMail", "Test eMail address", "Beta Release", "X-Mas Version", "Layout Test"];
 
-	$aDbFields		= array(	"Mrq_Help_Button",
-								"Pmsc_Help_Button",
-								"Sm_Help_Button",
-								"Advertising",
-								"TestLabel",
-								"SendMail",
-								"ActivateTestEmail", 
-								"TestEmailAddress",
-								"BetaRelease",
-								"XMasVersion",
-								"LayoutTest"
-							);
+	$aDbFields		= ["Mrq_Help_Button", "Pmsc_Help_Button", "Sm_Help_Button", "Advertising", "TestLabel", "SendMail", "ActivateTestEmail", "TestEmailAddress", "BetaRelease", "XMasVersion", "LayoutTest"];
 
 
 //---
@@ -459,7 +437,7 @@ function AdditionalProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $a
 				case "LayoutTest":									// Layout Test Version
 					$bDontView = true;
 					HtmlMakeLabel($aColumnheader[$nKey].":", "ohne_rahmen", "", $nLabelColumn);
-					
+
 					if ($bReadOnly == true)
 					{
 						if ($aDbEntry[$sFn] == 0)
@@ -487,7 +465,7 @@ function AdditionalProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $a
 					$sStyle = "text-align:center;";
 					break;
 			} // switch
-		
+
 			if ($bDontView == false)
 			{
 				HtmlMakeLabel($aColumnheader[$nKey].":", "ohne_rahmen", "", $nLabelColumn);
@@ -498,7 +476,7 @@ function AdditionalProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $a
 			else
 				if ($sType == "checkbox")
 					echo "<TD class='td_ohneRahmen' colspan='". $nTabs ."'> <INPUT type='". $sType ."' name='". $sFn ."' id='". $sFn ."' value='". $sText ."' ". $sJS ." ". $sChk ."></TD>\n";
-			
+
 			echo "	</TR>\n";
 		} // foreach
 	} // foreach
@@ -552,7 +530,8 @@ function AdditionalProgConfigOut($aBerechtigung, $nMenuID, $nBerID, $aDbData, $a
 
 function ProgConfigSave($aPostData, $nDsnr, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$nMaxDiffMin = null;
+ global $bSqlExecAUS;
 	$sMsg = "";														// Fehlertext
 
 	if ($bSqlExecAUS == true)
@@ -594,16 +573,16 @@ function ProgConfigSave($aPostData, $nDsnr, $sLogTable)
 	$sTestEmailAddress			= SecureInput($aPostData['TestEmailAddress']);
 	$sMailPcaspCheck			= SecureInput($aPostData['MailPcaspCheck']);
 
-	if ($sHeadlineColor != "" && substr_compare($sHeadlineColor, "#", 0, 1) != 0)
+	if ($sHeadlineColor != "" && substr_compare((string) $sHeadlineColor, "#", 0, 1) != 0)
 		$sHeadlineColor = '#'.$sHeadlineColor;
 
-	if ($sBgColor != "" && substr_compare($sBgColor, "#", 0, 1) != 0)
+	if ($sBgColor != "" && substr_compare((string) $sBgColor, "#", 0, 1) != 0)
 		$sBgColor = '#'.$sBgColor;
 
-	if ($sBgColor2 != "" && substr_compare($sBgColor2, "#", 0, 1) != 0)
+	if ($sBgColor2 != "" && substr_compare((string) $sBgColor2, "#", 0, 1) != 0)
 		$sBgColor2 = '#'.$sBgColor2;
 
-	if ($sMainMenuButtonBg != "" && substr_compare($sMainMenuButtonBg, "#", 0, 1) != 0)
+	if ($sMainMenuButtonBg != "" && substr_compare((string) $sMainMenuButtonBg, "#", 0, 1) != 0)
 		$sMainMenuButtonBg = '#'.$sMainMenuButtonBg;
 
 	if ($sMsg == "")

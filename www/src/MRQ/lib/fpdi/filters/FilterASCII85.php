@@ -31,13 +31,7 @@ class FilterASCII85
      */
     public function decode($in)
     {
-        $ord = array(
-            '~' => ord('~'),
-            'z' => ord('z'),
-            'u' => ord('u'),
-            'z' => ord('z'),
-            '!' => ord('!')
-        );
+        $ord = ['~' => ord('~'), 'z' => ord('z'), 'u' => ord('u'), 'z' => ord('z'), '!' => ord('!')];
 
         $out = '';
         $state = 0;
@@ -107,7 +101,7 @@ class FilterASCII85
      * @return string
      * @throws LogicException
      */
-    public function encode($in)
+    public function encode($in): never
     {
         throw new LogicException("ASCII85 encoding not implemented.");
     }

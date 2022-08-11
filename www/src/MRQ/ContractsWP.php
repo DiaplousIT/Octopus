@@ -54,7 +54,7 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $sChMode			= "";
-$aTmpArg 			= array();										// Body Args
+$aTmpArg 			= [];										// Body Args
 $nAktivFilter		= 1;
 $nList				= WITHOUT_PMSC_CONTRACTS;						// Listen Art (default)
 $sStartDate			= date('d.m.Y', mktime(0, 0, 0, (date("m") - 3), date("d"), date("Y")));	// Heute - 3 Monat als Timestamp
@@ -156,16 +156,19 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ContractsWPListenOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile, $nReederId, $sRoleId, $sMode, $nStatusFilter, $sDateFrom, $sDateTo, $sDbOrder, $aTmpArg)
 {
-	$nCols = 10;
+	$nList = null;
+ $nCompanyID = null;
+ $aAccess4 = null;
+ $nCols = 10;
 
 	$aListContracts = MyGetListContracts($nList, $sRoleId, $nCompanyID, $aAccess4, $nReederId, $nStatusFilter, $sDateFrom, $sDateTo, 1, $sDbOrder);
 	//DebugArray($aListContracts, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aListContract", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	$aColumnheader	= array("Contract ID",	"Ship Manager / Broker",	"Vessel",		"IMO",	"Entry Point",		"Entry Date",	"Exit Point",	"Exit Date",	"Granted access<br>expiration date",	"Last action",	"");
-	$aDbFields		= array("ContractID",	"CompanyName",				"VesselName",	"IMO",	"BoardingPoint",	"BoardingEta",	"DropOffPoint",	"DropOffEta",	"GrantedAccess",  						"LastAction", 	"Do");
-	MyOwnHtmlTabHeader($sName, $sOriginalFile, $nMenuId, $nReederId, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", true, false, false, array(), 100, $nCols);
-	
-	if (count($aListContracts) > 0)									// Daten gefunden
+	$aColumnheader	= ["Contract ID", "Ship Manager / Broker", "Vessel", "IMO", "Entry Point", "Entry Date", "Exit Point", "Exit Date", "Granted access<br>expiration date", "Last action", ""];
+	$aDbFields		= ["ContractID", "CompanyName", "VesselName", "IMO", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta", "GrantedAccess", "LastAction", "Do"];
+	MyOwnHtmlTabHeader($sName, $sOriginalFile, $nMenuId, $nReederId, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", true, false, false, [], 100, $nCols);
+
+	if ((is_countable($aListContracts) ? count($aListContracts) : 0) > 0)									// Daten gefunden
 	{
 		foreach($aListContracts AS $aDbEntry)						// Daten anzeigen
 		{
@@ -256,7 +259,7 @@ function MyCancelContract($sDsId, $nReederId)
 							WHERE	ID = ". $sDsId ."
 									AND CompanyID = ". $nReederId ."
 						;";
-	
+
 	//ProtocN("ConractsWP: sSqlRemContract", $sSqlRemContract, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	if ($bSqlExecAUS == false)
@@ -308,11 +311,11 @@ function MyGetListContracts($nList, $sRoleId, $nCompanyId, $aAccess4, $nReederId
 	//ProtocN("ContractsWP: sDateTo", $sDateTo, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	//ProtocN("ContractsWP: sDbOrder", $sDbOrder, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if (stristr($sDbOrder, "DropOffEta"))										// DropOffEta erkannt
-		$sDbOrder = str_replace("DropOffEta", "DropOffEtaSort", $sDbOrder);		//	in Sort Datum umsetzen
+	if (stristr((string) $sDbOrder, "DropOffEta"))										// DropOffEta erkannt
+		$sDbOrder = str_replace("DropOffEta", "DropOffEtaSort", (string) $sDbOrder);		//	in Sort Datum umsetzen
 
-	if (stristr($sDbOrder, "BoardingEta"))										// Boarding Eta erkannt
-		$sDbOrder = str_replace("BoardingEta", "BoardingEtaSort", $sDbOrder);	//	in Sort Datum umsetzen
+	if (stristr((string) $sDbOrder, "BoardingEta"))										// Boarding Eta erkannt
+		$sDbOrder = str_replace("BoardingEta", "BoardingEtaSort", (string) $sDbOrder);	//	in Sort Datum umsetzen
 
 	$sWhere = "WHERE c.CompanyID = ". $nReederId ." ";				// Where mit Reeder vorbelegen
 
@@ -447,7 +450,7 @@ function MyGetNotExpiredAccessByContractId($sContractId)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function MyOwnHtmlTabHeader($sName, $sOriginalFile, $nMenuId, $nClientId, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = array(), $nTableWidth = 100, $nColspan = 1)
+function MyOwnHtmlTabHeader($sName, $sOriginalFile, $nMenuId, $nClientId, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = [], $nTableWidth = 100, $nColspan = 1)
 {
 	$bExport == true ? $nBorder = 1  : $nBorder = 0;
 	$bExport == true ? $nAnzLeer = 0 : "";
@@ -534,7 +537,7 @@ function MySelectFilter($nMenuID, $sRoleId, $nReederId, $sOriginalFile, $nStatus
 //---
 //- Filter: Transit / Decline / all
 //---
-	$aStatus = array('Transit', 'Declined', 'all');
+	$aStatus = ['Transit', 'Declined', 'all'];
 	echo "<TD class='norm_text ohne_rahmen' colspan='1'> Status:\n";
 	echo "<SELECT name='st' id='st'>\n";
 
@@ -612,7 +615,7 @@ function MySelectReeder($nMenuID, $nReederId, $sOriginalFile)
 	foreach ($aReeder AS $aReederEntry)
 	{
 		$nReederId == $aReederEntry['ID'] ? $sSelect = " selected" : $sSelect = "";
-		echo "<OPTION value='". $aReederEntry['ID'] ."' ". $sSelect ."> ". htmlentities($aReederEntry['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aReederEntry['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aReederEntry['Name']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";

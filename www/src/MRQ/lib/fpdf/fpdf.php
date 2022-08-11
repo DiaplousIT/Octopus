@@ -73,7 +73,7 @@ var $PDFVersion;         // PDF version number
 *                               Public methods                                 *
 *                                                                              *
 *******************************************************************************/
-function FPDF($orientation='P', $unit='mm', $size='A4')
+function __construct($orientation='P', $unit='mm', $size='A4')
 {
 	// Some checks
 	$this->_dochecks();
@@ -81,14 +81,14 @@ function FPDF($orientation='P', $unit='mm', $size='A4')
 	$this->page = 0;
 	$this->n = 2;
 	$this->buffer = '';
-	$this->pages = array();
-	$this->PageSizes = array();
+	$this->pages = [];
+	$this->PageSizes = [];
 	$this->state = 0;
-	$this->fonts = array();
-	$this->FontFiles = array();
-	$this->diffs = array();
-	$this->images = array();
-	$this->links = array();
+	$this->fonts = [];
+	$this->FontFiles = [];
+	$this->diffs = [];
+	$this->images = [];
+	$this->links = [];
 	$this->InHeader = false;
 	$this->InFooter = false;
 	$this->lasth = 0;
@@ -105,15 +105,15 @@ function FPDF($orientation='P', $unit='mm', $size='A4')
 	if(defined('FPDF_FONTPATH'))
 	{
 		$this->fontpath = FPDF_FONTPATH;
-		if(substr($this->fontpath,-1)!='/' && substr($this->fontpath,-1)!='\\')
+		if(substr((string) $this->fontpath,-1)!='/' && substr((string) $this->fontpath,-1)!='\\')
 			$this->fontpath .= '/';
 	}
-	elseif(is_dir(dirname(__FILE__).'/font'))
-		$this->fontpath = dirname(__FILE__).'/font/';
+	elseif(is_dir(__DIR__.'/font'))
+		$this->fontpath = __DIR__.'/font/';
 	else
 		$this->fontpath = '';
 	// Core fonts
-	$this->CoreFonts = array('courier', 'helvetica', 'times', 'symbol', 'zapfdingbats');
+	$this->CoreFonts = ['courier', 'helvetica', 'times', 'symbol', 'zapfdingbats'];
 	// Scale factor
 	if($unit=='pt')
 		$this->k = 1;
@@ -126,13 +126,12 @@ function FPDF($orientation='P', $unit='mm', $size='A4')
 	else
 		$this->Error('Incorrect unit: '.$unit);
 	// Page sizes
-	$this->StdPageSizes = array('a3'=>array(841.89,1190.55), 'a4'=>array(595.28,841.89), 'a5'=>array(420.94,595.28),
-		'letter'=>array(612,792), 'legal'=>array(612,1008));
+	$this->StdPageSizes = ['a3'=>[841.89, 1190.55], 'a4'=>[595.28, 841.89], 'a5'=>[420.94, 595.28], 'letter'=>[612, 792], 'legal'=>[612, 1008]];
 	$size = $this->_getpagesize($size);
 	$this->DefPageSize = $size;
 	$this->CurPageSize = $size;
 	// Page orientation
-	$orientation = strtolower($orientation);
+	$orientation = strtolower((string) $orientation);
 	if($orientation=='p' || $orientation=='portrait')
 	{
 		$this->DefOrientation = 'P';
@@ -273,7 +272,7 @@ function AliasNbPages($alias='{nb}')
 	$this->AliasNbPages = $alias;
 }
 
-function Error($msg)
+function Error($msg): never
 {
 	// Fatal error
 	die('<b>FPDF error:</b> '.$msg);
@@ -461,24 +460,24 @@ function Rect($x, $y, $w, $h, $style='')
 function AddFont($family, $style='', $file='')
 {
 	// Add a TrueType, OpenType or Type1 font
-	$family = strtolower($family);
+	$family = strtolower((string) $family);
 	if($file=='')
-		$file = str_replace(' ','',$family).strtolower($style).'.php';
-	$style = strtoupper($style);
+		$file = str_replace(' ','',$family).strtolower((string) $style).'.php';
+	$style = strtoupper((string) $style);
 	if($style=='IB')
 		$style = 'BI';
 	$fontkey = $family.$style;
 	if(isset($this->fonts[$fontkey]))
 		return;
 	$info = $this->_loadfont($file);
-	$info['i'] = count($this->fonts)+1;
+	$info['i'] = (is_countable($this->fonts) ? count($this->fonts) : 0)+1;
 	if(!empty($info['diff']))
 	{
 		// Search existing encodings
 		$n = array_search($info['diff'],$this->diffs);
 		if(!$n)
 		{
-			$n = count($this->diffs)+1;
+			$n = (is_countable($this->diffs) ? count($this->diffs) : 0)+1;
 			$this->diffs[$n] = $info['diff'];
 		}
 		$info['diffn'] = $n;
@@ -487,9 +486,9 @@ function AddFont($family, $style='', $file='')
 	{
 		// Embedded font
 		if($info['type']=='TrueType')
-			$this->FontFiles[$info['file']] = array('length1'=>$info['originalsize']);
+			$this->FontFiles[$info['file']] = ['length1'=>$info['originalsize']];
 		else
-			$this->FontFiles[$info['file']] = array('length1'=>$info['size1'], 'length2'=>$info['size2']);
+			$this->FontFiles[$info['file']] = ['length1'=>$info['size1'], 'length2'=>$info['size2']];
 	}
 	$this->fonts[$fontkey] = $info;
 }
@@ -500,9 +499,9 @@ function SetFont($family, $style='', $size=0)
 	if($family=='')
 		$family = $this->FontFamily;
 	else
-		$family = strtolower($family);
-	$style = strtoupper($style);
-	if(strpos($style,'U')!==false)
+		$family = strtolower((string) $family);
+	$style = strtoupper((string) $style);
+	if(str_contains($style,'U'))
 	{
 		$this->underline = true;
 		$style = str_replace('U','',$style);
@@ -558,8 +557,8 @@ function SetFontSize($size)
 function AddLink()
 {
 	// Create a new internal link
-	$n = count($this->links)+1;
-	$this->links[$n] = array(0, 0);
+	$n = (is_countable($this->links) ? count($this->links) : 0)+1;
+	$this->links[$n] = [0, 0];
 	return $n;
 }
 
@@ -570,13 +569,13 @@ function SetLink($link, $y=0, $page=-1)
 		$y = $this->y;
 	if($page==-1)
 		$page = $this->page;
-	$this->links[$link] = array($page, $y);
+	$this->links[$link] = [$page, $y];
 }
 
 function Link($x, $y, $w, $h, $link)
 {
 	// Put a link on the page
-	$this->PageLinks[$this->page][] = array($x*$this->k, $this->hPt-$y*$this->k, $w*$this->k, $h*$this->k, $link);
+	$this->PageLinks[$this->page][] = [$x*$this->k, $this->hPt-$y*$this->k, $w*$this->k, $h*$this->k, $link];
 }
 
 function Text($x, $y, $txt)
@@ -633,13 +632,13 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 	{
 		$x = $this->x;
 		$y = $this->y;
-		if(strpos($border,'L')!==false)
+		if(str_contains($border,'L'))
 			$s .= sprintf('%.2F %.2F m %.2F %.2F l S ',$x*$k,($this->h-$y)*$k,$x*$k,($this->h-($y+$h))*$k);
-		if(strpos($border,'T')!==false)
+		if(str_contains($border,'T'))
 			$s .= sprintf('%.2F %.2F m %.2F %.2F l S ',$x*$k,($this->h-$y)*$k,($x+$w)*$k,($this->h-$y)*$k);
-		if(strpos($border,'R')!==false)
+		if(str_contains($border,'R'))
 			$s .= sprintf('%.2F %.2F m %.2F %.2F l S ',($x+$w)*$k,($this->h-$y)*$k,($x+$w)*$k,($this->h-($y+$h))*$k);
-		if(strpos($border,'B')!==false)
+		if(str_contains($border,'B'))
 			$s .= sprintf('%.2F %.2F m %.2F %.2F l S ',$x*$k,($this->h-($y+$h))*$k,($x+$w)*$k,($this->h-($y+$h))*$k);
 	}
 	if($txt!=='')
@@ -652,7 +651,7 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 			$dx = $this->cMargin;
 		if($this->ColorFlag)
 			$s .= 'q '.$this->TextColor.' ';
-		$txt2 = str_replace(')','\\)',str_replace('(','\\(',str_replace('\\','\\\\',$txt)));
+		$txt2 = str_replace(')','\\)',str_replace('(','\\(',str_replace('\\','\\\\',(string) $txt)));
 		$s .= sprintf('BT %.2F %.2F Td (%s) Tj ET',($this->x+$dx)*$k,($this->h-($this->y+.5*$h+.3*$this->FontSize))*$k,$txt2);
 		if($this->underline)
 			$s .= ' '.$this->_dounderline($this->x+$dx,$this->y+.5*$h+.3*$this->FontSize,$txt);
@@ -677,12 +676,13 @@ function Cell($w, $h=0, $txt='', $border=0, $ln=0, $align='', $fill=false, $link
 
 function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 {
-	// Output text with automatic or explicit line breaks
+	$ls = null;
+ // Output text with automatic or explicit line breaks
 	$cw = &$this->CurrentFont['cw'];
 	if($w==0)
 		$w = $this->w-$this->rMargin-$this->x;
 	$wmax = ($w-2*$this->cMargin)*1000/$this->FontSize;
-	$s = str_replace("\r",'',$txt);
+	$s = str_replace("\r",'',(string) $txt);
 	$nb = strlen($s);
 	if($nb>0 && $s[$nb-1]=="\n")
 		$nb--;
@@ -698,11 +698,11 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 		else
 		{
 			$b2 = '';
-			if(strpos($border,'L')!==false)
+			if(str_contains((string) $border,'L'))
 				$b2 .= 'L';
-			if(strpos($border,'R')!==false)
+			if(str_contains((string) $border,'R'))
 				$b2 .= 'R';
-			$b = (strpos($border,'T')!==false) ? $b2.'T' : $b2;
+			$b = (str_contains((string) $border,'T')) ? $b2.'T' : $b2;
 		}
 	}
 	$sep = -1;
@@ -782,7 +782,7 @@ function MultiCell($w, $h, $txt, $border=0, $align='J', $fill=false)
 		$this->ws = 0;
 		$this->_out('0 Tw');
 	}
-	if($border && strpos($border,'B')!==false)
+	if($border && str_contains((string) $border,'B'))
 		$b .= 'B';
 	$this->Cell($w,$h,substr($s,$j,$i-$j),$b,2,$align,$fill);
 	$this->x = $this->lMargin;
@@ -794,7 +794,7 @@ function Write($h, $txt, $link='')
 	$cw = &$this->CurrentFont['cw'];
 	$w = $this->w-$this->rMargin-$this->x;
 	$wmax = ($w-2*$this->cMargin)*1000/$this->FontSize;
-	$s = str_replace("\r",'',$txt);
+	$s = str_replace("\r",'',(string) $txt);
 	$nb = strlen($s);
 	$sep = -1;
 	$i = 0;
@@ -887,19 +887,19 @@ function Image($file, $x=null, $y=null, $w=0, $h=0, $type='', $link='')
 		// First use of this image, get info
 		if($type=='')
 		{
-			$pos = strrpos($file,'.');
+			$pos = strrpos((string) $file,'.');
 			if(!$pos)
 				$this->Error('Image file has no extension and no type was specified: '.$file);
-			$type = substr($file,$pos+1);
+			$type = substr((string) $file,$pos+1);
 		}
-		$type = strtolower($type);
+		$type = strtolower((string) $type);
 		if($type=='jpeg')
 			$type = 'jpg';
 		$mtd = '_parse'.$type;
 		if(!method_exists($this,$mtd))
 			$this->Error('Unsupported image type: '.$type);
 		$info = $this->$mtd($file);
-		$info['i'] = count($this->images)+1;
+		$info['i'] = (is_countable($this->images) ? count($this->images) : 0)+1;
 		$this->images[$file] = $info;
 	}
 	else
@@ -985,7 +985,7 @@ function Output($name='', $dest='')
 	// Output PDF to some destination
 	if($this->state<3)
 		$this->Close();
-	$dest = strtoupper($dest);
+	$dest = strtoupper((string) $dest);
 	if($dest=='')
 	{
 		if($name=='')
@@ -1025,7 +1025,7 @@ function Output($name='', $dest='')
 			$f = fopen($name,'wb');
 			if(!$f)
 				$this->Error('Unable to create output file: '.$name);
-			fwrite($f,$this->buffer,strlen($this->buffer));
+			fwrite($f,(string) $this->buffer,strlen((string) $this->buffer));
 			fclose($f);
 			break;
 		case 'S':
@@ -1083,12 +1083,12 @@ function _getpagesize($size)
 		if(!isset($this->StdPageSizes[$size]))
 			$this->Error('Unknown page size: '.$size);
 		$a = $this->StdPageSizes[$size];
-		return array($a[0]/$this->k, $a[1]/$this->k);
+		return [$a[0]/$this->k, $a[1]/$this->k];
 	}
 	else
 	{
 		if($size[0]>$size[1])
-			return array($size[1], $size[0]);
+			return [$size[1], $size[0]];
 		else
 			return $size;
 	}
@@ -1106,7 +1106,7 @@ function _beginpage($orientation, $size)
 	if($orientation=='')
 		$orientation = $this->DefOrientation;
 	else
-		$orientation = strtoupper($orientation[0]);
+		$orientation = strtoupper((string) $orientation[0]);
 	if($size=='')
 		$size = $this->DefPageSize;
 	else
@@ -1131,7 +1131,7 @@ function _beginpage($orientation, $size)
 		$this->CurPageSize = $size;
 	}
 	if($orientation!=$this->DefOrientation || $size[0]!=$this->DefPageSize[0] || $size[1]!=$this->DefPageSize[1])
-		$this->PageSizes[$this->page] = array($this->wPt, $this->hPt);
+		$this->PageSizes[$this->page] = [$this->wPt, $this->hPt];
 }
 
 function _endpage()
@@ -1152,7 +1152,7 @@ function _loadfont($font)
 function _escape($s)
 {
 	// Escape special characters in strings
-	$s = str_replace('\\','\\\\',$s);
+	$s = str_replace('\\','\\\\',(string) $s);
 	$s = str_replace('(','\\(',$s);
 	$s = str_replace(')','\\)',$s);
 	$s = str_replace("\r",'\\r',$s);
@@ -1169,7 +1169,7 @@ function _UTF8toUTF16($s)
 {
 	// Convert UTF-8 to UTF-16BE with BOM
 	$res = "\xFE\xFF";
-	$nb = strlen($s);
+	$nb = strlen((string) $s);
 	$i = 0;
 	while($i<$nb)
 	{
@@ -1203,7 +1203,7 @@ function _dounderline($x, $y, $txt)
 	// Underline text
 	$up = $this->CurrentFont['up'];
 	$ut = $this->CurrentFont['ut'];
-	$w = $this->GetStringWidth($txt)+$this->ws*substr_count($txt,' ');
+	$w = $this->GetStringWidth($txt)+$this->ws*substr_count((string) $txt,' ');
 	return sprintf('%.2F %.2F %.2F %.2F re f',$x*$this->k,($this->h-($y-$up/1000*$this->FontSize))*$this->k,$w*$this->k,-$ut/1000*$this->FontSizePt);
 }
 
@@ -1221,9 +1221,9 @@ function _parsejpg($file)
 		$colspace = 'DeviceCMYK';
 	else
 		$colspace = 'DeviceGray';
-	$bpc = isset($a['bits']) ? $a['bits'] : 8;
+	$bpc = $a['bits'] ?? 8;
 	$data = file_get_contents($file);
-	return array('w'=>$a[0], 'h'=>$a[1], 'cs'=>$colspace, 'bpc'=>$bpc, 'f'=>'DCTDecode', 'data'=>$data);
+	return ['w'=>$a[0], 'h'=>$a[1], 'cs'=>$colspace, 'bpc'=>$bpc, 'f'=>'DCTDecode', 'data'=>$data];
 }
 
 function _parsepng($file)
@@ -1239,7 +1239,8 @@ function _parsepng($file)
 
 function _parsepngstream($f, $file)
 {
-	// Check signature
+	$colspace = null;
+ // Check signature
 	if($this->_readstream($f,8)!=chr(137).'PNG'.chr(13).chr(10).chr(26).chr(10))
 		$this->Error('Not a PNG file: '.$file);
 
@@ -1289,14 +1290,14 @@ function _parsepngstream($f, $file)
 			// Read transparency info
 			$t = $this->_readstream($f,$n);
 			if($ct==0)
-				$trns = array(ord(substr($t,1,1)));
+				$trns = [ord(substr((string) $t,1,1))];
 			elseif($ct==2)
-				$trns = array(ord(substr($t,1,1)), ord(substr($t,3,1)), ord(substr($t,5,1)));
+				$trns = [ord(substr((string) $t,1,1)), ord(substr((string) $t,3,1)), ord(substr((string) $t,5,1))];
 			else
 			{
-				$pos = strpos($t,chr(0));
+				$pos = strpos((string) $t,chr(0));
 				if($pos!==false)
-					$trns = array($pos);
+					$trns = [$pos];
 			}
 			$this->_readstream($f,4);
 		}
@@ -1315,7 +1316,7 @@ function _parsepngstream($f, $file)
 
 	if($colspace=='Indexed' && empty($pal))
 		$this->Error('Missing palette in '.$file);
-	$info = array('w'=>$w, 'h'=>$h, 'cs'=>$colspace, 'bpc'=>$bpc, 'f'=>'FlateDecode', 'dp'=>$dp, 'pal'=>$pal, 'trns'=>$trns);
+	$info = ['w'=>$w, 'h'=>$h, 'cs'=>$colspace, 'bpc'=>$bpc, 'f'=>'FlateDecode', 'dp'=>$dp, 'pal'=>$pal, 'trns'=>$trns];
 	if($ct>=4)
 	{
 		// Extract alpha channel
@@ -1382,7 +1383,7 @@ function _readstream($f, $n)
 function _readint($f)
 {
 	// Read a 4-byte integer from stream
-	$a = unpack('Ni',$this->_readstream($f,4));
+	$a = unpack('Ni',(string) $this->_readstream($f,4));
 	return $a['i'];
 }
 
@@ -1429,7 +1430,7 @@ function _newobj()
 {
 	// Begin a new object
 	$this->n++;
-	$this->offsets[$this->n] = strlen($this->buffer);
+	$this->offsets[$this->n] = strlen((string) $this->buffer);
 	$this->_out($this->n.' 0 obj');
 }
 
@@ -1456,7 +1457,7 @@ function _putpages()
 	{
 		// Replace number of pages
 		for($n=1;$n<=$nb;$n++)
-			$this->pages[$n] = str_replace($this->AliasNbPages,$nb,$this->pages[$n]);
+			$this->pages[$n] = str_replace($this->AliasNbPages,$nb,(string) $this->pages[$n]);
 	}
 	if($this->DefOrientation=='P')
 	{
@@ -1502,14 +1503,14 @@ function _putpages()
 		$this->_out('/Contents '.($this->n+1).' 0 R>>');
 		$this->_out('endobj');
 		// Page content
-		$p = ($this->compress) ? gzcompress($this->pages[$n]) : $this->pages[$n];
+		$p = ($this->compress) ? gzcompress((string) $this->pages[$n]) : $this->pages[$n];
 		$this->_newobj();
-		$this->_out('<<'.$filter.'/Length '.strlen($p).'>>');
+		$this->_out('<<'.$filter.'/Length '.strlen((string) $p).'>>');
 		$this->_putstream($p);
 		$this->_out('endobj');
 	}
 	// Pages root
-	$this->offsets[1] = strlen($this->buffer);
+	$this->offsets[1] = strlen((string) $this->buffer);
 	$this->_out('1 0 obj');
 	$this->_out('<</Type /Pages');
 	$kids = '/Kids [';
@@ -1540,7 +1541,7 @@ function _putfonts()
 		$font = file_get_contents($this->fontpath.$file,true);
 		if(!$font)
 			$this->Error('Font file not found: '.$file);
-		$compressed = (substr($file,-2)=='.z');
+		$compressed = (substr((string) $file,-2)=='.z');
 		if(!$compressed && isset($info['length2']))
 			$font = substr($font,6,$info['length1']).substr($font,6+$info['length1']+6,$info['length2']);
 		$this->_out('<</Length '.strlen($font));
@@ -1608,7 +1609,7 @@ function _putfonts()
 		else
 		{
 			// Allow for additional types
-			$mtd = '_put'.strtolower($type);
+			$mtd = '_put'.strtolower((string) $type);
 			if(!method_exists($this,$mtd))
 				$this->Error('Unsupported font type: '.$type);
 			$this->$mtd($font);
@@ -1635,7 +1636,7 @@ function _putimage(&$info)
 	$this->_out('/Width '.$info['w']);
 	$this->_out('/Height '.$info['h']);
 	if($info['cs']=='Indexed')
-		$this->_out('/ColorSpace [/Indexed /DeviceRGB '.(strlen($info['pal'])/3-1).' '.($this->n+1).' 0 R]');
+		$this->_out('/ColorSpace [/Indexed /DeviceRGB '.(strlen((string) $info['pal'])/3-1).' '.($this->n+1).' 0 R]');
 	else
 	{
 		$this->_out('/ColorSpace /'.$info['cs']);
@@ -1656,23 +1657,23 @@ function _putimage(&$info)
 	}
 	if(isset($info['smask']))
 		$this->_out('/SMask '.($this->n+1).' 0 R');
-	$this->_out('/Length '.strlen($info['data']).'>>');
+	$this->_out('/Length '.strlen((string) $info['data']).'>>');
 	$this->_putstream($info['data']);
 	$this->_out('endobj');
 	// Soft mask
 	if(isset($info['smask']))
 	{
 		$dp = '/Predictor 15 /Colors 1 /BitsPerComponent 8 /Columns '.$info['w'];
-		$smask = array('w'=>$info['w'], 'h'=>$info['h'], 'cs'=>'DeviceGray', 'bpc'=>8, 'f'=>$info['f'], 'dp'=>$dp, 'data'=>$info['smask']);
+		$smask = ['w'=>$info['w'], 'h'=>$info['h'], 'cs'=>'DeviceGray', 'bpc'=>8, 'f'=>$info['f'], 'dp'=>$dp, 'data'=>$info['smask']];
 		$this->_putimage($smask);
 	}
 	// Palette
 	if($info['cs']=='Indexed')
 	{
 		$filter = ($this->compress) ? '/Filter /FlateDecode ' : '';
-		$pal = ($this->compress) ? gzcompress($info['pal']) : $info['pal'];
+		$pal = ($this->compress) ? gzcompress((string) $info['pal']) : $info['pal'];
 		$this->_newobj();
-		$this->_out('<<'.$filter.'/Length '.strlen($pal).'>>');
+		$this->_out('<<'.$filter.'/Length '.strlen((string) $pal).'>>');
 		$this->_putstream($pal);
 		$this->_out('endobj');
 	}
@@ -1701,7 +1702,7 @@ function _putresources()
 	$this->_putfonts();
 	$this->_putimages();
 	// Resource dictionary
-	$this->offsets[2] = strlen($this->buffer);
+	$this->offsets[2] = strlen((string) $this->buffer);
 	$this->_out('2 0 obj');
 	$this->_out('<<');
 	$this->_putresourcedict();
@@ -1775,7 +1776,7 @@ function _enddoc()
 	$this->_out('>>');
 	$this->_out('endobj');
 	// Cross-ref
-	$o = strlen($this->buffer);
+	$o = strlen((string) $this->buffer);
 	$this->_out('xref');
 	$this->_out('0 '.($this->n+1));
 	$this->_out('0000000000 65535 f ');

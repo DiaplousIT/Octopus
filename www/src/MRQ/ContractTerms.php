@@ -143,7 +143,7 @@ $sJs =  "
 			{
 				window.opener.document.data.action='Contracts.php?B=". $nMenuID ."&li=". $nList ."&p=". $nPricing ."&CRep=". $nBack2Report ."&cl=0&CoId=". $sContract ."';		// Refresh des Opener Windows
 				window.opener.document.data.submit();
-			
+
 				window.close();
 			} // ContractTermsUnload()
 
@@ -167,7 +167,7 @@ $sJs =  "
  	 			document.data.action='". $sOriginalFile ."?B='+nMenuID+'&CoId='+nContractRefId+'&r='+nRole+'&li='+nList+'&mode=P';
 				document.data.submit();
 			} // TermPropose()
-			
+
 
 			function TermWithdrawn(nMenuID, nContractRefId, nDbId, nRole, nList)
 			{
@@ -182,7 +182,7 @@ $sJs =  "
 				var height	= 800;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('TextTemplates.php?B='+nMenuId+'&bk=1&u='+nReederId+'&wa='+nWestafrica+'&io='+nIndianOcean+'&d=Spec', 'TextTemplates', 'top='+top+', left='+left+', width='+width+'px, height='+height+'px, alwaysRaised=yes, scrollbars=yes, resizable=yes, toolbar=no, menubar=no, titlebar=no, location=no, status=no');
 			} // ViewTextTemplates()
 
@@ -250,29 +250,17 @@ if ($bExport == false)
 
 function ContractTermsOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $nContractId, $sRoleID, $nList, $nWestafrica, $nIndianOcean)
 {
-	$aContractTerms = array();										// leeres Array anlegen
-	$nAnzCols		= 3;											// Anz. Tabspalten
-
-	switch ($sRoleID)												// Role auswerten
-	{
-		case CLIENT_BROKER:											// Broker
-		case CLIENT_REEDER:											// Reeder
-			$nRole = SO;											// = Ship Owner
-			break;
-
-		case CLIENT_PMSC:											// Pmsc
-			$nRole = PMSC;											// = Pmsc
-			break;
-
-		default:													// Keine Role
-			$nRole = MRQ;											// = MRQ
-			break;
-	} // switch
+	$aContractTerms = [];										// leeres Array anlegen
+	$nAnzCols		= 3;											$nRole = match ($sRoleID) {
+     CLIENT_BROKER, CLIENT_REEDER => SO,
+     CLIENT_PMSC => PMSC,
+     default => MRQ,
+ }; // switch
 
 	$aContractTerms = GetContractTerms($nContractId);				// Contract Terms aus DB lesen
 	//DebugArray($aContractTerms, "ContractTerms - ContractTermsOut: aContractTerms");
 
-	$nAnzTerms = count($aContractTerms);							// Anzahl Contract Terms
+	$nAnzTerms = is_countable($aContractTerms) ? count($aContractTerms) : 0;							// Anzahl Contract Terms
 
 	echo "<TR><TD class='ohne_rahmen' style='width:100%;'>\n";
 	echo "<TABLE class='table' style='margin-top:10px;border:solid 1px;width:100%;'>\n";
@@ -305,7 +293,7 @@ function ContractTermsOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $nC
 		$sNurLesen = "";											// Schreibschutz OFF
 	else
 		$sNurLesen = "class='background_inactive' readonly";		// Schreibschutz ON
-			
+
 	if ($nAnzTerms > 0)												// Terms vorhanden?
 	{
 		$nAnzTerms = $nAnzTerms * 2;								// Anzahl verdoppeln wegen buttons
@@ -641,7 +629,7 @@ function CheckIfConcludeFrom1Side($nContractRefId)
 	$db  			= new db();
 	$aContrStatus	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	if (($aContrStatus[$nDefIdx]['ConcludedByPmsc'] != "") ||
 		($aContrStatus[$nDefIdx]['ConcludedBySo'] != ""))
 		$bGesperrt = true;
@@ -724,14 +712,14 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	global $bPmscHelp;
 	global $bSmHelp;
 
-	if (strlen($sBgColor) < 7)
+	if (strlen((string) $sBgColor) < 7)
 		$sBgColor = "#FFFFFF";
 
 	if ($sBgColor2 != "")
 		echo "<body style='background:linear-gradient(". $sBgColor .", ". $sBgColor2 .") no-repeat; background-size: 100% auto; min-height: 100%;'>\n";
 	else
 		echo "<body style='background-color:". $sBgColor .";'>\n";
-	
+
 	echo "		<form id='data' name='data' method='post' action=". $sOriginalFile .">\n";
 
 	echo "<TABLE class='ohne_rahmen' style='width:100%;'>\n";
@@ -742,21 +730,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "&nbsp;<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -797,9 +775,9 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 function ProposeContractTerms($nContractId, $nRole, $aPostData, $aGetData)
 {
 	$sTerm = SecureInput($aPostData['newterm']);					// Text uebernehmen
-	$sTerm = ltrim($sTerm);											// Fuehrende Blank loeschen
+	$sTerm = ltrim((string) $sTerm);											// Fuehrende Blank loeschen
 	$sTerm = ConvertStr($sTerm);									// Sonderzeichen konvertieren
-	
+
 	if ($sTerm == "")												// Leere Texte nicht speichern
 		return;														// zurueck
 
@@ -818,7 +796,7 @@ function ProposeContractTerms($nContractId, $nRole, $aPostData, $aGetData)
 		$sSet = "Pmsc_Proposed";
 		$sRoleId = CLIENT_PMSC;
 	}
-	
+
 	$sSql = "	INSERT INTO ContractTerms 
 						(
 							ContractRefID,
@@ -858,7 +836,8 @@ function ProposeContractTerms($nContractId, $nRole, $aPostData, $aGetData)
 
 function SetContractTerms($sMode, $nContractId, $nDbId, $nRole, $aPostData, $aGetData)
 {
-	switch ($sMode)
+	$sSet = null;
+ switch ($sMode)
 	{
 		case "A":
 			if ($nRole == SO)

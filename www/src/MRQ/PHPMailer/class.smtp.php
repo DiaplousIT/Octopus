@@ -119,7 +119,7 @@ class SMTP {
     // make sure we are __not__ connected
     if($this->connected()) {
       // already connected, generate error
-      $this->error = array("error" => "Already connected to a server");
+      $this->error = ["error" => "Already connected to a server"];
       return false;
     }
 
@@ -135,9 +135,7 @@ class SMTP {
                                  $tval);   // give up after ? secs
     // verify we connected properly
     if(empty($this->smtp_conn)) {
-      $this->error = array("error" => "Failed to connect to server",
-                           "errno" => $errno,
-                           "errstr" => $errstr);
+      $this->error = ["error" => "Failed to connect to server", "errno" => $errno, "errstr" => $errstr];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": $errstr ($errno)" . $this->CRLF . '<br />';
       }
@@ -172,7 +170,7 @@ class SMTP {
     $this->error = null; # to avoid confusion
 
     if(!$this->connected()) {
-      $this->error = array("error" => "Called StartTLS() without being connected");
+      $this->error = ["error" => "Called StartTLS() without being connected"];
       return false;
     }
 
@@ -187,9 +185,7 @@ class SMTP {
 
     if($code != 220) {
       $this->error =
-         array("error"     => "STARTTLS not accepted from server",
-               "smtp_code" => $code,
-               "smtp_msg"  => substr($rply,4));
+         ["error"     => "STARTTLS not accepted from server", "smtp_code" => $code, "smtp_msg"  => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -219,9 +215,7 @@ class SMTP {
 
     if($code != 334) {
       $this->error =
-        array("error" => "AUTH not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "AUTH not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -229,16 +223,14 @@ class SMTP {
     }
 
     // Send encoded username
-    fputs($this->smtp_conn, base64_encode($username) . $this->CRLF);
+    fputs($this->smtp_conn, base64_encode((string) $username) . $this->CRLF);
 
     $rply = $this->get_lines();
     $code = substr($rply,0,3);
 
     if($code != 334) {
       $this->error =
-        array("error" => "Username not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "Username not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -246,16 +238,14 @@ class SMTP {
     }
 
     // Send encoded password
-    fputs($this->smtp_conn, base64_encode($password) . $this->CRLF);
+    fputs($this->smtp_conn, base64_encode((string) $password) . $this->CRLF);
 
     $rply = $this->get_lines();
     $code = substr($rply,0,3);
 
     if($code != 235) {
       $this->error =
-        array("error" => "Password not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "Password not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -330,8 +320,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-              "error" => "Called Data() without being connected");
+      $this->error = ["error" => "Called Data() without being connected"];
       return false;
     }
 
@@ -346,9 +335,7 @@ class SMTP {
 
     if($code != 354) {
       $this->error =
-        array("error" => "DATA command not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "DATA command not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -367,7 +354,7 @@ class SMTP {
      */
 
     // normalize the line breaks so we know the explode works
-    $msg_data = str_replace("\r\n","\n",$msg_data);
+    $msg_data = str_replace("\r\n","\n",(string) $msg_data);
     $msg_data = str_replace("\r","\n",$msg_data);
     $lines = explode("\n",$msg_data);
 
@@ -388,23 +375,23 @@ class SMTP {
 
     $max_line_length = 998; // used below; set here for ease in change
 
-    while(list(,$line) = @each($lines)) {
+    while([, $line] = @each($lines)) {
       $lines_out = null;
       if($line == "" && $in_headers) {
         $in_headers = false;
       }
       // ok we need to break this line up into several smaller lines
-      while(strlen($line) > $max_line_length) {
-        $pos = strrpos(substr($line,0,$max_line_length)," ");
+      while(strlen((string) $line) > $max_line_length) {
+        $pos = strrpos(substr((string) $line,0,$max_line_length)," ");
 
         // Patch to fix DOS attack
         if(!$pos) {
           $pos = $max_line_length - 1;
-          $lines_out[] = substr($line,0,$pos);
-          $line = substr($line,$pos);
+          $lines_out[] = substr((string) $line,0,$pos);
+          $line = substr((string) $line,$pos);
         } else {
-          $lines_out[] = substr($line,0,$pos);
-          $line = substr($line,$pos + 1);
+          $lines_out[] = substr((string) $line,0,$pos);
+          $line = substr((string) $line,$pos + 1);
         }
 
         /* if processing headers add a LWSP-char to the front of new line
@@ -417,10 +404,10 @@ class SMTP {
       $lines_out[] = $line;
 
       // send the lines to the server
-      while(list(,$line_out) = @each($lines_out)) {
-        if(strlen($line_out) > 0)
+      while([, $line_out] = @each($lines_out)) {
+        if(strlen((string) $line_out) > 0)
         {
-          if(substr($line_out, 0, 1) == ".") {
+          if(substr((string) $line_out, 0, 1) == ".") {
             $line_out = "." . $line_out;
           }
         }
@@ -440,9 +427,7 @@ class SMTP {
 
     if($code != 250) {
       $this->error =
-        array("error" => "DATA not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "DATA not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -467,8 +452,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-            "error" => "Called Hello() without being connected");
+      $this->error = ["error" => "Called Hello() without being connected"];
       return false;
     }
 
@@ -505,9 +489,7 @@ class SMTP {
 
     if($code != 250) {
       $this->error =
-        array("error" => $hello . " not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => $hello . " not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -537,8 +519,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-              "error" => "Called Mail() without being connected");
+      $this->error = ["error" => "Called Mail() without being connected"];
       return false;
     }
 
@@ -554,9 +535,7 @@ class SMTP {
 
     if($code != 250) {
       $this->error =
-        array("error" => "MAIL not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "MAIL not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -580,8 +559,7 @@ class SMTP {
     $this->error = null; // so there is no confusion
 
     if(!$this->connected()) {
-      $this->error = array(
-              "error" => "Called Quit() without being connected");
+      $this->error = ["error" => "Called Quit() without being connected"];
       return false;
     }
 
@@ -601,9 +579,7 @@ class SMTP {
     $code = substr($byemsg,0,3);
     if($code != 221) {
       // use e as a tmp var cause Close will overwrite $this->error
-      $e = array("error" => "SMTP server rejected quit command",
-                 "smtp_code" => $code,
-                 "smtp_rply" => substr($byemsg,4));
+      $e = ["error" => "SMTP server rejected quit command", "smtp_code" => $code, "smtp_rply" => substr($byemsg,4)];
       $rval = false;
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $e["error"] . ": " . $byemsg . $this->CRLF . '<br />';
@@ -633,8 +609,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-              "error" => "Called Recipient() without being connected");
+      $this->error = ["error" => "Called Recipient() without being connected"];
       return false;
     }
 
@@ -649,9 +624,7 @@ class SMTP {
 
     if($code != 250 && $code != 251) {
       $this->error =
-        array("error" => "RCPT not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "RCPT not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -676,8 +649,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-              "error" => "Called Reset() without being connected");
+      $this->error = ["error" => "Called Reset() without being connected"];
       return false;
     }
 
@@ -692,9 +664,7 @@ class SMTP {
 
     if($code != 250) {
       $this->error =
-        array("error" => "RSET failed",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "RSET failed", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -724,8 +694,7 @@ class SMTP {
     $this->error = null; // so no confusion is caused
 
     if(!$this->connected()) {
-      $this->error = array(
-          "error" => "Called SendAndMail() without being connected");
+      $this->error = ["error" => "Called SendAndMail() without being connected"];
       return false;
     }
 
@@ -740,9 +709,7 @@ class SMTP {
 
     if($code != 250) {
       $this->error =
-        array("error" => "SAML not accepted from server",
-              "smtp_code" => $code,
-              "smtp_msg" => substr($rply,4));
+        ["error" => "SAML not accepted from server", "smtp_code" => $code, "smtp_msg" => substr($rply,4)];
       if($this->do_debug >= 1) {
         echo "SMTP -> ERROR: " . $this->error["error"] . ": " . $rply . $this->CRLF . '<br />';
       }
@@ -765,8 +732,8 @@ class SMTP {
    * @return bool
    */
   public function Turn() {
-    $this->error = array("error" => "This method, TURN, of the SMTP ".
-                                    "is not implemented");
+    $this->error = ["error" => "This method, TURN, of the SMTP ".
+                                    "is not implemented"];
     if($this->do_debug >= 1) {
       echo "SMTP -> NOTICE: " . $this->error["error"] . $this->CRLF . '<br />';
     }

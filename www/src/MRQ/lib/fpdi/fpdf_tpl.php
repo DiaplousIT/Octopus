@@ -29,7 +29,7 @@ class FPDF_TPL extends fpdi_bridge
      *
      * @var array
      */
-    protected $_tpls = array();
+    protected $_tpls = [];
 
     /**
      * Current Template-Id
@@ -57,14 +57,14 @@ class FPDF_TPL extends fpdi_bridge
      *
      * @var array
      */
-    protected  $_res = array();
+    protected  $_res = [];
 
     /**
      * Last used template data
      *
      * @var array
      */
-    public $lastUsedTemplateData = array();
+    public $lastUsedTemplateData = [];
 
     /**
      * Start a template.
@@ -107,26 +107,7 @@ class FPDF_TPL extends fpdi_bridge
         // Save settings
         $this->tpl++;
         $tpl =& $this->_tpls[$this->tpl];
-        $tpl = array(
-            'o_x' => $this->x,
-            'o_y' => $this->y,
-            'o_AutoPageBreak' => $this->AutoPageBreak,
-            'o_bMargin' => $this->bMargin,
-            'o_tMargin' => $this->tMargin,
-            'o_lMargin' => $this->lMargin,
-            'o_rMargin' => $this->rMargin,
-            'o_h' => $this->h,
-            'o_w' => $this->w,
-            'o_FontFamily' => $this->FontFamily,
-            'o_FontStyle' => $this->FontStyle,
-            'o_FontSizePt' => $this->FontSizePt,
-            'o_FontSize' => $this->FontSize,
-            'buffer' => '',
-            'x' => $x,
-            'y' => $y,
-            'w' => $w,
-            'h' => $h
-        );
+        $tpl = ['o_x' => $this->x, 'o_y' => $this->y, 'o_AutoPageBreak' => $this->AutoPageBreak, 'o_bMargin' => $this->bMargin, 'o_tMargin' => $this->tMargin, 'o_lMargin' => $this->lMargin, 'o_rMargin' => $this->rMargin, 'o_h' => $this->h, 'o_w' => $this->w, 'o_FontFamily' => $this->FontFamily, 'o_FontStyle' => $this->FontStyle, 'o_FontSizePt' => $this->FontSizePt, 'o_FontSize' => $this->FontSize, 'buffer' => '', 'x' => $x, 'y' => $y, 'w' => $w, 'h' => $h];
 
         $this->SetAutoPageBreak(false);
 
@@ -160,7 +141,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::endTemplate'), $args);
+            return call_user_func_array([$this, 'TCPDF::endTemplate'], $args);
         }
 
         if ($this->_inTpl) {
@@ -241,17 +222,7 @@ class FPDF_TPL extends fpdi_bridge
         $w = $wh['w'];
         $h = $wh['h'];
 
-        $tplData = array(
-            'x' => $this->x,
-            'y' => $this->y,
-            'w' => $w,
-            'h' => $h,
-            'scaleX' => ($w / $_w),
-            'scaleY' => ($h / $_h),
-            'tx' => $x,
-            'ty' =>  ($this->h - $y - $h),
-            'lty' => ($this->h - $y - $h) - ($this->h - $_h) * ($h / $_h)
-        );
+        $tplData = ['x' => $this->x, 'y' => $this->y, 'w' => $w, 'h' => $h, 'scaleX' => ($w / $_w), 'scaleY' => ($h / $_h), 'tx' => $x, 'ty' =>  ($this->h - $y - $h), 'lty' => ($this->h - $y - $h) - ($this->h - $_h) * ($h / $_h)];
 
         $this->_out(sprintf('q %.4F 0 0 %.4F %.4F %.4F cm',
                 $tplData['scaleX'], $tplData['scaleY'], $tplData['tx'] * $this->k, $tplData['ty'] * $this->k)
@@ -260,7 +231,7 @@ class FPDF_TPL extends fpdi_bridge
 
         $this->lastUsedTemplateData = $tplData;
 
-        return array('w' => $w, 'h' => $h);
+        return ['w' => $w, 'h' => $h];
     }
 
     /**
@@ -292,7 +263,7 @@ class FPDF_TPL extends fpdi_bridge
         if($h == 0)
             $h = $w * $_h / $_w;
 
-        return array("w" => $w, "h" => $h);
+        return ["w" => $w, "h" => $h];
     }
 
     /**
@@ -307,7 +278,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::SetFont'), $args);
+            return call_user_func_array([$this, 'TCPDF::SetFont'], $args);
         }
 
         parent::SetFont($family, $style, $size);
@@ -332,12 +303,12 @@ class FPDF_TPL extends fpdi_bridge
     public function Image(
         $file, $x = '', $y = '', $w = 0, $h = 0, $type = '', $link = '', $align = '', $resize = false,
         $dpi = 300, $palign = '', $ismask = false, $imgmask = false, $border = 0, $fitbox = false,
-        $hidden = false, $fitonpage = false, $alt = false, $altimgs = array()
+        $hidden = false, $fitonpage = false, $alt = false, $altimgs = []
     )
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::Image'), $args);
+            return call_user_func_array([$this, 'TCPDF::Image'], $args);
         }
 
         $ret = parent::Image($file, $x, $y, $w, $h, $type, $link);
@@ -364,7 +335,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::AddPage'), $args);
+            return call_user_func_array([$this, 'TCPDF::AddPage'], $args);
         }
 
         if ($this->_inTpl) {
@@ -386,7 +357,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::Link'), $args);
+            return call_user_func_array([$this, 'TCPDF::Link'], $args);
         }
 
         if ($this->_inTpl) {
@@ -408,7 +379,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::AddLink'), $args);
+            return call_user_func_array([$this, 'TCPDF::AddLink'], $args);
         }
 
         if ($this->_inTpl) {
@@ -430,7 +401,7 @@ class FPDF_TPL extends fpdi_bridge
     {
         if (is_subclass_of($this, 'TCPDF')) {
             $args = func_get_args();
-            return call_user_func_array(array($this, 'TCPDF::SetLink'), $args);
+            return call_user_func_array([$this, 'TCPDF::SetLink'], $args);
         }
 
         if ($this->_inTpl) {
@@ -476,7 +447,7 @@ class FPDF_TPL extends fpdi_bridge
 
             if (isset($this->_res['tpl'][$tplIdx])) {
                 $res = $this->_res['tpl'][$tplIdx];
-                if (isset($res['fonts']) && count($res['fonts'])) {
+                if (isset($res['fonts']) && (is_countable($res['fonts']) ? count($res['fonts']) : 0)) {
                     $this->_out('/Font <<');
 
                     foreach($res['fonts'] as $font) {
@@ -505,8 +476,8 @@ class FPDF_TPL extends fpdi_bridge
 
             $this->_out('>>');
 
-            $buffer = ($this->compress) ? gzcompress($tpl['buffer']) : $tpl['buffer'];
-            $this->_out('/Length ' . strlen($buffer) . ' >>');
+            $buffer = ($this->compress) ? gzcompress((string) $tpl['buffer']) : $tpl['buffer'];
+            $this->_out('/Length ' . strlen((string) $buffer) . ' >>');
             $this->_putstream($buffer);
             $this->_out('endobj');
         }

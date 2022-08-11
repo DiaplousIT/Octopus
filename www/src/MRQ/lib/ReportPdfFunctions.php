@@ -61,7 +61,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 	$nTextLabelSize		=  12;										// Label Schriftgroesse
 	$sSchriftart		= "Arial";									// Schriftart
 
-	$aPcaspStatusOption	= array("pending", "positive", "concerns", "negative", "expired");
+	$aPcaspStatusOption	= ["pending", "positive", "concerns", "negative", "expired"];
 
 	$nPmscIdMerker		= 0;										// PMSC ID Merker
 	$nRetWert			= 0;										// Return Wert
@@ -108,7 +108,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 	foreach ($aCheckArray AS $nCheckKey => $aCheckArrayEntry)
 	{
-		if (count($aCheckArrayEntry) == 0)							// Leere Eintraege
+		if ((is_countable($aCheckArrayEntry) ? count($aCheckArrayEntry) : 0) == 0)							// Leere Eintraege
 			continue;												//	uebergehen
 
 		if (($nPmscId > 0) &&										// Pmsc ID vorgegeben ?
@@ -128,7 +128,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					$pdf->AddPage();									// Neue Seite
 				}
 			}
-			
+
 
 //---
 //- PMSC / PCASP
@@ -139,7 +139,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 			WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, "Status: ".$aPcaspStatusOption[$aCheckArrayEntry['Status']]);	// Label
 			$pdf->SetFont($sSchriftart, '', $nTextNormSize);											// Normalschrift
 			$pdf->nZeilenPos += ($nZeile * 2);															// Zeilenvorschub
-					
+
 
 //---
 //- Headline
@@ -208,7 +208,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 			if ($aCheckArrayEntry['Visa'] == 1)							// Visa abgelaufen?
 			{
-				if (count($aCheckArrayEntry['Vis']) > 0)				// Vis Eintraege vorhanden
+				if ((is_countable($aCheckArrayEntry['Vis']) ? count($aCheckArrayEntry['Vis']) : 0) > 0)				// Vis Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Vis'] AS $aVisEntry)	// Vis Array durchlaufen
 					{
@@ -222,14 +222,14 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Vaccination
 //---
 			if ($aCheckArrayEntry['Vaccination'] == 1)					// Vaccination abgelaufen?			
 			{
-				if (count($aCheckArrayEntry['Vac']) > 0)				// Vaccination Eintraege vorhanden
+				if ((is_countable($aCheckArrayEntry['Vac']) ? count($aCheckArrayEntry['Vac']) : 0) > 0)				// Vaccination Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Vac'] AS $aVacEntry)	// Vac Array durchlaufen
 					{
@@ -243,14 +243,14 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Qualification
 //---
 			if ($aCheckArrayEntry['Qualification'] == 1)				// Qualification abgelaufen?
 			{
-				if (count($aCheckArrayEntry['Qua']) > 0)				// Qua Eintraege vorhanden
+				if ((is_countable($aCheckArrayEntry['Qua']) ? count($aCheckArrayEntry['Qua']) : 0) > 0)				// Qua Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Qua'] AS $aQuaEntry)	// Qua Array durchlaufen
 					{
@@ -264,7 +264,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Automatisch auf Expired setzen

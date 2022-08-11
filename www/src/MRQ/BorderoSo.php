@@ -320,13 +320,13 @@ function BorderoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $
 
 	if ($nContractSel == 0)
 	{
-		$aColumnheader	= array("Date (valuta)", "Bank Advice Nr",	"+/-",	"Type Change",	"Amount Change", "Now on Account",	"Vessel", 		"Contract Nr", "Text",		 "set by", "at");
-		$aDbFields		= array("BuchungsDatum", "BuchungsNummer",	"PM",	"TypeChange",	"AmountChange",	 "AmountNow",		"VesselName",	"ContractID",  "RemarkText", "SetBy",  "SetAt");
+		$aColumnheader	= ["Date (valuta)", "Bank Advice Nr", "+/-", "Type Change", "Amount Change", "Now on Account", "Vessel", "Contract Nr", "Text", "set by", "at"];
+		$aDbFields		= ["BuchungsDatum", "BuchungsNummer", "PM", "TypeChange", "AmountChange", "AmountNow", "VesselName", "ContractID", "RemarkText", "SetBy", "SetAt"];
 	}
 	else
 	{
-		$aColumnheader	= array("Date (valuta)", "Bank Advice Nr",	"+/-",	"Type Change",	"Amount Change", "Vessel", 		"Contract Nr", "Text",		 "set by", "at");
-		$aDbFields		= array("BuchungsDatum", "BuchungsNummer",	"PM",	"TypeChange",	"AmountChange",	 "VesselName",	"ContractID",  "RemarkText", "SetBy",  "SetAt");
+		$aColumnheader	= ["Date (valuta)", "Bank Advice Nr", "+/-", "Type Change", "Amount Change", "Vessel", "Contract Nr", "Text", "set by", "at"];
+		$aDbFields		= ["BuchungsDatum", "BuchungsNummer", "PM", "TypeChange", "AmountChange", "VesselName", "ContractID", "RemarkText", "SetBy", "SetAt"];
 	}
 
 	if (($sRoleId == "") && ($aBerechtigung[$nBerID]['RW'] == 1))	// MRQ mit Berechtigung ?
@@ -337,7 +337,7 @@ function BorderoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $
 
 	if ($nClientId == 0)
 	{
-		$aAccountData = array();
+		$aAccountData = [];
 		$aAccountData[$nDefIdx]['AccountNo'] = 0;
 		$aAccountData[$nDefIdx]['ClientName'] = "MRQ";
 	}
@@ -673,7 +673,7 @@ function BorderoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $
 					$sStyle2 = "";
 					break;
 			} // switch
-			
+
 			$sStyle = $sStyleFirst . $sStyle2;
 			if ($bCheckBox == true)
 				HtmlMakeInputField($sFieldName, "checkbox", "", $sText, $bReadOnly, $sStyle, "", $sJs, 1, "class='ohne_rahmen'"." style='". $sStyle ."'");
@@ -718,7 +718,7 @@ function BorderoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $
 
 function CheckAccountData($aPostData, &$aNewData)
 {
-	$aMsg = array();
+	$aMsg = [];
 	$bAlleLeer = true;
 
 	$aNewData['AccountNo']['Value'] 		= SecureInput($aPostData['AccountNo']);
@@ -1012,8 +1012,8 @@ function GetVesselDataByContractId($nContractId)
 function SaveBorderoSo($aPostData)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
-	$aStorno	= array();											// Storno Array
-	$aNewData 	= array();											// Leeres Array anlegen
+	$aStorno	= [];											// Storno Array
+	$aNewData 	= [];											// Leeres Array anlegen
 	$sMsg 		= "";												// Messagestring
 
 	if ($bSqlExecAUS == true)
@@ -1031,11 +1031,11 @@ function SaveBorderoSo($aPostData)
 	foreach ($aPostData AS $nPostKey => $sPostVar)					// Variablen aus POST herausziehen
 	{
 		//printf("nPostKey=(%s), sPostVar=(%s)<br>\n", $nPostKey, $sPostVar);
-		if (strlen($nPostKey) >= 7)
+		if (strlen((string) $nPostKey) >= 7)
 		{
-			if (substr_compare($nPostKey, "Storno:", 0, 7) == 0)	// Kennzeichen im POST Var enthalten ?
+			if (substr_compare((string) $nPostKey, "Storno:", 0, 7) == 0)	// Kennzeichen im POST Var enthalten ?
 			{
-				$aTmp = preg_split('/[\:]+/', $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
+				$aTmp = preg_split('/[\:]+/', (string) $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
 				//DebugArray($aTmp, "BorderoSo - ". __FUNCTION__ ." - ". __LINE__ ." - aTmp", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 				//ProtocN("BorderoSo: aTmp[1]", $aTmp[1], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -1047,7 +1047,7 @@ function SaveBorderoSo($aPostData)
 	//DebugArray($aStorno, "BorderoSo - ". __FUNCTION__ ." - ". __LINE__ ." - aStorno", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
 	$sClientId			= SecureInput($aPostData['ClientId']);
-	
+
 	if (count($aStorno) > 0)										// Storno Datensatz vorhanden
 	{
 		$sMsg = StornoEintrag($aStorno, $sClientId);				// Storno durchfuehren
@@ -1068,7 +1068,7 @@ function SaveBorderoSo($aPostData)
 
 	if ($aMsg['Text'] != "")										// Fehlertext vorhanden
 		return $aMsg['Text'];										// Zurueck mit Nachricht
-		
+
 	$sAccountNo			= $aNewData['AccountNo']['Value'];
 	$sBuchungsNummer	= $aNewData['BuchungsNummer']['Value'];
 	$sBuchungsDatum		= $aNewData['BuchungsDatum']['Value'];
@@ -1163,7 +1163,7 @@ function SelectContract($nClientId, $nContractId, $sTdAdd, $bAutoEnter = true)
 {
 	//protoc("SelectContract: nClientId", $nClientId);
 	//protoc("SelectContract: nContractId", $nContractId);
-	
+
 	$nClientId > 0 ? $sWhere = "WHERE CompanyID	= ". $nClientId ." AND " : $sWhere = "WHERE ";
 
 	$sSql = "	SELECT		*
@@ -1255,7 +1255,7 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $sRoleId, $nReederID, $nClie
 {
 	$nAnzTabs = 10;
 
-	$aMrqAccounts = array();
+	$aMrqAccounts = [];
 	$aMrqAccounts[0]['ID'] = 0;
 	$aMrqAccounts[0]['Name'] = "MRQ Zwischenkonto";
 
@@ -1360,7 +1360,8 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $sRoleId, $nReederID, $nClie
 
 function StornoEintrag($aStorno, $sClientId)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aPostData = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";
 
 	if ($bSqlExecAUS == true)

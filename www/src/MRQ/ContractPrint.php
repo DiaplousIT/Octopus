@@ -188,8 +188,8 @@ else																// PDF Ausgabe
 	$sPath 				= "Documents/tmp/";							// PDF Pfad
 	$sAfPath 			= "uploads/Contracts/". $nContractRefId ."/terms/";		// Amended Files Pfad
 	$sFileName 			= GetUniqueFile($sPath, "CP.PDF");			// Eindeutigen PDF Filenamen erzeugen
-	$aFiles 			= array();									// File Array zum Verketten
-	
+	$aFiles 			= [];									// File Array zum Verketten
+
 	$pdf = new PDF_CP();											// Pointer PDF
 
 	if (isset($_POST['Guardcon'])	&& $_POST['Guardcon'] 	!= "")	// Guardcon Page 1
@@ -241,9 +241,9 @@ else																// PDF Ausgabe
 		{
 			$sTermFeldName = "PmscTermsId";							// Feldnamen erzeugen
 			$nTermId = $aContractData[$nDefIdx][$sTermFeldName];	// TermID ermitteln
-			$aTerms = $nTermId != "" ? GetTermsById($nTermId) : array();	// Meine Terms aus DB lesen
-			
-			if (count($aTerms) > 0)									// Term vorhanden
+			$aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];	// Meine Terms aus DB lesen
+
+			if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)									// Term vorhanden
 				$aFiles[] = $aTerms[$nDefIdx]['path'].$aTerms[$nDefIdx]['filename'];	// Term File uebernehmen
 		}			
 	}
@@ -258,7 +258,7 @@ else																// PDF Ausgabe
 			{
 				$sTermFeldName = "MrqTermsID".$nTermNr;							// Feldnamen erzeugen
 				$nTermId = $aContractData[$nDefIdx][$sTermFeldName];			// TermID ermitteln
-				$aTerms = $nTermId != "" ? GetTermsById($nTermId) : array();	// Meine Terms aus DB lesen
+				$aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];	// Meine Terms aus DB lesen
 
 				if ($nTermId > 0)									// Term ID vorhanden
 					$aFiles[] = $aTerms[$nDefIdx]['path'].$aTerms[$nDefIdx]['filename'];	// Term File uebernehmen
@@ -375,7 +375,7 @@ function ContractPrintAuswahl($aBerechtigung, $nBerID, $nMenuID, $nContractRefId
 		{
 			$sTermFeldName = "MrqTermsID".$nTermNr;					// Feldnamen erzeugen
 			$nTermId = $aContractData[$nDefIdx][$sTermFeldName];	// TermID ermitteln
-			$aTerms = $nTermId != "" ? GetTermsById($nTermId) : array(); // Meine Terms aus DB lesen
+			$aTerms = $nTermId != "" ? GetTermsById($nTermId) : []; // Meine Terms aus DB lesen
 
 			if ($nTermId > 0)										// Term vorhanden
 			{
@@ -394,7 +394,7 @@ function ContractPrintAuswahl($aBerechtigung, $nBerID, $nMenuID, $nContractRefId
 		$aTerms = GetTermsById($nTermId);							// Meine Terms aus DB lesen
 		//DebugArray($aTerms, "ContractPrint - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-		if (count($aTerms) > 0)										// Term vorhanden
+		if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)										// Term vorhanden
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel($aTerms[$nDefIdx]['ButtonText'], "ohne_rahmen text_norm", "", 3);
@@ -501,7 +501,8 @@ function ContractPrintAuswahl($aBerechtigung, $nBerID, $nMenuID, $nContractRefId
 
 function GetTermFileName($sKat, $nFileId)
 {
-	$nDefIdx	= 1;
+	$sSql = null;
+ $nDefIdx	= 1;
 
 	switch ($sKat)
 	{

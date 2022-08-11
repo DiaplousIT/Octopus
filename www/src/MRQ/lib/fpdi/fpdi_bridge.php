@@ -46,7 +46,7 @@ if (!class_exists('TCPDF', false)) {
          *
          * @var array
          */
-        protected $_tpls = array();
+        protected $_tpls = [];
 
         /**
          * Name-prefix of Templates used in Resources-Dictionary
@@ -100,10 +100,7 @@ if (!class_exists('TCPDF', false)) {
                 case pdf_parser::TYPE_STREAM:
                     if ($this->encrypted) {
                         $value[2][1] = $this->_encrypt_data($this->_currentObjId, $value[2][1]);
-                        $value[1][1]['/Length'] = array(
-                            pdf_parser::TYPE_NUMERIC,
-                            strlen($value[2][1])
-                        );
+                        $value[1][1]['/Length'] = [pdf_parser::TYPE_NUMERIC, strlen((string) $value[2][1])];
                     }
                     break;
 

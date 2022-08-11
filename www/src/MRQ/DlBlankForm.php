@@ -66,7 +66,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 //---
 $aUserData	= GetUserDetailsByUserId($nUID);						// Userdaten in Array ablegen
 $sRoleID	= $_SESSION['Role'];									// Role ID merken
-	
+
 
 //---
 //- HTML Ueberparameter auswerten
@@ -119,12 +119,12 @@ $sJs =  "
 			function OpenWindowShowFile(nMenuId, sPath, sFile, bPic, nClientId)
 			{
 				//alert('OpenWindowShowFile: nMenuId=('+nMenuId+'), sPath=('+sPath+'), sFile=('+sFile+'), bPic=('+bPic+'), nClientId=('+nClientId+')');
-			
+
 				sOpenFile = sPath+sFile;
 				//alert('Upload_File: sOpenFile=('+sOpenFile+')');
 				window.open(sOpenFile, 'Name');
 			} // OpenWindowShowfile()
-			
+
 
 		";
 
@@ -142,7 +142,7 @@ switch ($sMode)														// Modus auswerten
 	case "reaktivate":												// reaktivieren
 		SaveDlBlankForm($_POST, $nDsnr, $sMode);					// Daten speichern
 		break;
-		
+
 } // switch
 
 if ($sRoleID == CLIENT_MRQ)											// MRQ
@@ -191,13 +191,13 @@ function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFil
 	$aBlFiles = GetBlankFormFiles($nFilter);						// Blank Form files aus DB lesen
 	//DebugArray($aBlFiles, "DlBlankForm - DlBlankFormOut - aBlFiles");
 
-	if (count($aBlFiles) > 0)										// Datensaetze vorhanden ?
+	if ((is_countable($aBlFiles) ? count($aBlFiles) : 0) > 0)										// Datensaetze vorhanden ?
 	{
-		$aColumnheader	= array("Filecomment",		"File", 		"Uploaded");	 	// Tabellen Spaltenname
-		$aDbFields		= array("FormFileComment",	"FormFileName", "FormUplDate");		// Tabellen DB Name
-		$aColumsize		= array("70%", 				"10%",			"10%",	"10%");		// Tabellen Spaltenbreite
+		$aColumnheader	= ["Filecomment", "File", "Uploaded"];	 	// Tabellen Spaltenname
+		$aDbFields		= ["FormFileComment", "FormFileName", "FormUplDate"];		// Tabellen DB Name
+		$aColumsize		= ["70%", "10%", "10%", "10%"];		// Tabellen Spaltenbreite
 		HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", "", false, false, false, $aColumsize);
-		
+
 		foreach($aBlFiles as $nDbKey => $aBlFilesEntry)
 		{
 			HtmlTrOpen();											// TR Oeffnen
@@ -208,7 +208,7 @@ function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFil
 				$sText		= "";									// Ausgabetext
 				$sStyle2 	= "";									// Style
 				$bEdit		= false;								// Darf Editiert werden
-				
+
 				if ($nZeile % 2 == 0)
 					$sStyleFirst = "";
 				else 
@@ -278,7 +278,7 @@ function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFil
 			HtmlTrClose();											// TR Schliessen
 			$nZeile++;
 		} // foreach
-		
+
 		HtmlTabHeaderFoot();										// Tabelheader ende
 	}
 	else
@@ -303,7 +303,8 @@ function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFil
 
 function GetBlankFormFiles($nFilter)
 {
-	$sWhere	= "";
+	$bAktiv = null;
+ $sWhere	= "";
 
 	switch ($nFilter)
 	{
@@ -327,7 +328,7 @@ function GetBlankFormFiles($nFilter)
 				ORDER BY	FormFileComment
 			;";
 	//ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	$db  		= new db();
 	$aBlFiles	= $db->GetDBAssoc($sSql);
 	unset($db);
@@ -349,7 +350,8 @@ function GetBlankFormFiles($nFilter)
 
 function SaveDlBlankForm($aPostData, $nDsnr, $sMode)
 {
-	global $bSqlExecAUS;
+	$sDoDb = null;
+ global $bSqlExecAUS;
 	$sMsg	= "";
 
 	if ($bSqlExecAUS == true)
@@ -413,7 +415,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 5);							// Leerzeile ausgeben (Abstand)
 
-	$aFilterData = array('all','active','deleted');
+	$aFilterData = ['all', 'active', 'deleted'];
 
 	HtmlTrOpen();													// TR oeffnen
 	echo "<TD class='norm_text ohne_rahmen'> Select files:\n";

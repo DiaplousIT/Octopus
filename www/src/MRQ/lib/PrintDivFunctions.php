@@ -67,7 +67,7 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 
 	$pdf->SetAutoPageBreak(true, 20);								// Page Break setzen
 	$pdf->AddPage('L');												// Blank Page erzeugen
-	
+
 
 //---
 //- Timesheet Daten aus DB holen
@@ -81,13 +81,18 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 //- Header
 //---
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "Time sheet of the security team of ". $nPersAnz ." persons");
-	WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "Contract: ". GetContractIdByContractDbId($nContractRefId));
+ $getY = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,		$getY, "Time sheet of the security team of ". $nPersAnz ." persons");
+ $getY2 = $pdf->GetY();
+	WritePdf($pdf, $nPosTimeGmt,	$getY2, "Contract: ". GetContractIdByContractDbId($nContractRefId));
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
+ $getY3 = $pdf->GetY();
 
-	WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "MV: ".GetShipnameByContractId($nContractRefId));
-	WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), "From: ".$aBoardingData[$nDefIdx]['BoardingPoint']);
-	WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "To: ".$aBoardingData[$nDefIdx]['DropOffPoint']);
+	WritePdf($pdf, $nDefLSpPos,		$getY3, "MV: ".GetShipnameByContractId($nContractRefId));
+ $getY4 = $pdf->GetY();
+	WritePdf($pdf, $nPosDateLocal,	$getY4, "From: ".$aBoardingData[$nDefIdx]['BoardingPoint']);
+ $getY5 = $pdf->GetY();
+	WritePdf($pdf, $nPosTimeGmt,	$getY5, "To: ".$aBoardingData[$nDefIdx]['DropOffPoint']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 3));
 
 
@@ -97,15 +102,23 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 	$pdf->SetFillColor(220, 220, 220);								// Header farbig unterlegen
 	$nSpaltenMerker = $pdf->GetY() - 4;
-	$pdf->Rect($nDefLSpPos, $nSpaltenMerker, 250, ($nZeile + 2), 'F');	// Header Box fuer BG Farbe
-	WritePdf($pdf, $nPosPlace,		$pdf->GetY(), "Place");
-	WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), "Date local");
-	WritePdf($pdf, $nPosTimeLocal,	$pdf->GetY(), "Time local");
-	WritePdf($pdf, $nPosDateGmt,	$pdf->GetY(), "Date GMT");
-	WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "Time GMT");
-	WritePdf($pdf, $nPosHours,		$pdf->GetY(), "Hours");
-	WritePdf($pdf, $nPosTsType,		$pdf->GetY(), "Type");
-	WritePdf($pdf, $nPosComment,	$pdf->GetY(), "Comment");
+	$pdf->Rect($nDefLSpPos, $nSpaltenMerker, 250, ($nZeile + 2), 'F');
+ $getY6 = $pdf->GetY();	// Header Box fuer BG Farbe
+	WritePdf($pdf, $nPosPlace,		$getY6, "Place");
+ $getY7 = $pdf->GetY();
+	WritePdf($pdf, $nPosDateLocal,	$getY7, "Date local");
+ $getY8 = $pdf->GetY();
+	WritePdf($pdf, $nPosTimeLocal,	$getY8, "Time local");
+ $getY9 = $pdf->GetY();
+	WritePdf($pdf, $nPosDateGmt,	$getY9, "Date GMT");
+ $getY10 = $pdf->GetY();
+	WritePdf($pdf, $nPosTimeGmt,	$getY10, "Time GMT");
+ $getY11 = $pdf->GetY();
+	WritePdf($pdf, $nPosHours,		$getY11, "Hours");
+ $getY12 = $pdf->GetY();
+	WritePdf($pdf, $nPosTsType,		$getY12, "Type");
+ $getY13 = $pdf->GetY();
+	WritePdf($pdf, $nPosComment,	$getY13, "Comment");
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 
@@ -128,10 +141,11 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 
 	for ($i = 0; $i < 8; $i++)
 	{
-//---
+$getY14 = $pdf->GetY();
+  //---
 //- From Zeile
 //---
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "From");										// From Zeile
+		WritePdf($pdf, $nDefLSpPos,	$getY14, "From");										// From Zeile
 		$nLine = ($pdf->GetY() - 4);
 		$pdf->Line($nBoxStart,	 $nLine, $nBlockREndX,	 $nLine);								// Linie Oben
 		$pdf->Line($nBoxStart,   $nLine, $nBoxStart,	 ($nLine + $nBoxHeight));				// Linie Links von oben nach unten
@@ -145,12 +159,13 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 		$pdf->Line($nBoxBreak7,  $nLine, $nBoxBreak7,	 ($nLine + $nBoxHeight));				// Linie Mitte von oben nach unten
 		$pdf->Line($nBoxStart,   ($nLine + $nBoxHeight), $nBlockREndX, ($nLine + $nBoxHeight));	// Linie Unten
 		$pdf->SetY($pdf->GetY() + $nZeile);
-		
+  $getY15 = $pdf->GetY();
+
 
 //---
 //- Until / to Zeile
 //---
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Until / to");								// Until / to Zeile
+		WritePdf($pdf, $nDefLSpPos,	$getY15, "Until / to");								// Until / to Zeile
 		$nLine = ($pdf->GetY() - 4);
 		$pdf->Line($nBoxStart,	 $nLine, $nBoxStart,	 ($nLine + $nBoxHeight));				// Linie Links von oben nach unten
 		$pdf->Line($nBlockREndX, $nLine, $nBlockREndX,	 ($nLine + $nBoxHeight));				// Linie Rechts von oben nach unten
@@ -220,22 +235,27 @@ function PrintTimeSheet($pdf, $aArg)
 //- Timesheet Daten aus DB holen
 //---
 	$aTsData = GetTimeSheetData($nContractRefId);					// Time Sheet Daten aus DB holen
-	
 
-	if (count($aTsData) > 0)
+
+	if ((is_countable($aTsData) ? count($aTsData) : 0) > 0)
 	{
 		$bFirst = true;
 //---
 //- Header
 //---
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "Time sheet of the security team of ". $aTsData[1]['PersonenAnzahl'] ." persons");
-		WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "Contract: ". GetContractIdByContractDbId($nContractRefId));
+  $getY = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,		$getY, "Time sheet of the security team of ". $aTsData[1]['PersonenAnzahl'] ." persons");
+  $getY2 = $pdf->GetY();
+		WritePdf($pdf, $nPosTimeGmt,	$getY2, "Contract: ". GetContractIdByContractDbId($nContractRefId));
 		$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
+  $getY3 = $pdf->GetY();
 
-		WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "MV: ".GetShipnameByContractId($nContractRefId));
-		WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), "From: ".$aTsData[1]['TsFrom']);
-		WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "To: ".$aTsData[1]['TsTo']);
+		WritePdf($pdf, $nDefLSpPos,		$getY3, "MV: ".GetShipnameByContractId($nContractRefId));
+  $getY4 = $pdf->GetY();
+		WritePdf($pdf, $nPosDateLocal,	$getY4, "From: ".$aTsData[1]['TsFrom']);
+  $getY5 = $pdf->GetY();
+		WritePdf($pdf, $nPosTimeGmt,	$getY5, "To: ".$aTsData[1]['TsTo']);
 		$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 3));
 
 
@@ -246,14 +266,22 @@ function PrintTimeSheet($pdf, $aArg)
 		$pdf->SetFillColor(220, 220, 220);
 		$nSpaltenMerker = $pdf->GetY() - 4;
 		$pdf->Rect($nDefLSpPos, $nSpaltenMerker, 250, ($nZeile + 2), 'F');
-		WritePdf($pdf, $nPosPlace,		$pdf->GetY(), "Place");
-		WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), "Date local");
-		WritePdf($pdf, $nPosTimeLocal,	$pdf->GetY(), "Time local");
-		WritePdf($pdf, $nPosDateGmt,	$pdf->GetY(), "Date GMT");
-		WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), "Time GMT");
-		WritePdf($pdf, $nPosHours,		$pdf->GetY(), "Hours");
-		WritePdf($pdf, $nPosTsType,		$pdf->GetY(), "Type");
-		WritePdf($pdf, $nPosComment,	$pdf->GetY(), "Comment");
+  $getY6 = $pdf->GetY();
+		WritePdf($pdf, $nPosPlace,		$getY6, "Place");
+  $getY7 = $pdf->GetY();
+		WritePdf($pdf, $nPosDateLocal,	$getY7, "Date local");
+  $getY8 = $pdf->GetY();
+		WritePdf($pdf, $nPosTimeLocal,	$getY8, "Time local");
+  $getY9 = $pdf->GetY();
+		WritePdf($pdf, $nPosDateGmt,	$getY9, "Date GMT");
+  $getY10 = $pdf->GetY();
+		WritePdf($pdf, $nPosTimeGmt,	$getY10, "Time GMT");
+  $getY11 = $pdf->GetY();
+		WritePdf($pdf, $nPosHours,		$getY11, "Hours");
+  $getY12 = $pdf->GetY();
+		WritePdf($pdf, $nPosTsType,		$getY12, "Type");
+  $getY13 = $pdf->GetY();
+		WritePdf($pdf, $nPosComment,	$getY13, "Comment");
 		$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 
@@ -274,12 +302,18 @@ function PrintTimeSheet($pdf, $aArg)
 			if ($nTsKey == 1)										// Erste Zeile Home anzeigen
 			{
 				$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-				WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "From");
-				WritePdf($pdf, $nPosPlace,		$pdf->GetY(), $aTsEntry['TsPlace']);
-				WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), $TsDateLocal);
-				WritePdf($pdf, $nPosTimeLocal,	$pdf->GetY(), $TsTimeLocal);
-				WritePdf($pdf, $nPosDateGmt,	$pdf->GetY(), $sTsDateGmt);
-				WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), $sTsTimeGmt);
+    $getY14 = $pdf->GetY();
+				WritePdf($pdf, $nDefLSpPos,		$getY14, "From");
+    $getY15 = $pdf->GetY();
+				WritePdf($pdf, $nPosPlace,		$getY15, $aTsEntry['TsPlace']);
+    $getY16 = $pdf->GetY();
+				WritePdf($pdf, $nPosDateLocal,	$getY16, $TsDateLocal);
+    $getY17 = $pdf->GetY();
+				WritePdf($pdf, $nPosTimeLocal,	$getY17, $TsTimeLocal);
+    $getY18 = $pdf->GetY();
+				WritePdf($pdf, $nPosDateGmt,	$getY18, $sTsDateGmt);
+    $getY19 = $pdf->GetY();
+				WritePdf($pdf, $nPosTimeGmt,	$getY19, $sTsTimeGmt);
 				$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			}
 			else 
@@ -287,12 +321,18 @@ function PrintTimeSheet($pdf, $aArg)
 				if ($bFirst == false)
 				{				
 					$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-					WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "From");
-					WritePdf($pdf, $nPosPlace,		$pdf->GetY(), $sFromPlace);
-					WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), $sFromDateLocal);
-					WritePdf($pdf, $nPosTimeLocal,	$pdf->GetY(), $sFromTimeLocal);
-					WritePdf($pdf, $nPosDateGmt,	$pdf->GetY(), $sFromDateGmt);
-					WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), $sFromTimeGmt);
+     $getY20 = $pdf->GetY();
+					WritePdf($pdf, $nDefLSpPos,		$getY20, "From");
+     $getY21 = $pdf->GetY();
+					WritePdf($pdf, $nPosPlace,		$getY21, $sFromPlace);
+     $getY22 = $pdf->GetY();
+					WritePdf($pdf, $nPosDateLocal,	$getY22, $sFromDateLocal);
+     $getY23 = $pdf->GetY();
+					WritePdf($pdf, $nPosTimeLocal,	$getY23, $sFromTimeLocal);
+     $getY24 = $pdf->GetY();
+					WritePdf($pdf, $nPosDateGmt,	$getY24, $sFromDateGmt);
+     $getY25 = $pdf->GetY();
+					WritePdf($pdf, $nPosTimeGmt,	$getY25, $sFromTimeGmt);
 					$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 				}
 			}
@@ -304,15 +344,24 @@ function PrintTimeSheet($pdf, $aArg)
 			if ($nTsKey > 1)										// Erste Zeile Home anzeigen
 			{			
 				$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-				WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "Until / to");
-				WritePdf($pdf, $nPosPlace,		$pdf->GetY(), $aTsEntry['TsPlace']);
-				WritePdf($pdf, $nPosDateLocal,	$pdf->GetY(), $TsDateLocal);
-				WritePdf($pdf, $nPosTimeLocal,	$pdf->GetY(), $TsTimeLocal);
-				WritePdf($pdf, $nPosDateGmt,	$pdf->GetY(), $sTsDateGmt);
-				WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), $sTsTimeGmt);
-				WritePdf($pdf, $nPosHours,		$pdf->GetY(), $aTsEntry['TsHours']);
-				WritePdf($pdf, $nPosTsType,		$pdf->GetY(), $aTsType[$aTsEntry['TsType']]);
-				WritePdf($pdf, $nPosComment,	$pdf->GetY(), $aTsEntry['TsComment']);
+    $getY26 = $pdf->GetY();
+				WritePdf($pdf, $nDefLSpPos,		$getY26, "Until / to");
+    $getY27 = $pdf->GetY();
+				WritePdf($pdf, $nPosPlace,		$getY27, $aTsEntry['TsPlace']);
+    $getY28 = $pdf->GetY();
+				WritePdf($pdf, $nPosDateLocal,	$getY28, $TsDateLocal);
+    $getY29 = $pdf->GetY();
+				WritePdf($pdf, $nPosTimeLocal,	$getY29, $TsTimeLocal);
+    $getY30 = $pdf->GetY();
+				WritePdf($pdf, $nPosDateGmt,	$getY30, $sTsDateGmt);
+    $getY31 = $pdf->GetY();
+				WritePdf($pdf, $nPosTimeGmt,	$getY31, $sTsTimeGmt);
+    $getY32 = $pdf->GetY();
+				WritePdf($pdf, $nPosHours,		$getY32, $aTsEntry['TsHours']);
+    $getY33 = $pdf->GetY();
+				WritePdf($pdf, $nPosTsType,		$getY33, $aTsType[$aTsEntry['TsType']]);
+    $getY34 = $pdf->GetY();
+				WritePdf($pdf, $nPosComment,	$getY34, $aTsEntry['TsComment']);
 				$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 				$bFirst = false;
 			}
@@ -354,7 +403,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 	{
 		$sPath = "Documents/ContractDetails/";						// PDF Pfad
 		$sFileName = GetUniqueFile($sPath, "CDM.PDF");				// Eindeutigen PDF Filenamen erzeugen
-		$sFile = substr($sFileName, (strrpos($sFileName, '/') + 1));
+		$sFile = substr((string) $sFileName, (strrpos((string) $sFileName, '/') + 1));
 		$pdf->Output($sFileName, 'F');								// PDF speichern
 
 
@@ -373,7 +422,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 	    	}
 	    	usleep(100); 											//100 Mikrosekunden warten
 		} // while
-  
+
 
 //---
 //- PDF File als Anhang mit Mail versenden
@@ -381,7 +430,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 		ProtocN("PrintDivFunctions - CDM: sMailEmpfaenger", $sMailEmpfaenger, false, __FUNCTION__, __LINE__, "test.log");
 		$sMailText = "Please do NOT respond to this message. Thank you.\n\n";
 		$sMailText .= "Please see the Attached File!";
-		$aAddArgs = array();										// Argumentenarray anlegen
+		$aAddArgs = [];										// Argumentenarray anlegen
 		$aAddArgs['Path'] 		= $sPath;							// Pfad -> array
 		$aAddArgs['FileName']	= $sFile;							// Invoice -> array
 		$sMsg = PostMail($sMailEmpfaenger, "", "", "Contract Details Information", $sMailText, $nCoId, "CDM", $aAddArgs);

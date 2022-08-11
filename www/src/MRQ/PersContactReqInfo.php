@@ -165,7 +165,7 @@ function PersContactReqInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrig
 	$aPersContactInfo = GetPersContactInfo($nDsnr);
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "PersContact");
-	
+
 	HtmlTrOpen();																				// TR Oeffnen
 	HtmlMakeLabel("Page:", "ohne_rahmen text_titel");											// Titel
 	HtmlMakeLabel($aPersContactInfo[$nDefIdx]['Page'], "ohne_rahmen text_titel", "", 2);		// Value

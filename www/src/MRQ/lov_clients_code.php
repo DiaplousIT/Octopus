@@ -131,7 +131,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aOrigDbData, $a
 					break;
 
 				case "Email":
-					$nEmailLen = strlen($sText);
+					$nEmailLen = strlen((string) $sText);
 					$sText = $nEmailLen > 30 ? MakeMaxStringLen($sText, 30, " ", false, false) . "..." : $sText;
 					$sStyle2 	= "white-space:nowrap;";
 					break;
@@ -142,7 +142,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aOrigDbData, $a
 					break;
 
 				case "Name":
-					$sText		= htmlentities($sText);
+					$sText		= htmlentities((string) $sText);
 					$sStyle2 	= "width:300px;";
 					break;
 
@@ -153,7 +153,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aOrigDbData, $a
 
 				case 'TelNr':
 				case 'TelNr2':
-					$sText = str_replace('/', ' ', $sText);
+					$sText = str_replace('/', ' ', (string) $sText);
 					// fall thru
 
 				default:
@@ -194,10 +194,10 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aOrigDbData, $a
 					break;
 			} // switch $sFn
 		} // foreach
-	
+
 		$sM = isset($_GET['m']) && $_GET['m'] != '' ? $_GET['m'] : '0';
 		$sStyle = "style='". $sStyleFirst . "'";
-		
+
 
 //---
 //-	Buttons
@@ -310,7 +310,10 @@ function DeleteMe($nDsnr, $nUID)
 
 function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sWert = "", $sMenu = "", $nReceiveID, $nAnzTabs = 1)
 {
-	global $sBgColor;
+	$sBodyFunction = null;
+ $nId = null;
+ $sM = null;
+ global $sBgColor;
 	global $sBgColor2;
 	global $bMrqHelp;
 	global $bPmscHelp;
@@ -328,7 +331,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	}
 	else 
 		echo $sBodyFunction;
-	
+
 	echo "<form name='cc' method=post action=". $sOriginalFile .">\n";
 	echo "<TABLE class='ohne_rahmen'>\n";
 	HtmlEmptyTabColums($nAnzTabs, "", "border:2px;");			// Spalten formatieren
@@ -337,7 +340,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	if ($sMode != "edit" && $sMode != "insert")
 		echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 //		echo "<input type='button' value='Back' class='button' onclick=\"return funUnloadMe();\">\n";
-		
+
 	if ($aBerechtigung[$nBerID]['RW'] == 1)
 		if ($sMode != "edit" && $sMode != "insert")
 			echo "<input type='button' value='New' class='button' onclick=\"return perform('insert', 'wonder', '". $sMenu ."');\">\n";
@@ -346,22 +349,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-			case CLIENT_LOGISTIC:									// Logistic
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC, CLIENT_LOGISTIC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "&nbsp;<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -370,8 +362,8 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	if ($sRoleID != CLIENT_MRQ)
 	{
 		$aPersContact = GetPersonalContact($sRoleID);
-		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>";
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
 	}
 
 	if (($sRoleID == CLIENT_MRQ) &&
@@ -423,14 +415,14 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 //-							$aBerechtigung, $nMenuID, $nBerID  zugefuegt	-
 //---------------------------------------------------------------------------
 
-function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly = false, $nAnzahlLeer = 2, $sFilter = "", $bExport = false, $bSort = false, $aColumsize = array())
+function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly = false, $nAnzahlLeer = 2, $sFilter = "", $bExport = false, $bSort = false, $aColumsize = [])
 {
 	$bExport == true ? $nBorder = 1 : $nBorder = 0;
 	$sMode == "insert" ? $bReadOnly = false : '';
 	echo "<TABLE class='table' style='margin-top:10px;width:100%;' border='". $nBorder ."'>\n";
  	echo "	<thead ><TR>\n";
 
- 	
+
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
@@ -529,7 +521,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat, $nAnzTabs = 
 //---
 //- Aktiv/Passiv Filter
 //---
-	$aData = array('all','active','non active');
+	$aData = ['all', 'active', 'non active'];
 
 	echo "<TD class='norm_text ohne_rahmen'> Select ". $sWhat .":\n";
 	echo "<SELECT class='width_100px' name='filter' id='filter' ". $sJs .">\n";
@@ -550,7 +542,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat, $nAnzTabs = 
 //---
 //- Westafrika / Indian Ocean Filter
 //---
-		$aReg = array('all','Westafrica','India Ocean');
+		$aReg = ['all', 'Westafrica', 'India Ocean'];
 		echo "<TD class='norm_text ohne_rahmen'> Select region:\n";
 		//	echo "<SELECT class='width_100px' name='RegFilter' id='RegFilter' onchange='funRegFilter(this);'>\n";
 		echo "<SELECT class='width_110px' name='RegFilter' id='RegFilter'>\n";
@@ -574,7 +566,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat, $nAnzTabs = 
 
 
 	HtmlTrClose();													// TR schliessen
-		
+
 } // SelectFilter()
 
 

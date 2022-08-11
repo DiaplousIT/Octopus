@@ -38,8 +38,8 @@ $sKey			= $_GET['key'];										// Datensatznummer
 $sTable			= "Menu";											// DB Tabellenname
 $sTitle			= "Menu Settings";									// Fenstertitel
 $sMsg			= "";												// Feld fuer Messages
-$aMenu			= array();											// leeres Menu Array
-$sRoleID		= isset($_GET['role']) ? $_GET['role'] : '';
+$aMenu			= [];											// leeres Menu Array
+$sRoleID		= $_GET['role'] ?? '';
 
 //---
 //- BerechtigungsID ermitteln
@@ -52,12 +52,12 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 //- HTML Ueberparameter auswerten
 //---
 isset($_GET['MenueId'])  && $_GET['MenueId']  != "" ? $nMenuEintrag = $_GET['MenueId']	: $nMenuEintrag = 0;
-	
+
 if ($sMode == "save") {							// Daten Speichern
 	SaveMenuSettings($_POST, $sTable);
 }
-	
-	
+
+
 //---
 //- JavaScript
 //---
@@ -72,7 +72,7 @@ $sJs =  "
 			window.close();
 		} // funUnloadDetailsClose()
 
-		
+
 		function SaveAndCloseMenuSettings()
 		{
 			document.data.action='MenuSettings.php?B=". $nMenuID ."&role=".$sRoleID."&mode=save&MenueId=". $nMenuEintrag ."';
@@ -82,7 +82,7 @@ $sJs =  "
 			form.submit();
 //			window.close();
 		} // Go2LandingDischarge()
-		
+
 
 		";
 
@@ -124,11 +124,11 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 function ShowMenuSettings($aMenu, $aBerechtigung)
 {
 	$nDbIndex	= 1;												// Default Datenbankindex
-	
+
 	HTMLSpaceline("", 3, 1, 15);									// Leerzeile
 	HtmlSubTableStart();											// Neue Tabelle
 	HtmlEmptyTabColums(3, "", "width:33%;");						// Leere Spalten ueber alle colspan ausgeben
-	
+
 
 //---
 //-	ID / Spalte / Zeile / Abstand - Nur Anzeigen
@@ -149,7 +149,7 @@ function ShowMenuSettings($aMenu, $aBerechtigung)
 	HtmlMakeLabel("Distance", "width_130px", "", 0);
 	HtmlMakeInputField("abstand", "text", "width_30px", $aMenu[$nDbIndex]['Abstand'], true, "", "", "", 2);
 	echo "</tr>\n";
-	
+
 
 //---
 //- Buttontext / Buttonlink - Aenderungsfeld

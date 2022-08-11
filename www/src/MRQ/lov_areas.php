@@ -47,8 +47,8 @@ $sMode 			= $_GET["mode"];									// Modus uebernehmen
 $nDsnr			= $_GET["key"];										// Datensatznummer
 $sLogTable		= "areas";											// Logfile Tabelle
 $sTitle			= "Regions of the World";							// Tabellentitel
-$aColumnheader	= array('Sort',	'Region');							// Table Header
-$aDbFields		= array('sort',	'Name');							// Table (DB) Fields
+$aColumnheader	= ['Sort', 'Region'];							// Table Header
+$aDbFields		= ['sort', 'Name'];							// Table (DB) Fields
 $sDbOrder		= "ORDER BY ";										// Sortreihenfolge
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -132,7 +132,7 @@ $sJs =  "
 
 			return SubmitAreas(mode, key);
 			} // perform()
-			
+
 ";
 
 
@@ -218,39 +218,33 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 	$nZeile 		= 0;
 	$nOffset 		= 0;
 
-	strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $bGast = true: $bGast = false;
-		
+	strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $bGast = true: $bGast = false;
+
 	$aDbData = $aOrigDbData;	
 
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
-	
+
 		foreach ($aDbFields AS $nKey => $sFn)
 		{
 			$nId		= $aDbEntry['ID'];							// Bnr ID
 			$sType 		= "text";									// default Textfeld
-			$sText		= "";										// Ausgabetext
-			$sStyle2 	= "";										// Style
+			$sText		= "";										// Style
 			$sOption 	= "";										// Option
 			$nShowArt	= $bReadOnly ? 0 : 1;						// 0 = nur Anzeige, 1 = Inputfield
-			
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
-			switch ($sFn)											// Auswerten den Feldnamens
-			{
-				case 'sort':
-					$sStyle2 = "width:30px;text-align:right;";
-					break;
-				default:
-					$sStyle2 = "width:300px;white-space:nowrap;";
-					break;
-			} // switch
+
+			$sStyle2 = match ($sFn) {
+       'sort' => "width:30px;text-align:right;",
+       default => "width:300px;white-space:nowrap;",
+   }; // switch
 
 			$sStyle = "style=". $sStyleFirst . $sStyle2 ."'";
 
@@ -268,7 +262,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 					echo "<TD ". $sStyle .">". $sText ."</TD>\n";
 			}
 		} // foreach
-	
+
 		$sStyle = "style=". $sStyleFirst . "'";
 		if ($bReadOnly == true)
 		{
@@ -301,7 +295,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 	echo "<input type='hidden' name='Seite' id='Seite' value='". $nSeite ."'>\n";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value='". $nReceiveID ."'>\n";
 } // DisplayRows()
@@ -321,15 +315,17 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$sType = null;
+ $nReceiveId = null;
+ global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
-	
+
 	//DebugArray($aPostData);										// Debugausgabe des Arrays
 
-	$sName			= trim(SecureInput($aPostData['Name']));
+	$sName			= trim((string) SecureInput($aPostData['Name']));
 	$nSort			= sqlPrepareNumber(SecureInput($aPostData['sort']));
-	
+
 	if ($sName == '')	 											// leere Daten werden nicht gespeichert
 	{
 		return 0;
@@ -353,7 +349,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 			$aDbResult	= $db->execute($sSql);
 			$nReceiveId	= $db->insert_id();
 			unset($db);
-				
+
 			if ($aDbResult == false)
 				return 0;
 		}
@@ -363,7 +359,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 	}
 	else
 	{
-		
+
 		$sSql = "UPDATE 	lov_areas  
 					SET 	Name 	= '". $sName ."'
 							,sort	= ". $nSort ."
@@ -400,9 +396,9 @@ function DeleteMe($nDsnr, $nUID)
 	global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT AUS DB GELOESCHT </h1><br>\n");
-	
+
 	$sRetValue = "";
-	
+
 	$sSql = "UPDATE lov_areas SET deleted = CURRENT_TIMESTAMP, deletedBy = ". $nUID ." WHERE ID = ". $nDsnr .";";
 	//ProtocN("lov_areas: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 

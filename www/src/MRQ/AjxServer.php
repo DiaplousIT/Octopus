@@ -195,7 +195,7 @@ function xSmsPicSize($aPostData)
 
 function resizeImage($nWidth, $nHeight, $nMaxWidth, $nMaxHeight)
 {
-    $aDestSize  = array();
+    $aDestSize  = [];
     $nSrcRatio  = $nWidth / $nHeight;                               // width/height ratio
     $nDestRatio = $nMaxWidth / $nMaxHeight;
 

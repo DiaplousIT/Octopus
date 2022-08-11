@@ -52,7 +52,7 @@ $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $sChMode			= "";
 $nAnzTabs			= 10;											// Anzahl Tabs
-$aTmpArg 			= array();										// Body Args
+$aTmpArg 			= [];										// Body Args
 $sStartDate			= date('d.m.Y', mktime(0, 0, 0, (date("m") - 6), date("d"), date("Y")));	// Heute - 6 Monat als Timestamp
 
 
@@ -149,7 +149,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function CrmOut($aBerechtigung, $nBerId, $nMenuId, $sName, $sOriginalFile, $sRoleId, $sFromDate, $nClientId, $sMode, $sSearchString, $sDbOrder, $aTmpArg, $nAnzTabs, $sSearch4)
 {
-//---
+$sCrmText = null;
+ //---
 //- Filter anzeigen
 //---
 	HtmlTrOpen();													// TR oeffnen
@@ -164,17 +165,17 @@ function CrmOut($aBerechtigung, $nBerId, $nMenuId, $sName, $sOriginalFile, $sRol
 //---
 //- History Box
 //---
-	$aCrm = $nClientId > 0 ? GetCrmData($nClientId, $sFromDate, $sSearch4) : array();
+	$aCrm = $nClientId > 0 ? GetCrmData($nClientId, $sFromDate, $sSearch4) : [];
 	//DebugArray($aCrm, "Crm - ". __FUNCTION__ ." - ". __LINE__ ." - aCrm", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (count($aCrm) > 0)											// Nur wenn History gefunden
+	if ((is_countable($aCrm) ? count($aCrm) : 0) > 0)											// Nur wenn History gefunden
 	{
 		foreach ($aCrm AS $aCrmEntry)								// CRM durchlaufen
 		{
 			$sCrmText .= $aCrmEntry['NoticeText'];					// Texte zum String verketten
 		} // foreach$aCrmEntry
 	}
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlMakeLabel("History:", "ohne_rahmen norm_text", "", 1);		// Label Notice History
 	echo "<TD class='ohne_rahmen' colspan='". ($nAnzTabs - 1) ."'>\n";
@@ -210,7 +211,7 @@ function CrmSave($nClientId, $aPostData)
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";
 	$nDefIdx	 = 1;												// Default Index
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -219,7 +220,7 @@ function CrmSave($nClientId, $aPostData)
 	}
 
 	$sNoticeText = SecureInput($aPostData['crm_notice']);
-	$sNoticeText = ltrim($sNoticeText);
+	$sNoticeText = ltrim((string) $sNoticeText);
 	$sNoticeText = MSSqlRealEscapeString($sNoticeText);
 
 	if ($sNoticeText != "")											// Wenn neuer Text vorhanden
@@ -249,7 +250,7 @@ function CrmSave($nClientId, $aPostData)
 			$db 		= new db();										// Neues DB Object
 			$aDbResult	= $db->execute($sSqlCrm);						// Query ausfuehren
 			unset($db);													// DB Object zerstoeren
-		
+
 			if ($aDbResult == false)									// Query fehler
 			{
 				ProtocN("Crm: Problems occurred when saving ", $sSqlCrm, false, __FUNCTION__, __LINE__, "Err.log");

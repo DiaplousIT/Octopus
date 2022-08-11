@@ -101,8 +101,8 @@ $sTable			= "Menu";											// DB Tabellenname
 $sTitle			= "Menu";											// Fenstertitel
 $sMsg			= "";												// Feld fuer Messages
 $bDeb			= true;
-$aMenu			= array();
-$aSpalte		= array();
+$aMenu			= [];
+$aSpalte		= [];
 $sRoleID		= GetUserRoleByUserId($nUID);
 
 $_SESSION['CsrfToken'] = '';
@@ -212,7 +212,7 @@ function GetAnzNewRegistrations()
 function GetMenuSpalten($aMenu, $nSpalte)
 {
 	$bDeb = false;
-	$aSpalte = array();
+	$aSpalte = [];
 
 	$bDeb == true ? protoc("Menu.php - GetMenuSpalten: nSpalte", $nSpalte) : "";
 
@@ -350,7 +350,8 @@ function ShowFooter($sUserGroup, $nTableWith)
 
 function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 {
-	global $sPrgHeadline;
+	$aWerbung = null;
+ global $sPrgHeadline;
 	global $sHeadlineColor;
 	global $bTestLabel;
 	global $bWerbung;
@@ -360,7 +361,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 
 	$bDeb		= false;
 	$nLine		= 1;
-	$aLinkCheck = array();
+	$aLinkCheck = [];
 	$nDefIdx	= 1;
 	$sTestLabel = "";
 
@@ -374,14 +375,14 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	$aSpalten = GetSpaltenAnzahl($aMenu, $nUID);					// Anzahl benoetigter Spalten ermitteln
 	//DebugArray($aSpalten, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalten", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	$nSpaltenAnz = count($aSpalten);								// Spaltenanzahl festlegen
+	$nSpaltenAnz = is_countable($aSpalten) ? count($aSpalten) : 0;								// Spaltenanzahl festlegen
 
 	if ($bWerbung == true)											// Werbespalte einblenden
 	{
 		$aWerbung = GetWerbungByRole($sRoleID);						// Werbung aus DB lesen
 		//DebugArray($aWerbung, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aWerbung", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-		if (count($aWerbung) > 0)									// Werbung vorhanden ?
+		if ((is_countable($aWerbung) ? count($aWerbung) : 0) > 0)									// Werbung vorhanden ?
 			$nSpaltenAnz += 1;										// Spaltenanzahl erhoehen
 	}
 
@@ -401,28 +402,12 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	if ($sImageFile != "")											// Image vorhanden?
 		echo "<TD colspan='1' style='text-align:left;' class='td_ohneRahmen'><img border='0' src='images/companies/". $sImageFile ."' height='70'></TD>\n";	// Image anzeigen
 	else
-		HtmlLeerTd(1, "td_ohne_rahmen");							// Leeres Tab
-
-	switch ($sRoleID)												// Role auswerten
-	{
-		case CLIENT_MRQ:											// MRQ ?
-			$sOctopusLogoWith = "75%";								// Logogroesse festlegen
-			break;
-
-		case CLIENT_PMSC:											// PMSC
-		case CLIENT_LOGISTIC:										// Logistic
-			$sOctopusLogoWith = "100%";								// Logogroesse festlegen
-			break;
-
-		case CLIENT_REEDER:											// Reeder
-		case CLIENT_BROKER:											// Broker
-			$sOctopusLogoWith = "80%";								// Logogroesse festlegen
-			break;
-
-		default:													// Default MRQ Logo groesse
-			$sOctopusLogoWith = "80%";								// Logogroesse festlegen
-			break;
-	} // switch
+		HtmlLeerTd(1, "td_ohne_rahmen");							$sOctopusLogoWith = match ($sRoleID) {
+     CLIENT_MRQ => "75%",
+     CLIENT_PMSC, CLIENT_LOGISTIC => "100%",
+     CLIENT_REEDER, CLIENT_BROKER => "80%",
+     default => "80%",
+ }; // switch
 
 	echo "<TD colspan='". ($nSpaltenAnz - 1) ."' style='text-align:right;' class='td_ohneRahmen'><img border='0' src='images/companies/OCTOPUS-Logo.png' width='". $sOctopusLogoWith ."'></TD>\n";
 
@@ -468,25 +453,12 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 
 	if ($bTestLabel == true)
 	{
-		switch ($sRoleID)											// Role auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sTestLabel = " (Shipowner)";						// Label
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sTestLabel = " (PMSC)";							// Label
-				break;
-
-			case CLIENT_LOGISTIC:									// Logistic
-				$sTestLabel = " (Logistic)";						// Label
-				break;
-
-			default:												// Alle anderen (z.B. MRQ)
-				$sTestLabel = " (MRQ)";								// Label
-				break;
-		}
+		$sTestLabel = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => " (Shipowner)",
+      CLIENT_PMSC => " (PMSC)",
+      CLIENT_LOGISTIC => " (Logistic)",
+      default => " (MRQ)",
+  };
 	}
 
 	if ($sPrgHeadline != "")
@@ -507,11 +479,11 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	echo "<TABLE id='men' class='or HorMenu' cellSpacing='1' cellPadding='1' width='". $nTableWith ."%' border='0'>\n";				// Menu Tabelle
 
 	if (($bWerbung == true) &&										// Werbespalte aktiviert ?
-		(count($aWerbung) > 0))										// und Werbung vorhanden ? 
+		((is_countable($aWerbung) ? count($aWerbung) : 0) > 0))										// und Werbung vorhanden ? 
 		echo "<TR><TD style='vertical-align:top;' width='". (($nTableWith / 4) * 3)."%' class='or HorMenu'>\n";						// Menu aufteilen
 	else
 		echo "<TR><TD colspan='". $nSpaltenAnz ."' style='vertical-align:top;' width='". $nTableWith."%' class='or HorMenu'>\n";	// Menue auf ganze Seite
-	
+
 
 //---
 //- Horizontales Menu anzeigen
@@ -525,7 +497,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 //---
 	if ($bWerbung == true)											// Werbespalte aktiviert ?
 	{
-		if (count($aWerbung) > 0)
+		if ((is_countable($aWerbung) ? count($aWerbung) : 0) > 0)
 		{
 			echo "<TD class='td_ohneRahmen' style='vertical-align:top;' width='". (($nTableWith / 4) * 1)."%'><center>\n";	// Spalte anlegen
 			echo "<TABLE id='werbung' cellSpacing='1' cellPadding='1' border='0', class='WerbeBG'>\n";						// Eine eigene Tabelle je Spalte
@@ -536,7 +508,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 				{
 					//ProtocN("Menu: aWerbeEntry['LinkAdr']", $aWerbeEntry['LinkAdr'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 					//ProtocN("Menu: aWerbeEntry['FileName']", $aWerbeEntry['FileName'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-					echo "<TR><TD class='ohne_rahmen' align='center'><a href='". $aWerbeEntry[LinkAdr] ."'	target='blank'> <img src='images/". $aWerbeEntry[FileName] ."'width='". $aWerbeEntry[WidthScar] ."%' border='0'></a></TD></TR>\n";
+					echo "<TR><TD class='ohne_rahmen' align='center'><a href='". $aWerbeEntry[\LINKADR] ."'	target='blank'> <img src='images/". $aWerbeEntry[\FILENAME] ."'width='". $aWerbeEntry[\WIDTHSCAR] ."%' border='0'></a></TD></TR>\n";
 				}
 			} // foreach
 
@@ -575,7 +547,7 @@ function MakeMenuHorizon($aMenu)
 	$bOpenUl = false;
 
 	echo "<ul class='BfMenu1_dropdown BfMenu1_dropdown-horizontal'>\n";
-	
+
 	for ($i = 1; $i <= MENU_SPALTEN; $i++)							// Ueber jede Spalte
 	{
 		$aSpalte = GetMenuSpalten($aMenu, $i);						// Spaltendaten ermitteln
@@ -587,7 +559,7 @@ function MakeMenuHorizon($aMenu)
 				continue;
 
 		//ProtocN("Menu: aSpalteEntry", $aSpalteEntry, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
+
 			if (($aSpalteEntry['Line'] == 0) ||
 				($aSpalteEntry['Abstand'] == 'H'))
 			{
@@ -610,7 +582,7 @@ function MakeMenuHorizon($aMenu)
 			}
 			else 
 			{
-				list ($sLinkAdr, $sTemp) = explode('?', $aSpalteEntry['Link'], 2);	// POST Var Zerlegen Link Adr + Arg
+				[$sLinkAdr, $sTemp] = explode('?', (string) $aSpalteEntry['Link'], 2);	// POST Var Zerlegen Link Adr + Arg
 				//printf("sEntry[Link]=(%s), sLinkAdr=(%s), sEntry[ID]=(%s), sTemp=(%s)<br>\n", $sEntry['Link'], $sLinkAdr, $sEntry['ID'], $sTemp);
 
 //---
@@ -638,7 +610,7 @@ function MakeMenuHorizon($aMenu)
 						$sLink = $aSpalteEntry['Link']."?B=". $aSpalteEntry['ID'];
 						break;
 				} // switch
-								
+
 				echo "<li> <a href='". $sLink ."'> ". $aSpalteEntry['Text'] ." </a></li>\n";
 			}
 		}
@@ -649,7 +621,7 @@ function MakeMenuHorizon($aMenu)
 
 	if ($bOpenLi == true)
 		echo "</li>\n";
-	
+
 	echo "</ul>\n";
 } // MakeMenuHorizon()
 
@@ -665,7 +637,7 @@ function MakeMenuHorizon($aMenu)
 
 function GetSpaltenAnzahl($aMenu, $nUID)
 {
-	$aSpalten = array();
+	$aSpalten = [];
 
 	foreach ($aMenu AS $aMenuEntry)
 	{
@@ -696,28 +668,13 @@ function GetSpaltenAnzahl($aMenu, $nUID)
 
 function GetTableWidth($nSpaltenAnz)
 {
-	switch ($nSpaltenAnz)
-	{
-		case 2:
-			$nTableWith = TABLEWIDTH2;
-			break;
-		
-		case 3:
-			$nTableWith = TABLEWIDTH3;
-			break;
-		
-		case 4:
-			$nTableWith = TABLEWIDTH4;
-			break;
-		
-		case 5:
-			$nTableWith = TABLEWIDTH5;
-			break;
-		
-		default:
-			$nTableWith = TABLEWIDTH4;
-			break;
-	} // switch
+	$nTableWith = match ($nSpaltenAnz) {
+     2 => TABLEWIDTH2,
+     3 => TABLEWIDTH3,
+     4 => TABLEWIDTH4,
+     5 => TABLEWIDTH5,
+     default => TABLEWIDTH4,
+ }; // switch
 	//$nSpaltenAnz = MENU_SPALTEN;
 
 	return $nTableWith;
@@ -775,12 +732,13 @@ function ShowNews($nUID, $sRoleID, $nSpaltenAnz)
 
 function ExistNews($nUID, $sRoleID)
 {
-	$aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
+	$nRoleID = null;
+ $aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
 	//DebugArray($aNews, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	$aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
 	//DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (count($aNewsTexte) > 0)
+	if ((is_countable($aNewsTexte) ? count($aNewsTexte) : 0) > 0)
 		return true;
 	else
 		return false;

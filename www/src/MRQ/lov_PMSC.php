@@ -71,11 +71,11 @@ $nSeite			= "0";												// Seitenzahl
 $nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
 $nAnzahl		= 0;												// Anzahl Datensaetze aus DB
 $nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
-$nRegFilterId	= isset($_GET['RegFilter']) ? $_GET['RegFilter'] : '';
+$nFilter		= $_GET['filter'] ?? '';
+$nRegFilterId	= $_GET['RegFilter'] ?? '';
 
-$aColumnheader	= array("No",   	"Company Name", "Town", "Country",  "Bank", 		"Contact Person",   "West africa",	"Indian Ocean",	"Phone",	'Mobile',   "eMail", "activated");
-$aDbFields		= array("LfdNr",	"Name",			"Town",	"Country", 	"Bankname", 	"Contact",  		"Westafrica",	"IndianOcean",	"TelNr",	'TelNr2',	"Email", "activated");
+$aColumnheader	= ["No", "Company Name", "Town", "Country", "Bank", "Contact Person", "West africa", "Indian Ocean", "Phone", 'Mobile', "eMail", "activated"];
+$aDbFields		= ["LfdNr", "Name", "Town", "Country", "Bankname", "Contact", "Westafrica", "IndianOcean", "TelNr", 'TelNr2', "Email", "activated"];
 $sDbOrder		= "ORDER BY lc.Name";
 
 
@@ -189,7 +189,7 @@ $sJs =  "
 					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_PMSC."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
 					return;
 				}
-				
+
 				if (mode == 'terms') 
 				{
 					popup = window.open('ClientTerms.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&m=close&r=".CLIENT_PMSC."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');

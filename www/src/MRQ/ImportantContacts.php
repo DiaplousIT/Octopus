@@ -83,7 +83,7 @@ if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_compan
 
 $sRoleID == CLIENT_MRQ ? $nClientID = -1 : "";
 //ProtocN("ImportantContacts: nClientID", $nClientID, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 
 //---
 //- HTML Ueberparameter auswerten
@@ -154,7 +154,7 @@ switch ($sMode)														// Modus auswerten
 		break;
 
 	case "na":														// New Adress
-		$aICAdr	= array();
+		$aICAdr	= [];
 		SelectRegion($nMenuID, $nRegionId, $nDsnr);
 		EditAdrEntries($nIcMenu, $aICAdr, $nCols, $nRegionId, $bPrivatAdr);
 		break;
@@ -223,10 +223,10 @@ function ImportantContactsMenuOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sO
 	$aICMenu = GetICMenu($nClientID);
 	//DebugArray($aICMenu, "ImportantContacts - aICMenu");
 
-	if (count($aICMenu) > 0)
+	if ((is_countable($aICMenu) ? count($aICMenu) : 0) > 0)
 	{
-		HtmlSubTableStart(count($aICMenu), "width_100pr");			// Sub Table oeffnen
-		HtmlEmptyTabColums(count($aICMenu), "ohne_rahmen");			// Tab Spalten formatieren
+		HtmlSubTableStart(is_countable($aICMenu) ? count($aICMenu) : 0, "width_100pr");			// Sub Table oeffnen
+		HtmlEmptyTabColums(is_countable($aICMenu) ? count($aICMenu) : 0, "ohne_rahmen");			// Tab Spalten formatieren
 		HtmlTrOpen();												// TR oeffnen
 
 		foreach ($aICMenu AS $aICMenuEntry)
@@ -256,7 +256,7 @@ function ImportantContactsMenuOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sO
 	$aICAdress = GetICAdress(0, $nClientID, 0, $bPrivatAdr, $nRegionId);
 	//DebugArray($aICAdress, "ImportantContacts - aICAdress");
 
-	if (count($aICAdress) > 0)
+	if ((is_countable($aICAdress) ? count($aICAdress) : 0) > 0)
 		ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdress, $nCols, $nRegionId, $bPrivatAdr);
 	else
 		HtmlMakeLabel("No addresses available!", "ohne_rahmen text_bold_rot", "", $nCols);
@@ -290,7 +290,7 @@ function ImportantContactsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigi
 	$aICAdress = GetICAdress(0, $nClientID, $nIcMenu, $bPrivatAdr, $nRegionId);
 	//DebugArray($aICAdress, "ImportantContacts - aICAdress");
 
-	if (count($aICAdress) > 0)
+	if ((is_countable($aICAdress) ? count($aICAdress) : 0) > 0)
 		ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdress, $nCols, $nRegionId, $bPrivatAdr);
 	else
 		HtmlMakeLabel("No addresses available!", "ohne_rahmen text_bold_rot", "", $nCols);
@@ -314,9 +314,11 @@ function ImportantContactsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigi
 
 function EditAdrEntries($nIcMenu, $aICAdr, $nCols, $nRegionId, $bPrivatAdr)
 {
-	$sReadOnly = false;
+	$sTel24h = null;
+ $bReadOnly = null;
+ $sReadOnly = false;
 	$nDefIdx   = 1;													// Default Index
-	
+
 	HtmlSubTableStart($nCols, "width_100pr");
 	HtmlEmptyTabColums($nCols, "ohne_rahmen");
 
@@ -335,7 +337,7 @@ function EditAdrEntries($nIcMenu, $aICAdr, $nCols, $nRegionId, $bPrivatAdr)
 	HtmlMakeLabel("Tel 24h ", "ohne_rahmen text_norm", "", 1);
 	HtmlMakeInputField("Tel24h", "checkbox", "", $sTel24h, $bReadOnly, "", $sChk, "", 3, "class='ohne_rahmen'");
 	HtmlTrClose();													// TR oeffnen
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlMakeLabel("Email", "ohne_rahmen text_norm", "", 1);
 	HtmlMakeInputField("Email", "text", "width_250px", $aICAdr[$nDefIdx]['Email'], $sReadOnly, "", "", "", 3, "class='ohne_rahmen'");
@@ -409,7 +411,7 @@ function GetICAdress($nDsnr, $nClientID, $nIcMenu, $bPrivatAdr, $nRegionId)
 		$aGleich = $db->GetDBAssoc($sSqlGleich);
 		unset($db);
 
-		if (count($aGleich) > 0)									// Gleiche Regionen ?
+		if ((is_countable($aGleich) ? count($aGleich) : 0) > 0)									// Gleiche Regionen ?
 		{
 			foreach ($aGleich AS $aGleichEntry)
 			{
@@ -419,7 +421,7 @@ function GetICAdress($nDsnr, $nClientID, $nIcMenu, $bPrivatAdr, $nRegionId)
 		}
 		else
 			$sRegion = $nRegionId;									// Region direkt uebernehmen
-	
+
 		$sSql	= "	SELECT		ica.*
 					FROM		ImportantContactAdr	AS	ica
 					WHERE		ica.ClientID = ". $nAdrID ."
@@ -520,20 +522,20 @@ function SaveAdress($aPostData, $nDsnr, $nIcMenu, $bPrivatAdr, $nRegionId, $nCli
 	}
 
 	$sRegion		= MSSqlRealEscapeString(SecureInput($aPostData['Region']));
-	$sBezeichnung	= trim(MSSqlRealEscapeString(SecureInput($aPostData['Bezeichnung'])));
-	$sTel			= trim(SecureInput($aPostData['Tel']));
-	$sEmail			= trim(SecureInput($aPostData['Email']));
-	$sFax			= trim(SecureInput($aPostData['Fax']));
-	$sTelex			= trim(SecureInput($aPostData['Telex']));
-	$sWeb			= trim(SecureInput($aPostData['Web']));
-	$sPlz			= trim(SecureInput($aPostData['Plz']));
-	$sOrt			= trim(MSSqlRealEscapeString(SecureInput($aPostData['Ort'])));
-	$sStreet		= trim(MSSqlRealEscapeString(SecureInput($aPostData['Street'])));
-	$sCountry		= trim(MSSqlRealEscapeString(SecureInput($aPostData['Country'])));
+	$sBezeichnung	= trim((string) MSSqlRealEscapeString(SecureInput($aPostData['Bezeichnung'])));
+	$sTel			= trim((string) SecureInput($aPostData['Tel']));
+	$sEmail			= trim((string) SecureInput($aPostData['Email']));
+	$sFax			= trim((string) SecureInput($aPostData['Fax']));
+	$sTelex			= trim((string) SecureInput($aPostData['Telex']));
+	$sWeb			= trim((string) SecureInput($aPostData['Web']));
+	$sPlz			= trim((string) SecureInput($aPostData['Plz']));
+	$sOrt			= trim((string) MSSqlRealEscapeString(SecureInput($aPostData['Ort'])));
+	$sStreet		= trim((string) MSSqlRealEscapeString(SecureInput($aPostData['Street'])));
+	$sCountry		= trim((string) MSSqlRealEscapeString(SecureInput($aPostData['Country'])));
 
 	isset($aPostData['Tel24h']) ? $nTel24h = 1 : $nTel24h = 0;
 	$bPrivatAdr == 1 ? $nClient = $nClientID : $nClient = 0;
-	
+
 	if ($nDsnr == 0)
 	{
 		$sSql	= 	"	INSERT INTO ImportantContactAdr
@@ -627,7 +629,8 @@ function SaveAdress($aPostData, $nDsnr, $nIcMenu, $bPrivatAdr, $nRegionId, $nCli
 
 function SelectRegion($nMenuId, $nRegionId, $nDsnr)
 {
-	$sSql = "SELECT ID, Name FROM lov_areas WHERE deleted IS NULL ORDER BY sort, name;";
+	$nCols = null;
+ $sSql = "SELECT ID, Name FROM lov_areas WHERE deleted IS NULL ORDER BY sort, name;";
 	//ProtocN("ImportantContacts: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  		= new db();
 	$aRegions	= $db->GetDBAssoc($sSql);
@@ -645,13 +648,13 @@ function SelectRegion($nMenuId, $nRegionId, $nDsnr)
 		echo "<SELECT name='Region' id='Region'>\n";
 
 	echo "<OPTION value=0> </OPTION>\n";
-	
+
 	foreach ($aRegions AS $nRegionKey => $aRegionValue)
 	{
 		$aRegionValue['ID'] == $nRegionId ? $sSelect = " selected" : $sSelect = "";
 		echo "<OPTION value='". $aRegionValue['ID'] ."' ". $sSelect ."> ". $aRegionValue['Name'] ."</OPTION>\n";
 	} // foreach
-	
+
 	echo "</SELECT>\n";
 	echo "</TD>\n";
 	HtmlTrClose();													// TR oeffnen
@@ -690,7 +693,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlLeerTd(1, "ohne_rahmen");
 		HtmlTrClose();												// TR oeffnen
 
-		if (trim($aICAdrEntry['Tel']) != "")
+		if (trim((string) $aICAdrEntry['Tel']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			$sTel24h = $aICAdrEntry['Tel24h'] == 1 ? "(24hrs)" : "";
@@ -699,7 +702,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Email']) != "")
+		if (trim((string) $aICAdrEntry['Email']) != "")
 		{
 			$sMail = "mailto:".$aICAdrEntry['Email'];
 			HtmlTrOpen();											// TR oeffnen
@@ -708,7 +711,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Fax']) != "")
+		if (trim((string) $aICAdrEntry['Fax']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Fax ", "ohne_rahmen text_norm", "", 1);
@@ -716,7 +719,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Telex']) != "")
+		if (trim((string) $aICAdrEntry['Telex']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Telex ", "ohne_rahmen text_norm", "", 1);
@@ -724,7 +727,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Web']) != "")
+		if (trim((string) $aICAdrEntry['Web']) != "")
 		{
 			$sLink = "https://".$aICAdrEntry['Web'];
 			HtmlTrOpen();											// TR oeffnen
@@ -733,7 +736,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Ort']) != "")
+		if (trim((string) $aICAdrEntry['Ort']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Ort ", "ohne_rahmen text_norm", "", 1);
@@ -741,7 +744,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Street']) != "")
+		if (trim((string) $aICAdrEntry['Street']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Street ", "ohne_rahmen text_norm", "", 1);
@@ -749,7 +752,7 @@ function ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdr, $n
 			HtmlTrClose();											// TR oeffnen
 		}
 
-		if (trim($aICAdrEntry['Country']) != "")
+		if (trim((string) $aICAdrEntry['Country']) != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HtmlMakeLabel("Country ", "ohne_rahmen text_norm", "", 1);

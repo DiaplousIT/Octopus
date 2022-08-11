@@ -75,8 +75,8 @@ $sOriginalFile  = basename(__FILE__);								// Original Filename
 $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $nDsnr			= $_GET['key'];										// Datensatznummer
 $sTitle			= "Benutzerdaten Protokoll";						// Tabellentitel
-$aColumnheader	= array("Name", "Password", "Company", "Logindatum", "Remote IP", 	"Remote Port",	"Status");	 	
-$aDbFields		= array("name", "password", "Company", "datetime",   "RemoteIP",	"RemotePort",	"status");
+$aColumnheader	= ["Name", "Password", "Company", "Logindatum", "Remote IP", "Remote Port", "Status"];	 	
+$aDbFields		= ["name", "password", "Company", "datetime", "RemoteIP", "RemotePort", "status"];
 $sMsg			= "";												// Feld fuer Messages
 $bViewPw 		= false;											// View Passwords 
 $sStartDate			= date('d.m.Y', mktime(0, 0, 0, 1, 1, date("Y")));	// 1. Januar des akt. Jahres
@@ -279,11 +279,13 @@ function UserProtOut($aDbFields, $bViewPw, $sUid)
 
 function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
 {
-	$aCompanies = GetLoginCompanies($nCompanyId);					// Companies aus DB lesen
+	$sName = null;
+ $bViewPw = null;
+ $aCompanies = GetLoginCompanies($nCompanyId);					// Companies aus DB lesen
 
 	if ($nCompanyId <= 0)											// All ? dann MRQ zufuegen
 	{
-	 	$nAnzCompanies = count($aCompanies);						// Anzahl feststellen
+	 	$nAnzCompanies = is_countable($aCompanies) ? count($aCompanies) : 0;						// Anzahl feststellen
 	 	$aCompanies[++$nAnzCompanies]['ID'] = 0;					// MRQ ID zufuegen
 	 	$aCompanies[$nAnzCompanies]['Name'] = 'MRQ';				// MRQ Name zufuegen
 	}
@@ -297,8 +299,8 @@ function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
  		HTMLSpaceline("", 1, 1, 15);								// Abstandszeile
 	}
 
-	$aColumnheader	= array("Company", "User Name", "Login", 	 "Number of logins");
-	$aDbFields		= array("Company", "UserName",  "LoginName", "AnzLogins");
+	$aColumnheader	= ["Company", "User Name", "Login", "Number of logins"];
+	$aDbFields		= ["Company", "UserName", "LoginName", "AnzLogins"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 0, "", "", false, $bViewPw);	// Tabelle mit Ueberschrift erzeugen (lib)
 
 	foreach ($aCompanies AS $aCompanyEntry)
@@ -308,7 +310,7 @@ function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
 		foreach ($aUserLogins AS $aUserLoginsEntry)
 		{
 			HtmlTrOpen();											// TR Oeffnen
-					
+
  			$nAnzLogins = GetAnzUserLogins($aUserLoginsEntry['LoginName'], $sDateFrom);
  			HtmlMakeLabel($aCompanyEntry['Name'], 			"text_norm", "", 1);	// Tab Headline
  			HtmlMakeLabel($aUserLoginsEntry['UserName'],	"text_norm", "", 1);	// Tab Headline
@@ -353,7 +355,7 @@ function GetAnzUserLogins($sLoginName, $sDateFrom = "")
 	$db 	= new db();
 	$aDummy	= $db->GetSqlValue($sSql, $nAnzLogins);
 	unset($db);
-	
+
 	return $nAnzLogins;
 } // GetAnzUserLogins()
 
@@ -370,7 +372,7 @@ function GetAnzUserLogins($sLoginName, $sDateFrom = "")
 function GetLoginCompanies($nCompanyId = -1)
 {
 	$sWhere = $nCompanyId == -1 ? "" : " WHERE ID = ". $nCompanyId ." ";
- 
+
 	$sSql = "	SELECT		ID
 							, Name
 				FROM		lov_clients
@@ -381,7 +383,7 @@ function GetLoginCompanies($nCompanyId = -1)
 	$db			= new db();
 	$aCompanies	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aCompanies;	
 } // GetLoginCompanies()
 
@@ -413,7 +415,7 @@ function GetUserLoginsByCompany($nCompanyId)
 	$db				= new db();
 	$aUserLogins	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aUserLogins;
 } // GetUserLoginsByCompany()
 
@@ -454,7 +456,7 @@ function ReadUserProt($sUid)
 			$sWhere = "";
 		else
 			$sWhere = "WHERE ";
-	
+
 	$sSql = "	SELECT 		* 
 							". $sDbRules ." 
 				FROM 		user_logins
@@ -500,21 +502,11 @@ function SelectUser($sOriginalFile, $sUserName, $nMenuID)
 
 	if (sizeof($aDbUser) > 1)
 	{
-		switch ($sUserName)
-		{
-			case "all":
-			case "true":
-			case "false":
-			case "30days":
-				//$sSelect = "selected";
-				$bSelect = true;
-				break;
-			default:
-				//$sSelect = "";
-				$bSelect = false;
-				break;
-		} // switch
-		
+		$bSelect = match ($sUserName) {
+      "all", "true", "false", "30days" => true,
+      default => false,
+  }; // switch
+
 		echo "<TD align=right>\n";
 		echo "<SELECT name='UserName' id='UserName' onChange=\"javascript:SelUser(this); return true;\">\n";
 		$sUserName == 'all' ? $sSelect = "selected" : $sSelect = "";
@@ -561,7 +553,7 @@ function StatistikFilter($sOriginalFile, $nMenuId, $nCompanyId, $sDateFrom)
 //- Company _Filter
 //---
 	$aCompanies = GetLoginCompanies();								// Companies aus DB lesen
-	$nAnzCompanies = count($aCompanies);							// Anzahl feststellen
+	$nAnzCompanies = is_countable($aCompanies) ? count($aCompanies) : 0;							// Anzahl feststellen
 	$aCompanies[++$nAnzCompanies]['ID'] = 0;						// MRQ ID zufuegen
 	$aCompanies[$nAnzCompanies]['Name'] = 'MRQ';					// MRQ Name zufuegen
 

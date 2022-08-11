@@ -82,9 +82,9 @@ $nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
 $nAnzahl		= 0;												// Anzahl Datensaetze aus DB
 $nReceiveID		= 0;
 
-$aColumnheader	= array("Country",	"active",	"Flag", "Own flagstate<br>regulations", "Flagstate<BR>PCASP",	"Flagstate<BR>Details");	// Spalten
-$aDbFields		= array("country",	"active",	"flag", "OwnFlagstateRegulations",		"FlagstatePCASP",		"FlDetails");			// DB Felder
-$aColumsize		= array("30%", 		"10%", 		"10%", 	"10%",							"10%",					"10%");					// Spaltenbreite
+$aColumnheader	= ["Country", "active", "Flag", "Own flagstate<br>regulations", "Flagstate<BR>PCASP", "Flagstate<BR>Details"];	// Spalten
+$aDbFields		= ["country", "active", "flag", "OwnFlagstateRegulations", "FlagstatePCASP", "FlDetails"];			// DB Felder
+$aColumsize		= ["30%", "10%", "10%", "10%", "10%", "10%"];					// Spaltenbreite
 $sDbOrder		= "ORDER BY ";
 
 
@@ -128,12 +128,12 @@ switch ($sMode)														// Mode auswerten
 		$nReceiveID = SaveMe($_POST, $nDsnr, $aDbFields, $sLogTable);	// Aenderungen speichern
 		$nDsnr = 0;
 		break;
-	
+
 	case 'delete':
 		$sMsg = DeleteMe($nDsnr, $nUID);
 		$nDsnr = 0;
 		break;
-	
+
 	default:
 		$nDsnr = 0;
 		break;
@@ -298,16 +298,16 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 	$nZeile 		= 0;
 	$nOffset 		= 0;
 
-	strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $bGast = true: $bGast = false;
-		
+	strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $bGast = true: $bGast = false;
+
 	$aDbData = $aOrigDbData;
 	//DebugArray($aDbData, "lov_countries - DisplayRows - aDbData");
-	
+
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
 		$nId		= $aDbEntry['ID'];	// Bnr ID
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sType 		= "text";									// default Textfeld
@@ -316,14 +316,14 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$sOption 	= "";										// Option
 			$sChk		= '';
 			$nShowArt	= $bReadOnly ? 0 : 1;						// 0 = nur Anzeige, 1 = Inputfield
-			
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "background-color:#FFFFFF;color:#000000; ";
 			else 
 				$sStyleFirst = "background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "active":										// Das active-Feld ist derzeit das einzige, das geaendert werden kann!
@@ -343,10 +343,10 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 					if ($aDbEntry['OwnFlagstateRegulations'] == 1)
 					{
-						if (trim($aDbEntry['FsFile_DE']) != "")
+						if (trim((string) $aDbEntry['FsFile_DE']) != "")
 							$sText .= "<img src='images/flags/tiny/Germany.png' 		width='20' onclick=\"javascript:ViewDetails('". $nId ."', 'DE', '". $aDbEntry['FsFile_DE'] ."');\">";
 
-						if (trim($aDbEntry['FsFile_EN']) != "")
+						if (trim((string) $aDbEntry['FsFile_EN']) != "")
 						{
 							$sText != "" ? $sText .= "&nbsp &nbsp" : "";
 							$sText .= "<img src='images/flags/tiny/United_Kingdom.png'	width='20' onclick=\"javascript:ViewDetails('". $nId ."', 'EN', '". $aDbEntry['FsFile_EN'] ."');\">";
@@ -384,7 +384,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 						$sImg = htmlentities($sImg, ENT_QUOTES);
 						//$sOnMouseOver = "onmouseover=\"XBT(this, {text: '$sImg', className: 'xbtooltip'})\"";
 						$sOnMouseOver = "";
-						$sText = htmlentities($sText, ENT_QUOTES);
+						$sText = htmlentities((string) $sText, ENT_QUOTES);
 						echo "<TD ". $sStyle ."><img src='images/flags/tiny/". $sText ."' title='". $sText ."' alt='". $sText ."' $sOnMouseOver border='0'></TD>\n";
 						break;
 
@@ -423,7 +423,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 				} // switch
 			}
 		} // foreach
-	
+
 		$sStyle = "style='". $sStyleFirst . "'";
 
 
@@ -461,7 +461,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 	echo "<input type='hidden' name='Seite' id='Seite' value=". $nSeite .">";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value=". $nReceiveID .">";
 } // DisplayRows()
@@ -490,7 +490,9 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$sType = null;
+ $nReceiveId = null;
+ global $bSqlExecAUS;
 
 	if ($bSqlExecAUS == true)
 	{
@@ -498,7 +500,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 		DebugArray($aPostData, "aPostData");						// Debugausgabe des Arrays
 	}
 
-	$sCountry 					= trim(SecureInput($aPostData['country']));
+	$sCountry 					= trim((string) SecureInput($aPostData['country']));
 	$nActive  					= isset($aPostData['active']) 					? 1 : 0;
 	$nOwnFlagstateRegulations	= isset($aPostData['OwnFlagstateRegulations'])	? 1 : 0;
 	$nFlagstatePCASP			= isset($aPostData['FlagstatePCASP'])			? 1 : 0;
@@ -545,7 +547,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sLogTable)
 					WHERE 	ID = ". $nDsnr .";";
 
 		//ProtocN("lov_countries: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 		if ($bSqlExecAUS == false)
 		{
 			$db 		= new db();
@@ -618,7 +620,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile, $sWhat)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);									// Leerzeile ausgeben (Abstand)
 
-	$aData = array('all','active','non active');
+	$aData = ['all', 'active', 'non active'];
 
 	echo "<TR><TD class='norm_text ohne_rahmen'> Select ". $sWhat .":\n";
 	echo "<SELECT class='width_100px' name='filter' id='filter' onchange='funFilter(this);'>\n";

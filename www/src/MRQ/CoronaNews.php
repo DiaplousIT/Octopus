@@ -202,13 +202,13 @@ function CoronaNewsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 
 	if ($sRoleID == CLIENT_MRQ)										// MRQ Header
 	{
-		$aColumnheader	= array("Contents", "Date", 		"uploaded", 	"by", 			"Keywords");
-		$aDbFields		= array("Contents", "ReportDate",	"UploadedDate", "UploadedBy",	"Keywords");
+		$aColumnheader	= ["Contents", "Date", "uploaded", "by", "Keywords"];
+		$aDbFields		= ["Contents", "ReportDate", "UploadedDate", "UploadedBy", "Keywords"];
 	}
 	else															// SO + PMSC Header
 	{
-		$aColumnheader	= array("Contents", "Date");
-		$aDbFields		= array("Contents", "ReportDate");
+		$aColumnheader	= ["Contents", "Date"];
+		$aDbFields		= ["Contents", "ReportDate"];
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);	// Tab Header erzeugen
@@ -299,7 +299,7 @@ function CoronaNewsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				}
 			}
 
-			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[Path] ."', '". $aReportEntry[Filename]." ');\"", 1, "style='". $sStyle ."'");
+			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[\PATH] ."', '". $aReportEntry[\FILENAME]." ');\"", 1, "style='". $sStyle ."'");
 		}
 
 		HtmlTrClose();												// TR Schliessen
@@ -367,10 +367,10 @@ function DeleteCoronaNews($aPostData, $nDsnr)
 
 function GetCoronaNewsData($sDateFrom, $sSearchFor)
 {
-	$aReports  = array();
+	$aReports  = [];
 	$sAddWhere = "";
 
-	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper($sSearchFor) ."%' " : "";
+	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper((string) $sSearchFor) ."%' " : "";
 
 	$sSql = "	SELECT 		r.*
 							, DATE_FORMAT(r.ReportDate, '%d.%m.%Y')		AS	ReportDate
@@ -412,7 +412,7 @@ function SaveCoronaNews($aPostData, $nDsnr)
 	}
 
 	$sContents	 = SecureInput($aPostData['Contents']);						// Content Text uebernehmen
-	$sKeywords 	 = strtoupper(SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
+	$sKeywords 	 = strtoupper((string) SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
 	$sReportDate = SecureInput(sqlPrepareDate($aPostData['ReportDate']));	// Report Date uebernehmen
 
 	$sSql = "	UPDATE 	CoronaNews
@@ -459,7 +459,7 @@ function SearchForExist($sSearchFor)
 
 	$sSql = "	SELECT 		r.Keywords
 				FROM 		CoronaNews		AS	r
-				WHERE 		r.Keywords like '%". strtoupper($sSearchFor) ."%'
+				WHERE 		r.Keywords like '%". strtoupper((string) $sSearchFor) ."%'
 							AND r.Aktiv = 1
 			;";
 	//ProtocN("CoronaNews: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);

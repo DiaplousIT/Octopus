@@ -75,7 +75,7 @@ switch ($sFn)
 	case 'IMO':
 		$n1 = $sInput;
 		$n2 = $sInput;
-		$len = strlen($sInput);
+		$len = strlen((string) $sInput);
 
 		if ($len < 7) 
 		{
@@ -90,7 +90,7 @@ switch ($sFn)
 
 		foreach ($aDbData AS $aDbEntry)
 		{
-			$data .= $aDbEntry['ID']. '###' . utf8_encode($aDbEntry[$sFn]) . '|';
+			$data .= $aDbEntry['ID']. '###' . utf8_encode((string) $aDbEntry[$sFn]) . '|';
 		} // foreach
 
 	    break;
@@ -104,7 +104,7 @@ switch ($sFn)
 		
 		foreach ($aDbData AS $aDbEntry)
 		{
-			$data .= $aDbEntry['ID']. '###' . utf8_encode($aDbEntry[$sFn]) . '|';
+			$data .= $aDbEntry['ID']. '###' . utf8_encode((string) $aDbEntry[$sFn]) . '|';
 		} // foreach
 
 		break;
@@ -118,7 +118,7 @@ switch ($sFn)
 		
 		foreach ($aDbData AS $aDbEntry)
 		{
-			$data .= $aDbEntry['Name']. '###' . utf8_encode($aDbEntry[Name]) . '|';
+			$data .= $aDbEntry['Name']. '###' . utf8_encode((string) $aDbEntry[\NAME]) . '|';
 		} // foreach
 
 		break;
@@ -149,7 +149,7 @@ switch ($sFn)
 		
 		foreach ($aDbData AS $aDbEntry)
 		{
-			$data .= $aDbEntry['ID']. '###' . utf8_encode($aDbEntry[VesselName]) . '|';
+			$data .= $aDbEntry['ID']. '###' . utf8_encode((string) $aDbEntry[\VESSELNAME]) . '|';
 		} // foreach
 
 	    break;

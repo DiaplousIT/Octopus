@@ -27,7 +27,7 @@ class db_mysql
 	PROTECTED STATIC $con;
 	PROTECTED STATIC $queries;
 	PROTECTED STATIC $verbindungen;
-	
+
 	PUBLIC function __construct($datenbank)
 	{
 		if (!is_resource(self::$con))
@@ -36,21 +36,22 @@ class db_mysql
 				($this->db_server, $this->db_user, $this->db_pass);
 			++self::$verbindungen;
 		}
-		
+
 		mysql_select_db($datenbank, self::$con)
 			OR die('Fehler beim Verbinden zur Datenbank ('. $datenbank .')');
 	}
 
-	
+
 	PUBLIC function prepare($var)
 	{
 		return mysql_real_escape_string($var);
 	} // prepare()
 
-	
+
 	PUBLIC function execute($sSql)
 	{
-		mysql_set_charset('utf8');
+		$array = [];
+  mysql_set_charset('utf8');
 		++self::$queries;
 		$erg = mysql_query($sSql, self::$con);
 
@@ -74,7 +75,7 @@ class db_mysql
 		$this->insert_id = mysql_insert_id(self::$con);
 		return true;
 	} // execute()
-	
+
 
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBAssoc													-
@@ -86,10 +87,11 @@ class db_mysql
 //- change:		 5.01.2015 - B. Fischer										-
 //-					- Wenn keine Eintraege vorhanden, leeres Array zurueck	-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetDBAssoc($sSql)
 	{
-		mysql_set_charset('utf8');
+		$array = [];
+  mysql_set_charset('utf8');
 		++self::$queries;
 		$erg = mysql_query($sSql, self::$con);
 
@@ -100,7 +102,7 @@ class db_mysql
 		$this->num_rows = @mysql_num_rows($erg);
 
 		if ($this->num_rows() == 0)
-			return array();
+			return [];
 
 		if ($this->num_rows)
 		{
@@ -135,7 +137,8 @@ class db_mysql
 
 	PUBLIC function GetDBArray($sSql)
 	{
-		mysql_set_charset('utf8');
+		$array = [];
+  mysql_set_charset('utf8');
 		++self::$queries;
 		$erg = mysql_query($sSql, self::$con);
 
@@ -146,7 +149,7 @@ class db_mysql
 		$this->num_rows = @mysql_num_rows($erg);
 
 		if ($this->num_rows() == 0)
-			return array();
+			return [];
 
 		if ($this->num_rows)
 		{
@@ -158,21 +161,21 @@ class db_mysql
 			mysql_free_result($erg);
 			unset($array[$i]);
 
-			$aDbData = array();
+			$aDbData = [];
 			foreach($array[1] AS $nKey => $sVar)
 			{
 				//printf("nKey=(%s), sVar=(%s)<br>\n", $nKey, $sVar);
 				$aDbData[$nKey] = $sVar;
 			} // foreach
-			
+
 			return $aDbData;
 		}
 
 		$this->insert_id = mysql_insert_id(self::$con);
 		return true;
 	} // GetDBArray()
-	
-	
+
+
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBRow													-
 //- Descript:	Erzeugen eines Arrays mit nur einem Eintrag	aus dem			-
@@ -182,7 +185,7 @@ class db_mysql
 //- created:	30.05.2007 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetDBRow($sSql)
 	{
 		mysql_set_charset('utf8');
@@ -204,7 +207,7 @@ class db_mysql
 		$this->insert_id = mysql_insert_id(self::$con);
 		return true;
 	} // GetDBArray()
-	
+
 
 //---------------------------------------------------------------------------
 //- Name:	 	GetSqlValue													-
@@ -221,11 +224,11 @@ class db_mysql
 //- created:	30.05.2007 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetSqlValue($sSql, &$sRetValue = "")
 	{
 		mysql_set_charset('utf8');
-		$aDbData = array();
+		$aDbData = [];
 		++self::$queries;
 		$erg = mysql_query($sSql, self::$con);
 
@@ -238,32 +241,32 @@ class db_mysql
 		$sRetValue = $aDbData[0];
 		return true;
 	} // GetSqlValue()
-	
+
 
 	PUBLIC function insert_id()
 	{
 		return $this->insert_id;
 	} // insert_id()
-	
+
 
 	PUBLIC function affected_rows()
 	{
 		return $this->affected_rows;
 	} // affected_rows()
-	
-	
+
+
 	PUBLIC function num_rows()
 	{
 		return $this->num_rows;
 	} // num_rows()
-	
-	
+
+
 	PUBLIC function queries()
 	{
 		return self::$queries;
 	} // queries()
-	
-	
+
+
 	PUBLIC function verbindungen()
 	{
 		return self::$verbindungen;
@@ -278,10 +281,11 @@ class db_mysql
 //- created:	15.01.2010 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetFieldType($sSql)
 	{
-		++self::$queries;
+		$array = [];
+  ++self::$queries;
 		$erg 	= mysql_query($sSql, self::$con);
 		$nFields = mysql_num_fields($erg);
 		$this->affected_rows = mysql_affected_rows(self::$con);
@@ -300,8 +304,8 @@ class db_mysql
 		mysql_free_result($erg);
 		return $array;
 	} // GetFieldType()
-	
-	
+
+
 }//Ende class db_mysql
 
 ?>

@@ -60,10 +60,10 @@ isset($_GET['u'])  && $_GET['u']  != ""  ? $nAreaID  = $_GET['u'] 				: $nAreaID
 isset($_POST['u']) && $_POST['u'] != ""  ? $nAreaID  = SecureInput($_POST['u']) : "";					// 		oder POST speichern
 isset($_GET['n'])  && $_GET['n']  == "1" ? $bNewArea = true						: $bNewArea = false;	// Neuer User mit Defaulteinstellungen
 
-	
-	
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $gast = true: $gast = false;
- 
+
+
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $gast = true: $gast = false;
+
 
 $sLogTable		= "Regions";										// DB Tabellenname fuer Logbuch
 $sHelpFile		= "regions";										// Hilfedatei
@@ -73,8 +73,8 @@ $table = "lov_regions";
 
 $title = "Sub Regions";
 
-$aFields 		= array("Name", "Lat", "Lng", "Zoom");
-$aColumnheader 	= array("Region", "Latitude", "Longitude", "Zoom");
+$aFields 		= ["Name", "Lat", "Lng", "Zoom"];
+$aColumnheader 	= ["Region", "Latitude", "Longitude", "Zoom"];
 $primarykey		= "ID";
 
 $mode = $_GET["mode"];
@@ -120,9 +120,9 @@ if ($mode == "saveedit")
 {
 	// Aenderungen speichern
 	// wenn keyfield geaendert wurde, muss ueberprueft werden, ob es den wert schon gibt. andernfalls...
-	
+
 	isset($_POST['lsv']) ? $bLSV = true : $bLSV = false;
-	
+
 	$sql = "UPDATE ". $table ." SET ";
 	// alle felder durchlaufen..
 	foreach ($aFields as $fieldname)
@@ -142,7 +142,7 @@ if ($mode == "saveedit")
 	$db 		= new db();
 	$aDbResult	= $db->execute($sql);
 	unset($db);
-	
+
 	if ($aDbResult == false)
 		$message = "An error occured when saving the data.";
 	else 
@@ -158,7 +158,7 @@ if ($mode=="saveadd")
 	//ProtocN("lov_regions: sql", $sql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
 	$aDummy = $db->execute($sql);
-	
+
 	if ($db->num_rows() > 0)										// Passenden Datenbankeintrag gefunden
 		$message = "This region (". SecureInput($_POST["Name"]) .") exists already!";
 
@@ -197,7 +197,7 @@ if ($mode=="saveadd")
 				;";
 		//ProtocN("lov_regions: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 		$aDbResult	= $db->execute($sSql);
-		
+
 		if ($aDbResult == false)
 			$message = "An error occurred when adding the new data";
 		else	
@@ -280,21 +280,11 @@ if ($gast == true)
 
 			if ($sHelpFile != "")
 			{
-				switch ($sRoleID)											// Role ID auswerten
-				{
-					case CLIENT_REEDER:										// Reeder
-					case CLIENT_BROKER:										// Broker
-						$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-						break;
-
-					case CLIENT_PMSC:										// PMSC
-						$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-						break;
-
-					default:												// MRQ
-						$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-						break;
-				} // switch
+				$sHelpFileName = match ($sRoleID) {
+        CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+        CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+        default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+    }; // switch
 
 				if ($sHelpFileName != "")
 					echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";

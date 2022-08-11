@@ -172,7 +172,7 @@ $sJs =  "
 			function TimeSheetUnload(sBack)
 			{
 				sBack == '' ? sBack = 0 : '';
-			
+
 				window.opener.document.data.action='Contracts.php?B=". $nMenuID ."&li=". $nList ."&CRep='+sBack+'&cl=0&p=1&CoId=". $nContractRefId ."&l=". $nLock ."';	// Refresh des Opener Windows
 				window.opener.document.data.submit();
 
@@ -245,7 +245,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $aPostData, $nContractRefId, $sRoleID, $nList, $aTsType)
 {
-	$nDefIdx	= 1;												// Default Index
+	$sValueClass = null;
+ $nDefIdx	= 1;												// Default Index
 	$nAnzTabs	= 10;												// Anzahl Tab Spalten
 	$bReadOnly	= true;												// Default = Lesemodus
 
@@ -264,7 +265,7 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "TimeSheets");	// TimeSheets oeffnen
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");					// Leere Spalte (format)
 	HtmlMakeInputField("crid",	"hidden", "", $nContractRefId, true, "", "", "", 1);
-	
+
 
 //---
 //- Personenanzahl
@@ -322,8 +323,8 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 //---
 //- Tabellen Daten
 //---
-	echo "<script type='text/javascript'> var aTsType = ". json_encode($aTsType) ."; </script>";
-	$nAnzTsData = count($aTsData);
+	echo "<script type='text/javascript'> var aTsType = ". json_encode($aTsType, JSON_THROW_ON_ERROR) ."; </script>";
+	$nAnzTsData = is_countable($aTsData) ? count($aTsData) : 0;
 
 	if ($nAnzTsData > 1)											// Wenn bereits Daten vorhanden sind
 	{
@@ -430,7 +431,7 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 		HtmlMakeInputField("Type[1]",	"hidden", "", "0", true, "", "", "", 1);
 		HtmlLeerTd(($nAnzTabs - 6), "width_40px ohne_rahmen text_norm");	
 		HtmlTrClose();												// TR schliessen
-		
+
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Until / to",	"width_60px ohne_rahmen text_bold contract_info_bg");
 		HtmlMakeInputField("Place[2]",		"text", "width_120px", "", $bReadOnly,	"", "", "", 1, "class='ohne_rahmen'");
@@ -486,7 +487,7 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 
 	$nAnzTabs 			= 10;										// Anzahl Tab Spalten
 	$nTimeSheetCounter	= 1;										// Timesheet Counter
-	$aTsComment 		= array();									// Comment Array
+	$aTsComment 		= [];									// Comment Array
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "TimeSheetsUploads");	// TimeSheetsUploads oeffnen
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");					// Leere Spalte (format)
@@ -494,7 +495,7 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 	HtmlMakeLabel("Uploaded time sheets", "ohne_rahmen text_bold", "", $nAnzTabs);
 	HtmlTrClose();													// TR schliessen
 
-	if (count($aTimeSheets) > 0)									// Nur anzeigen wenn Uploads vorhanden
+	if ((is_countable($aTimeSheets) ? count($aTimeSheets) : 0) > 0)									// Nur anzeigen wenn Uploads vorhanden
 	{
 		HtmlTrOpen();												// TR oeffnen
 
@@ -514,7 +515,7 @@ function TimeSheetOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile,
 				} // foreach
 
 				$nTimeSheetCounter = 0;								// Counter loeschen
-				$aTsComment = array();								// Array loeschen
+				$aTsComment = [];								// Array loeschen
 				HtmlTrClose();										// TR schliessen
 				HtmlTrOpen();										// TR oeffnen
 			}
@@ -705,8 +706,8 @@ function SaveTimeSheet($aPostData)
 				$sTsTimeLocal == "" ? $sTsTimeLocal = NULL : "";
 			}
 
-			strpos($sTsTimeGmt, '.')   == 2 ? $sTsTimeGmt[2]   = ':' : '';
-			strpos($sTsTimeLocal, '.') == 2 ? $sTsTimeLocal[2] = ':' : '';
+			strpos((string) $sTsTimeGmt, '.')   == 2 ? $sTsTimeGmt[2]   = ':' : '';
+			strpos((string) $sTsTimeLocal, '.') == 2 ? $sTsTimeLocal[2] = ':' : '';
 
 			if ((in_assoc_array($nContractRefId, $aTsData, "ContractRefID") == true) &&
 				(in_assoc_array($nTsKey, $aTsData, "TsKey") == true))
@@ -790,7 +791,7 @@ function SaveTimeSheet($aPostData)
 	if (($sMsg == "") &&
 		($bSqlExecAUS == false))
 		InsertContractLastAction($nContractRefId, "Contract time sheet changed");
-	
+
 	return $sMsg;
 } // SaveTimeSheet()
 
@@ -841,7 +842,7 @@ function UnlockTimeSheet($nContractRefId)
 	}
 
 	InsertContractLastAction($nContractRefId, "Contract time sheet unlocked by MRQ");
-	
+
 	return $sMsg;
 } // UnlockTimeSheet()
 

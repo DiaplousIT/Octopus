@@ -46,7 +46,7 @@ $nDsnr				= SecureInput($_GET['key']);					// Datensatz ID
 $sTitle				= "Mission Folder PCASP Data select";			// Fenstertitel
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$aTmpArg			= array();										// Temp Array
+$aTmpArg			= [];										// Temp Array
 
 
 //---
@@ -118,12 +118,12 @@ if ($sMode == "save")												// Mission Folder Pcasp loeschen
 //- created		:	 9.04.2019 - B. Fischer									-
 //- change		:															-
 //---------------------------------------------------------------------------
-	
+
 function MfPcaspDokuOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRefId, $aMissionDoku)
 {
 	$nDefIdx  = 1;
 	$nAnzTabs = 3;
-	
+
 	$aMissionDokuDB = GetMfPcaspDokuData($nContractRefId);			// Mission/PCASP Daten aus DB lesen
 	//DebugArray($aMissionDokuDB, "MfPcaspDoku - ". __FUNCTION__ ." - ". __LINE__ ." - aMissionDokuDB", DEBUG_LOGFILE);
 
@@ -134,12 +134,12 @@ function MfPcaspDokuOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 	foreach ($aMissionDoku AS $nKey => $aMissionDokuEntry)
 	{
 		HtmlTrOpen();												// TR oeffnen
-		$sChk = $nKey <= 1 ? " checked disabled " : (count($aMissionDokuDB) > 0 ? ($aMissionDokuDB[$nDefIdx][$aMissionDokuEntry['DB']] == 1 ? " checked " : "") : ($aMissionDokuEntry['Print'] == 1 ? " checked " : ""));
+		$sChk = $nKey <= 1 ? " checked disabled " : ((is_countable($aMissionDokuDB) ? count($aMissionDokuDB) : 0) > 0 ? ($aMissionDokuDB[$nDefIdx][$aMissionDokuEntry['DB']] == 1 ? " checked " : "") : ($aMissionDokuEntry['Print'] == 1 ? " checked " : ""));
 		HtmlMakeLabel($aMissionDokuEntry['Name'], "or text_norm", "", 2);
 		HtmlMakeInputField($aMissionDokuEntry['DB'], "checkbox", "width_70px", $aMissionDokuEntry['Print'], false, "", $sChk, "", 1, "class='or' style='text-align:center;'");
 		HtmlTrClose();												// TR schliessen
 	} // foreach
-	
+
 	HtmlSubTableEnd();												// Sub Table Ende
 } // MfPcaspDokuOut()
 
@@ -221,12 +221,12 @@ function SaveMfPcaspDoku($aPostData, $nContractRefId, $aMissionDoku)
 		}
 	} // foreach
 	//ProtocN("MfPcaspDoku: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();										// Neues DB Object
 		$aDbResult	= $db->execute($sSql);							// Query
-	
+
 		if ($aDbResult == false)									// Fehler beim speichern
 		{
 			ProtocN("MfPcaspDoku: Problems occurred when saving Mission Folder PCASP Doku", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -237,7 +237,7 @@ function SaveMfPcaspDoku($aPostData, $nContractRefId, $aMissionDoku)
 	}
 	else															// Debug Mode
 		ProtocN("MfPcaspDoku: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	return $sMsg;
 } // SaveMfPcaspDokur()
 
@@ -253,7 +253,8 @@ function SaveMfPcaspDoku($aPostData, $nContractRefId, $aMissionDoku)
 
 function SetDefaultMissionDokuArray()
 {
-	$aMissionDoku[0]['Name']	= 'Stammdaten';						// Anzeigetext Stammdaten
+	$aMissionDoku = [];
+ $aMissionDoku[0]['Name']	= 'Stammdaten';						// Anzeigetext Stammdaten
 	$aMissionDoku[0]['DB']		= 'Stammdaten';						// DB Datenfeld
 	$aMissionDoku[0]['Print']	= 1;								//	IMMER DRUCKEN
 	$aMissionDoku[1]['Name']	= 'MfDaten';						// Mission Folder Daten

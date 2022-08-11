@@ -81,7 +81,7 @@ SortAssocArrayByMultipleKeys();
 function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 {
 	//printf("nSvLfdNr=(%s), sBlYear=(%s), sPolice=(%s)<br>\n", $nSvLfdNr, $sBlYear, $sPolice);
-	$sClaimMainNo = intval(str_replace(' ', '', substr($sPolice, 1)));
+	$sClaimMainNo = intval(str_replace(' ', '', substr((string) $sPolice, 1)));
 	//printf("Police: sClaimMainNo=(%s)<br>\n", $sClaimMainNo);
 	$sClaimMainNo .= "/".sprintf("%04d", $sBlYear);
 	//printf("BlYear: sClaimMainNo=(%s)<br>\n", $sClaimMainNo);
@@ -173,7 +173,7 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 
 //  	while ($row = mssql_fetch_object($result))
 //  			$max_date = $row->xmax; 
-	   
+
 
 //  	// da machen wir ein timestamp draus...
 // 	 //printf("echo vor mindate=(%s)<br>\n", $min_date);
@@ -224,7 +224,7 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 
 // 	if ($bErweitern == true)
 // 		$sExt != "" ? $sExt = chr(ord($sExt) + 1) : $sExt = $sDefaultExt;
-	
+
 // 	return $sExt;
 // } // GetClaimExtension()
 
@@ -329,7 +329,7 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 
 // 	if (count($aDbCertIds) == 0)									// Zertifikat nicht gefunden
 // 		return $nSinglePort;										// NULL zurueck
-	
+
 // 	$sCertIds = CertIdArray2String($aDbCertIds);					// Cert IDs in String mit ',' packen
 // 	if ($bDeb == true)												// Debug aktiv?
 // 		protoc("sCertIds", $sCertIds);								// Debug Ausgabe
@@ -399,7 +399,7 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 // 				DebugArray($aProductTest, "aProductTest");			// Debug Ausgabe
 // 				protoc("Anzahl Produkte", count($aProductTest));	// Debug Ausgabe
 // 			}
-	
+
 // 			if (count($aProductTest) > 1)							// Mehr als 1 Produkt ?
 // 			{														//	Ja - pruefen ob, gleiches Produkt auf verschiedene Ports
 // 				foreach ($aProductTest AS $aProductEntry)			// Ueber alle Produkte
@@ -474,7 +474,7 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 // function xMakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUseSeparator = true)
 // {
 // 	//printf("Original: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
-	
+
 // 	if ($bUseSeparator == true)							// Trennen mit Separator
 // 	{
 // 		if (($nPos = strrpos($sTextString, $sTrennzeichen, -1)) > 0)
@@ -482,14 +482,14 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 // 			$sTextString = substr($sTextString, 0, $nPos);
 // 			//printf("letztes Komma weg: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 // 		}
-		
-	
+
+
 // 		if (strlen($sTextString) > $nMaxStrLen)
 // 		{
 // 			//printf("vorher: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 // 			$sTextString = substr($sTextString, 0, $nMaxStrLen);
 // 			//printf("nach kuerzen: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
-			
+
 // 			if (($nPos = strrpos($sTextString, $sTrennzeichen, -1)) > 0)
 // 			{
 // 				$sTextString = substr($sTextString, 0, $nPos);
@@ -536,7 +536,8 @@ function FormatClaimStammNr($nSvLfdNr, $sBlYear, $sPolice)
 
 function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUseSeparator = true, $bBackInArray = false)
 {
-	//printf("Original: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
+	$aMyString = [];
+ //printf("Original: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 
 	$sMyString = $sTextString;
 	//printf("Arbeitskopie: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
@@ -549,18 +550,18 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 			// 			printf("letztes Trennzeichen weg: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
 			// 		}
 
-		if (strlen($sMyString) > $nMaxStrLen)
+		if (strlen((string) $sMyString) > $nMaxStrLen)
 		{
 			//printf("vorher: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
-			$sMyString = substr($sMyString, 0, $nMaxStrLen);
+			$sMyString = substr((string) $sMyString, 0, $nMaxStrLen);
 			//printf("nach kuerzen: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
 
-			if (($nPos = strrpos($sMyString, $sTrennzeichen, -1)) > 0)
+			if (($nPos = strrpos($sMyString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sMyString = substr($sMyString, 0, $nPos);
 				//printf("nach kuerzen bis letztem Blank: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
 			}
-			elseif (($nPos = strrpos($sMyString, $sTrennzeichen, -1)) > 0)
+			elseif (($nPos = strrpos($sMyString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sMyString = substr_replace($sMyString, '', strlen($sMyString) - 1, 1);
 				//printf("nach letzem Trennzeichen entfernen: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
@@ -569,16 +570,16 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 	}
 	else												// String einfach abschneiden
 	{
-		$sMyString = substr($sMyString, 0, $nMaxStrLen);
+		$sMyString = substr((string) $sMyString, 0, $nMaxStrLen);
 	}
 	//printf("nachher: sMyString=(%s), Laenge=(%d)<br>\n", $sMyString, strlen($sMyString));
 
 	if ($bBackInArray == true)
 	{
 		$sTest = $sMyString;
-		$sRest = substr($sTextString, strlen($sMyString));
+		$sRest = substr((string) $sTextString, strlen((string) $sMyString));
 		$aMyString[0] = $sMyString;
-		$aMyString[1] = substr($sTextString, strlen($sMyString));
+		$aMyString[1] = substr((string) $sTextString, strlen((string) $sMyString));
 		//DebugArray($aMyString, "aMyString");
 
 		return $aMyString;
@@ -609,7 +610,7 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 
 function MultiArray2Array($aMultiArray, $sArrayElement = "")
 {
-	$aNormArray = array();											// leeres Array anlegen
+	$aNormArray = [];											// leeres Array anlegen
 
 	//DebugArray($aMultiArray, "LIB - ". __FUNCTION__ ." - ". __LINE__ ." - aMultiArray", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
@@ -702,14 +703,14 @@ function MultiArray2Array($aMultiArray, $sArrayElement = "")
 // 	$diff			=	0;
 //     $bl_date_start	=	"";
 //     $bl_date_end	=	"";
-    
-    
+
+
 //     if ($nPortOrigin == "")
 //     {
 //     	$message = "Port of origin is missing.";
 //     	return false;
 //     }
-    
+
 //     if ($nCountryOrigin == "")
 //     {
 //     	$message = "Country of origin is missing.";
@@ -721,19 +722,19 @@ function MultiArray2Array($aMultiArray, $sArrayElement = "")
 //     	$message = "vessel is missing.";
 //     	return false;
 //     }
-    
+
 //     // argentina oder brasil - unterschiedliche Differenztage beruecksichtigen
 //     //($nCountryOrigin == 4 || $nCountryOrigin == 5) ? $diff = $sLangeReise : $diff = $sKurzeReise;
 
 //     IsLongSeaVoyage($nCountryOrigin) ? $diff = $sLangeReise : $diff = $sKurzeReise;
 
-    
+
 // //---
 // //- vom Mitteldatum die Difftage abziehen
 // //---
 // 	$bl_date_start = DatumVonTimestamp($mittel - ($diff * SEKUNDEN_AM_TAG));
 // 	$bl_date_end   = DatumVonTimestamp($mittel + ($diff * SEKUNDEN_AM_TAG));
-    
+
 // 	$sql = "	SELECT 	certificate.ID, 
 // 	   					certificate.police_number, 
 // 	   					lv.VesselID,
@@ -776,7 +777,7 @@ function MultiArray2Array($aMultiArray, $sArrayElement = "")
 // 		        		" and (voyage_number='' or voyage_number is null) and CancellationDate Is Null";
 // 		*/
 
-		
+
 // 	$sql .= " WHERE	vessel_name='". $vessel ."' 
 // /*					AND certificate.port_origin=". $nPortOrigin ."	*/
 //            			AND b_l_Date > convert(varchar,'". $bl_date_start ."', 104)
@@ -795,11 +796,11 @@ function MultiArray2Array($aMultiArray, $sArrayElement = "")
 // 			//
 // 			 $sql.=" WHERE  vessel_name='".$vessel."' AND certificate.port_origin=".$nPortOrigin." AND ".
 //         	 				 " voyage_number='".$voyage."' and CancellationDate Is Null";
-		
-		
+
+
 // 	}         
 // */
-			
+
 // 	$sql .= " GROUP BY 	certificate.ID, 
 // 					   	certificate.police_number,
 // 					   	lv.VesselID,
@@ -820,7 +821,7 @@ function MultiArray2Array($aMultiArray, $sArrayElement = "")
 // 						fc.token
 // 			 ;";
 // 	//protoc("same Voyage: sql", $sql);
-        
+
 // 	return $sql;
 // } // SameVoyage()
 
@@ -882,29 +883,28 @@ function SlKeyArray2String($aSlKeys)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = array()) 
+function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = []) 
 {
 	$sFunction = '';									// String nimmt den kompl. Funktionsinhalt auf
 
-	while (list($key) = each($aSortOptions)) 
-	{
-		if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
-			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';
-		else 
-			$sFunction .= 'if ($a["' . $aSortOptions[$key]['name'] . '"]<>$b["' . $aSortOptions[$key]['name'] . '"]) { return ($a["' . $aSortOptions[$key]['name'] . '"] ';
-
-		if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC")) 
-			$sFunction .= '<';
-		else 
-			$sFunction .= '>';
-
-		if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
-			$sFunction .= ' strtolower($b["' . $aSortOptions[$key]['name'] . '"])) ? 1 : -1; } else';
-		else 
-			$sFunction .= ' $b["' . $aSortOptions[$key]['name'] . '"]) ? 1 : -1; } else';
-	}
+	foreach (array_keys($aSortOptions) as $key) {
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+   			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';
+   		else 
+   			$sFunction .= 'if ($a["' . $aSortOptions[$key]['name'] . '"]<>$b["' . $aSortOptions[$key]['name'] . '"]) { return ($a["' . $aSortOptions[$key]['name'] . '"] ';
+     if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC")) 
+   			$sFunction .= '<';
+   		else 
+   			$sFunction .= '>';
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+   			$sFunction .= ' strtolower($b["' . $aSortOptions[$key]['name'] . '"])) ? 1 : -1; } else';
+   		else 
+   			$sFunction .= ' $b["' . $aSortOptions[$key]['name'] . '"]) ? 1 : -1; } else';
+ }
 	$sFunction .= ' { return 0; }';
-	usort($aArray, create_function('$a, $b', $sFunction));
+	usort($aArray, function ($a, $b) use ($sFunction) {
+     eval($sFunction);
+ });
 } // SortAssocArrayByMultipleKeys()
 
 

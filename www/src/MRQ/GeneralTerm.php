@@ -139,7 +139,7 @@ if ((!isset($_GET['R'])) ||
 	else
 	{
 		$aBrowser = get_browser(null, true);
-		$sExtension = strtoupper(GetExtension($sFileName));
+		$sExtension = strtoupper((string) GetExtension($sFileName));
 		//protoc("sExtension", $sExtension, "test.log");
 
 		switch ($sExtension)
@@ -155,7 +155,7 @@ if ((!isset($_GET['R'])) ||
 				break;
 
 			case "DOC":
-				if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
+				if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos((string) $_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
 					($aBrowser['browser'] == "IE"))
 					Send2Export($sFileName);
 				else
@@ -165,7 +165,7 @@ if ((!isset($_GET['R'])) ||
 				break;
 
 			case "DOCX":
-				if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
+				if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos((string) $_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
 					($aBrowser['browser'] == "IE"))
 				{
 					HtmlTrOpen();									// TR Oeffnen
@@ -212,7 +212,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function GetFileName($sKat, $nFileId, $nRegionId)
 {
-	$nDefIdx	= 1;
+	$sSql = null;
+ $nDefIdx	= 1;
 	//protoc("GeneralTerm - GetFileName: nRegionId", $nRegionId, DEBUG_LOGFILE);
 	$nRegionId > 0 ? $sWhereAdd =" AND RegionID = ". $nRegionId ."" : $sWhereAdd = "";
 
@@ -274,7 +275,7 @@ function SelectRegion($sOriginalFile, $nMenuID, $nClientId, $sKat, $nFileId, $nR
 	$aRegion = $db->GetDBAssoc($sSql);
 	unset($db);
 	//DebugArray($aRegion, "GeneralTerm - SelectRegion: aRegion");
-	
+
 	HtmlTrOpen();													// TR Tag Oeffnen
 	echo "<TD class='ohne_rahmen text_norm'>\n";
 	echo "Select Region: \n";										// Label
@@ -295,6 +296,6 @@ function SelectRegion($sOriginalFile, $nMenuID, $nClientId, $sKat, $nFileId, $nR
 	echo "</TD>\n";
 	HtmlTrClose();													// TR Tag Oeffnen
 } // SelectRegion();	
-	
+
 
 ?>

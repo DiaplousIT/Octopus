@@ -22,7 +22,7 @@
  */
 class FilterLZW
 {
-    protected $_sTable = array();
+    protected $_sTable = [];
     protected $_data = null;
     protected $_dataLength = 0;
     protected $_tIdx;
@@ -31,7 +31,7 @@ class FilterLZW
     protected $_bitPointer;
     protected $_nextData = 0;
     protected $_nextBits = 0;
-    protected $_andTable = array(511, 1023, 2047, 4095);
+    protected $_andTable = [511, 1023, 2047, 4095];
 
     /**
      * Decodes LZW compressed data.
@@ -106,7 +106,7 @@ class FilterLZW
      */
     protected function _initsTable()
     {
-        $this->_sTable = array();
+        $this->_sTable = [];
 
         for ($i = 0; $i < 256; $i++)
             $this->_sTable[$i] = chr($i);
@@ -166,7 +166,7 @@ class FilterLZW
      * @return string
      * @throws LogicException
      */
-    public function encode($in)
+    public function encode($in): never
     {
         throw new LogicException("LZW encoding not implemented.");
     }

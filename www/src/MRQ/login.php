@@ -160,7 +160,7 @@ if (isset($_POST['user']) && isset($_POST['pw']) && $_POST['user'] != "" && $_PO
 //- Wenn System geschlossen, nur Admin zulassen
 //---
             if (($aConf['system_activ'] == false) &&                                        // System gesperrt
-                (strtoupper(GetGroupByUserId($aUser[$nDefIdx]['User_ID'])) != "ADMIN") &&   // nur Admin darf noch
+                (strtoupper((string) GetGroupByUserId($aUser[$nDefIdx]['User_ID'])) != "ADMIN") &&   // nur Admin darf noch
                 ($aUser[$nDefIdx]['SysStartButton'] == false))                              // User darf System nicht starten
             {
                 header("Location:SysInfo.php");                     // SysInfo ausgeben

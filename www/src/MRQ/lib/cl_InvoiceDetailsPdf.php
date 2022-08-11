@@ -22,8 +22,8 @@
 class PDF extends FPDI
 {
     public  $sSchriftart    = "Times";
-    private $nZeile         = 5;
-    private $nZPos          = 3;
+    private int $nZeile         = 5;
+    private int $nZPos          = 3;
     private $nWithWatermark = 0;
     public  $nZeilenPos     = 30;
     public  $sLogo          = "";
@@ -35,7 +35,7 @@ class PDF extends FPDI
     public  $nLineFooter    = 0;
     public  $nFontSizeFooter = 0;
     public  $nWithBankData   = 0;
-    public  $aContractDetails = array();
+    public  $aContractDetails = [];
 
 
     function Header()

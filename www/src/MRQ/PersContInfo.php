@@ -49,7 +49,7 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $sChMode			= "";
-$aTmpArg 			= array();										// Body Args
+$aTmpArg 			= [];										// Body Args
 
 
 //---
@@ -135,7 +135,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PersContInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $aTmpArg)
 {
-	$aPersContact	= array();										// Leeres Array
+	$aPersContact	= [];										// Leeres Array
 
 
 //---
@@ -176,7 +176,7 @@ function PersContInfoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 
 function ShowPersContPics($aPersContact)
 {
-	$aPersDetails	= array();										// Leeres Array
+	$aPersDetails	= [];										// Leeres Array
 	$nDefIdx		= 1;											// Default Index
 	$sPath			= "images/";									// Pfad mit Bildern
 	$nWidth  		= 200;											// Bild Breite
@@ -199,8 +199,8 @@ function ShowPersContPics($aPersContact)
 		HtmlMakeLabel($sPic, "ohne_rahmen text_bold", "width='80%';", 1, false, "align='center';");
 	} // foreach
 	HtmlTrClose();													// TR schliessen
-	
-	if (count($aPersDetails) > 0)									// Noch Details anzuzeigen ?
+
+	if ((is_countable($aPersDetails) ? count($aPersDetails) : 0) > 0)									// Noch Details anzuzeigen ?
 		ShowPersContDetails($aPersDetails);							// Details anzeigen
 } // ShowPersContPics()
 
@@ -279,7 +279,7 @@ function ShowPersContDetails(&$aPersDetails)
 		HtmlMakeLabel($aPersDetailsEntry['Info2'], "ohne_rahmen text_bold", "width='80%';", 1, false, "align='center';");
 	} // foreach
 
-	$aPersDetails	= array();										// Array loeschen
+	$aPersDetails	= [];										// Array loeschen
 } // ShowPersContDetails()
 
 ?>

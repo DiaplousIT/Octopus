@@ -13,7 +13,7 @@ require_once ('lib/functions.php');									// Lib Funktionen
 
 
 $content = '';
-$sSrc = isset($_GET['src']) ? $_GET['src'] : '';
+$sSrc = $_GET['src'] ?? '';
 
 
 switch ($sSrc) 
@@ -21,9 +21,9 @@ switch ($sSrc)
 	
 	case 'flags':
 		$sImg = $_GET['key'];
-		if (trim($sImg) != '') 
+		if (trim((string) $sImg) != '') 
 		{
-			$sImg = htmlentities($sImg);
+			$sImg = htmlentities((string) $sImg);
 			echo "<img src=\"images/flags/medium/".$sImg."\" title=\"".$sImg."\" alt=\"".$sImg."\" border=0>\n";
 		} 
 		else 

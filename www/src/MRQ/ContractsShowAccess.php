@@ -54,9 +54,9 @@ $sMode 				= $_GET['mode'];								// Modus uebernehmen
 $nCDbId				= $_GET['key'];									// Datensatznummer
 $nDefIdx			= 1;											// Default Index
 $sPwKey				= "";											// Tmp Password
-$aShowEntry 		= array();										// aShowEntry Array
+$aShowEntry 		= [];										// aShowEntry Array
 
-$aAccessTime 		= array("", "1 Day", "1 Week", "2 Weeks", "1 Month", "2 Month");	// Access Time Array
+$aAccessTime 		= ["", "1 Day", "1 Week", "2 Weeks", "1 Month", "2 Month"];	// Access Time Array
 
 
 //---
@@ -156,7 +156,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ContractShowAccessOut($aBerechtigung, $nBerID, $nMenuID, $aShowEntry, $nCDbId, $sCoId, $nCompanyId, $aAccessTime, $nAccessTime, $sPwKey)
 {
-	$nDefIdx  = 1;													// Default Index
+	$nProposedListOnly = null;
+ $sStyle = null;
+ $nUploadTransitFolder = null;
+ $nDefIdx  = 1;													// Default Index
 	$nAnzTabs = 6;													// Anz. Tabs
 
 	HTMLSpaceline("ohne_rahmen", 1, 0, 5);							// Leerzeile
@@ -166,7 +169,7 @@ function ContractShowAccessOut($aBerechtigung, $nBerID, $nMenuID, $aShowEntry, $
 	HtmlTrOpen();													// TR oeffnen
 	echo "<TD class='norm_text ohne_rahmen' colspan='". $nAnzTabs ."'> Select Access Time:\n";
 	echo "<SELECT name='at' id='at'>\n";
-	
+
 	foreach ($aAccessTime AS $nKey => $aAccessTimeEntry)
 	{
 		$nAccessTime == $nKey ? $sSelected = "selected" : $sSelected = "";
@@ -327,7 +330,8 @@ function GetShowEntryByContractId($sContractId)
 
 function GrantedAccess($aPostData, $aShowEntry, $aAccessTime, $nAccessTime, $sCoId, $nContractRefId, $nCompanyId)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sExpirationDate = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$nExistID = "";
 
 	$sSqlExist = "SELECT ID FROM ContractShowLogin WHERE ContractID = '". $sCoId ."';";
@@ -349,7 +353,7 @@ function GrantedAccess($aPostData, $aShowEntry, $aAccessTime, $nAccessTime, $sCo
 //---
 //- Expiration Time festlegen
 //---
-	
+
 	switch ($nAccessTime)
 	{
 		case 1:
@@ -440,7 +444,7 @@ function GrantedAccess($aPostData, $aShowEntry, $aAccessTime, $nAccessTime, $sCo
 
 	if ($bSqlExecAUS == false)
 	{
-		
+
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
@@ -476,7 +480,8 @@ function GrantedAccess($aPostData, $aShowEntry, $aAccessTime, $nAccessTime, $sCo
 
 function SendAccessInfoMail($aShowEntry, $nContrRefId, $sCoId, $aAccessTime, $nAccessTime, $eMailaddr, $sExpirationDate, $nCompanyId, $sPwKey)
 {
-	global $bSendMail;												// Mail versenden?
+	$sMsg = null;
+ global $bSendMail;												// Mail versenden?
 	global $bActivateTestEmail;										// Test Email Adresse aktivieren
 	global $sTestEmailAddress;										// Test Email Adresse
 

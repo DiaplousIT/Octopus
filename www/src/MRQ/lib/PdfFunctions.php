@@ -68,7 +68,7 @@ function ConvertJpg2Pdf($pdf, $sAddFileName, $sPathName, $sOrigFileName)
 
 	$pdf->Image($sAddFileName, 20, 20, 150, 0);	// Pic Anzeigen
 
-	if (($nPos = strrpos($sOrigFileName, '.')) != false)
+	if (($nPos = strrpos((string) $sOrigFileName, '.')) != false)
 		$sOrigFileName = substr_replace($sOrigFileName, ".PDF", $nPos);
 
 	$sConvertedFile = $sPathName."Conv_".$sOrigFileName;
@@ -98,7 +98,7 @@ function DebugArrayPdf($aArray, $sInfoText = "", $sPrFile = DEBUG_LOGFILE)
 		return;
 
 	$fp = fopen($sPrFile, 'a+');
-	
+
 	if ($sInfoText != "")
 		fprintf($fp, "%s:\n", $sInfoText);
 
@@ -120,8 +120,8 @@ function DebugArrayPdf($aArray, $sInfoText = "", $sPrFile = DEBUG_LOGFILE)
 
 function DeleteHtmlBR($sText)
 {
-	$aOrder = (array("<BR>", "<br>"));					// Filterarray mit Zeilenumbruechen erzeugen
-	$sText = str_replace($aOrder, "", $sText);			// Zeilenumbrueche in HTML Format umsetzen
+	$aOrder = (["<BR>", "<br>"]);					// Filterarray mit Zeilenumbruechen erzeugen
+	$sText = str_replace($aOrder, "", (string) $sText);			// Zeilenumbrueche in HTML Format umsetzen
 	return $sText;
 } // DeleteHtmlBR()
 

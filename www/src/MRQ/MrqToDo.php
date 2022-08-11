@@ -53,7 +53,7 @@ $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
 
-$aDoneFilter 		= array("all", "To Do", "Done");
+$aDoneFilter 		= ["all", "To Do", "Done"];
 $sStartDate			= $sDatum = date('d.m.Y', mktime(0, 0, 0, (date("m") - 3), date("d"), date("Y")));	// Heute - 3 Monat als Timestamp
 
 
@@ -171,24 +171,24 @@ function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sDa
 
 	if ($bDeb == true)
 	{
-		$aColumnheader	= array("Info",		"Date Created",	"Date Done", "Done by",  "Account", "");
-		$aDbFields		= array("InfoText",	"CreateDate",	"DoneDate",	 "UserName", "Account", "Done");
+		$aColumnheader	= ["Info", "Date Created", "Date Done", "Done by", "Account", ""];
+		$aDbFields		= ["InfoText", "CreateDate", "DoneDate", "UserName", "Account", "Done"];
 	}
 	else
 	{
-		$aColumnheader	= array("Info",		"Date Created",	"Date Done", "Done by",  "");
-		$aDbFields		= array("InfoText",	"CreateDate",	"DoneDate",	 "UserName", "Done");
+		$aColumnheader	= ["Info", "Date Created", "Date Done", "Done by", ""];
+		$aDbFields		= ["InfoText", "CreateDate", "DoneDate", "UserName", "Done"];
 	}
 
 	$aTodos = GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb);	// To Do Infos aus DB holen
 	//DebugArray($aBordero, "aBordero");
 
-	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", false, false, false, array(), 100);
+	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", false, false, false, [], 100);
 
 	foreach($aTodos AS $aDbEntry)									// Bordero Array durchlaufen
 	{
 		HtmlTrOpen();												// TR oeffnen
-		
+
 		foreach ($aDbFields AS $sFn)								// Db Felder durchlaufen
 		{
 			$nId			= $aDbEntry['ID'];						// Datensatz ID
@@ -273,7 +273,7 @@ function GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb)
 	{
 		$sDateFrom = Date2SearchDate($sDateFrom);
 		$sWhereAdd .= " AND DATE_FORMAT(CreateDate, '%Y%m%d') >= ". $sDateFrom ."";
-		
+
 	}
 
 	if ($sDateTo != "")
@@ -376,7 +376,7 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter)
 	} // foreach
 
 	echo "</SELECT></TD>\n";
-	
+
 
 //---
 //- Date From

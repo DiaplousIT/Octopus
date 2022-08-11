@@ -61,13 +61,13 @@ $nBrokerId		= $_GET['key2'];									// Broker ID
 $sListe			= $_GET['lst'];										// zugehoeriges Listenformular von dem der Aufruf stammt
 $sRoleID		= $_GET['r'];										// zugehoerige Rolle A (Reeder), B (Broker) oder C (PMSC)
 $sRoleID		= CLIENT_BROKER;									// !!!!!!
-$nClientID		= isset($_GET['u']) ? $_GET['u'] : -1;				// das ist die Client ID des Owners (evtl ausgewaehlt durch MRQ)
+$nClientID		= $_GET['u'] ?? -1;				// das ist die Client ID des Owners (evtl ausgewaehlt durch MRQ)
 
 // Achtung: die folgenden Bezeichner gibt es so oder aehnlich auch in SaveMe(...)   
-$aColumnheader	= array("No",   	"Company Name", "Zip Code",	"Zip Code / Town",  	"Street / Number",	'No.',	   	"Country",  "Contact Person",   "Phone",	'Mobile',   "eMail",	'activated',	'Bank',	'Bankname',	'Bankaddress',	'Account',	'Bankcode',	'SWIFT',	'IBAN');
+$aColumnheader	= ["No", "Company Name", "Zip Code", "Zip Code / Town", "Street / Number", 'No.', "Country", "Contact Person", "Phone", 'Mobile', "eMail", 'activated', 'Bank', 'Bankname', 'Bankaddress', 'Account', 'Bankcode', 'SWIFT', 'IBAN'];
 // Beachte die besondere Behandlung von TelNr und TelNr2 in DisplayFields(...) und SaveMe(...) 
-$aDbFields		= array("LfdNr",	"Name",			"ZipCode",	"Town",					"Street",			'HouseNo',	"Country",	"Contact",  		"TelNr", 	'TelNr2',	"Email",	'activated',	'Bank',	'Bankname',	'Bankaddress',	'Account',	'Bankcode',	'SWIFT',	'IBAN');
-$aMandatory		= array(			"Name",			"ZipCode",	"Town",					"Street",			'HouseNo',	"Country",	"Contact",  		"TelNrNo",	'TelNr2No',	"Email",					'Bank',	'Bankname',	'Bankaddress',	'Account',	'Bankcode',	'SWIFT',	'IBAN');
+$aDbFields		= ["LfdNr", "Name", "ZipCode", "Town", "Street", 'HouseNo', "Country", "Contact", "TelNr", 'TelNr2', "Email", 'activated', 'Bank', 'Bankname', 'Bankaddress', 'Account', 'Bankcode', 'SWIFT', 'IBAN'];
+$aMandatory		= ["Name", "ZipCode", "Town", "Street", 'HouseNo', "Country", "Contact", "TelNrNo", 'TelNr2No', "Email", 'Bank', 'Bankname', 'Bankaddress', 'Account', 'Bankcode', 'SWIFT', 'IBAN'];
 
 //---
 //- BerechtigungsID ermitteln
@@ -81,7 +81,7 @@ if ($nClientID < 0 && isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_co
 	$nClientID = $aUserData[1]['fk_company'];
 
 if ($nClientID > 0)
-	$sTitle = 'Broker of ' . htmlentities(ReadClient($nClientID));
+	$sTitle = 'Broker of ' . htmlentities((string) ReadClient($nClientID));
 
 
 if (isset($_POST['fk_client']) && is_numeric($_POST['fk_client']))
@@ -92,7 +92,7 @@ if (isset($_POST['fk_client']) && is_numeric($_POST['fk_client']))
 //- Mode Auswerten
 //---
 $sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ? 
-	
+
 if ($sMode == "save")												// Save Modus?
 {
 	$nDsnr = SaveMe($_POST, $nDsnr, $nBrokerId, $nClientID, $sRoleID, $nUID, $sTable, $sLogTable);	// Aenderungen speichern
@@ -119,7 +119,7 @@ $sJs =  "
 		form.submit();
 		// Achtung - eine evtl Sortierung wird nicht beibehalten, falls keine Vorkehrungen dafuer getroffen sind!
 	} // RefreshOpener
-	
+
 	function SubmitBrokerDetails(mode, brokerid) 
 	{
 		if (isNaN(brokerid)) 
@@ -128,7 +128,7 @@ $sJs =  "
 		document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&lst=". $sListe ."&u=". $nClientID ."&r=". $sRoleID ."&key1=". $nDsnr ."&key2='+brokerid+'&mode='+mode;
 		document.data.submit();
 	} // SubmitBrokerDetails
-	
+
 	function funClientDetails(mode)	
 	{
 		switch (mode) 
@@ -154,7 +154,7 @@ $sJs =  "
 				break;
 		} // switch
 	} // funClientDetails()
-	
+
 ";
 
 
@@ -210,7 +210,7 @@ if ($nDsnr > 0)
 	unset($db);
 } 
 else																// leere Felder bei Neuanlage 
-	$aDbData[1] = array('', '', '', '', '', '', '', '', '');
+	$aDbData[1] = ['', '', '', '', '', '', '', '', ''];
 
 
 //---
@@ -268,7 +268,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 		// die Basis Felder sind gesperrt, wenn nicht vom aktuellen Client angelegt
 		$nOwnerID = $aDbEntry['fk_owner']; 							// d.i. der Owner des Base Client!!
 		$bBaseLock = $nDsnr > 0 && (!is_numeric($nOwnerID) || $nOwnerID != $nClientID);
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sText		= "";										// Ausgabetext
@@ -284,7 +284,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 			$sText 		= $aDbEntry[$sFn];		
 			$nShowArt 	= $bReadOnly ? 0 : 1;
 			$bMandatory = true;										// alles Pflichtfelder ausser Company Logo + activated
-			
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "LfdNr":
@@ -293,13 +293,13 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 					$sInputAdd = "size=10 maxlength=8";
 					$sText		= $aDbEntry['role'] . $sText;
 					break;
-								
+
 				case 'ZipCode': 									// wird zusammen mit 'Town' gesetzt
 				case 'HouseNo': 									// wird zusammen mit 'Street' gesetzt
 					// ACHTUNG - suche hier die o.g. Literale fuer Aenderungen
 					continue 2;
 					break;
-					
+
 				case 'Town':
 				case 'Street':
 				case 'Bankaddress':
@@ -309,12 +309,12 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 
 				case 'Name':
 					$bMandatory = true;
-					$sText		= htmlentities($sText);
+					$sText		= htmlentities((string) $sText);
 					$sInputAdd = "size=90 maxlength=80";
 					break;
 
 				case 'Bankname':
-					$sText		= htmlentities($sText);
+					$sText		= htmlentities((string) $sText);
 					$sInputAdd = "size=90 maxlength=80";
 					$nShowArt = $bBaseLock ? 0 : $nShowArt;
 					break;
@@ -322,12 +322,12 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 				case 'Bank':
 					$bDontShow = true; 								// das ist bloss ein Zeilentrenner
 					break;
-					
+
 				case 'activated':
 					$bMandatory = false;
 					$nShowArt = 0;
 					break;
-					
+
 				case 'Contact':
 					$sInputAdd = "size=60 maxlength=50";
 					break;
@@ -336,7 +336,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 				case 'TelNr': 
 				case 'Email':
 					break;
-					
+
 				case 'ImageFile':
 					$bMandatory = false;
 				default:
@@ -344,7 +344,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 					$nShowArt = $bBaseLock ? 0 : $nShowArt;
 					break;
 			} // switch
-		
+
 			if ($bDontShow)
 				HTMLSpaceline("table_ohneRahmen", $nMaxCol, 1, 15);	// Leerzeile ausgeben (Abstand)
 			else 
@@ -364,20 +364,20 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 						else 
 						{
 							$sChk = $sText == '' ? '' : ' checked';
-							
+
 							if ($sChk == '' && $nDsnr == 0 && $position == 'admin')	// Admin gibt bei der Neuanlage sofort frei - oder nicht 
 								$sChk = ' checked';
 							echo "<INPUT type=checkbox name='". $sFn ."' id='". $sFn ."' value='". $sText ."' ". $sChk .">\n";
 						}
 
-						$sTmp = isset($aDbEntry['activator']) ? $aDbEntry['activator'] : '';
+						$sTmp = $aDbEntry['activator'] ?? '';
 
 						if ($sTmp != '') 
 							echo '&nbsp;&nbsp;',". $sText .", ' by ', ". $sTmp .";
 
 						echo "</TD>\n";
 						break;
-						
+
 					case 'Town': 									// 2 felder zip code + town
 						echo "<TD colspan='". $nTabs ."' class='td_ohneRahmen'>\n";
 						$sReadOnly = $nShowArt == 0 ? "readonly='readonly'" : "";
@@ -396,7 +396,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 						echo "	<INPUT ". $sReadOnly ." ". $sInputAdd ." class='". $sValueClass ."' style='text-align:left;' name='". $sFn ."' id='". $sFn ."' title='". $sText ."' type='". $sType ."' value='". $sText ."' ". $sJs .">\n";
 						echo "</TD>\n";
 						break;
-						
+
 					case 'Street':									// 2 felder street + houseno
 						echo "<TD colspan='". $nTabs ."' class='td_ohneRahmen'>\n";
 						$nShowArt == 0 ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
@@ -413,19 +413,19 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 						echo "	<INPUT ". $sReadOnly ." ". $sInputAdd ." class='". $sValueClass ."' style='text-align:left;' name='". $sFName ."' id='". $sFName ."' title='". $sValue ."' type='". $sType ."' value='". $sValue ."'>\n";
 						echo "</TD>\n";
 						break;
-						
+
 					case 'TelNr2':
 					case 'TelNr': 									// 3 Felder country code + city code + number
 																	// die 3 Bestandteile einer TelNr sind in einem einzigen Feld enthalten, getrennt durch '/'
 																	// wir stellen hier zunaechst sicher, dass die erwarteten Trennzeichen in ausreichender Anzahl vorhanden sind
-						$nlim = substr_count($sText, '/');
-						
+						$nlim = substr_count((string) $sText, '/');
+
 						for ($i = $nlim; $i < 2; $i++)				// wenn weniger als 2 delimiter '/' vorhanden sind, werden die fehlenden vorangestellt
 						{
 							$sText = '/' . $sText;
 						} // for
 
-						$aTel = preg_split('/[\/]+/', $sText, -1, PREG_SPLIT_DELIM_CAPTURE);
+						$aTel = preg_split('/[\/]+/', (string) $sText, -1, PREG_SPLIT_DELIM_CAPTURE);
 						echo "<TD colspan='". $nTabs ."' class='td_ohneRahmen'>\n";
 						$nShowArt == 0 ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
 						$nShowArt == 0 ? $sValueClass 	.= " background_inactive"  	: "";
@@ -450,42 +450,42 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 						//
 						echo "</TD>\n";
 						break;
-					
+
 					case 'Name':
 						MakeNameSelect($nClientID, $aDbEntry['fk_client'], $sFn, $sStyle, $sInputAdd, $nShowArt == 0);
 						break;
-						
+
 					default:
 						HtmlMakeInputField($sFn, $sType, "", $sText, $nShowArt == 0, "text-align:left;", "tabindex='". ++$nTabIndex ."'".$sInputAdd, $sJs, $nTabs, 'class=td_ohneRahmen');
 						break;
 				} // switch $sfN
 				echo "	</TR>\n";
 			}
-			
+
 		} // foreach
 
 //---
 //	created, created by, changed, changed by anzeigen
 //---
 		$sText = '';
-		$sTmp = isset($aDbEntry['created']) ? $aDbEntry['created'] : '';
+		$sTmp = $aDbEntry['created'] ?? '';
 
 		if ($sTmp != '') 
 		{
-			if (substr_count($sTmp, ':') > 2) 
-				$sTmp = substr($sTmp, 0, strlen($sTmp)-7);			// Sekunden + Millisekunden weg
+			if (substr_count((string) $sTmp, ':') > 2) 
+				$sTmp = substr((string) $sTmp, 0, strlen((string) $sTmp)-7);			// Sekunden + Millisekunden weg
 
 			$sText .= 'Created ' .$sTmp;
 			$sText .= ' by ' .$aDbEntry['creator'];
 			$sText .= '.&nbsp;&nbsp;'; 								// bisschen Abstand zu evtl naechsten Eintrag
 		}
 
-		$sTmp = isset($aDbEntry['changed']) ? $aDbEntry['changed'] : '';
+		$sTmp = $aDbEntry['changed'] ?? '';
 
 		if ($sTmp != '') 
 		{
-			if (substr_count($sTmp, ':') > 2)
-				$sTmp = substr($sTmp, 0, strlen($sTmp)-7);			// Sekunden + Millisekunden weg
+			if (substr_count((string) $sTmp, ':') > 2)
+				$sTmp = substr((string) $sTmp, 0, strlen((string) $sTmp)-7);			// Sekunden + Millisekunden weg
 
 			$sText .= 'Last change ' .$sTmp;
 			$sText .= ' by ' .$aDbEntry['changer'];
@@ -522,12 +522,12 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 	global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
-	
+
 	//DebugArray($aPostData);										// Debugausgabe des Arrays
 	//protoc("SaveMe ClientID: ", $nClientID);
-	
+
 	$sTable = 'lov_clients';
-	
+
 	$sName			= SecureInput($aPostData['Name']);
 	$sSC			= SecureInput($aPostData['ShortCode']);
 	$sTown			= SecureInput($aPostData['Town']);
@@ -546,21 +546,21 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 	$sIBAN			= SecureInput($aPostData['IBAN']);
 
 	// Telefonummer zusammenbauen aus country code + city code + number
-	$sTelNr			= trim(SecureInput($aPostData['TelNrCo']));
-	$sTelNr			.= '/' . trim(SecureInput($aPostData['TelNrCi']));
-	$sTelNr			.= '/' . trim(SecureInput($aPostData['TelNrNo']));
+	$sTelNr			= trim((string) SecureInput($aPostData['TelNrCo']));
+	$sTelNr			.= '/' . trim((string) SecureInput($aPostData['TelNrCi']));
+	$sTelNr			.= '/' . trim((string) SecureInput($aPostData['TelNrNo']));
 	// Telefonummer 2 zusammenbauen aus country code + city code + number
-	$sTelNr2		= trim(SecureInput($aPostData['TelNr2Co']));
-	$sTelNr2		.= '/' . trim(SecureInput($aPostData['TelNr2Ci']));
-	$sTelNr2		.= '/' . trim(SecureInput($aPostData['TelNr2No']));
-	
+	$sTelNr2		= trim((string) SecureInput($aPostData['TelNr2Co']));
+	$sTelNr2		.= '/' . trim((string) SecureInput($aPostData['TelNr2Ci']));
+	$sTelNr2		.= '/' . trim((string) SecureInput($aPostData['TelNr2No']));
+
 	if ($nBrokerID == 0)
 	{
-		
+
 		// Lfd Nr im Nummernkreis A bestimmen - TODO Transaction!!
 		// Beachte: Als geloescht gekennzeichnete Daten werden hier mitgezaehlt ...
 		// wir bekommen also evtl Luecken aber keinen Aerger wegen doppelter IDs
-  
+
 		$sSql = "SELECT MAX(LfdNr) AS LfdNr FROM ". $sTable ." WHERE role = '".$sRoleID."';";
 		//ProtocN("MyBrokerDetails: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 		$db  	= new db();
@@ -569,7 +569,7 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 
 		$nLfdNr = $aData[1]['LfdNr'];
 		$nLfdNr++;
-		
+
 		$sSql = "INSERT INTO ". $sTable ." 
 							(	Name
 								, role
@@ -645,7 +645,7 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 		$aData	= $db->GetDBAssoc($sSql);
 		unset($db);
 		$aDataOld		= $aData[1];
-		
+
 		$sSql = "UPDATE 	". $sTable ."  
 					SET 	Name 			= '". $sName ."'
 							, ShortCode		= '". $sSC ."'
@@ -669,9 +669,9 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 							, changedBy		= ". $nUID ."
 					WHERE 	ID				=". $nBrokerID .";
 					";
-	
+
 		// neue Daten merken fuer spaeteren Vergleich
-		$aDataNew = array();
+		$aDataNew = [];
 		$aDataNew['Name'] = $sName;
 		$aDataNew['Town'] = $sTown;
 		$aDataNew['ZipCode'] = $sZipCode;
@@ -690,9 +690,9 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 		$aDataNew['Bankcode'] = $sBankcode;
 		$aDataNew['SWIFT'] = $sSWIFT;
 		$aDataNew['IBAN'] = $sIBAN;		
-		
+
 		// dies sind die Labels f�r die Felder
-		$aLabels = array();
+		$aLabels = [];
 		$aLabels['Name'] = 'Company Name';
 		$aLabels['Town'] = 'Town';
 		$aLabels['ZipCode'] = 'Zip Code';
@@ -711,13 +711,13 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 		$aLabels['Bankcode'] = 'Bankcode';
 		$aLabels['SWIFT'] = 'SWIFT';
 		$aLabels['IBAN'] = 'IBAN';		
-		
-		
+
+
 		if (is_numeric($aDataOld['fk_owner']) && $aDataOld['fk_owner'] == $nClientID)	// nur die eigenen Broker duerfen geaendert werden
 		{
 			//DebugArray($aLabels);
 			//protoc("Save UPDATE: sSql", $sSql, DEBUG_LOGFILE);
-			
+
 			if ($bSqlExecAUS == false)
 			{
 				$db 		= new db();
@@ -726,17 +726,17 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 
 				if ($aDbResult == false)
 					return 0;
-				
+
 				WriteStProt("Table: ". $sLogTable ." ". $sName ." changed");
 			}
-			
-			
+
+
 			foreach ($aDataNew AS $sKey => $sValue)					// Details vergleichen und ggf. Unterschiede im Stammdatenprotokoll (?) vermerken
 			{
 				if ($aDataNew[$sKey] != $aDataOld[$sKey]) 
 				{
 					$sText = 'Client No ' . $aDataOld['role'] . $aDataOld['LfdNr'] . ' ' . $aDataOld['Name'] . ': ';
-					$sText .= isset($aLabels[$sKey]) ? $aLabels[$sKey] : $sKey;
+					$sText .= $aLabels[$sKey] ?? $sKey;
 					$sText .= ' changed from "' . $aDataOld[$sKey] . '" to "' . $aDataNew[$sKey] . '"';				
 					WriteStProt($sText);
 				}
@@ -744,9 +744,9 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 		}
 	}
 
-	
+
 	$sTable = 'client_clients';
-		
+
 	if ($nDsnr == 0) 
 	{
 		$sSql = "INSERT INTO ". $sTable ."
@@ -799,12 +799,12 @@ function SaveMe($aPostData, $nDsnr, $nBrokerID, $nClientID, $sRoleID, $nUID, $sT
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-			
+
 			if ($aDbResult == false)
 				return 0;
 		}
 	}
-			
+
 	return $nDsnr;
 } // SaveMe()
 
@@ -833,7 +833,7 @@ function MakeNameSelect($nMyClientID, $nKey, $sName, $sStyle, $sInputAdd = '', $
 	$aDatas	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	$sValue = isset($aDatas[1]['Name']) ? $aDatas[1]['Name'] : '';
+	$sValue = $aDatas[1]['Name'] ?? '';
 	//protoc("MakeNameSelect Key + Value:", $nKey . ' / ' . $sValue);
 
 	echo "<td class='td_ohneRahmen'>\n";
@@ -843,7 +843,7 @@ function MakeNameSelect($nMyClientID, $nKey, $sName, $sStyle, $sInputAdd = '', $
 
 	printf("<input $sStyle $sClass $sReadOnly type='text' %s id='%s' name='%s' value='%s' title='%s' autocomplete='off' onkeyup=\"ajax_showOptions(this,'%s',event, 'data', ajax_call_back)\">\n",
 		$sInputAdd, $sName, $sName, $sValue, $sValue, 'MyBroker');
-	
+
 	echo "<input type='hidden' id='fk_client' name='fk_client' value='". $nKey ."'>";	// the hidden field takes the ID of the vessel
 	echo "<input type='hidden' id='fk_myid' name='fk_myid' value='". $nMyClientID ."'>";
 	echo '</div>';

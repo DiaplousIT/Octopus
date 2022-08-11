@@ -93,7 +93,7 @@ class FilterPredictor
             // some variables needed to process the data
             $currRowString = '';	// the currently read row as a string
             $offset = 0; // the offset in the source data ($data) while reading/decoding it
-            $currRowData = array(); // the data of the current row
+            $currRowData = []; // the data of the current row
             $priorRowData = array_fill(0, $bytesPerRow, 0); // the data of the previous row
 
             // initialize the predictor for the current row
@@ -126,7 +126,7 @@ class FilterPredictor
                     // process row
                     if (!$eof) {
                         // copy current row into an array
-                        $currRowData = array();
+                        $currRowData = [];
                         $currRowLength = strlen($currRowString);
                         for ($i = 0; $i < $currRowLength; $i++) {
                             $currRowData[$i] = ord($currRowString[$i]);
@@ -237,14 +237,14 @@ class FilterPredictor
             // some variables needed to process the data
             $currRowString = '';	// the currently read row as a string
             $offset = 0; // the offset in the source data ($data) while reading/decoding it
-            $currRowData = array(); // the data of the current row
+            $currRowData = []; // the data of the current row
             $priorRowData = array_fill(0, $bytesPerRow, 0); // the data of the previous row
 
             // read the filter type byte and a whole row of data
             while ( ($currRowString = substr($data, $offset, $bytesPerRow)) &&
                 strlen($currRowString) == $bytesPerRow) {
                 // copy current row into an array
-                $currRowData = array();
+                $currRowData = [];
                 $currRowLength = strlen($currRowString);
                 for ($i = 0; $i < $currRowLength; $i++) {
                     $currRowData[$i] = ord($currRowString[$i]);

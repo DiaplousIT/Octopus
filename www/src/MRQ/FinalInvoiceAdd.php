@@ -105,12 +105,12 @@ $bDeb			= false;											// Debugschalter
 $sReadOnly		= true;												// Read Only Flag
 $bExport 		= false;											// Export (Print)
 $sMsg			= "";												// Fehlernachrichten
-$aMsg			= array();											// Message Array
+$aMsg			= [];											// Message Array
 $nDefIdx		= 1;												// Default Index
 $bContractStatus = false;
 $nFiLocked		 = 0;												// Lock Status 0
 $nFinalInvoiceId = 0;												// Invoice ID 0
-$aInvLabel 		= array('Other');									// Invoice Label
+$aInvLabel 		= ['Other'];									// Invoice Label
 
 
 //---
@@ -272,17 +272,20 @@ if ($bExport == false)
 
 function FinalInvoiceAddOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $sOriginalFile, $aPostData, $sRoleID, $aInvLabel, $nContractRefId, $nPricingId, $nFinalInvoiceId, $nFiLocked, $nAdd, $bExport)
 {
-	global $nPostCurrency;											// Global Nachkommastellen
+	$sFixSum = null;
+ $sValueSum = null;
+ $sValueGrandTotal = null;
+ global $nPostCurrency;											// Global Nachkommastellen
 
 	$nAnzTabs 		 = 9;											// Anz Tab Spalten
 	$nDefIdx		 = 1;											// Default Index
-	$aPricingData 	 = array();										// Pricing Array
+	$aPricingData 	 = [];										// Pricing Array
 	$sReadOnly		 = true;										// Read Only
 	$nTabIndex		 = 0;											// Tabindex
 	$sPricingRemarks = "";											// Buffer Remark
 	$bFix		 	 = false;										// Fixkost Flag
 
-	echo "<script type='text/javascript'> var aInvLabel = ". json_encode($aInvLabel) ."; </script>";
+	echo "<script type='text/javascript'> var aInvLabel = ". json_encode($aInvLabel, JSON_THROW_ON_ERROR) ."; </script>";
 
 	$nWaIoRegion = GetOceanRegionByContractId($nContractRefId);		// Ocean Region aus Contract lesen
 	//ProtocN("FinalInvoiceAdd: nWaIoRegion", $nWaIoRegion, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -525,7 +528,7 @@ function FinalInvoiceAddOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $sOrigina
 	$sInvLabel = "Other";
 	$aInvPart = GetInvPart($sInvLabel);								// Invoice Part Array einlesen
 	$sJsArrayName = "a".$sInvLabel."Part";
-	echo "<script type='text/javascript'> var ". $sJsArrayName ." = ". json_encode($aInvPart) ."; </script>";
+	echo "<script type='text/javascript'> var ". $sJsArrayName ." = ". json_encode($aInvPart, JSON_THROW_ON_ERROR) ."; </script>";
 
 	//DebugArray($aInvPart, "ContractPricing - ". __FUNCTION__ ." - ". __LINE__ ." - aInvPart", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	//ProtocN("ContractPricing: count(aInvPart)", count($aInvPart), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -735,13 +738,13 @@ function LockFinalInvoice($aPostData, $nContractRefId, $nPricingId, $nFinalInvoi
 								AND PricingID = ". $nPricingId ."
 								AND ContractRefID = ". $nContractRefId ."
 					;";
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSqlInvoice);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 			ProtocN("FinalInvoiceAdd: Problems occurred when locking invoice",  $sSqlInvoice, false, __FUNCTION__, __LINE__, "Err.log");
 	}
@@ -789,7 +792,7 @@ function FinalInvoiceAddSave($aPostData, $nContractRefId, $nPricingId, $nFinalIn
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	global $nPostCurrency;											// Globaler Postcomma Eintrag
 
-	$aMsg 	 = array();												// Fehlermessage
+	$aMsg 	 = [];												// Fehlermessage
 	$sMe  	 = $_SESSION['whoiswho'];								// User
 	$nDefIdx = 1;													// Default Index
 	$nInvAdd = 0;													// Add Invoice default aus
@@ -818,19 +821,19 @@ function FinalInvoiceAddSave($aPostData, $nContractRefId, $nPricingId, $nFinalIn
 	$sSecTeamSum				=	SecureInput(sqlPrepareNumber($aPostData['SecTeamTotal']));
 	$sMobiliSum					=	SecureInput(sqlPrepareNumber($aPostData['MobiliTotal']));
 	$sDemobiliSum				=	SecureInput(sqlPrepareNumber($aPostData['DemobiliTotal']));
-	$sOther1Text				=	trim(SecureInput($aPostData['Other1Text']));
+	$sOther1Text				=	trim((string) SecureInput($aPostData['Other1Text']));
 	$sOther1					=	SecureInput(sqlPrepareNumber($aPostData['Other1']));
-	$sOther2Text				=	trim(SecureInput($aPostData['Other2Text']));
+	$sOther2Text				=	trim((string) SecureInput($aPostData['Other2Text']));
 	$sOther2					=	SecureInput(sqlPrepareNumber($aPostData['Other2']));
-	$sOther3Text				=	trim(SecureInput($aPostData['Other3Text']));
+	$sOther3Text				=	trim((string) SecureInput($aPostData['Other3Text']));
 	$sOther3					=	SecureInput(sqlPrepareNumber($aPostData['Other3']));
-	$sOther4Text				=	trim(SecureInput($aPostData['Other4Text']));
+	$sOther4Text				=	trim((string) SecureInput($aPostData['Other4Text']));
 	$sOther4					=	SecureInput(sqlPrepareNumber($aPostData['Other4']));
 	$sOtherSum					=	SecureInput(sqlPrepareNumber($aPostData['OtherSum']));
 	$sFinalAddText1				=	SecureInput($aPostData['FinalAddText1']);
 	$sFinalAddSum1				=	SecureInput(sqlPrepareNumber($aPostData['FinalAddSum1']));
-	$sTaxExemption				=	trim(SecureInput($aPostData['TaxExemption']));
-	$sTaxDutyText				=	trim(SecureInput($aPostData['TaxDutyText']));
+	$sTaxExemption				=	trim((string) SecureInput($aPostData['TaxExemption']));
+	$sTaxDutyText				=	trim((string) SecureInput($aPostData['TaxDutyText']));
 	$sTaxDutyPercent			=	SecureInput(sqlPrepareNumber($aPostData['TaxDutyPercent']));
 	$sTaxDutySum				=	SecureInput(sqlPrepareNumber($aPostData['TaxDutySum']));
 	$sGrandTotal				=	SecureInput(sqlPrepareNumber($aPostData['GrandTotal']));
@@ -1017,7 +1020,7 @@ function FinalInvoiceAddSave($aPostData, $nContractRefId, $nPricingId, $nFinalIn
 		$aDbResult	= $db->execute($sSqlFinalInvoice);				// Query
 		$aMsg['ID'] = $bInsert == true ? $db->insert_id() : $nFinalInvoiceId;	// Id merken
 		unset($db);													// DB Object zerstoeren
-		
+
 		if ($aDbResult == false)									// Fehler beim Speichern aufgetreten
 		{
 			ProtocN("FinalInvoiceAdd: Problems occurred when saving", $sSqlFinalInvoice, false, __FUNCTION__, __LINE__, "Err.log");
@@ -1026,14 +1029,14 @@ function FinalInvoiceAddSave($aPostData, $nContractRefId, $nPricingId, $nFinalIn
 		else 														// Speichern OK
 		{
 // Mail versenden
-			$aAddArgs = array();									// Argumentenarray anlegen
+			$aAddArgs = [];									// Argumentenarray anlegen
 			$aAddArgs['InvoiceId']	= $aMsg['ID'];					// Invoice Id -> array
 			SendEmailAlert(19, $nContractRefId, "", "", __FUNCTION__, __LINE__, $aAddArgs); // 19 = Invoice Change - Info mail -> Operations
 		}
 	}
 	else
 		ProtocN("FinalInvoiceAdd: sSqlFinalInvoice", $sSqlFinalInvoice, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
+
 	return $aMsg;
 } // FinalInvoiceAddSave()
 
@@ -1086,7 +1089,7 @@ function GetContractData($nContractRefId)
 
 function GetInvoiceData($nFinalInvoiceId)
 {
-	$aPricings = array();
+	$aPricings = [];
 
 	$sSql = "	SELECT 		fi.*
 							, fi.SecTeamMembersUsd24						AS	TeamPerDay
@@ -1107,7 +1110,7 @@ function GetInvoiceData($nFinalInvoiceId)
 	$db  		= new db();
 	$aPricings	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aPricings;
 } // GetInvoiceData()
 
@@ -1155,7 +1158,7 @@ function  GetPartialBillNr($nContractRefId, $nPricingId)
 
 function GetPricingData($nContractRefId, $nPricingId)
 {
-	$aPricings = array();
+	$aPricings = [];
 
 	$sSql = "	SELECT 		cp.*
 							, cp.SecTeamMembersUsd24					AS	TeamPerDay

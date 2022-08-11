@@ -86,7 +86,7 @@ function ArrayMultiUnique($aMultiArray, $sKey = '')
    * @param    array    $multiArray = array(array(..), array(..), ..)
    * @return   array    Array mit einmaligen Elementen
   **/
-	$aUniqueArray = array();
+	$aUniqueArray = [];
 
 	foreach($aMultiArray as $aSubArray)										// alle Array-Elemente durchgehen
 	{
@@ -217,7 +217,7 @@ function DebugArray($aArray, $sInfoText = "", $sPrFile = "")
 
 function Double2SingleQuotation($sVar)
 {
-	return str_replace("''", "'", $sVar);
+	return str_replace("''", "'", (string) $sVar);
 } // Double2SingleQuotation()
 
 
@@ -235,17 +235,18 @@ function Double2SingleQuotation($sVar)
 
 function FormatCurrency($sAmount, $sHandle0 = "")
 {
-	if ($sAmount == "")
+	$sAmountum = null;
+ if ($sAmount == "")
 	{
 		if ($sHandle0 == "0")
 			return "0";
 	}
 
-	$sZeichen = substr($sAmount, -3, 1);
+	$sZeichen = substr((string) $sAmount, -3, 1);
 	if ($sZeichen == '.' || $sZeichen == ',')
 	{
-		$sLastTwo	= substr($sAmount, strlen($sAmountum) - 2, strlen($sAmount));
-		$sFirst 	= substr($sAmount, 0, strlen($sAmount) - 3);
+		$sLastTwo	= substr((string) $sAmount, strlen((string) $sAmountum) - 2, strlen((string) $sAmount));
+		$sFirst 	= substr((string) $sAmount, 0, strlen((string) $sAmount) - 3);
 		$sFirst		= str_replace('.', '', $sFirst);
 		$sFirst		= str_replace(',', '', $sFirst);
 		//printf("tmformat: sFirst=(%s), sLastTwo=(%s)<br>\n", $sFirst, $sLastTwo);
@@ -253,7 +254,7 @@ function FormatCurrency($sAmount, $sHandle0 = "")
 	}
 	else
 	{
-		$sAmount = str_replace('.', '', $sAmount);
+		$sAmount = str_replace('.', '', (string) $sAmount);
 		$sAmount = str_replace(',', '', $sAmount);
 		$sAmount .= ".00";
 	}
@@ -286,14 +287,14 @@ function FormatMssqlDateTime($sDateTime)
 	$sMin  = "";
 	$sSek  = "";
 
-	list ($sJahr, $sMon, $sRest) = explode("-", $sDateTime);
-	list ($sTag, $sZeit) = explode(" ", $sRest);
-	list ($sStd, $sMin, $sSek) = explode(":", $sZeit);
+	[$sJahr, $sMon, $sRest] = explode("-", (string) $sDateTime);
+	[$sTag, $sZeit] = explode(" ", $sRest);
+	[$sStd, $sMin, $sSek] = explode(":", $sZeit);
 	if (($sTag + $sMon + $sJahr) == 0)
 		return "";
 	else 
 	{
-		setlocale(LC_TIME, array('de_DE', 'German_Germany'));
+		setlocale(LC_TIME, ['de_DE', 'German_Germany']);
 //		printf("sTag=(%s), sMon=(%s), sJahr=(%s), sStd=(%s), sMin=(%s), sSek=(%s)<br>\n", $sTag, $sMon, $sJahr, $sStd, $sMin, $sSek);
 		return strftime("%c", mktime($sStd, $sMin, $sSek, $sMon, $sTag, $sJahr));
 	}
@@ -313,11 +314,11 @@ function FormatMssqlDateTime($sDateTime)
 
 function GetFirstWordFromString($sString, $nMaxLen)
 {
-	if (($nPos = strpos($sString, ' ')) != false)
+	if (($nPos = strpos((string) $sString, ' ')) != false)
 	{
 		if ($nPos > $nMaxLen)
 			$nPos = $nMaxLen;
-		$sWord = substr($sString, 0, $nPos);
+		$sWord = substr((string) $sString, 0, $nPos);
 		return $sWord;
 	}
 	return $sString;
@@ -346,7 +347,7 @@ function InAssocArray($sSuchString, $aAssArray, $sKey = '')
 { 
 	if (!is_array($aAssArray))
 		return false;
-	
+
 	foreach ($aAssArray AS $nKey1 => $sValue1) 
 	{ 
 		foreach ($sValue1 AS $nKey2 => $sValue2) 
@@ -387,7 +388,7 @@ function MakeTimestamp($sDate)
 	if ($sDate == "")
 		return false;
 
-	$aDate = explode(".", $sDate, 3);
+	$aDate = explode(".", (string) $sDate, 3);
 	//protoc("aDate", print_r($aDate, true));
 
 	if (checkdate($aDate[1], $aDate[0], $aDate[2]))
@@ -413,7 +414,7 @@ function LocaleDateToGermanDate($sDate)
 {
 	// erst das timestamp ermitteln
 	$x = date_parse($sDate);
-	$x = mktime(0, 0, 0, $x[month], $x[day], $x[year]);
+	$x = mktime(0, 0, 0, $x[\MONTH], $x[\DAY], $x[\YEAR]);
 	// und jetzt auf deutsch...
 	return strftime("%d.%m.%Y", $x);
 } // LocaleDateToGermanDate()
@@ -439,28 +440,28 @@ function LocaleDateToGermanDate($sDate)
 function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUseSeparator = true)
 {
 	//printf("Original: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
-	
+
 	if ($bUseSeparator == true)							// Trennen mit Separator
 	{
-		if (($nPos = strrpos($sTextString, $sTrennzeichen, -1)) > 0)
+		if (($nPos = strrpos((string) $sTextString, (string) $sTrennzeichen, -1)) > 0)
 		{
-			$sTextString = substr($sTextString, 0, $nPos);
+			$sTextString = substr((string) $sTextString, 0, $nPos);
 			//printf("letztes Komma weg: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 		}
-		
-	
-		if (strlen($sTextString) > $nMaxStrLen)
+
+
+		if (strlen((string) $sTextString) > $nMaxStrLen)
 		{
 			//printf("vorher: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
-			$sTextString = substr($sTextString, 0, $nMaxStrLen);
+			$sTextString = substr((string) $sTextString, 0, $nMaxStrLen);
 			//printf("nach kuerzen: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
-			
-			if (($nPos = strrpos($sTextString, $sTrennzeichen, -1)) > 0)
+
+			if (($nPos = strrpos($sTextString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sTextString = substr($sTextString, 0, $nPos);
 				//printf("nach kuerzen bis letztem Blank: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 			}
-			elseif (($nPos = strrpos($sTextString, $sTrennzeichen, -1)) > 0)
+			elseif (($nPos = strrpos($sTextString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sTextString = substr_replace($sTextString, '', strlen($sTextString) - 1, 1);
 				//printf("nach letzem Komma entfernen: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
@@ -469,7 +470,7 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 	}
 	else												// String einfach abschneiden
 	{
-		$sTextString = substr($sTextString, 0, $nMaxStrLen);
+		$sTextString = substr((string) $sTextString, 0, $nMaxStrLen);
 	}
 	//printf("nachher: sTextString=(%s), Laenge=(%d)<br>\n", $sTextString, strlen($sTextString));
 	return $sTextString;
@@ -614,7 +615,7 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 
 function MSSqlRealEscapeString($sVar)
 {
-	return str_replace("'", "''", $sVar);
+	return str_replace("'", "''", (string) $sVar);
 } // MSSqlRealEscapeString()
 
 
@@ -636,7 +637,7 @@ function MSSqlRealEscapeString($sVar)
 
 function MyEscapeString($sVar)
 {
-	return str_replace("'", "\'", $sVar);
+	return str_replace("'", "\'", (string) $sVar);
 } // MyEscapeString()
 
 
@@ -796,7 +797,7 @@ function SaveGetValues($aGetData)
 {
 	$sGetStr	= "";
 	$bFirst 	= true;
-	$aCheckArr	= array();
+	$aCheckArr	= [];
 
 	foreach($aGetData as $nKey => $sValue)
 	{
@@ -831,7 +832,7 @@ function SecureInput($sPostVar)
 {
 	//$sPostVar = mysql_real_escape_string($sPostVar); 
 	//return strip_tags(stripslashes($sPostVar));
-	return MSSqlRealEscapeString(strip_tags(stripslashes($sPostVar)));
+	return MSSqlRealEscapeString(strip_tags(stripslashes((string) $sPostVar)));
 } // SecureInput()
 
 
@@ -900,15 +901,15 @@ function sqlPrepareDate($sDate, $sAddTime = "", $bDateOnly = false)
 	//ProtocN("LIB: sDate", $sDate, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	//ProtocN("LIB: sAddTime", $sAddTime, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if (trim($sDate) == "")
+	if (trim((string) $sDate) == "")
 		$sRet = "NULL";
 	else
 	{
-		$aDatum = preg_split('/[\:\.\-\/]+/', $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
+		$aDatum = preg_split('/[\:\.\-\/]+/', (string) $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
 		//DebugArray($aDatum, "LIB - ". __FUNCTION__ ." - ". __LINE__ ." - aDatum", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
 		if ($bDateOnly == false)
-			$aZeit = preg_split('/[\:\.\-\/]+/', $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+			$aZeit = preg_split('/[\:\.\-\/]+/', (string) $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
 		//DebugArray($aZeit, "LIB - ". __FUNCTION__ ." - ". __LINE__ ." - aZeit", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
 
@@ -939,7 +940,7 @@ function SqlPrepareNumber($number, $handle0 = "NULL")
 //---
 //- tausenderpunkte rausnehmen, oder was das immer ist...
 //---
-	$number = str_replace(".", "", $number);
+	$number = str_replace(".", "", (string) $number);
 
 //---
 //- komma mit punkt ersetzen

@@ -63,7 +63,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 //- Userdaten festhalten
 //---
 $aUserData	= GetUserDetailsByUserId($_SESSION['UID']);				// Userdaten in Array ablegen
-	
+
 
 //---
 //- HTML Ueberparameter auswerten
@@ -171,7 +171,8 @@ function ShowTimezonesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nZone)
 
 function GetTimezone()
 {
-	$i = 1;
+	$aZonen = [];
+ $i = 1;
 
 	$aAllTimeZones = DateTimeZone::listIdentifiers();
 
@@ -181,9 +182,9 @@ function GetTimezone()
 		$jetzt = new DateTime(null, $zeitpunktzone);
 
 		$sZeitzone = explode('/', $sZeitzone);
-		$aZonen[$i]['continent'] = isset($sZeitzone[0]) ? $sZeitzone[0] : '';
-		$aZonen[$i]['city'] = isset($sZeitzone[1]) ? $sZeitzone[1] : '';
-		$aZonen[$i]['subcity'] = isset($sZeitzone[2]) ? $sZeitzone[2] : '';
+		$aZonen[$i]['continent'] = $sZeitzone[0] ?? '';
+		$aZonen[$i]['city'] = $sZeitzone[1] ?? '';
+		$aZonen[$i]['subcity'] = $sZeitzone[2] ?? '';
 		$aZonen[$i]['Tag'] = $jetzt->format('d.m.Y');
 		$aZonen[$i]['Zeit'] = $jetzt->format('H:i:s');
 		$aZonen[$i]['GMT'] = $jetzt->format('P');
@@ -211,7 +212,7 @@ function SelectTimeZone($nZone)
 	echo "<TD colspan='2' class='norm_text ohne_rahmen'> Timezone:\n";
 	echo "<SELECT name='z' id='z' onchange=\"SelTimezone(this.options[this.selectedIndex].value);\">\n";
 	echo "<OPTION value='0'></OPTION>\n";
-	
+
 	foreach ($aZonen AS $nKey => $sZeitzone) 
 	{
 		if ($sZeitzone['continent'] == 'Africa' || 

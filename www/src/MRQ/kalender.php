@@ -27,18 +27,18 @@ $sMonJahrAsDropDown = true;
 switch ($sLang)
 {
 	case "EN":
-		$aMonate 	 = array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
-		$aWochenTage = array("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun");
+		$aMonate 	 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+		$aWochenTage = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 		break;
 
 	default:
-		$aMonate 	 = array("Januar", "Februar", "M&auml;rz", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember");
-		$aWochenTage = array("Mo", "Di", "Mi", "Do", "Fr", "Sa", "So");
+		$aMonate 	 = ["Januar", "Februar", "M&auml;rz", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+		$aWochenTage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 		break;
 } // switch
 
-$_GET[monat] == "" ? $monat = date("m") : $monat = $_GET[monat];
-$_GET[jahr]  == "" ? $jahr  = date("Y") : $jahr  = $_GET[jahr];
+$_GET[\MONAT] == "" ? $monat = date("m") : $monat = $_GET[\MONAT];
+$_GET[\JAHR]  == "" ? $jahr  = date("Y") : $jahr  = $_GET[\JAHR];
 
 $monatsanfang	 = mktime(0, 0, 1, $monat, 1, $jahr);
 $ersterwochentag = date("w", $monatsanfang);
@@ -47,17 +47,17 @@ $ersterwochentag == 0 ? $nTagVar = 7 : $nTagVar = $ersterwochentag;		// Wochenta
 for ($i = $nTagVar, $j = 1; $i <= ($nTagVar + 30); $i++, $j++)
 {
 	$tmp = "tag".$i;											// Variablennamen erstellen
-	$$tmp = $tmp;												// zur Variablen machen
+	${$tmp} = $tmp;												// zur Variablen machen
 
 	$tmp  = date("m", mktime(0, 0, 1, $monat,  $j, $jahr));
-	$tmp  == $monat ? $$tmp  =  $j : $$tmp  = "";
+	$tmp  == $monat ? ${$tmp}  =  $j : ${$tmp}  = "";
 }
 
 
 echo "<!DOCTYPE html>\n";
 echo "\n<HTML>\n";
 echo "	<HEAD>\n";
-echo "	<title> ". ucfirst($_GET[option]) ."</title>\n";
+echo "	<title> ". ucfirst((string) $_GET[\OPTION]) ."</title>\n";
 echo "	<META http-equiv='X-UA-Compatible' content='IE=8' />\n";
 echo "	<META http-equiv=Content-Type content='text/html; charset=iso-8859-1'>\n";
 echo "	<META name='author' content='C@mper' />\n";
@@ -90,14 +90,14 @@ echo "
 			function SetMonat(nMonat, nJahr)
 			{
 				nMonat++;
- 	 			document.kal.action='kalender.php?option=". $_GET[option] ."&monat='+nMonat+'&jahr='+nJahr+'';
+ 	 			document.kal.action='kalender.php?option=". $_GET[\OPTION] ."&monat='+nMonat+'&jahr='+nJahr+'';
 				document.kal.submit();
 			} // SetMonat()
 
 
 			function SetJahr(Dieses, nMonat)
 			{
- 	 			document.kal.action='kalender.php?option=". $_GET[option] ."&jahr='+Dieses.value+'&monat='+nMonat+'';
+ 	 			document.kal.action='kalender.php?option=". $_GET[\OPTION] ."&jahr='+Dieses.value+'&monat='+nMonat+'';
 				document.kal.submit();
 			} // SetJahr()
 
@@ -120,12 +120,12 @@ echo "	<TD colspan='3' class='kal_text_head'>\n";
 
 if ($sMonJahrAsDropDown == false)
 {
-	echo "	<a class='kalender_head' href=\"kalender.php?option=". $_GET[option] ."&jahr=". ($jahr - 1) ."&monat=". $monat ."\"><span style='text-decoration:none;'><</a> ". $jahr ." 
-			<a class='kalender_head' href=\"kalender.php?option=". $_GET[option] ."&jahr=". ($jahr + 1) ."&monat=". $monat ."\"><span style='text-decoration:none;'>></a>\n";
+	echo "	<a class='kalender_head' href=\"kalender.php?option=". $_GET[\OPTION] ."&jahr=". ($jahr - 1) ."&monat=". $monat ."\"><span style='text-decoration:none;'><</a> ". $jahr ." 
+			<a class='kalender_head' href=\"kalender.php?option=". $_GET[\OPTION] ."&jahr=". ($jahr + 1) ."&monat=". $monat ."\"><span style='text-decoration:none;'>></a>\n";
 }
 else
 {
-	$aJahr = array();												// Jahr Array
+	$aJahr = [];												// Jahr Array
 	$nSelJahr = date('Y');											// Aktuelles Jahr
 
 	for ($i = ($nSelJahr + 10); $i >= ($nSelJahr - 90); $i--)		// Jahre von akt Jahr + 1 bis akt Jahr - 90
@@ -163,12 +163,12 @@ echo "	<TD colspan='4' class='kal_text_head' align='right'>\n";
 
 if ($sMonJahrAsDropDown == false)
 {
-	echo "		<a class='kalender_head' href=\"kalender.php?option=". $_GET[option] ."&jahr=". $sJahrZurueck ."&monat=". $sMonatZurueck ."\"><span style='text-decoration: none;'><</a> ". $sMonatsname ."
-				<a class='kalender_head' href=\"kalender.php?option=". $_GET[option] ."&jahr=". $sJahrWeiter ." &monat=". $sMonatWeiter ."\"><span style='text-decoration:none;'>></a>\n";
+	echo "		<a class='kalender_head' href=\"kalender.php?option=". $_GET[\OPTION] ."&jahr=". $sJahrZurueck ."&monat=". $sMonatZurueck ."\"><span style='text-decoration: none;'><</a> ". $sMonatsname ."
+				<a class='kalender_head' href=\"kalender.php?option=". $_GET[\OPTION] ."&jahr=". $sJahrWeiter ." &monat=". $sMonatWeiter ."\"><span style='text-decoration:none;'>></a>\n";
 }
 else
 {
-	$aMonat = array();												// Monat Array
+	$aMonat = [];												// Monat Array
 	$nSelMonat = date('m');											// Aktueller Monat
 	//DebugArray($aMonate, "aMonate");								// Debug Ausgabe
 
@@ -205,10 +205,10 @@ for ($i = 1, $j = 1; $i <= 42; $i++, $j++)
 	$tmp = "tag".$i;											// Variablennamen erstellen
 
 	$sMonat = sprintf("%02d", $monat);
-	$sTag = sprintf("%02d", $$tmp);
+	$sTag = sprintf("%02d", ${$tmp});
 
 	echo "<TD class='kal_text_norm' width='40'>\n";
-	echo "<a class='kalender' href=\"javascript:insertDate('". $_GET[option] ."', '". $sTag .".". $sMonat .".". $jahr ."'); window.close();\"> ". $$tmp ."</a>&nbsp;\n";
+	echo "<a class='kalender' href=\"javascript:insertDate('". $_GET[\OPTION] ."', '". $sTag .".". $sMonat .".". $jahr ."'); window.close();\"> ". ${$tmp} ."</a>&nbsp;\n";
 	echo "</TD>\n";
 
 	if ($j == 7)

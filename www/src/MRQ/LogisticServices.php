@@ -146,11 +146,12 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $sRoleID, $nVendorId, $nClientId, $nPortId, $nLsId)
 {
-	global $nPostCurrency;
+	$nGrandTotal = null;
+ global $nPostCurrency;
 	$nAnzTabs		= 9;
 	$nDefIdx		= 1;
 	$nTabIndex		= 1;
-	$aAuftragsHeader = array();
+	$aAuftragsHeader = [];
 
 	//ProtocN("LogisticServices: Detail Ausgabe - nLsId", $nLsId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -178,7 +179,7 @@ function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, 
 		HtmlMakeInputField("LsClientID", "hidden", "", $nClientId, true);			// Customer ID
 		HtmlMakeInputField("LsVendorID", "hidden", "", $nVendorId, true);			// Vendor ID 
 		HtmlMakeInputField("LsPortID",   "hidden", "", $nPortId, true);				// Port ID 
-				
+
 	}
 
 
@@ -218,7 +219,7 @@ function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, 
 //---
 //- Remarks
 //---
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlMakeLabel("Comment:", "ohne_rahmen text_bold", "", 1);		// Label Notice History
 	HtmlMakeInputField("Comment", "text", "width_600px", $sComment, $bReadOnly, "",	"tabindex='". ++$nTabIndex ."'", "", ($nAnzTabs - 1), "class='ohne_rahmen'");
@@ -235,21 +236,21 @@ function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, 
 	HtmlMakeLabel("$ per unit", "ohne_rahmen text_bold", "", 1);	// Label Notice History
 	HtmlMakeLabel("$ Total", "ohne_rahmen text_bold", "", 1);		// Label Notice History
 	HtmlLeerTd(($nAnzTabs - 7), "ohne_rahmen");						// leere Tabs
-	
+
 	foreach ($aLogisticsOffer AS $nOfferKey => $aOfferEntry)
 	{
 		$aAuftragDetails = GetAuftragDetails($nLsId, $aOfferEntry['ID']);
 		//DebugArray($aAuftragDetails, "LogisticServicesOut - aAuftragDetails");
 
-		$nAnzahl 		= (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdAnzahl'] : "";
-		$sArtikel 		= (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdArtikel'] : $aOfferEntry['Artikel'];
-		$nEinzelPreis	= (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdEinzelpreis'] : $aOfferEntry['Einzelpreis'];
-		$nTotalPreis	= (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdGesamtpreis'] : 0;
-		$nLdId			= (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdID'] : 0;
+		$nAnzahl 		= ((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdAnzahl'] : "";
+		$sArtikel 		= ((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdArtikel'] : $aOfferEntry['Artikel'];
+		$nEinzelPreis	= ((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdEinzelpreis'] : $aOfferEntry['Einzelpreis'];
+		$nTotalPreis	= ((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdGesamtpreis'] : 0;
+		$nLdId			= ((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdID'] : 0;
 		$nTotalId		= "PriceTotal:".$nOfferKey;
 		$nGrandTotal	+= $nTotalPreis;
 
-		if ((count($aAuftragDetails) == 0) && ($aOfferEntry['Aktiv'] == 0))
+		if (((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) == 0) && ($aOfferEntry['Aktiv'] == 0))
 			continue;
 
 		HtmlTrOpen();												// TR oeffnen
@@ -261,7 +262,7 @@ function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, 
 		HtmlLeerTd(($nAnzTabs - 7), "ohne_rahmen");					// leere Tabs
 		HtmlMakeInputField("OfferId:".$nOfferKey, "hidden", "", $aOfferEntry['ID'], true);		// Artikel ID merken
 		HtmlMakeInputField("LdId:".$nOfferKey, "hidden", "", $nLdId, true);						// Datensatz ID merken
-		HtmlMakeInputField("Anz", "hidden", "", count($aLogisticsOffer), true);					// Anzahl Datensaetze 
+		HtmlMakeInputField("Anz", "hidden", "", is_countable($aLogisticsOffer) ? count($aLogisticsOffer) : 0, true);					// Anzahl Datensaetze 
 		HtmlTrClose();												// TR schliessen
 	} // foreach
 
@@ -298,22 +299,25 @@ function LogisticServicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, 
 
 function LogisticServicesListOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $sRoleID, $nVendorId, $nClientId, $nPortId, $nLsId)
 {
-	global $nPostCurrency;
+	$aColumnheader = null;
+ $aDbFields = null;
+ $aColumsize = null;
+ global $nPostCurrency;
 
 	//ProtocN("LogisticServices: nLsId", $nLsId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	if (($sRoleID == CLIENT_LOGISTIC) ||
 		($sRoleID == CLIENT_MRQ))
 	{
-		$aColumnheader	= array("Customer",	"Order No.",	"Comment", 		"$ Price",	"Order date");	// Tab Ueberschriften
-		$aDbFields		= array("Customer",	"Bestellnr",	"LsComment",	"GesSum",	"OrderDate");	// DB Felder
-		$aColumsize		= array("30%", 		"10%", 			"40%", 			"10%",		"10%");			// Spaltenbreite
+		$aColumnheader	= ["Customer", "Order No.", "Comment", "$ Price", "Order date"];	// Tab Ueberschriften
+		$aDbFields		= ["Customer", "Bestellnr", "LsComment", "GesSum", "OrderDate"];	// DB Felder
+		$aColumsize		= ["30%", "10%", "40%", "10%", "10%"];			// Spaltenbreite
 	}
 	elseif ($sRoleID == CLIENT_PMSC)
 	{
-		$aColumnheader	= array("Order No.",	"Comment", 		"$ Price",	"Order date");	// Tab Ueberschriften
-		$aDbFields		= array("Bestellnr",	"LsComment",	"GesSum",	"OrderDate");	// DB Felder
-		$aColumsize		= array("10%", 			"40%", 			"10%",		"10%");			// Spaltenbreite
+		$aColumnheader	= ["Order No.", "Comment", "$ Price", "Order date"];	// Tab Ueberschriften
+		$aDbFields		= ["Bestellnr", "LsComment", "GesSum", "OrderDate"];	// DB Felder
+		$aColumsize		= ["10%", "40%", "10%", "10%"];			// Spaltenbreite
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 1, "", "", false, false, false, $aColumsize);
@@ -401,7 +405,7 @@ function LogisticServicesListOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMo
 function FilterOut($aBerechtigung, $nBerID, $sOriginalFile, $nMenuID, $sMode, $sRoleID, $nVendorId, $nClientId, $nPortId, $nLsId)
 {
 	$nDefIdx = 1;													// Default Index
-	$aReg	 = array();												// Array fuer Returnwerte
+	$aReg	 = [];												// Array fuer Returnwerte
 	//ProtocN("LogisticServices: nLsId", $nLsId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	HTMLSpaceline("ohne_rahmen", 0, 0, 10);							// Leerzeile
@@ -444,7 +448,7 @@ function FilterOut($aBerechtigung, $nBerID, $sOriginalFile, $nMenuID, $sMode, $s
 //---
 //- Port Selektieren
 //---
-	$aLogisticPorts = array();
+	$aLogisticPorts = [];
 
 	if ($nVendorId > 0)												// Selektion nur, wenn Vendor vorhanden
 	{
@@ -466,7 +470,7 @@ function FilterOut($aBerechtigung, $nBerID, $sOriginalFile, $nMenuID, $sMode, $s
 
 		//DebugArray($aLogisticPorts, "aLogisticPorts");			// DEBUG
 
-		($nPortId == 0 && (count($aLogisticPorts) > 0)) ? $aReg['PortId'] = $nPortId = $aLogisticPorts[$nDefIdx]['PortID'] : "";
+		($nPortId == 0 && ((is_countable($aLogisticPorts) ? count($aLogisticPorts) : 0) > 0)) ? $aReg['PortId'] = $nPortId = $aLogisticPorts[$nDefIdx]['PortID'] : "";
 	}
 
 	echo "Port: <SELECT name='Po' id='Po' onchange=\"LsFilter(this, '". $sOriginalFile ."', '". $nMenuID ."', 'Ve=". $nVendorId ."');\">\n";
@@ -518,7 +522,8 @@ function FilterOut($aBerechtigung, $nBerID, $sOriginalFile, $nMenuID, $sMode, $s
 
 function GetAuftraege($nVendorId, $nClientId, $nPortId, $nLsId)
 {
-	$nMaxDaysEdit = 2;
+	$sRoleID = null;
+ $nMaxDaysEdit = 2;
 
 	if (($sRoleID == CLIENT_LOGISTIC) ||
 		($sRoleID == CLIENT_MRQ))
@@ -539,7 +544,7 @@ function GetAuftraege($nVendorId, $nClientId, $nPortId, $nLsId)
 									THEN	1
 									ELSE	0
 									END																			AS	Gesperrt 
-							
+
 				FROM		LogisticOrderListe																	AS	lol
 				LEFT JOIN	lov_clients																			AS	lc	ON	lc.ID 		= lol.LsClientID
 				LEFT JOIN	LogisticPorts																		AS	lp	ON	lp.PortID	= lol.LsPortID
@@ -549,7 +554,7 @@ function GetAuftraege($nVendorId, $nClientId, $nPortId, $nLsId)
 							". $sWhereAdd2 ."
 			;";
 	//ProtocN("LogisticServices: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	$db  		= new db();
 	$aAuftraege	= $db->GetDBAssoc($sSql);
 	unset($db);
@@ -584,7 +589,7 @@ function GetAuftragDetails($nLsId, $nOfferId)
 				LEFT JOIN	LogisticOffer									AS	lo	ON	lo.ID		= lod.LdOfferID
 				LEFT JOIN	lov_clients										AS	lc	ON	lc.ID		= lol.LsVendorID
 				LEFT JOIN	lov_clients										AS	lc2	ON	lc2.ID		= lol.LsClientID
-	
+
 				WHERE		lod.LsID = ". $nLsId ."
 							AND lod.LdOfferID = ". $nOfferId ."
 			;";
@@ -593,7 +598,7 @@ function GetAuftragDetails($nLsId, $nOfferId)
 	$db  			 = new db();
 	$aAuftragDetails = $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aAuftragDetails; 
 } // GetAuftragDetails()
 
@@ -618,7 +623,7 @@ function GetAuftragsNr()
 	$aDbData = $db->GetSqlValue($sSql, $nBestellNr);
 	unset($db);
 
-	return $nBestellNr + 1;
+	return 0 + 1;
 } // GetAuftragsNr()
 
 
@@ -635,7 +640,8 @@ function GetAuftragsNr()
 
 function GetLogisticOffer($nClientId, $nPortId, $sActive)
 {
-	switch ($sActive) 
+	$sWhereAdd = null;
+ switch ($sActive) 
 	{
 		case 'active':
 			$sWhereAdd .= "AND Aktiv = 1 ";
@@ -678,7 +684,8 @@ function GetLogisticOffer($nClientId, $nPortId, $sActive)
 
 function SaveLogisticServices($aPostData, $nLsId)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$nNewHeaderID = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
 
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
@@ -701,7 +708,7 @@ function SaveLogisticServices($aPostData, $nLsId)
 		$sLsVendorId	= SecureInput($aPostData['LsVendorID']);	// Vendor einlesen
 		$sLsPortId		= SecureInput($aPostData['LsPortID']);		// Port einlesen
 		$sBestellNr		= GetAuftragsNr();
-		
+
 		$sSql = "	INSERT INTO LogisticOrderListe
 									(	
 										LsClientID
@@ -721,7 +728,7 @@ function SaveLogisticServices($aPostData, $nLsId)
 										, CURRENT_TIMESTAMP
 									)
 				;";
-		
+
 		if ($bSqlExecAUS == false)									// Speichern aktiviert ?
 		{
 			$db = new db();
@@ -766,7 +773,7 @@ function SaveLogisticServices($aPostData, $nLsId)
 
 				//protoc("sLdIdLabel", $sLdIdLabel);
 				//protoc("sLdId", $sLdId);
-			
+
 				$sSql = "	INSERT INTO LogisticOrderDetails
 											(	
 												LsID
@@ -894,7 +901,7 @@ function SaveLogisticServices($aPostData, $nLsId)
 				$db = new db();
 				$aDbResult	= $db->execute($sSql);
 				unset($db);
-		
+
 				if ($aDbResult == false)
 				{
 					ProtocN("LogisticServices: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");

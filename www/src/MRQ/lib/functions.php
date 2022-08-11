@@ -737,8 +737,8 @@ ZipFile();
 function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 {
     $nDefIdx        = 1;                                            // Default Index
-    $aEmailData     = array();                                      // eMail Data Array
-    $aAccEmailData  = array();                                      // Access eMail Data Array
+    $aEmailData     = [];                                      // eMail Data Array
+    $aAccEmailData  = [];                                      // Access eMail Data Array
     $sSql           = " SELECT      c.IMO           AS  IMO
                                     , c.CompanyID   AS  CompanyID
                                     , v.ID          AS  VesselID
@@ -758,7 +758,7 @@ function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 
     if ($aEmailData[$nDefIdx]['eMailAlertCopy'] != "")              // eMail Adresse vorhanden
     {
-        $sEmailAdr = trim($sEmailAdr);                              // Fuehrende und Folgende Blanks entfernen
+        $sEmailAdr = trim((string) $sEmailAdr);                              // Fuehrende und Folgende Blanks entfernen
 
         if (($nPos = strrpos($sEmailAdr, ';', -1)) != (strlen($sEmailAdr) - 1)) // Letztes Zeichen kein ;
             $sEmailAdr .= ";";                                                  // ; anhaengen
@@ -768,7 +768,7 @@ function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 
     if ($aAccEmailData[$nDefIdx]['eMailAlertCopy'] != "")           // eMail Adresse vorhanden
     {
-        $sEmailAdr = trim($sEmailAdr);                              // Fuehrende und Folgende Blanks entfernen
+        $sEmailAdr = trim((string) $sEmailAdr);                              // Fuehrende und Folgende Blanks entfernen
 
         if (($nPos = strrpos($sEmailAdr, ';', -1)) != (strlen($sEmailAdr) - 1)) // Letztes Zeichen kein ;
             $sEmailAdr .= ";";                                                  // ; anhaengen
@@ -798,10 +798,10 @@ function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 //-                     - $bOnlyDay zugefuegt                               -
 //---------------------------------------------------------------------------
 
-function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDropOffTime, $aGmtTimes = array(), $bOnlyDay = false)
+function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDropOffTime, $aGmtTimes = [], $bOnlyDay = false)
 {
     $nDeb = 0;
-    $aOnBoardTime = array();
+    $aOnBoardTime = [];
 
     if ($nDeb == 1)
     {
@@ -812,7 +812,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
     $sDropOffTime  = $sDropOffTime  == "" ? "00:00" : $sDropOffTime;
     $sBoardingTime = $sBoardingTime == "" ? "00:00" : $sBoardingTime;
 
-    if (count($aGmtTimes) == 0)
+    if ((is_countable($aGmtTimes) ? count($aGmtTimes) : 0) == 0)
         $aBoardingTimestamp = CreateTimestamp($sBoardingDate, $sBoardingTime, 0);                           // Timestamp erzeugen
     else
         $aBoardingTimestamp = CreateTimestamp($sBoardingDate, $sBoardingTime, $aGmtTimes['GmtBoarding']);   // Timestamp erzeugen
@@ -825,7 +825,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
         ProtocN("LIB: BoardingDate",  date('d.m.Y H:i:s', $sBoardingMk), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
     }
 
-    if (count($aGmtTimes) == 0)
+    if ((is_countable($aGmtTimes) ? count($aGmtTimes) : 0) == 0)
         $aDropOffTimestamp  = CreateTimestamp($sDropOffDate, $sDropOffTime, 0);                             // Timestamp erzeugen
     else
         $aDropOffTimestamp  = CreateTimestamp($sDropOffDate, $sDropOffTime, $aGmtTimes['GmtDropoff']);      // Timestamp erzeugen
@@ -876,18 +876,21 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 
 function ChangeDegreeSign($sString)
 {
+    $sTxta = null;
+    $sTxtb = null;
+    $sTxtc = null;
     $sDegreeHtml = "&deg;";
 
-    for ($nPos = 0; $nPos < strlen($sString); $nPos++)
+    for ($nPos = 0; $nPos < strlen((string) $sString); $nPos++)
     {
-        $byte = substr($sString, $nPos);
+        $byte = substr((string) $sString, $nPos);
 
         if ((ord($byte) == 194) &&
-            (ord(substr($sString, ($nPos + 1))) == 176))
+            (ord(substr((string) $sString, ($nPos + 1))) == 176))
         {
-            $sTxta = substr($sString, 0, $nPos);
+            $sTxta = substr((string) $sString, 0, $nPos);
             $sTxtb = $sDegreeHtml;
-            $sTxtc = substr($sString, ($nPos + 2));
+            $sTxtc = substr((string) $sString, ($nPos + 2));
             $nPos++;
         }
     } // for
@@ -1000,8 +1003,8 @@ function CheckSession()
 
 function ConvertCR2HtmlCR($sText)
 {
-    $aOrder = (array("\r\n", "\n", "\r"));                  // Filterarray mit Zeilenumbruechen erzeugen
-    $sText = str_replace($aOrder, "<BR>", $sText);          // Zeilenumbrueche in HTML Format umsetzen
+    $aOrder = (["\r\n", "\n", "\r"]);                  // Filterarray mit Zeilenumbruechen erzeugen
+    $sText = str_replace($aOrder, "<BR>", (string) $sText);          // Zeilenumbrueche in HTML Format umsetzen
     return $sText;
 } // ConvertCR2HtmlCR()
 
@@ -1020,8 +1023,8 @@ function ConvertCR2HtmlCR($sText)
 
 function ConvertCR2JsCR($sText)
 {
-    $aOrder = (array("\r\n", "\n", "\r"));                  // Filterarray mit Zeilenumbruechen erzeugen
-    $sText = str_replace($aOrder, "\\n", $sText);           // Zeilenumbrueche in JS Format umsetzen
+    $aOrder = (["\r\n", "\n", "\r"]);                  // Filterarray mit Zeilenumbruechen erzeugen
+    $sText = str_replace($aOrder, "\\n", (string) $sText);           // Zeilenumbrueche in JS Format umsetzen
     return $sText;
 } // ConvertCR2JsCR()
 
@@ -1037,8 +1040,8 @@ function ConvertCR2JsCR($sText)
 
 function ConvertStr($sText)
 {
-    $aOrder = (array("'", "\""));                           // Filterarray erzeugen
-    $sText = str_replace($aOrder, '', $sText);              // Zeichen loeschen
+    $aOrder = (["'", "\""]);                           // Filterarray erzeugen
+    $sText = str_replace($aOrder, '', (string) $sText);              // Zeichen loeschen
     return $sText;
 } // ConvertStr()
 
@@ -1057,8 +1060,8 @@ function ConvertStr($sText)
 
 function ConvertStr2JsStr($sText)
 {
-    $aOrder = (array("'", "\""));                           // Filterarray erzeugen
-    $sText = str_replace($aOrder, '', $sText);              // Zeichen loeschen
+    $aOrder = (["'", "\""]);                           // Filterarray erzeugen
+    $sText = str_replace($aOrder, '', (string) $sText);              // Zeichen loeschen
     return $sText;
 } // ConvertStr2JsStr()
 
@@ -1074,8 +1077,8 @@ function ConvertStr2JsStr($sText)
 
 function CorrectPathName($sPath)
 {
-    $nLen = strlen($sPath);
-    $nPos = strripos($sPath,"/") + 1;
+    $nLen = strlen((string) $sPath);
+    $nPos = strripos((string) $sPath,"/") + 1;
 
     if ($nLen != $nPos)
         $sPath .= "/";
@@ -1099,11 +1102,12 @@ function CorrectPathName($sPath)
 
 function CreateTimestamp($sDate, $sTime, $nGmtDiff)
 {
+    $aTimeStamp = [];
     if ($sDate == "")                                               // Wenn kein Datum angegeben
         return false;                                               //      mit Fehler zurueck
 
-    $aDate = explode(".", $sDate, 3);                               // Datumstring zerlegen
-    $aTime = explode(":", $sTime, 2);                               // Zeitstring zerlegen
+    $aDate = explode(".", (string) $sDate, 3);                               // Datumstring zerlegen
+    $aTime = explode(":", (string) $sTime, 2);                               // Zeitstring zerlegen
     $nMESZ = 0; //$nTestMESZ == 1 ? 0 : $nTestMESZ;
     $nGmtDiffSekunden = (($nGmtDiff * 60) * 60);                                            // Differenz in Sek
     $date = new DateTime($aDate[2]."-".($aDate[1] - 1)."-". $aDate[0]." ".$aTime[0].":". $aTime[1]);
@@ -1129,11 +1133,12 @@ function CreateTimestamp($sDate, $sTime, $nGmtDiff)
 
 function CreateTimestampPlusDays($sDate, $sTime, $nGmtDiff, $nPlusDays = 0)
 {
+    $aTimeStamp = [];
     if ($sDate == "")                                               // Wenn kein Datum angegeben
         return false;                                               //      mit Fehler zurueck
 
-    $aDate = explode(".", $sDate, 3);                               // Datumstring zerlegen
-    $aTime = explode(":", $sTime, 2);                               // Zeitstring zerlegen
+    $aDate = explode(".", (string) $sDate, 3);                               // Datumstring zerlegen
+    $aTime = explode(":", (string) $sTime, 2);                               // Zeitstring zerlegen
     $nTestMESZ = date('I', mktime($aTime[0], $aTime[1], 0, $aDate[1], ($aDate[0] + $nPlusDays), $aDate[2]));
     $nMESZ = $nTestMESZ == 1 ? 0 : $nTestMESZ;
     $nGmtDiffSekunden = (($nGmtDiff * 60) * 60);                                            // Differenz in Sek
@@ -1159,7 +1164,7 @@ function CreateTimestampPlusDays($sDate, $sTime, $nGmtDiff, $nPlusDays = 0)
 
 function Date2SearchDate($sDate)
 {
-    $aDatum = preg_split('/[\:\.\-\/]+/', $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $aDatum = preg_split('/[\:\.\-\/]+/', (string) $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
     $sSearchDate = $aDatum[2].$aDatum[1].$aDatum[0];
 
     return $sSearchDate;
@@ -1208,7 +1213,7 @@ function DiffTime($sTimestamp)
     $sMin  = floor($sTimestamp / 60 % 60);                          // Berechnung Minuten
     $sSek  = floor($sTimestamp % 60);                               // Berechnung Sekunden
 
-    return array("sek"=>$sSek,"min"=>$sMin,"std"=>$sStd,"tag"=>$sTag);  // Als Array zurueck
+    return ["sek"=>$sSek, "min"=>$sMin, "std"=>$sStd, "tag"=>$sTag];  // Als Array zurueck
 } // DiffTime()
 
 
@@ -1536,7 +1541,7 @@ function GetAnzahlFalseLogins()
 
 function GetAnzPricingDetails($nCDBID)
 {
-    $aPricings = array();
+    $aPricings = [];
 
     $sSql       = " SELECT ID, ContractRefID FROM ContractPricing WHERE ContractRefID = ". $nCDBID ." ORDER BY ID;";
     //ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -1626,6 +1631,7 @@ function GetBerechtigungsID($aBerechtigung, $nMenuID)
 
 function GetCharterer($nReederID, $nAktivFilter = 0)
 {
+    $sAddWhere = null;
     switch ($nAktivFilter)
     {
         case 0:                                                         // all
@@ -1669,10 +1675,8 @@ function GetCharterer($nReederID, $nAktivFilter = 0)
 
 function GetChartererById($nChartererID, $nGuardconBox3Typ, $nGuardconBox3ID)
 {
-    switch ($nGuardconBox3Typ)
-    {
-        case 2:                                                     // Daten kommen aus Alt Guardcon Box 3 Daten
-            $sSql = "   SELECT      Box3NameLine1           AS ChartererName
+    $sSql = match ($nGuardconBox3Typ) {
+        2 => "   SELECT      Box3NameLine1           AS ChartererName
                                     , Box3NameLine1a        AS ChartererName2
                                     , Box3NameLine2         AS Town
                                     , Box3OfficeLine1       AS ZipCode
@@ -1681,16 +1685,12 @@ function GetChartererById($nChartererID, $nGuardconBox3Typ, $nGuardconBox3ID)
 
                         FROM        ContractAltGuardconB3
                         WHERE       ID = ". $nGuardconBox3ID ."
-                    ;";
-            break;
-
-        default:                                                    // Aus Charterer
-            $sSql = "   SELECT      *
+                    ;",
+        default => "   SELECT      *
                         FROM        Charterer
                         WHERE       ID = ". $nChartererID ."
-                    ;";
-            break;
-    } // switch
+                    ;",
+    }; // switch
 
     //ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -1808,7 +1808,7 @@ function GetConcludeWithPricingId($nContractRefId)
 
 function GetConfig()
 {
-    $aConf = array();
+    $aConf = [];
     $sSql  = " SELECT * FROM config WHERE ConfID='1'; ";
     //ProtocN("LIB - sSql", $sSql, false, __FUNCTION__, __LINE__);
 
@@ -2012,21 +2012,11 @@ function GetContractLastActionSeenStatus($sRoleId, $nContrRefId)
 {
     $nAnzUnseen = 0;
 
-    switch ($sRoleId)
-    {
-        case CLIENT_REEDER:                                         // Reeder
-        case CLIENT_BROKER:                                         // Broker
-            $sSelect = "SeenSO";
-            break;
-
-        case CLIENT_PMSC:                                           // Pmsc
-            $sSelect = "SeenPmsc";
-            break;
-
-        default:                                                    // MRQ
-            $sSelect = "SeenMrq";
-            break;
-    } // switch
+    $sSelect = match ($sRoleId) {
+        CLIENT_REEDER, CLIENT_BROKER => "SeenSO",
+        CLIENT_PMSC => "SeenPmsc",
+        default => "SeenMrq",
+    }; // switch
 
     $sSql = "   SELECT      COUNT(". $sSelect .")
                 FROM        ContractLastAction      AS  c
@@ -2115,6 +2105,7 @@ function GetContractSpecTermsOpenStatus($sRoleId, $nContrRefId)
 
 function GetContractStatus($nContrRefId)
 {
+    $sStatusText = null;
     $nDefIdx = 1;                                                   // Default Index
 
     $sSql = "   SELECT      ID
@@ -2327,10 +2318,10 @@ function GetExtension($sFileName)
 {
     $sFext = "";
 
-    if (($nPos = strrpos($sFileName, '.')) != false)
+    if (($nPos = strrpos((string) $sFileName, '.')) != false)
     {
-        $sFname = substr($sFileName, 0, $nPos);
-        $sFext  = substr($sFileName, - (strlen($sFileName) - ($nPos + 1)));
+        $sFname = substr((string) $sFileName, 0, $nPos);
+        $sFext  = substr((string) $sFileName, - (strlen((string) $sFileName) - ($nPos + 1)));
     }
 
     return $sFext;
@@ -2429,9 +2420,10 @@ function GetExtensionSymbol($nMenuID, $sPath, $sFilename, $nHight = 35, $nWidth 
 
 function GetFileNameIntro($sFileName)
 {
-    if (($nPos = stripos($sFileName, '_')) != false)
+    $sFileIntro = null;
+    if (($nPos = stripos((string) $sFileName, '_')) != false)
     {
-        $sFileIntro = substr($sFileName, 0, $nPos);
+        $sFileIntro = substr((string) $sFileName, 0, $nPos);
     }
 
     return $sFileIntro;
@@ -2449,14 +2441,14 @@ function GetFileNameIntro($sFileName)
 
 function GetFilesFromDir($sPath)
 {
-    $aFilePart  = array();
-    $aFileList  = array();
+    $aFilePart  = [];
+    $aFileList  = [];
     $dir        = new DirectoryIterator($sPath);
     $i          = 0;
 
     foreach ($dir AS $fileinfo)
     {
-        $aFilePart = split("_", $fileinfo->getFilename(), 4);
+        $aFilePart = preg_split('#_#m', $fileinfo->getFilename(), 4);
 
         if ($aFilePart[0][0] != ".")                // .Dir uebergehen
         {
@@ -2640,7 +2632,7 @@ function GetGuardconAdrBox3($nReederID, &$nTyp = "", $nAktivFilter = 0, $nGuardc
         $aCharterer = $db->GetDBAssoc($sSql);                       // Query
         $nTyp = $aAltGuardconBox3['Charterer'];                     // Typ Charterer festlegen
 
-        if (count($aCharterer) == 0)                                // Keine Charterer also in client_vessel suchen
+        if ((is_countable($aCharterer) ? count($aCharterer) : 0) == 0)                                // Keine Charterer also in client_vessel suchen
         {
             $sSql = "   SELECT      *
                                     , GuardName         AS ChartererName
@@ -2673,7 +2665,7 @@ function GetGuardconAdrBox3($nReederID, &$nTyp = "", $nAktivFilter = 0, $nGuardc
 
 function GetGuardconAdrBox20($nGuardconBox3Typ, $nGuardconBox3ID)
 {
-    $aBox20Details = array();                                       // Array anlegen
+    $aBox20Details = [];                                       // Array anlegen
     if ($nGuardconBox3Typ == 2)
     {
         $sSql = "   SELECT      Box20NameLine1          AS Box20Name
@@ -2739,6 +2731,7 @@ function GetGuardconAdrBox3IdByContractId($nContractRefId)
 
 function GetAdmHtmlTexte($nUID, $sRoleID, $nKatId, $sOrder = "")
 {
+    $sWhereAdd = null;
     switch ($sRoleID)
     {
         case CLIENT_REEDER:
@@ -2956,6 +2949,7 @@ function GetProvisionalInvoiceIdByContractRefId($nContractRefId)
 
 function GetGmtTimeDiff($nBoardingPmscPointId, $nDropoffPointId)
 {
+    $aGmtTimes = [];
     $nBoardingGmt = 0;
     $sSql   = " SELECT GMT_Offset FROM PMSC_points  WHERE ID = ". $nBoardingPmscPointId .";";
     $db      = new db();
@@ -3035,7 +3029,7 @@ function GetGuardconSpecialData($nContractRefId)
 
 function GetHoursFromTime($sTime)
 {
-    $aZeit = preg_split('/[\:\.\-\/]+/', $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $aZeit = preg_split('/[\:\.\-\/]+/', (string) $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
     return $aZeit[0];
 } // GetHoursFromTime()
 
@@ -3061,6 +3055,7 @@ function GetHoursFromTime($sTime)
 
 function GetInvPart($sInvLabel)
 {
+    $aOther = [];
     $aInvPartLabel = "a".$sInvLabel;
 
     $aOther[0]['Name']      = "Other fixed fees:";
@@ -3082,7 +3077,7 @@ function GetInvPart($sInvLabel)
     $aOther[4]['Field']     = "Other4";
 
 
-    return $$aInvPartLabel;
+    return ${$aInvPartLabel};
 } // GetInvPart()
 
 
@@ -3151,8 +3146,9 @@ function GetLogisticPortNameById($nPortId)
 
 function GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleID)
 {
+    $sSql = null;
     $sLeftJoin  = "";
-    $aMails     = array();
+    $aMails     = [];
 
     if (($sRoleID == CLIENT_BROKER) ||                      // Broker
         ($sRoleID == CLIENT_REEDER))                        // oder Reeder
@@ -3216,7 +3212,7 @@ function GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleID)
 function GetMailEmpfaengerInvoice($nContrRefId, $sRoleID)
 {
     $sSql       = "";
-    $aMails     = array();
+    $aMails     = [];
 
     if (($sRoleID == CLIENT_BROKER) ||                              // Broker
         ($sRoleID == CLIENT_REEDER))                                // oder Reeder
@@ -3282,7 +3278,7 @@ function GetMailEmpfaengerInvoice($nContrRefId, $sRoleID)
 
 function GetMailEmpfaengerMrq($sGroup)
 {
-    $aMails = array();
+    $aMails = [];
 
     $sSql = "   SELECT  eMail
                 FROM    lov_user
@@ -3315,7 +3311,7 @@ function GetMailEmpfaengerMrq($sGroup)
 
 function GetMailEmpfaengerNeuerContract($nContrRefId, $bNotOwn = false, $bOnlyMyOwn = false)
 {
-    $aMails = array();
+    $aMails = [];
 
     $sAddWhere = $bNotOwn == true ? " AND c.ID != ". $nContrRefId ." " : "";
     $sAddWhere2 = $bOnlyMyOwn == true ? " AND c.ID = ". $nContrRefId ." " : "";
@@ -3438,7 +3434,7 @@ function GetMenuID($sPhpPage, $sRole)
 
 function GetMinutesFromTime($sTime)
 {
-    $aZeit = preg_split('/[\:\.\-\/]+/', $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $aZeit = preg_split('/[\:\.\-\/]+/', (string) $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
     return $aZeit[1];
 } // GetMinutesFromTime()
 
@@ -3498,7 +3494,7 @@ function GetNewPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountry
 
 function GetNewsUnSeen($nUID, $nRoleID, $nKatId, $aNews)
 {
-    $aNewsTexte = array();                                          // Array Buffer
+    $aNewsTexte = [];                                          // Array Buffer
 
     foreach ($aNews AS $nKey => $aNewsEntry)                        // News durchlaufen
     {
@@ -3554,7 +3550,7 @@ function GetOceanRegionByContractId($nContractRefId)
     $db         = new db();                                         // Neues DB Object
     $aOceanReg  = $db->GetDBAssoc($sSql);                           // Query
     unset($db);                                                     // DB Object zerstoeren
-    if(count($aOceanReg) == 0) {
+    if((is_countable($aOceanReg) ? count($aOceanReg) : 0) == 0) {
         return 0;
     }
     $nRet = $aOceanReg[$nDefIdx]['Westafrica'] == 1 ? WESTAFRICA : ($aOceanReg[$nDefIdx]['IndianOcean'] == 1 ? INDIANOCEAN : 0);
@@ -3800,7 +3796,7 @@ function GetPcaspStammdaten($nPmscId, $nDsId = 0, $nPcaspAktiv = 1)
         $sWhere = "WHERE ID = ". $nDsId ."";
     }
     else
-        return array();
+        return [];
 
     $sSql = "   SELECT      *
                             , DATE_FORMAT(EmployeeSince, '%d.%m.%Y')            AS  EmployeeSince
@@ -3938,7 +3934,7 @@ function GetPersonalContact($sRoleID)
 {
     $nDefIdx = 1;
 
-    $aPersContact = array();
+    $aPersContact = [];
     $aPersContact[$nDefIdx]['UserName'] = "OCTOPUS Help Desk";
     $aPersContact[$nDefIdx]['Phone']    = "Phone: +49 (0) 421 5907 321";
     $aPersContact[$nDefIdx]['Info1']    = "(available 24/7)";
@@ -4106,7 +4102,7 @@ function GetPositionByUserId($nUserId)
 
 function GetPricingDetails($nContractRefId, $nPricingId)
 {
-    $aPricingData = array();
+    $aPricingData = [];
 
     $sSql           = " SELECT * FROM ContractPricing WHERE ContractRefID = ". $nContractRefId ." AND ID = ". $nPricingId ." ;";
     //ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -4162,11 +4158,11 @@ function GetQualiTypStamm($nPcaspId, $nTypId)
 
 function GetRandFilename($sFileName)
 {
-    if (($nPos = strrpos($sFileName, '.')) != false)
+    if (($nPos = strrpos((string) $sFileName, '.')) != false)
     {
-        $sFname = substr($sFileName, 0, $nPos);
-        $sFext  = substr($sFileName, -4);
-        $nZufall = mt_rand(1000, 9999);
+        $sFname = substr((string) $sFileName, 0, $nPos);
+        $sFext  = substr((string) $sFileName, -4);
+        $nZufall = random_int(1000, 9999);
         $sFileName = $sFname . '_' . $nZufall . $sFext;
         return $sFileName;
     }
@@ -4348,7 +4344,8 @@ function GetShipnameByContractId($nContractRefId)
 
 function GetTimeSheetData($nContractRefId, $sTsKey = "")
 {
-    $aTsData = array();
+    $sAddWhere = null;
+    $aTsData = [];
 
     if ($sTsKey != "")
         $sAddWhere = " AND TsKey = ". $sTsKey ."";
@@ -4476,6 +4473,7 @@ function GetTermsById($nTermId)
 
 function GetUniqueFile($sPath, $sFilename)
 {
+    $sFile = null;
     do
     {
         $sFilename = GetRandFilename($sFilename);
@@ -4501,7 +4499,7 @@ function GetUniqueFile($sPath, $sFilename)
 
 function GetUserDetailsByUserId($nId)
 {
-    $aUserDetails   = array();                          // User Array
+    $aUserDetails   = [];                          // User Array
     $sSql = " SELECT        lu.User_ID          AS  UserID
                             , lu.LoginName      AS  name
                             , lu.UserName       AS  UserName
@@ -4789,7 +4787,7 @@ function GetWerbungByRole($sRole)
 //-                     - case "CoronaNews" zugefuegt                       -
 //---------------------------------------------------------------------------
 
-function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = array(), $nAnzTabs = 1)
+function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = [], $nAnzTabs = 1)
 {
     global $sBgColor;
     global $sBgColor2;
@@ -4801,7 +4799,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
     $aUserData  = GetUserDetailsByUserId($_SESSION['UID']);         // Userdaten in Array ablegen
     $sRoleID    = $aUserData[$nDefIdx]['role'];                     // Role ID merken
 
-    if (strlen($sBgColor) < 7)
+    if (strlen((string) $sBgColor) < 7)
         $sBgColor = "#FFFFFF";
 
     if ($sBodyFunction == "")
@@ -5489,7 +5487,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
             if ($sMode != "edit" && $sMode != "insert")
             {
-                $bAdmin  = (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
+                $bAdmin  = (strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
 
                 if (($aBerechtigung[$nBerID]['RW'] == 1) || $bAdmin)
                 {
@@ -5569,7 +5567,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
             break;
 
         case "Benutzerdaten Protokoll":
-            if (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN")
+            if (strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN")
             {
                 if ($aTmpArg['ViewPw'] == 1)
                     echo "<input type='button' value='Hide Passwords' class='button' onclick=\"location.href='userprot.php?B=". $nMenuID ."&p=". $aTmpArg['ViewPw'] ."&u=". $_GET['u'] ."'\">\n";
@@ -5606,21 +5604,11 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
     if ($sHelpFile != "")
     {
-        switch ($sRoleID)                                           // Role ID auswerten
-        {
-            case CLIENT_REEDER:                                     // Reeder
-            case CLIENT_BROKER:                                     // Broker
-                $sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-                break;
-
-            case CLIENT_PMSC:                                       // PMSC
-                $sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-                break;
-
-            default:                                                // MRQ
-                $sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-                break;
-        } // switch
+        $sHelpFileName = match ($sRoleID) {
+            CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+            CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+            default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+        }; // switch
 
         if ($sHelpFileName != "")
             echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -5632,9 +5620,9 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
         ($sRoleID != CLIENT_MRQ))                                   // Nicht bei MRQ
     {
         $aPersContact = GetPersonalContact($sRoleID);
-        echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>\n";
+        echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>\n";
         $sUri = $_SERVER['REQUEST_URI'];
-        echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $sUri ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+        echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $sUri ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
     }
 
     if (($sName != "Menu") &&
@@ -5958,6 +5946,7 @@ function HtmlLeerTd($nColspan, $sClass = "", $sStyle = "", $sTdAdd = "")
 
 function HtmlMakeInputField($sName, $sType, $sValueClass, $sValue, $bReadOnly = false, $sStyle = "", $sInputAdd = "", $sJS = "", $nColspan = 1, $sTdAdd = "", $sAddText = "", $bExport = false, $nTabIndex = 0, $bWithTitle = true, $bRadioValue = true, $sVorText = "")
 {
+    $sTitle = null;
     $sReadOnly = '';
     $sTabindex = '';
 
@@ -5994,7 +5983,7 @@ function HtmlMakeInputField($sName, $sType, $sValueClass, $sValue, $bReadOnly = 
 
         if ($bExport == false)
         {
-            if (($nPos = strpos($sValue, '"')) != false)            // Anfuerungsstriche muessen im Value anders behandelt werden
+            if (($nPos = strpos((string) $sValue, '"')) != false)            // Anfuerungsstriche muessen im Value anders behandelt werden
             {
                 echo "". $sVorText ."<INPUT ". $sReadOnly ." ". $sInputAdd ." class='". $sValueClass ."' style='". $sStyle ."' name='". $sName ."' id='". $sName ."' ". $sTitle ." type='". $sType ."' value='". $sValue ."' ". $sTabindex ." ". $sJS .">\n";
             }
@@ -6163,7 +6152,7 @@ function HtmlSubTableEnd($nColspan = 0)
 //-                     - $aColumnSort zugefuegt                            -
 //---------------------------------------------------------------------------
 
-function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = array(), $nTableWidth = 100, $nColspan = 1, $aColumnSort = array())
+function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = [], $nTableWidth = 100, $nColspan = 1, $aColumnSort = [])
 {
     $bExport == true ? $nBorder = 1  : $nBorder = 0;
     $bExport == true ? $nAnzLeer = 0 : "";
@@ -6335,6 +6324,8 @@ function HtmlTrOpen($sTrAdd = "")
 
 function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver)
 {
+    $aInvoiceAmount = null;
+    $bSqlExecAUS = null;
     $sDefaultFileName   = '.pdf';                                   // PDF Extension
     $bNewInvoice        = IsFinalInvoiceApproved($nInvoiceId);      // Neues / altes Invoice Verfahren (Neue werden approved)
     $pdf                = new PDF();                                // neues PDF Object
@@ -6430,7 +6421,7 @@ function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver
             }
             else
             {
-                $aAddArgs = array();                                    // Argumentenarray anlegen
+                $aAddArgs = [];                                    // Argumentenarray anlegen
                 $aAddArgs['Path']       = $sPath;                       // Pfad -> array
                 $aAddArgs['FileName']   = $sFilename;                   // Invoice -> array
                 $aAddArgs['InvoiceId']  = $nInvoiceId;                  // Invoice Id -> array
@@ -6534,10 +6525,11 @@ function InsertContractLastAction($nContractId, $sActionText)
 
 function InsertContractNotice($nContractId, $sNoticeText)
 {
+    $sMsg = null;
     global $bSqlExecAUS;                                            // Globaler Schalter fuer Speichern
 
 
-    $sNoticeText = ltrim($sNoticeText);
+    $sNoticeText = ltrim((string) $sNoticeText);
     $sNoticeText = ConvertStr($sNoticeText);
 
     if ($sNoticeText != "")                                             // Wenn neuer Text vorhanden
@@ -6646,7 +6638,7 @@ function IsFinalInvoiceApproved($nInvoiceId)
     $aDbData = $db->GetSqlValue($sSql, $sFiAppr);
     unset($db);
 
-    return $sFiAppr == 1 ? true : false;
+    return 0 == 1 ? true : false;
 } // IsFinalInvoiceApproved()
 
 
@@ -6687,6 +6679,7 @@ function IsFinalInvoiceLocked($nFinalInvoiceId)
 
 function IsNewSeen($nUID, $nRoleID, $nKatId, $aNewsEntry)
 {
+    $bSeen = null;
     $sWhereAdd = empty($aNewsEntry['ClientID']) ? " AND ClientID IS NULL " : " AND ClientID = ". $aNewsEntry['ClientID'] ." ";
 
     $sSql = "   SELECT      ID
@@ -6727,7 +6720,7 @@ function IsNewSeen($nUID, $nRoleID, $nKatId, $aNewsEntry)
 
 function IsValidDateTime($sDate, $sTime)
 {
-    $sTag = substr($sDate, 0, strpos($sDate, '.'));
+    $sTag = substr((string) $sDate, 0, strpos((string) $sDate, '.'));
 
     if (strlen($sTag) == 1)                                         // Datum (Tag) muss zweistellig sein
         $sDate = "0".$sDate;                                        // wenn 1stellig, eine 0 vorsetzen
@@ -6735,7 +6728,7 @@ function IsValidDateTime($sDate, $sTime)
     if ($sTime == "")                                               // Zeit leer (muss vorhanden sein)
         $sTime = "00:00:00";                                        // Default auf 0 setzen
 
-    if (strlen($sTime) == 5)                                        // Wenn Zeit nur Std + Min
+    if (strlen((string) $sTime) == 5)                                        // Wenn Zeit nur Std + Min
         $sTime .= ":00";                                            // Sekunden 0 zufuegen
 
     $sDateTime = $sDate."-".$sTime;                                 // Datumstring zusammensetzen
@@ -6834,6 +6827,7 @@ function IsWithoutPmsc($sRoleID, $nReederID, $nContractRefId = 0, $nList = 0, $n
 
 function MakeDropdownBox($sSelectboxId, $aSelect, $sSelectOptionValue = "", $sSelectOptionName = "", $nSelected = 1, $bLeerOption = false, $sLabel = "", $sClass = "", $nColspan = 1, $bAutoselect = false,  $sAutoselectUrl = "", $nMenuID = "")
 {
+    $nTabIndex = null;
     $sClass != "" ? $sClass = "class='".$sClass."'" : $sClass = "";
     echo "<td ". $sClass ." colspan=". $nColspan ."> $sLabel \n";
 
@@ -6872,6 +6866,7 @@ function MakeDropdownBox($sSelectboxId, $aSelect, $sSelectOptionValue = "", $sSe
 
 function MakeStdMinString($nDezTime)
 {
+    $aStdMin = [];
     $aStdMin['Std'] = (int)$nDezTime;
     $nStandByMin = fmod($nDezTime, 1);
     $aStdMin['Min'] = sprintf("%1.0f", ($nStandByMin * 60));
@@ -6915,7 +6910,7 @@ function MarkUserMessageAsRead($nMsgId)
 //-                     - $aArg + $bTmpFlag zugefuegt                       -
 //---------------------------------------------------------------------------
 
-function PrintDiv($sDocArt, $aArg = array(), $bTmpFlag = false)
+function PrintDiv($sDocArt, $aArg = [], $bTmpFlag = false)
 {
     switch ($sDocArt)
     {
@@ -6958,7 +6953,7 @@ function PrintDiv($sDocArt, $aArg = array(), $bTmpFlag = false)
 
 function RemoveSingleQuotation($sVar)
 {
-    return str_replace("'", "", $sVar);
+    return str_replace("'", "", (string) $sVar);
 } // RemoveSingleQuotation()
 
 
@@ -7026,7 +7021,7 @@ function SaltPassword($sPassword, $nSalt)
 
 function SecureInput($sPostVar)
 {
-    $result = stripslashes($sPostVar);
+    $result = stripslashes((string) $sPostVar);
     $result = strip_tags($result);
     $result = str_replace("'", "\'", $result);
     return $result;
@@ -7044,7 +7039,7 @@ function SecureInput($sPostVar)
 
 function SelectPaymentDue($sPaymentDue)
 {
-    $aDues = array('', '21 days', 'at once');
+    $aDues = ['', '21 days', 'at once'];
     echo "<TD colspan='7' class='norm_text ohne_rahmen'>\n";
     echo "<SELECT class='width_110px' name='PaymentDue' id='PaymentDue'>\n";
 
@@ -7070,7 +7065,7 @@ function SelectPaymentDue($sPaymentDue)
 
 function SelectTaxExemption(&$nTabIndex, $sExemption)
 {
-    $aTaxExemption = array('', 'Free of Tax');  //, 'Tax applicable');
+    $aTaxExemption = ['', 'Free of Tax'];  //, 'Tax applicable');
     echo "<TD class='ohne_rahmen'> <SELECT name='TaxExemption' id='TaxExemption' tabindex='". ++$nTabIndex ."' onChange=\"javascript:CheckTax(this);\">\n";
 
     foreach ($aTaxExemption AS $nKey => $aTaxExemptionEntry)
@@ -7117,6 +7112,7 @@ function SelectTaxExemption(&$nTabIndex, $sExemption)
 
 function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList = "", $sFlag = "", $sInfoText = "")
 {
+    $sMailText = null;
     global $bSqlExecAUS;                                            // DB Schreiben deaktiviert
     global $bSendMail;                                              // Mail versenden?
     global $sMailIntern1;                                           // Mail Intern 1
@@ -7129,7 +7125,7 @@ function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList 
     $sMailEmpfaenger = "";
     $sMsg            = "";
     $nUrgent         = 0;                                           // Dringlichkeit default AUS
-    $aMails          = array();
+    $aMails          = [];
 
     if ($bSqlExecAUS == true)
         return $sMsg;
@@ -7332,7 +7328,7 @@ function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList 
 //-                     - case "InvoiceChange" (19) zugefuegt               -
 //---------------------------------------------------------------------------
 
-function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", $sAusFunktion = "", $nAusZeile = 0, $aAddArgs = array())
+function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", $sAusFunktion = "", $nAusZeile = 0, $aAddArgs = [])
 {
     global $bSqlExecAUS;                                            // DB Schreiben deaktiviert
     global $bSendMail;                                              // Mail versenden?
@@ -7354,7 +7350,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
     $sFileName      = "";                                           // Attachment
     $nUrgent        = 0;                                            // Dringlichkeit default AUS
     $nDefIdx        = 1;                                            // Default DB Index
-    $aMails         = array();                                      // Buffer fuer Maildaten
+    $aMails         = [];                                      // Buffer fuer Maildaten
     $bProtModus     = true;                                         // Protokollmodus
     $bDbProtoc      = true;                                         // In Datenbank protokollieren
     $sAbsTyp        = "CI";                                         // Absender Type
@@ -7456,7 +7452,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
             if ($aMails[$nDefIdx]['Email2'] != "")                          // Existiert 2te eMail Adresse ?
             {
-                if (($nPos = strrpos($sMailEmpfAdr, ';', -1)) != (strlen($sMailEmpfAdr) - 1))   // Letztes Zeichen kein ;
+                if (($nPos = strrpos((string) $sMailEmpfAdr, ';', -1)) != (strlen((string) $sMailEmpfAdr) - 1))   // Letztes Zeichen kein ;
                     $sMailEmpfAdr .= ";";                                                       // ; anhaengen
 
                 $sMailEmpfAdr   .= $aMails[$nDefIdx]['Email2'];             // Empfaenger zuordnen
@@ -7544,7 +7540,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             break;
 
         case "DeclinedBySm":                                        // DB ID 8 = Declined by SM
-            $aMails = array();                                      // Neues Mail Array anlegen
+            $aMails = [];                                      // Neues Mail Array anlegen
             $sBccEmpfAdr = "";                                      // BCC Empfaengerliste loeschen
 
             if ($sRoleId == "all")
@@ -7556,7 +7552,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             $sVesselname    = GetShipnameByContractId($nContrRefId);        // Vessel Name ermitteln
             $sIntRefNo      = GetInternalRefNoByContractDbId($nContrRefId); // Interne Referenz No
 
-            if (count($aMails) > 0)                                 // Empfaenger vorhanden ?
+            if ((is_countable($aMails) ? count($aMails) : 0) > 0)                                 // Empfaenger vorhanden ?
             {
                 foreach ($aMails AS $aMailsEntry)                       // alle Empfaenger
                 {
@@ -7582,7 +7578,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             {
                 $aMails         = GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-                if (count($aMails) == 0)
+                if ((is_countable($aMails) ? count($aMails) : 0) == 0)
                     $aMails     = GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
                 $sMailEmpfAdr   = $aMails[$nDefIdx]['Email1'];      // Empfaenger zuordnen
@@ -7601,7 +7597,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             $sMailText .= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";    // Text erweitern
             $sSubject  = $aMailData[$nDefIdx]['Betreff']." - ".$sVesselname;                                // Betreff festlegen
 
-            $sMailEmpfAdr = trim($sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
+            $sMailEmpfAdr = trim((string) $sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
 
             if ($sMailBookkeeping != "")                            // Buchhaltungsadresse vorhanden?
             {
@@ -7631,7 +7627,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             {
                 $aMails         = GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-                if (count($aMails) == 0)
+                if ((is_countable($aMails) ? count($aMails) : 0) == 0)
                     $aMails     = GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
                 $sMailEmpfAdr   = $aMails[$nDefIdx]['Email1'];      // Empfaenger zuordnen
@@ -7649,7 +7645,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             $sMailText      = $aMailData[$nDefIdx]['Text'];         // Text uebernehmen
             $sMailText      .= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";   // Text erweitern
 
-            $sMailEmpfAdr = trim($sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
+            $sMailEmpfAdr = trim((string) $sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
 
             if ($sMailBookkeeping != "")                            // Buchhaltungsadresse vorhanden?
             {
@@ -7680,13 +7676,13 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             {
                 $aMails         = GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-                if (count($aMails) == 0)
+                if ((is_countable($aMails) ? count($aMails) : 0) == 0)
                     $aMails     = GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
                 $sBccEmpfAdr    = $aMails[$nDefIdx]['Email1'];      // Empfaenger zuordnen
                 $sMailEmpfName  = $aMails[$nDefIdx]['Name1'];       // Namen zuordnen
 
-                if ($aMails[$nDefIdx]['Email1'][strlen($aMails[$nDefIdx]['Email1']) - 1] == ';')    // letztes Zeichen ';'
+                if ($aMails[$nDefIdx]['Email1'][strlen((string) $aMails[$nDefIdx]['Email1']) - 1] == ';')    // letztes Zeichen ';'
                     $aMails[$nDefIdx]['Email1'] = substr_replace($aMails[$nDefIdx]['Email1'], "", -1);  // ';' entfernen
 
                 $sBccEmpfAdr    .= '; '.$aMails[$nDefIdx]['Email2'];    // Empfaenger zuordnen
@@ -7785,7 +7781,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             {
                 $aMails         = GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-                if (count($aMails) == 0)
+                if ((is_countable($aMails) ? count($aMails) : 0) == 0)
                     $aMails     = GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
                 $sMailEmpfAdr   = $aMails[$nDefIdx]['Email1'];      // Empfaenger zuordnen
@@ -7804,7 +7800,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
             $sMailText .= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";    // Text erweitern
             $sSubject  = $aMailData[$nDefIdx]['Betreff']." - ".$sVesselname;                                // Betreff festlegen
 
-            $sMailEmpfAdr = trim($sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
+            $sMailEmpfAdr = trim((string) $sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
 
             if ($sMailBookkeeping != "")                            // Buchhaltungsadresse vorhanden?
             {
@@ -7831,7 +7827,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
                 $sMailEmpfAdr   = $sMailPcaspCheck;                 // Mail Adr zuweisen
 
             $sMailText      = $aMailData[$nDefIdx]['Text'];         // Text anhaengen
-            $sMailText  .= "\n\n PMSC : ". utf8_decode(GetPmscNameById($aAddArgs['PmscId'])) ."\n"; // Text erweitern
+            $sMailText  .= "\n\n PMSC : ". utf8_decode((string) GetPmscNameById($aAddArgs['PmscId'])) ."\n"; // Text erweitern
             $sMailText  .= "PCASP: ". $aAddArgs['PcaspName'] ."\n";                                 // Text erweitern
 
             $sSubject   = $aMailData[$nDefIdx]['Betreff'];          // Betreff festlegen
@@ -7867,7 +7863,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
     {
         if ($sMailOperations != "")                                 // Wenn Mail Adr Operations vorhanden
         {
-            $sMailEmpfAdr = trim($sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
+            $sMailEmpfAdr = trim((string) $sMailEmpfAdr);                    // Fuehrende und Folgende Blanks entfernen
 
             if ($sMailEmpfAdr != "")                                // Bereits Empfaenger eingetragen
             {
@@ -7935,6 +7931,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 function SendInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $sFlag = "", $sInfoText = "")
 {
+    $sMailText = null;
     global $bSqlExecAUS;                                            // DB Schreiben deaktiviert
     global $bSendMail;                                              // Mail versenden?
     global $sMailIntern1;                                           // Mail Intern 1
@@ -7945,7 +7942,7 @@ function SendInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $sFlag = "", $s
     $sMailEmpfName   = "";
     $sMailEmpfaenger = "";
     $sMsg            = "";
-    $aMails          = array();
+    $aMails          = [];
 
     if ($bSqlExecAUS == true)
         return $sMsg;
@@ -8009,7 +8006,7 @@ function Send2Export($sFile)
 {
     $sExpDate = $sDatum = date('d m Y H i', mktime(0, (date("i") + 10), 0, date("m"), date("d"), date("Y")));
     $aBrowser = get_browser(null, true);
-    if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
+    if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos((string) $_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
         ($aBrowser['browser'] == "IE"))
     {
         header('Content-Disposition: inline; filename="'. $sFile .'"');
@@ -8030,7 +8027,7 @@ function Send2Export($sFile)
         header('Content-Disposition: attachment; filename="'. $sFile .'"');
     }
 
-    $sExtension = strtoupper(GetExtension($sFile));
+    $sExtension = strtoupper((string) GetExtension($sFile));
 
     switch ($sExtension)
     {
@@ -8076,6 +8073,9 @@ function Send2Export($sFile)
 
 function SendSystemInfoMail($sReason)
 {
+    $sMailEmpfaenger = null;
+    $sBetreff = null;
+    $sText = null;
     $sMsg = "";
 
     $aMails = GetMailEmpfaengerMrq("admin");                        // MRQ eMail Adressen einlesen
@@ -8183,7 +8183,7 @@ function SetIssue2Invoice($nInvoiceId, $nContractRefId, $bFinal, $aInvoiceAmount
         }
         else
         {
-            $aAddArgs = array();                                    // Argumentenarray anlegen
+            $aAddArgs = [];                                    // Argumentenarray anlegen
             $aAddArgs['Path']       = $sPath;                       // Pfad -> array
             $aAddArgs['FileName']   = $sFilename;                   // Invoice -> array
             $aAddArgs['InvoiceId']  = $nInvoiceId;                  // Invoice Id -> array
@@ -8290,7 +8290,7 @@ function ShowUserMsg($nUID, $nSpaltenAnz)
 
 function SplitEmailAdress($sEmailAdrString)
 {
-    $aEmailAdrs = preg_split('/[\;]+/', $sEmailAdrString, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $aEmailAdrs = preg_split('/[\;]+/', (string) $sEmailAdrString, -1, PREG_SPLIT_DELIM_CAPTURE);
     return $aEmailAdrs;
 } // SplitEmailAdress()
 
@@ -8314,21 +8314,21 @@ function SplitEmailAdress($sEmailAdrString)
 
 function sqlPrepareDate($sDate, $sAddTime = "", $bDateOnly = false)
 {
-    if (trim($sDate) == "")
+    if (trim((string) $sDate) == "")
         $sRet = "NULL";
     else
     {
-        $aDatum = preg_split('/[\:\.\-\/]+/', $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
+        $aDatum = preg_split('/[\:\.\-\/]+/', (string) $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
 
         if ($bDateOnly == false)
-            $aZeit = preg_split('/[\:\.\-\/]+/', $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+            $aZeit = preg_split('/[\:\.\-\/]+/', (string) $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
 
 
 // --- Als String speichern in MySql, String in die einzelnen INSERT/UPDATE Funktionen gelegt.
         if ($bDateOnly == false) {
             $hours = $aZeit[0];
             $minutes = $aZeit[1];
-            $seconds = isset($aZeit[2]) ? $aZeit[2] : "00";
+            $seconds = $aZeit[2] ?? "00";
             $sRet = sprintf("'%04d-%02d-%02d %02d:%02d:%02d'", $aDatum[2], $aDatum[1], $aDatum[0], $hours, $minutes, $seconds);
         }
         else
@@ -8532,9 +8532,10 @@ function WriteToDoEntry($sInfoText, $sAccount)
 
 function ZipFile($sPath, $sFilename)
 {
+    $sZipFilename = null;
     $pZip = new ZipArchive();
 
-    if (($nPos = strrpos($sFilename, '.')) != false)
+    if (($nPos = strrpos((string) $sFilename, '.')) != false)
         $sZipFilename = substr_replace($sFilename, ".ZIP", $nPos);
 
     $sZipPathFile = $sPath.$sZipFilename;

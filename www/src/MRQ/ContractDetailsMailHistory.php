@@ -103,17 +103,17 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ContractDetailsMailHistoryOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoId)
 {
-	$aColumnheader	= array("Date/Time",	"Receiver", "From",		"Attachment");
-	$aDbFields		= array("SendDate",		"Receiver", "UserName",	"File");
+	$aColumnheader	= ["Date/Time", "Receiver", "From", "Attachment"];
+	$aDbFields		= ["SendDate", "Receiver", "UserName", "File"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
 	$aSentMails = GetSentMails($nCoId);
 	//DebugArray($aSentMails, "aSentMails");
-	
+
 	foreach($aSentMails AS $aDbEntry)								// Versendete Files auflisten
 	{
 		HtmlTrOpen();
-		
+
 		foreach ($aDbFields AS $sFn)
 		{
 			$nId			= $aDbEntry['ID'];						// Contract ID
@@ -124,7 +124,7 @@ function ContractDetailsMailHistoryOut($aBerechtigung, $nBerID, $nMenuID, $sName
 				$sStyleFirst = "background-color:Gainsboro;";
 			else 
 				$sStyleFirst = "background-color: #FFFFFF; ";
-	
+
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
 			switch ($sFn)											// Auswerten den Feldnamens

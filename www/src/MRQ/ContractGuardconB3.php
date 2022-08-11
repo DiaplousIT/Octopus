@@ -66,7 +66,7 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $sChMode			= "";
-$aTmpArg 			= array();										// Body Args
+$aTmpArg 			= [];										// Body Args
 
 
 //---
@@ -173,7 +173,9 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ContractGuardconB3Out($aBerechtigung, $nBerID, $nMenuID, $sName, $nReederId, $sMode, $nId, $nDirekt, $nContrRefId, $aPostData)
 {
-	$nDefIdx = 1;													// Default Index
+	$nReederID = null;
+ $bReadOnly = null;
+ $nDefIdx = 1;													// Default Index
 	//ProtocN("ContractGuardconB3: nId", $nId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	if (($nId > 0) && ($sMode != "Save"))
@@ -255,7 +257,7 @@ function ContractGuardconB3Out($aBerechtigung, $nBerID, $nMenuID, $sName, $nReed
 		HtmlMakeLabel("Box 20 - Line 1 (Name):", "or text_norm", "", 2);	// Label
 		HtmlMakeInputField("B20NameL1", "text", "text_norm", $sBox20NameLine1, $bReadOnly, "", "size=42 maxlength=85", "", 2, "class='or text_table_header'");
 		HtmlTrClose();													// TR schliessen
-		
+
 		HtmlTrOpen();													// TR Oeffnen
 		HtmlMakeLabel("Box 20 - Line 2 (c/o):", "or text_norm", "", 2);	// Label
 		HtmlMakeInputField("B20NameL2", "text", "text_norm", $sBox20NameLine2, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
@@ -265,17 +267,17 @@ function ContractGuardconB3Out($aBerechtigung, $nBerID, $nMenuID, $sName, $nReed
 		HtmlMakeLabel("Box 20 - Line 3 (Email):", "or text_norm", "", 2);// Label
 		HtmlMakeInputField("B20OfficeL1", "text", "text_norm", $sBox20OfficeLine1, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
 		HtmlTrClose();													// TR schliessen
-		
+
 		HtmlTrOpen();													// TR Oeffnen
 		HtmlMakeLabel("Box 20 - Line 4 (Tel):", "or text_norm", "", 2);// Label
 		HtmlMakeInputField("B20OfficeL2", "text", "text_norm", $sBox20OfficeLine2, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
 		HtmlTrClose();													// TR schliessen
-		
+
 		HtmlTrOpen();													// TR Oeffnen
 		HtmlMakeLabel("Box 20 - Line 5 (Street):", "or text_norm", "", 2);	// Label
 		HtmlMakeInputField("B20OfficeL3", "text", "text_norm", $sBox20OfficeLine3, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
 		HtmlTrClose();													// TR schliessen
-		
+
 		HtmlTrOpen();													// TR Oeffnen
 		HtmlMakeLabel("Box 20 - Line 6 (Zip):", "or text_norm", "", 2);	// Label
 		HtmlMakeInputField("B20OfficeL4", "text", "text_norm", $sBox20OfficeLine4, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
@@ -291,7 +293,7 @@ function ContractGuardconB3Out($aBerechtigung, $nBerID, $nMenuID, $sName, $nReed
 		HtmlMakeInputField("B20OfficeL6", "text", "text_norm", $sBox20OfficeLine6, $bReadOnly, "", "size=42 maxlength=45", "", 2, "class='or text_table_header'");
 		HtmlTrClose();													// TR schliessen
 	}
-	
+
 	HtmlMakeInputField("NewID", "hidden", "", $nId);				// Box 3 ID
 	HtmlMakeInputField("d", "hidden", "", $nDirekt);				// Direkt aus Body des Contracts
 	HtmlMakeInputField("c", "hidden", "", $nContrRefId);			// Contract Ref ID
@@ -321,9 +323,10 @@ function ContractGuardconB3Out($aBerechtigung, $nBerID, $nMenuID, $sName, $nReed
 
 function ContractGuardconB3Save($nReederId, $sRoleID, $aPostData)
 {
-	global $bSqlExecAUS;
+	$sNoticeText = null;
+ global $bSqlExecAUS;
 	global $bEmailAUS;												// Globaler Schalter fuer eMail versand
-	$aMsg = array();												// Leeres Array
+	$aMsg = [];												// Leeres Array
 	$bBox3Changed  = false;											// Box 3 geaendert  - AUS
 	$bBox20Changed = false;											// Box 20 geaendert - AUS
 
@@ -441,7 +444,7 @@ function ContractGuardconB3Save($nReederId, $sRoleID, $aPostData)
 			else
 				$aMsg['ID']	= $db->insert_id();							// Neue ID speichern
 			unset($db);												// DB Object zerstoeren
-	
+
 			if ($aDbResult == false)								// Query fehler
 			{
 				ProtocN("ContractGuardconB3: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -491,7 +494,7 @@ function ContractGuardconB3Save($nReederId, $sRoleID, $aPostData)
 
 				if ($bEmailAUS == false)									// eMail aktiviert
 				{
-					$aAddArgs = array();									// Argumentenarray anlegen
+					$aAddArgs = [];									// Argumentenarray anlegen
 					$aAddArgs['Text']	= $sNoticeText;						// Remark Text
 					SendEmailAlert(16, SecureInput($aPostData['c']), "", $sRoleID, __FUNCTION__, __LINE__, $aAddArgs); 	// eMail Alert
 				}

@@ -52,15 +52,15 @@ $nDsnr			= $_GET["key"];										// Datensatznummer
 $sTable			= "lov_clients";									// DB Tabellenname
 $sLogTable		= "Broker";											// Logfile Tabelle
 $sTitle			= "Broker";											// Tabellentitel
-$aColumnheader	= array("No", 		"Company Name", 	"Town", "Zip Code", "Street",   "Country",  "Bank", 	"Contact Person",	"Phone",	'Mobile',   "eMail",	'activated');
-$aDbFields		= array("LfdNr", 	"Name",				"Town",	"ZipCode",	"Street",	"Country",	"Bankname",	"Contact",			"TelNr",	'TelNr2',	"Email",	'activated');
+$aColumnheader	= ["No", "Company Name", "Town", "Zip Code", "Street", "Country", "Bank", "Contact Person", "Phone", 'Mobile', "eMail", 'activated'];
+$aDbFields		= ["LfdNr", "Name", "Town", "ZipCode", "Street", "Country", "Bankname", "Contact", "TelNr", 'TelNr2', "Email", 'activated'];
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
 $nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
 $nAnzahl		= 0;												// Anzahl Datensaetze aus DB
 $nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
+$nFilter		= $_GET['filter'] ?? '';
 
 //---
 //- BerechtigungsID ermitteln
@@ -104,7 +104,7 @@ if ($sMode == "delete")
 if ($sMode != 'edit')
 	$nDsnr = 0;
 
-	
+
 //---
 //- JavaScript
 //---

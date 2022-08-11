@@ -69,14 +69,14 @@ $sHelpFile		= "ships";											// Hilfedatei
 $sOriginalFile  = basename(__FILE__);								// Original Filename
 $sMode 			= $_GET["mode"];									// Modus uebernehmen
 $nDsnr			= $_GET["key"];										// Datensatznummer
-$nClientID		= isset($_GET['client']) ? $_GET['client'] : 0;		// Client ID
+$nClientID		= $_GET['client'] ?? 0;		// Client ID
 $sTable			= "lov_vessels";									// DB Tabellenname
 $sLogTable		= "Ships";											// Logfile Tabelle
 $sTitle			= "Ships Base Data";								// Tabellentitel
 $sJSFileName	= "lov_vessels";									// JavaScript File
-$aColumnheader	= array("Name",	"IMO",	"Flag",		"Type",		"Building Year",	"Length [m]",	"Breadth [m]",	"Speed [kn]", "Ship eMail",	"Sat Phone Ship",	"active ");
-$aDbFields		= array("name",	"IMO",	"flag",		"type",		"year_of_building",	"length",		"width",		"speed",	  "eMail",		"SatPhone",			"deleted");
-$aMandatory		= array("name",	"IMO",	"fk_flag",	"fk_type",	"year_of_building",	"length",		"width",		"speed");  // Pflichtfelder (alle)
+$aColumnheader	= ["Name", "IMO", "Flag", "Type", "Building Year", "Length [m]", "Breadth [m]", "Speed [kn]", "Ship eMail", "Sat Phone Ship", "active "];
+$aDbFields		= ["name", "IMO", "flag", "type", "year_of_building", "length", "width", "speed", "eMail", "SatPhone", "deleted"];
+$aMandatory		= ["name", "IMO", "fk_flag", "fk_type", "year_of_building", "length", "width", "speed"];  // Pflichtfelder (alle)
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -236,7 +236,7 @@ $sJs =  "
 if ($sMode == "insert")												// Neuen Satz einfuegen
 {
 	$nDsnr = 0;
-	$aDbData[1] = array(''); 										// alle Felder leer
+	$aDbData[1] = ['']; 										// alle Felder leer
 } 
 else 
 {
@@ -380,7 +380,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 			$nShowArt 	= $bReadOnly ? 0 : 1;
 			$bMandatory = true; 									// alles Pflichtfelder
 			$sOption	= '';
-			
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ID":
@@ -482,7 +482,7 @@ function DisplayFields($aBerechtigung, $sTable, $sMode, $nDsnr, $aDbData, $aDbFi
 					} // switch $sfN
 
 					echo "	</TR>\n";
-					
+
 					if ($sFn == 'flag')								// Flagge in einer eigenen Zeile anzeigen 
 					{ 
 						echo "	<TR>\n";
@@ -631,11 +631,11 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 							$sImg = "<img src=\"images/flags/medium/". $sText ."\" title=\"". $sText ."\" alt=\"". $sText ."\" border=0>";
 							$sImg = htmlentities($sImg, ENT_QUOTES);
 							$sOnMouseOver = "";
-							$sText = htmlentities($sText, ENT_QUOTES);
-							$sTitle = htmlentities($aDbEntry['country'], ENT_QUOTES);
+							$sText = htmlentities((string) $sText, ENT_QUOTES);
+							$sTitle = htmlentities((string) $aDbEntry['country'], ENT_QUOTES);
 							echo "<img src=\"images/flags/tiny/". $sText ."\" title=\"". $sTitle ."\" alt=\"". $sTitle ."\" ". $sOnMouseOver ." border=0>";
 							$sText = $aDbEntry['country'];
-							echo '&nbsp;',htmlentities($sText, ENT_QUOTES);
+							echo '&nbsp;',htmlentities((string) $sText, ENT_QUOTES);
 							echo "</TD>\n";
 						} 
 						else 
@@ -723,7 +723,8 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable, $nClientID)
 {
-	global $bSqlExecAUS;
+	$nReceiveId = null;
+ global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -731,7 +732,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable, $nClientID)
 	}
 
 	$sName			= SecureInput($aPostData['name']);
-	$sName			= strtoupper($sName);
+	$sName			= strtoupper((string) $sName);
 	$nYear			= sqlPrepareNumber(SecureInput($aPostData['year_of_building']));
 	$nType			= sqlPrepareNumber(SecureInput($aPostData['fk_type']));
 	$nLength		= sqlPrepareNumber(SecureInput($aPostData['length']));
@@ -779,7 +780,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable, $nClientID)
 			$aDbResult	= $db->execute($sSql);
 			$nReceiveId	= $db->insert_id();
 			unset($db);
-				
+
 			if ($aDbResult == false)
 				return 0;
 		}
@@ -847,7 +848,7 @@ function DeleteMe($nDsnr, $sTable, $nUID)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 			return "Error deactivating ship";
 	}
@@ -882,7 +883,7 @@ function UnDeleteMe($nDsnr, $sTable)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 			return "Error activating ship";
 	}
@@ -1069,21 +1070,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -1126,7 +1117,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 function OwnFilter($sActiv, $sOriginalFile, $nMenuID)
 {
 	HTMLSpaceline("ohne_rahmen", 2, 1, 2);									// Leerzeile ausgeben (Abstand)
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 	echo "<TR><TD class='ohne_rahmen norm_text' colspan='2'>\n";
 	echo "&nbsp;&nbsp;View: <SELECT name='active' id='active' onChange=\"javascript:FilterMe(this);\">\n";
 

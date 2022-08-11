@@ -71,8 +71,8 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$aColumnheader		= array("Name",		"Town", 	"Zip Code",		"Street",		"Country",		"Contact Person",	"Phone",	"eMail",	"from",		"activated", "Approved", "Approved by", "Uploaded File");
-$aDbFields			= array("PuIName",	"PuITown",	"PuIPostcode", 	"PuIStreet",	"PuICountry",	"PuIContact",  		"PuITel",	"PuIeMail",	"PuIFrom",	"PuIActiv",	 "Approved", "ApprovedBy", 	"Uploads");
+$aColumnheader		= ["Name", "Town", "Zip Code", "Street", "Country", "Contact Person", "Phone", "eMail", "from", "activated", "Approved", "Approved by", "Uploaded File"];
+$aDbFields			= ["PuIName", "PuITown", "PuIPostcode", "PuIStreet", "PuICountry", "PuIContact", "PuITel", "PuIeMail", "PuIFrom", "PuIActiv", "Approved", "ApprovedBy", "Uploads"];
 
 
 //---
@@ -90,7 +90,7 @@ $sRoleID	= $_SESSION['Role'];									// Role ID merken
 
 if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
 	$nReederID = $aUserData[$nDefIdx]['fk_company'];
-	
+
 clearstatcache();													// Cache loeschen
 
 
@@ -163,7 +163,7 @@ $sJs =  "
 						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=PuI&key=". $nDsnr ."&client=". $nReederID ."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 						break;
 				} // switch
-			
+
 				if (mode == 'close') 
 				{
 					window.close();
@@ -242,7 +242,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOriginalFile, $aColumnheader, $aDbFields, $bReadOnly, $nDsnr, $sMsg, $nReederID, $aPostData)
 {
-	$nMaxCol 		= 5;											// Tabellen Spalten
+	$aDbData = [];
+ $nId = null;
+ $aDbEntry = [];
+ $nMaxCol 		= 5;											// Tabellen Spalten
 	$nLabelColumn	= 2;											// Label Spalten
 	$nTabIndex  	= 0;											// Tab Index	
 	$nZeile 		= 0;											// Zeilen
@@ -269,7 +272,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 		}
 		else														// leere Felder bei Neuanlage
 		{
-			for ($i = 0; $i < count($aDbFields); $i++)
+			for ($i = 0; $i < (is_countable($aDbFields) ? count($aDbFields) : 0); $i++)
 				$aDbData[$nDefIdx][] = "";		// $aDbData[$nDefIdx] = array('', '', '', '', '', '', '', '', '');
 		}
 	}
@@ -332,9 +335,9 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 
 				case "ApprovedBy":
 					$bMandatory = false;
-					continue;
 					break;
-					
+					break;
+
 				case "Uploads":
 					$bMandatory = false;
 					$nShowArt = 0;
@@ -374,7 +377,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 						else 
 						{
 							$sChk = $sText == "" ? "" : " checked";
-							
+
 							if ($sChk == "" && $nDsnr == 0)							// Bei Neuanlage sofort frei
 								$sChk = " checked";
 
@@ -411,7 +414,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 						else 
 						{
 							$sChk = $sText == "" ? "" : " checked";
-							
+
 							if ($sChk == "" && $nDsnr == 0 && $position == "admin")	// Admin gibt bei der Neuanlage sofort frei - oder nicht
 								$sChk = " checked";
 
@@ -496,7 +499,7 @@ function CheckMandatoryFields($aPostData, $aDbFields, $aColumnheader)
 		}
 	} // foreach
 	$sMsg = substr_replace($sMsg, "", -2);							// letztes Komma entfernen 
-	
+
 	return $sMsg;													// zurueck mit Fehlertext
 } // CheckMandatoryFields()
 
@@ -563,7 +566,7 @@ function GetPuIData($nDsnr)
 function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID)
 {
 	global $bSqlExecAUS;
-	$aMsg 	 = array();
+	$aMsg 	 = [];
 	$sSetAdd = "";
 
 	if ($bSqlExecAUS == true)
@@ -571,7 +574,7 @@ function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
 		DebugArray($aPostData);										// Debugausgabe des Arrays
 	}
-	
+
 	$aMsg['TxT'] = CheckMandatoryFields($aPostData, $aDbFields, $aColumnheader);
 
 	if ($aMsg['TxT'] == "")

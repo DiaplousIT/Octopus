@@ -82,8 +82,8 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $sChMode			= "";
-$aTmpArg 			= array();										// Body Args
-$aStatusOption 		= array("pending", "positive", "concerns", "negative", "expired");
+$aTmpArg 			= [];										// Body Args
+$aStatusOption 		= ["pending", "positive", "concerns", "negative", "expired"];
 $nAktivFilter		= 1;
 
 
@@ -230,17 +230,17 @@ function WeaponListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 {
 	$aWeaponStamm	= GetWeaponStammdaten($nPmscId, 0, $nAktivFilter, $sSearchText, $nSearchInType, $sDbOrder);	// Stammdaten einlesen
 
-	if (($nPmscId == 0) && count($aWeaponStamm) > 0)
+	if (($nPmscId == 0) && (is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) > 0)
 	{
-		$aColumnheader	= array("PMSC", "Weapon Type",	"Serial No",	"Calibre",	"Last Test Fire",	"Last Inspection",	"Set", 			"Status",	"");
-		$aDbFields		= array("PMSC", "WeaponType",	"SerialNo",		"Calibre",	"FireTestLast",		"InspectionLast",	"WeaponSet",	"Status",	"Details");
-		$aColumnSort	= array(true,	true,			true,			false,		false,				false,				true,			true,		false);
+		$aColumnheader	= ["PMSC", "Weapon Type", "Serial No", "Calibre", "Last Test Fire", "Last Inspection", "Set", "Status", ""];
+		$aDbFields		= ["PMSC", "WeaponType", "SerialNo", "Calibre", "FireTestLast", "InspectionLast", "WeaponSet", "Status", "Details"];
+		$aColumnSort	= [true, true, true, false, false, false, true, true, false];
 	}
 	else 
 	{
-		$aColumnheader	= array("Weapon Type",	"Serial No",	"Calibre",	"Last Test Fire",	"Last Inspection",	"Set", 			"Status",	"");
-		$aDbFields		= array("WeaponType",	"SerialNo",		"Calibre",	"FireTestLast",		"InspectionLast",	"WeaponSet",	"Status",	"Details");
-		$aColumnSort	= array(true,			true,			false,		false,				false,				true,			true,		false);
+		$aColumnheader	= ["Weapon Type", "Serial No", "Calibre", "Last Test Fire", "Last Inspection", "Set", "Status", ""];
+		$aDbFields		= ["WeaponType", "SerialNo", "Calibre", "FireTestLast", "InspectionLast", "WeaponSet", "Status", "Details"];
+		$aColumnSort	= [true, true, false, false, false, true, true, false];
 	}
 
 	if ($nContrMissionF == 0)										// Nicht aus Contract Mission Folder
@@ -265,13 +265,13 @@ function WeaponListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	}
 
 	$sTabHeaderSortAdd = $nContrMissionF == 1 ? "&p=". $nPmscId ."&a=". $nAnzWeapon ."&cmf=1" : "";
-	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", $sTabHeaderSortAdd, false, false, false, array(), 100, 1, $aColumnSort);
+	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", $sTabHeaderSortAdd, false, false, false, [], 100, 1, $aColumnSort);
 
 
 //---
 //- Tabellen Daten
 //---
-	if (count($aWeaponStamm) > 0)
+	if ((is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) > 0)
 	{
 		foreach($aWeaponStamm AS $aDbEntry)							// Ueber alle Weapon Stammdaten
 		{
@@ -294,32 +294,14 @@ function WeaponListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	 			switch ($sFn)										// Auswerten den Feldnamens
 	 			{
 					case "Status":
-						switch ($aDbEntry['Status'])				// Status auswerten
-						{
-							case "0":								// pending - Blau
-								$sStyle2 = "background-color:#0000FF;color:#FFFFFF";
-								break;
-
-							case "1":								// positiv - OK - Gruen
-								$sStyle2 = "background-color:#00FF00;";
-								break;
-
-							case "2":								// concerns - Geht so - Gelb
-								$sStyle2 = "background-color:#FFFF00;";
-								break;
-
-							case "3":								// negativ - No Go - Rot
-								$sStyle2 = "background-color:#FF0000;";
-								break;
-
-							case "4":								// expired - Cyan
-								$sStyle2 = "background-color:#00FFFF;";
-								break;
-
-							default:								// default
-								$sStyle2 = "background-color:Gainsboro;";
-								break;
-						} // switch
+						$sStyle2 = match ($aDbEntry['Status']) {
+          "0" => "background-color:#0000FF;color:#FFFFFF",
+          "1" => "background-color:#00FF00;",
+          "2" => "background-color:#FFFF00;",
+          "3" => "background-color:#FF0000;",
+          "4" => "background-color:#00FFFF;",
+          default => "background-color:Gainsboro;",
+      }; // switch
 
 						$sText = $aStatusOption[$aDbEntry['Status']];
 						break;
@@ -333,8 +315,8 @@ function WeaponListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	 							$sText = "";
 	 						else
 	 						{
-	 							echo "<script type='text/javascript'> var aWeaponStamm = ". json_encode($aWeaponStamm) ."; </script>";
-	 							$sJs = "onclick=\"javascript:MissionSelectWeapon(this, '". $nId ."', '". $nContractId ."', '". count($aWeaponStamm) ."', aWeaponStamm);\"";
+	 							echo "<script type='text/javascript'> var aWeaponStamm = ". json_encode($aWeaponStamm, JSON_THROW_ON_ERROR) ."; </script>";
+	 							$sJs = "onclick=\"javascript:MissionSelectWeapon(this, '". $nId ."', '". $nContractId ."', '". (is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) ."', aWeaponStamm);\"";
 	 							$sText = "<INPUT type='checkbox' name='Sel4MissionF' id='Sel4MissionF' value='' ". $sJs .">\n";
 	 							$sStyle2 = "text-align:center;";
 	 						}
@@ -343,8 +325,8 @@ function WeaponListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	 					{
 							$sJs = "onclick=\"javascript:WeaponPerform('". $sOriginalFile ."', 'Details', '". $nMenuID ."', '". $nId ."', '". $nShowPmscId ."');\"";
 							$sText = "<input type='button' value='Details' class='button_border' ". $sJs .">\n";
-	
-							if ($aDbEntry[Aktiv] == 1)					// Nur wenn aktiv
+
+							if ($aDbEntry[\AKTIV] == 1)					// Nur wenn aktiv
 							{
 								$sJs2 = "onclick=\"javascript:WeaponPerform('". $sOriginalFile ."', 'delete', '". $nMenuID ."', '". $nId ."', '0');\"";
 								$sText .= "<input type='button' value='Delete' class='button_border' ". $sJs2 .">\n";
@@ -417,7 +399,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 	$nDefIdx	  = 1;												// Default Index
 	$nInputCols	  = 1;
 	$bUpload	  = false;											// Upload
-	$aWeaponStamm = array();										// Leeres Stammdaten Array
+	$aWeaponStamm = [];										// Leeres Stammdaten Array
 	$sPath 		  = "uploads/Client/". $nPmscId ."/WEAPONS/";		// Upload Pfad
 	$sJsDatum	  = "onchange=\"javascript:CheckDatum(this.value, this, 0);\"";		// JS Datumspruefung
 	$bReadOnly	  = ((($sRoleID == CLIENT_PMSC) || ($sRoleID == CLIENT_MRQ)) && (($sMode == "edit") || ($sMode == "new"))) ? false : true;
@@ -466,7 +448,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 		$nAOG_By							= SecureInput($aPostData['AOG_By']);
 		$nAD_By								= SecureInput($aPostData['AD_By']);
 		$nSD_By								= SecureInput($aPostData['SD_By']);
-		
+
 		$nApproved_PurchaseDocument			= isset($aPostData['Approved_PurchaseDocument'])		? 1 : 0 ;
 		$nApproved_ExportCertificate		= isset($aPostData['Approved_ExportCertificate'])		? 1 : 0 ;
 		$nApproved_EUC						= isset($aPostData['Approved_EUC'])						? 1 : 0 ;
@@ -607,7 +589,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 	HTMLSpaceline("or", $nAnzTabs1, 0, 10);							// Leerzeile
 	HtmlSubTableStart($nAnzTabs2, "", "background-color:Gainsboro;border:0;", "", "", "", 0, 0, 80);	// Subtable
 	HtmlEmptyTabColums($nAnzTabs2);									// Spalten formatieren
-	
+
 //---
 //- Headline
 //---
@@ -732,7 +714,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 	HtmlMakeLabel(GetExtensionSymbol($nMenuID, $sPath, $sOGCTL, 15, 15, $nPmscId), "width_70px ohne_rahmen text_norm", "text-align:center;", 1);
 	HtmlMakeInputField("AOG_ValidFrom",	"text", "width_80px", $sAOG_ValidFrom, $bReadOnly, "", "", "onchange=\"javascript:WeaponCheckDatum(this.value, this, 1, 0);\"", 1, "class='or'");
 	HtmlMakeInputField("AOG_Until",		"text", "width_80px", $sAOG_Until, $bReadOnly, "", "", "onchange=\"javascript:WeaponCheckDatum(this.value, this, 0, 1);\"", 1, "class='or'");
-	
+
 	if (($bReadOnly == true) ||										// Lese Modus
 		($sRoleID != CLIENT_MRQ))									// Nicht MRQ
 	{
@@ -744,15 +726,15 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 		$bChk_AOG = $nApproved_OGCTL == 1 ? " checked " : "";
 		HtmlMakeInputField("Approved_OGCTL", "checkbox", "width_70px", $nApproved_OGCTL, $bReadOnly, "", $bChk_AOG, "", 1, "class='or text_norm width_70px' style='text-align:center;'");
 	}
-	
+
 	HtmlMakeLabel(GetUserNameById($nAOG_By), "ohne_rahmen text_norm", "text-align:center;", 1);
 	$sJs = "onclick=\"javascript:WeaponOpenUpload('". $nMenuID ."','OGCTL', '". $nDsId ."', '". $sOriginalFile ."', '". $nPmscId ."');\"";
-	
+
 	if ($bUpload == true)
 		HtmlMakeInputField("OGCTL_Upload", "button", "button_border width_60px", "Upload", true, "", "", $sJs, 1, "class='or width_60px'");
 	else
 		HtmlLeerTd(1, "ohne_rahmen width_12px");					// Leeres Feld anzeigen
-	
+
 	HtmlLeerTd(($nAnzTabs2 - 8), "ohne_rahmen");					// Leere Tab Spalte
 	HtmlTrClose();													// TR schliessen
 
@@ -812,10 +794,10 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 		$bChk_SD = $nApproved_SoldDestroy == 1 ? " checked " : "";
 		HtmlMakeInputField("Approved_SoldDestroyed", "checkbox", "width_70px", $nApproved_SoldDestroy, $bReadOnly, "", $bChk_SD, "", 1, "class='or text_norm width_70px' style='text-align:center;'");
 	}
-	
+
 	HtmlMakeLabel(GetUserNameById($nSD_By), "ohne_rahmen text_norm", "text-align:center;", 1);
 	$sJs = "onclick=\"javascript:WeaponOpenUpload('". $nMenuID ."','SoldDestroyDoc', '". $nDsId ."', '". $sOriginalFile ."', '". $nPmscId ."');\"";
-	
+
 	if ($bUpload == true) 
 		HtmlMakeInputField("SoldDestroyed_Upload", "button", "button_border width_60px", "Upload", true, "", "", $sJs, 1, "class='or width_60px'");
 	else
@@ -890,7 +872,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 //---
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Activ:", "text_norm or", ";", 2);				// Label SN
-	
+
 	if ($bReadOnly == true)
 	{
 		$sText = $nAktiv ? "<img src=\"images/ok.jpg\" border='0'>" : "<img src=\"images/nok.jpg\" border='0'>";
@@ -901,7 +883,7 @@ function WeaponStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 		$bChk = $nAktiv == 1 ? " checked " : "";
 		HtmlMakeInputField("Aktiv", "checkbox", "width_70px", $nAktiv, $bReadOnly, "", $bChk, "", 1, "class='ohne_rahmen width_70px'");
 	}
-	
+
 	HtmlLeerTd(($nAnzTabs3 - 3), "ohne_rahmen");						// Leere Tab Spalte
 	HtmlTrClose();													// TR schliessen
 
@@ -969,7 +951,7 @@ function DeaktivateWeapon($sDsId, $nWay, $aPostData)
 function GetApprovedDestroyed($nDsId)
 {
 	$nApprovedDestroyed = 0;
-	
+
 	$sSql = "	SELECT		Approved_SoldDestroy
 				FROM		Weapons
 				WHERE		ID = ". $nDsId ."
@@ -978,7 +960,7 @@ function GetApprovedDestroyed($nDsId)
 	$db 	 = new db();
 	$aDbData = $db->GetSqlValue($sSql, $nApprovedDestroyed);
 	unset($db);
-	
+
 	return $nApprovedDestroyed;
 } // GetApprovedDestroyed()
 
@@ -1008,7 +990,7 @@ function GetOldApproved($nDsId)
 	$db  					= new db();
 	$aOldApproved	= $db->GetDBAssoc($sSql);
 	unset($db);
-		
+
 	return $aOldApproved;
 } // GetOldApproved()
 
@@ -1024,8 +1006,9 @@ function GetOldApproved($nDsId)
 
 function GetWeaponAktivStatus($sDsId)
 {
-	$nAktivStatus = 0;
-	
+	$nDsId = null;
+ $nAktivStatus = 0;
+
 	$sSql = "	SELECT		Aktiv
 				FROM		Weapons
 				WHERE		ID = ". $nDsId ."
@@ -1034,7 +1017,7 @@ function GetWeaponAktivStatus($sDsId)
 	$db 	 = new db();
 	$aDbData = $db->GetSqlValue($sSql, $nAktivStatus);
 	unset($db);
-	
+
 	return $nAktivStatus;
 } // GetWeaponAktivStatus()
 
@@ -1081,7 +1064,7 @@ function GetWeaponStammdaten($nPmscId, $nDsId = 0, $nAktiv = 1, $sSearchText = "
 		$bSeach4Text = false;
 	}
 	else
-		return array();
+		return [];
 
 	$sWhereAdd = $nAktiv < 2 ? " AND w.Aktiv = ". $nAktiv ." " : "";
 
@@ -1138,15 +1121,15 @@ function GetWhereAdd($sSearchText, $nSearchInType, $sType)
 	switch ($nSearchInType)											// Volltextsuche
 	{
 		case 0:														// suche in Contract No
-			$sWhereAdd .= ltrim($sSearchText) != "" 	? " ". $sType ." w.SerialNo LIKE '%". $sSearchText ."%'" 	: "";
+			$sWhereAdd .= ltrim((string) $sSearchText) != "" 	? " ". $sType ." w.SerialNo LIKE '%". $sSearchText ."%'" 	: "";
 			break;
-	
+
 		case 1:														// suche in B/L No
-			$sWhereAdd .= ltrim($sSearchText) != "" 	? " ". $sType ." w.WeaponType LIKE '%". $sSearchText ."%'" 	: "";
+			$sWhereAdd .= ltrim((string) $sSearchText) != "" 	? " ". $sType ." w.WeaponType LIKE '%". $sSearchText ."%'" 	: "";
 			break;
-	
+
 		case 2:														// suche in Vessel
-			$sWhereAdd .= ltrim($sSearchText) != "" 	? " ". $sType ." w.WeaponSet LIKE '%". $sSearchText ."%'" 	: "";
+			$sWhereAdd .= ltrim((string) $sSearchText) != "" 	? " ". $sType ." w.WeaponSet LIKE '%". $sSearchText ."%'" 	: "";
 			break;
 	} // switch
 
@@ -1213,7 +1196,7 @@ function SelectWeaponsFilter($nMenuID, $nPmscID, $sOriginalFile, $nAktivFilter, 
 //---
 //- Aktiv Filter
 //---
-	$aAktivStatus = array("deleted", "activ", "all");
+	$aAktivStatus = ["deleted", "activ", "all"];
 
 	echo "<TD colspan='2' class='norm_text or width_240px'> Weapon Status:\n";
 	echo "<SELECT name='AktivFilter' id='AktivFilter'>\n";
@@ -1234,7 +1217,7 @@ function SelectWeaponsFilter($nMenuID, $nPmscID, $sOriginalFile, $nAktivFilter, 
 	HtmlMakeLabel("Search:", "text_norm ohne_rahmen", "text-align:right;", 2);
 	HtmlMakeInputField("sc", "text", "width_180px", $sSearchText, false, "", "", "onkeydown=\"javascript:return KeyCheck(event);\"", 2, "class='ohne_rahmen width_180px'");
 
-	$aInTapType = array("Serial No", "Weapon Type", "Weapon Set");	// Filterarray
+	$aInTapType = ["Serial No", "Weapon Type", "Weapon Set"];	// Filterarray
 
 	echo "<TD colspan='2' class='norm_text or width_240px'>\n";
 	echo " in <SELECT class='mr bw' name='it' id='it'>\n";
@@ -1273,39 +1256,18 @@ function SelectWeaponsFilter($nMenuID, $nPmscID, $sOriginalFile, $nAktivFilter, 
 
 function SetStatusDropdownBox($aBerechtigung, $nBerID, $nWeaponStammStatus, $bReadOnly, $aStatusOption, $sMode)
 {
-	$sStyle	 = "";													// Style String
-	//ProtocN("Weapons: bReadOnly", $bReadOnly, true, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-
-	switch ($nWeaponStammStatus)
-	{
-		case "0":													// pending - Blau
-			$sStyle = "background-color:#0000FF;color:#FFFFFF";
-			break;
-
-		case "1":													// Positiv - OK - Gruen
-			$sStyle = "background-color:#00FF00;";
-			break;
-
-		case "2":													// Concerns - Geht so - Gelb
-			$sStyle = "background-color:#FFFF00;";
-			break;
-
-		case "3":													// Negativ - No Go - Rot
-			$sStyle = "background-color:#FF0000;";
-			break;
-
-		case "4":													// Expired - Cyan
-			$sStyle = "background-color:#00FFFF;"; //#FF8C00;";
-			break;
-
-		default:													// default
-			$sStyle = "background-color:Gainsboro;";	
-			break;
-	} // switch
+	$sRoleID = null;													$sStyle = match ($nWeaponStammStatus) {
+     "0" => "background-color:#0000FF;color:#FFFFFF",
+     "1" => "background-color:#00FF00;",
+     "2" => "background-color:#FFFF00;",
+     "3" => "background-color:#FF0000;",
+     "4" => "background-color:#00FFFF;",
+     default => "background-color:Gainsboro;",
+ }; // switch
 
 
-	if (((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
-		(strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN") ||
+	if (((strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
+		(strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN") ||
 		($sRoleID != CLIENT_MRQ)) &&
 		($bReadOnly == false))
 	{
@@ -1348,8 +1310,14 @@ function SetStatusDropdownBox($aBerechtigung, $nBerID, $nWeaponStammStatus, $bRe
 
 function WeaponStammSave($nDsId, $sRoleID, $nPmscId, $aPostData)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
-	$aMsg 		 = array();											// Fehlertext
+	$sSetAP_By = null;
+ $sSetAE_By = null;
+ $sSetAEU_By = null;
+ $sSetAOG_By = null;
+ $sSetAD_By = null;
+ $sSetSD_By = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aMsg 		 = [];											// Fehlertext
 	$nDefIdx	 = 1;												// Default Index
 
 	if ($bSqlExecAUS == true)
@@ -1372,7 +1340,7 @@ function WeaponStammSave($nDsId, $sRoleID, $nPmscId, $aPostData)
 	$sLastTestFire 		= sqlPrepareDate(SecureInput($aPostData['LastTestFire']));
 	$sLastInspection 	= sqlPrepareDate(SecureInput($aPostData['LastInspection']));
 	$sNextInspection 	= sqlPrepareDate(SecureInput($aPostData['NextInspection']));
-	
+
 	$sAP_ValidFrom 		= sqlPrepareDate(SecureInput($aPostData['AP_ValidFrom']));
 	$sAP_Until 			= sqlPrepareDate(SecureInput($aPostData['AP_Until']));
 	$sAE_ValidFrom 		= sqlPrepareDate(SecureInput($aPostData['AE_ValidFrom']));
@@ -1384,7 +1352,7 @@ function WeaponStammSave($nDsId, $sRoleID, $nPmscId, $aPostData)
 	$sAD_ValidFrom 		= sqlPrepareDate(SecureInput($aPostData['AD_ValidFrom']));
 	$sAD_Until 			= sqlPrepareDate(SecureInput($aPostData['AD_Until']));
 	$sSoldDestroyedDate = sqlPrepareDate(SecureInput($aPostData['SoldDestroyedDate']));
-	
+
 	$nStatus			= SecureInput(sqlPrepareNumber($aPostData['Status'], "0"));
 	$sStatRemark		= SecureInput($aPostData['StatRemark']);
 	$sPmscRemark		= SecureInput($aPostData['PmscRemark']);
@@ -1560,7 +1528,7 @@ function WeaponStammSave($nDsId, $sRoleID, $nPmscId, $aPostData)
 	}
 
 	//ProtocN("Weapons: sSqlWeapon", $sSqlWeapon, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)										// Speichern aktiviert ?
 	{
 		$db 		= new db();										// Neues DB Object
@@ -1568,7 +1536,7 @@ function WeaponStammSave($nDsId, $sRoleID, $nPmscId, $aPostData)
 
 		if ($bInsert == true)										// Insert ?
 			$nDsId = $db->insert_id();								// DB ID merken
-		
+
 		$aMsg['NewId'] = $nDsId;									// ID speichern
 		$aMsg['Aktiv'] = $nAktiv;									// Aktivstatus speichern
 		unset($db);													// DB Object zerstoeren

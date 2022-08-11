@@ -58,9 +58,9 @@ $sTable			= "Menu";											// DB Tabellenname
 $sTitle			= "Menu Position Management";						// Fenstertitel
 $sMsg			= "";												// Feld fuer Messages
 $bDeb			= true;
-$aMenu			= array();
-$aSpalte		= array();
-$sRoleID		= isset($_GET['role']) ? $_GET['role'] : '';
+$aMenu			= [];
+$aSpalte		= [];
+$sRoleID		= $_GET['role'] ?? '';
 
 
 //---
@@ -69,15 +69,15 @@ $sRoleID		= isset($_GET['role']) ? $_GET['role'] : '';
 if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 	die("Not authorized to use!!");
 
-if ((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN") &&
-	(strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "EDIT_INTERN"))
+if ((strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN") &&
+	(strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "EDIT_INTERN"))
 {
 	header("Location:Menu.php");
 	return;
 }
 
 if ($_SESSION['CsrfToken'] == '')
-	$_SESSION['CsrfToken'] = md5(uniqid(rand(), true));
+	$_SESSION['CsrfToken'] = md5(uniqid(random_int(0, mt_getrandmax()), true));
 
 
 //---
@@ -125,13 +125,13 @@ $sJs =  "
 					if (confirm(s) == false)
 					return;
 				}
-				
+
 				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&role=".$sRoleID."&mode='+mode+'&key='+key+'&m='+menu;
 				document.data.submit();
 			} // new_save_doit()
-			
+
 		";
-	
+
 
 //---
 //- HTML Header Bereich erzeugen
@@ -146,7 +146,7 @@ OwnFilter($sRoleID, $sOriginalFile, $nMenuID, $sBack);
 //---
 if ($sMode == "insert")											// Neuen Menupunkt einrichten
 	SetNewMenuEntry($aBerechtigung, $nBerID, $nMenuID);
-								
+
 $aMenu   = GetMenuDataFromDb($sRoleID);							// Menuedaten aus DB holen
 
 ShowMenu($aMenu, $aBerechtigung, $sBack);						// Menue anzeigen
@@ -176,14 +176,15 @@ HtmlFoot($sName);												// HTML Seitenende (lib)
 
 function OwnFilter($sActiv, $sOriginalFile, $nMenuID, $sBack)
 {
-	$aItems[''] = 'MRQ';
+	$aItems = [];
+ $aItems[''] = 'MRQ';
 	$aItems[CLIENT_REEDER] = 'ship manager';
 	$aItems[CLIENT_BROKER] = 'broker';
 	$aItems[CLIENT_PMSC] = 'PMSC';
 	$aItems[CLIENT_LOGISTIC] = 'logistic';
 	echo "<TD class='ohne_rahmen norm_text'>\n";
 	echo "Role: <SELECT name='role' id='role' onChange=\"self.location='". $sOriginalFile ."?B=". $nMenuID ."&amp;bk=".$sBack."&amp;role=' + this.options[this.selectedIndex].value; return true;\">\n";
-	
+
 	foreach ($aItems AS $sKey => $sEntry)
 	{
 		$sKey == $sActiv ? $sFilter = "selected" : $sFilter = "";
@@ -213,9 +214,9 @@ function ShowMenu($aMenu, $aBerechtigung, $sBack)
 	HTMLSpaceline("ohne_rahmen", 8, 1, 15);							// Leerzeile ausgeben (Abstand)
 	HtmlSubTableStart();											// Neue Tabelle
 	HTMLSpaceline("ohne_rahmen", 8, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	echo "<TR>\n";
-	
+
 	for ($i = 1; $i <= MENU_SPALTEN; $i++)							// Ueber jede Spalte
 	{
 		$aSpalte = GetMenuSpalten($aMenu, $i);						// Spaltendaten ermitteln
@@ -237,7 +238,7 @@ function ShowMenu($aMenu, $aBerechtigung, $sBack)
 			HtmlMakeInputField("mm:0:ab:0",   "text",   "menu_lineinput",  "0", false, "", "maxlength=3", "", 1, "class=ohne_rahmen");
 			echo "		</TR>\n";
 		}
-		
+
 		foreach($aSpalte AS $sKey => $sEntry)						// Spalteninhalt ausgeben
 		{
 			$sText = $sEntry['Text'];
@@ -322,10 +323,11 @@ function SetNewMenuEntry($aBerechtigung, $nBerID, $nMenuID)
 
 function GetMenuSpalten($aMenu, $nSpalte)
 {
-	$aSpalte = array();
-	
+	$bDeb = null;
+ $aSpalte = [];
+
 	$bDeb == true ? protoc("Menu.php - GetMenuSpalten: nSpalte", $nSpalte, DEBUG_LOGFILE) : "";
-	
+
 	foreach($aMenu AS $aMenuEntry)
 	{
 		$bDeb == true ? protoc("Menu.php - GetMenuSpalten: aMenuEntry", print_r($aMenuEntry, true), DEBUG_LOGFILE) : "";
@@ -372,18 +374,18 @@ function SaveMenuPosManagement($aPostData, $sTable, $sRoleID)
 		header("Location:Menu.php");
 		return "Not authorized to use!!";
 	}
-	
+
 
 //---
 //- Neuen Menueintrag speichern
 //---
 	if (isset($aPostData['NewMenuText']) && $aPostData['NewMenuText'] != "")
 	{
-		$sNewMenuText	 = stripslashes($aPostData['NewMenuText']);
-		$sNewMenuLine	 = stripslashes($aPostData['line']);
-		$sNewMenuSpalte	 = stripslashes($aPostData['spalte']);
-		$sNewMenuAbstand = stripslashes($aPostData['abstand']);
-		$sNewMenuLink	 = stripslashes($aPostData['link']);
+		$sNewMenuText	 = stripslashes((string) $aPostData['NewMenuText']);
+		$sNewMenuLine	 = stripslashes((string) $aPostData['line']);
+		$sNewMenuSpalte	 = stripslashes((string) $aPostData['spalte']);
+		$sNewMenuAbstand = stripslashes((string) $aPostData['abstand']);
+		$sNewMenuLink	 = stripslashes((string) $aPostData['link']);
 
 		if ($sRoleID == '')
 			$sRoleID = 'NULL';
@@ -419,9 +421,9 @@ function SaveMenuPosManagement($aPostData, $sTable, $sRoleID)
 			$nInsId 	= $nExchId;
 			$sSqlUser 	= "SELECT User_ID FROM lov_user;";
 			$aUser 		= $db->GetDBAssoc($sSqlUser);
-				
+
 			//DebugArray($aUser, "MenuPosManagement - SaveMenuPosManagement - aUser");	// Debugausgabe des Arrays
-		
+
 			foreach ($aUser AS $sUserId)							// Defaulteinstellung in Berechtigung schreiben
 			{
 				$sSqlAccess = "	INSERT INTO Berechtigungen
@@ -454,9 +456,9 @@ function SaveMenuPosManagement($aPostData, $sTable, $sRoleID)
 //---
 	foreach ($aPostData AS $nPostKey => $sPostVar)					// Variablen aus POST herausziehen
 	{
-		if (strlen($nPostKey) >= 3 && substr_compare($nPostKey, "mm:", 0, 3) == 0)	// Kennzeichen im POST Var enthalten ?
+		if (strlen((string) $nPostKey) >= 3 && substr_compare((string) $nPostKey, "mm:", 0, 3) == 0)	// Kennzeichen im POST Var enthalten ?
 		{
-			$aTmp = preg_split('/[\:]+/', $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
+			$aTmp = preg_split('/[\:]+/', (string) $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
 			$sIdentifier = $aTmp[0];
 			$nID		 = $aTmp[1];
 			$sKey		 = $aTmp[2];
@@ -480,7 +482,7 @@ function SaveMenuPosManagement($aPostData, $sTable, $sRoleID)
 								Abstand	= '". $sMsVal['ab'] ."'
 						WHERE	ID = ". $nMsKey ."
 					;";
-			
+
 			if ($bSqlExecAUS == false)
 				$aDbResult	= $db->execute($sSql);
 			else

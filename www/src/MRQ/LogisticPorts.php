@@ -172,8 +172,8 @@ function LogisticPortsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	$sMode == "edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
 
-	$aColumnheader	= array("Port name", "activ");
-	$aDbFields		= array("PortName",	 "Aktiv");
+	$aColumnheader	= ["Port name", "activ"];
+	$aDbFields		= ["PortName", "Aktiv"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2);
 
 	if ($sMode == "new")											// Neuen Satz einfuegen
@@ -229,10 +229,10 @@ function LogisticPortsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 					if (($nDsnr == $nId) &&
 						($bReadOnly == false))
 					{
-						echo "<TD><input class='". width_350px ."' type='text' ". $sStyle ." name='". $sFn ."' value='". $sText ."'></TD>\n";
+						echo "<TD><input class='". \WIDTH_350PX ."' type='text' ". $sStyle ." name='". $sFn ."' value='". $sText ."'></TD>\n";
 					}
 					else
-						echo "<TD class='". width_350px ."' ". $sStyle .">". $sText ."</TD>\n";
+						echo "<TD class='". \WIDTH_350PX ."' ". $sStyle .">". $sText ."</TD>\n";
 					break;
 			} // switch $sFn
 		} // foreach
@@ -285,7 +285,8 @@ function LogisticPortsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 function GetLogisticPorts($sActive)
 {
-	switch ($sActive) 
+	$sWhereAdd = null;
+ switch ($sActive) 
 	{
 		case 'active':
 			$sWhereAdd .= "WHERE Aktiv = 1 ";
@@ -400,7 +401,7 @@ function SaveLogisticPort($aPostData, $nDsnr)
 
 function SelectActiv($sActiv)
 {
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 
 	HtmlTrOpen();													// TR oeffnen
 	echo "<TD class='norm_text ohne_rahmen'> View:\n";

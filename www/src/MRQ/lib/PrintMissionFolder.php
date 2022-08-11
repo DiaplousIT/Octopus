@@ -97,7 +97,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$nTextNormSize		= 10;										// Normale Schriftgroesse
 	$nTextLabelSize		= 12;										// Label Schriftgroesse
 	$sSchriftart		= "Times";									// Schriftart
-	$aAddPdf			= array();									// Additional PDF Files
+	$aAddPdf			= [];									// Additional PDF Files
 	$sTextViaPorts		= "";										// Via Ports Text String
 
 	$pdf->setProgName('PcaspIndividualWaiver');						// Prog.Name fuer Header / Footer setzen
@@ -115,9 +115,9 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Variablen fuer Textbloecke zusammenstellen
 //---
-	$sSmName 	= (trim($aContractDetails[$nDefIdx]['ShipCompany']) != "") ?  $aContractDetails[$nDefIdx]['ShipCompany'] : $aContractDetails[$nDefIdx]['SoName'];
-	$sPmscName	= trim($aContractDetails[$nDefIdx]['PmscName']);
-	
+	$sSmName 	= (trim((string) $aContractDetails[$nDefIdx]['ShipCompany']) != "") ?  $aContractDetails[$nDefIdx]['ShipCompany'] : $aContractDetails[$nDefIdx]['SoName'];
+	$sPmscName	= trim((string) $aContractDetails[$nDefIdx]['PmscName']);
+
 	foreach ($aContractViaPorts AS $nContractViaPortsKey => $aContractViaPortsEntry)
 	{
 		if (($aContractViaPortsEntry['Port'] != "") &&				// Via Port nicht leer
@@ -127,7 +127,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 			$sTextViaPorts .= " ".$aContractViaPortsEntry['Port'].",";	// Port eintragen
 		}
 	} // foreach
-	
+
 	if ($sTextViaPorts != "")														// Wenn Viaports vorhanden
 		$sTextViaPorts = substr($sTextViaPorts, 0, strlen($sTextViaPorts) - 1);		// Letztes Komma wieder entfernen
 
@@ -152,12 +152,15 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //- Header ausgeben
 //---
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "INDIVIDUAL WAIVER TO BE SIGNED BY SECURITY PERSONNEL PRIOR TO");
+ $getY = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY, "INDIVIDUAL WAIVER TO BE SIGNED BY SECURITY PERSONNEL PRIOR TO");
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "BOARDING THE VESSEL:");
+ $getY2 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY2, "BOARDING THE VESSEL:");
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "To: the Master of M.V. ".$aContractDetails[$nDefIdx]['VesselName']);
+ $getY3 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY3, "To: the Master of M.V. ".$aContractDetails[$nDefIdx]['VesselName']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
@@ -176,7 +179,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 		$pdf->MultiCell(10, $pdf->nZeile, $i.".", 0, 'L', 0);
 		$sTmpTxt = "sTextBlock".$i;				// Variable erzeugen
 		$pdf->SetXY($nTab2, $nLine);
-		$pdf->MultiCell(0, $pdf->nZeile, $$sTmpTxt, 0, 'L', 0);
+		$pdf->MultiCell(0, $pdf->nZeile, ${$sTmpTxt}, 0, 'L', 0);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	} // for
 
@@ -192,32 +195,43 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //- PCASP Daten
 //---
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Family Name:");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), $aPcaspData[$nDefIdx]['FamilyName']);
+ $getY4 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY4, "Family Name:");
+ $getY5 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY5, $aPcaspData[$nDefIdx]['FamilyName']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Given Name:");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), $aPcaspData[$nDefIdx]['GivenNames']);
+ $getY6 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY6, "Given Name:");
+ $getY7 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY7, $aPcaspData[$nDefIdx]['GivenNames']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Phone:");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), $aPcaspData[$nDefIdx]['MobilePhone']);
+ $getY8 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY8, "Phone:");
+ $getY9 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY9, $aPcaspData[$nDefIdx]['MobilePhone']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "eMail:");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), $aPcaspData[$nDefIdx]['EmailAdr']);
+ $getY10 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY10, "eMail:");
+ $getY11 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY11, $aPcaspData[$nDefIdx]['EmailAdr']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Passport No:");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), $aPcaspData[$nDefIdx]['PassportNumber']);
+ $getY12 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY12, "Passport No:");
+ $getY13 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY13, $aPcaspData[$nDefIdx]['PassportNumber']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Signature:");
+ $getY14 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY14, "Signature:");
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 } // PrintPcaspIndividualWaiver()
 
@@ -264,7 +278,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$nTextNormSize		= 10;										// Normale Schriftgroesse
 	$nTextLabelSize		= 12;										// Label Schriftgroesse
 	$sSchriftart		= "Arial";									// Schriftart
-	$aAddPdf			= array();									// Additional PDF Files
+	$aAddPdf			= [];									// Additional PDF Files
 
 	$nTab2				=  80;
 	$nTab3				= 130;
@@ -286,24 +300,26 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$aPcaspData = GetPcaspStammdaten(0, $nPcaspId);					// Immer Pcasp Stammdaten aus DB lesen
 	$nPmscId = $aPcaspData[$nDefIdx]['PmscID'];
 	$aMfData = GetPcaspMissionFolderDaten($nPcaspId, $nContractRefId);	// Immer Pcasp Mission Folder Daten aus DB lesen
-	$aPcaspPass = $aMissionDoku[$nDefIdx]['PassData'] == 1 ? GetPcaspPassportDaten($nPcaspId, $aMfData[$nDefIdx]['PcaspPass']) : array();	// Passdaten aus DB lesen
+	$aPcaspPass = $aMissionDoku[$nDefIdx]['PassData'] == 1 ? GetPcaspPassportDaten($nPcaspId, $aMfData[$nDefIdx]['PcaspPass']) : [];	// Passdaten aus DB lesen
 	$sUploadPath    = "uploads/Client/". $nPmscId ."/PCASP/";		// Upload Path
 	$sDocumentPath  = "Documents/Contracts/".$nContractRefId."/";	// Document Path
-	$aSmbDetails = $aMissionDoku[$nDefIdx]['SeamansBook'] == 1 ? GetPcaspSmbDetails($nPcaspId, 0) : array();		// SMD Daten aus DB lesen
-	$aSmCardDetails = $aMissionDoku[$nDefIdx]['SeamansCard'] == 1 ? GetPcaspSmCardDetails($nPcaspId, 0) : array();		// Seamans Card Daten aus DB lesen
-	$aPcaspVisaData = $aMissionDoku[$nDefIdx]['Visa'] == 1 ? GetPcaspVisaDetails($nPcaspId, 0, $aMfData[$nDefIdx]['PcaspPass']) : array();	// Pcasp Visa Daten aus DB lesen
-	$aPcaspVacData	= $aMissionDoku[$nDefIdx]['Vaccination'] == 1 ? GetPcaspVaccinationDetails($nPcaspId) : array();	// Pcasp Vaccination Daten aus DB lesen
-	$aDefQualiDetails = $aMissionDoku[$nDefIdx]['IntQuali'] == 1 ? GetPcaspFlagQualification($nPmscId, $nPcaspId, 1, 0) : array();	// international Quali
-	$aPcaspQualiData = $aMissionDoku[$nDefIdx]['Quali'] == 1 ? GetPcaspQualificationDetails($nPcaspId) : array();			// Pcasp Eigene Qualification Daten aus DB lesen
-	$aFlagReq = $aMissionDoku[$nDefIdx]['FlagRequest'] == 1 ? MyGetFlagstateReq() : array();						// Flag requests aus DB lesen
+	$aSmbDetails = $aMissionDoku[$nDefIdx]['SeamansBook'] == 1 ? GetPcaspSmbDetails($nPcaspId, 0) : [];		// SMD Daten aus DB lesen
+	$aSmCardDetails = $aMissionDoku[$nDefIdx]['SeamansCard'] == 1 ? GetPcaspSmCardDetails($nPcaspId, 0) : [];		// Seamans Card Daten aus DB lesen
+	$aPcaspVisaData = $aMissionDoku[$nDefIdx]['Visa'] == 1 ? GetPcaspVisaDetails($nPcaspId, 0, $aMfData[$nDefIdx]['PcaspPass']) : [];	// Pcasp Visa Daten aus DB lesen
+	$aPcaspVacData	= $aMissionDoku[$nDefIdx]['Vaccination'] == 1 ? GetPcaspVaccinationDetails($nPcaspId) : [];	// Pcasp Vaccination Daten aus DB lesen
+	$aDefQualiDetails = $aMissionDoku[$nDefIdx]['IntQuali'] == 1 ? GetPcaspFlagQualification($nPmscId, $nPcaspId, 1, 0) : [];	// international Quali
+	$aPcaspQualiData = $aMissionDoku[$nDefIdx]['Quali'] == 1 ? GetPcaspQualificationDetails($nPcaspId) : [];			// Pcasp Eigene Qualification Daten aus DB lesen
+	$aFlagReq = $aMissionDoku[$nDefIdx]['FlagRequest'] == 1 ? MyGetFlagstateReq() : [];						// Flag requests aus DB lesen
 
 
 //---
 //- Header
 //---
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "PCASP Information");
-	WritePdf($pdf, $nTab3,		$pdf->GetY(), "Contract: ". GetContractIdByContractDbId($nContractRefId));
+ $getY = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY, "PCASP Information");
+ $getY2 = $pdf->GetY();
+	WritePdf($pdf, $nTab3,		$getY2, "Contract: ". GetContractIdByContractDbId($nContractRefId));
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 
@@ -311,58 +327,82 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //- Passport Details
 //---
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Rank:");
+ $getY3 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY3, "Rank:");
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aMfData[$nDefIdx]['PcaspRank']);
+ $getY4 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY4, $aMfData[$nDefIdx]['PcaspRank']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Person");
+ $getY5 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY5, "Person");
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Family Name:");
+ $getY6 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY6, "Family Name:");
 	$sPicLine = ($pdf->GetY() - $pdf->nZeile);
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['FamilyName']);
+ $getY7 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY7, $aPcaspData[$nDefIdx]['FamilyName']);
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Given Name:");
+ $getY8 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY8, "Given Name:");
 	$sPicLine = ($pdf->GetY() - $pdf->nZeile);
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['GivenNames']);
+ $getY9 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY9, $aPcaspData[$nDefIdx]['GivenNames']);
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Date of Birth:");
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['Birthday']);
+ $getY10 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY10, "Date of Birth:");
+ $getY11 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY11, $aPcaspData[$nDefIdx]['Birthday']);
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Place of Birth:");
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['Birthplace']);
+ $getY12 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY12, "Place of Birth:");
+ $getY13 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY13, $aPcaspData[$nDefIdx]['Birthplace']);
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Nationality at Birth:");
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['BirthNationality']);
+ $getY14 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY14, "Nationality at Birth:");
+ $getY15 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY15, $aPcaspData[$nDefIdx]['BirthNationality']);
 	$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-	WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Nationality Now:");
-	WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspData[$nDefIdx]['NowNationality']);
+ $getY16 = $pdf->GetY();
+	WritePdf($pdf, $nDefLSpPos,	$getY16, "Nationality Now:");
+ $getY17 = $pdf->GetY();
+	WritePdf($pdf, $nTab2,		$getY17, $aPcaspData[$nDefIdx]['NowNationality']);
 	$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 2));
 
 	if ($aPcaspData[$nDefIdx]['PicFileName'] != "")												// Wenn Pic vorhanden
 		$pdf->Image($sUploadPath.$aPcaspData[$nDefIdx]['PicFileName'], $nTab3, $sPicLine, 0, 30);	// Pic Anzeigen
 
 
-	if (count($aPcaspPass) > 0)
+	if ((is_countable($aPcaspPass) ? count($aPcaspPass) : 0) > 0)
 	{
 	 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Passport");
+   $getY18 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY18, "Passport");
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Passport number:");
-		WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspPass[$nDefIdx]['PassportNumber']);
+  $getY19 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY19, "Passport number:");
+  $getY20 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,		$getY20, $aPcaspPass[$nDefIdx]['PassportNumber']);
 		$sPassLine = ($pdf->GetY() - $pdf->nZeile);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Place Issued:");
-		WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspPass[$nDefIdx]['PlaceIssued']);
+  $getY21 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY21, "Place Issued:");
+  $getY22 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,		$getY22, $aPcaspPass[$nDefIdx]['PlaceIssued']);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Date Issued:");
-		WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspPass[$nDefIdx]['PassDateIssued']);
+  $getY23 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY23, "Date Issued:");
+  $getY24 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,		$getY24, $aPcaspPass[$nDefIdx]['PassDateIssued']);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Valid until:");
-		WritePdf($pdf, $nTab2,		$pdf->GetY(), $aPcaspPass[$nDefIdx]['PassValidUntil']);
+  $getY25 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY25, "Valid until:");
+  $getY26 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,		$getY26, $aPcaspPass[$nDefIdx]['PassValidUntil']);
 		$pdf->SetY($pdf->GetY() + ($pdf->nZeile * 3));
 
 		$aAddPdf[] = $aPcaspPass[$nDefIdx]['PassFileName'];				// Add PDF merken
@@ -389,25 +429,31 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Seamans Book & Card
 //---
-	if (count($aSmbDetails) > 0)									// Nur wenn Daten vorhanden
+	if ((is_countable($aSmbDetails) ? count($aSmbDetails) : 0) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Seaman's Discharge Book");
+  $getY27 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY27, "Seaman's Discharge Book");
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), $aSmbDetails[$nDefIdx]['Smb']);
-		WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aSmbDetails[$nDefIdx]['SmbValidFrom']);
-		WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aSmbDetails[$nDefIdx]['SmbUntil']);
+  $getY28 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY28, $aSmbDetails[$nDefIdx]['Smb']);
+  $getY29 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,		$getY29, "valid from: ".$aSmbDetails[$nDefIdx]['SmbValidFrom']);
+  $getY30 = $pdf->GetY();
+		WritePdf($pdf, $nTab3,		$getY30, "until: ".$aSmbDetails[$nDefIdx]['SmbUntil']);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	}
 
-	if (count($aSmCardDetails) > 0)									// Nur wenn Daten vorhanden
+	if ((is_countable($aSmCardDetails) ? count($aSmCardDetails) : 0) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Seaman's Card");
+  $getY31 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY31, "Seaman's Card");
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
-		WritePdf($pdf, $nTab2,	$pdf->GetY(), $aSmCardDetails[$nDefIdx]['SmCard']);
+  $getY32 = $pdf->GetY();
+		WritePdf($pdf, $nTab2,	$getY32, $aSmCardDetails[$nDefIdx]['SmCard']);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	}
@@ -416,19 +462,23 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Visa Details
 //---
-	if (count($aPcaspVisaData) > 0)									// Nur wenn Daten vorhanden
+	if ((is_countable($aPcaspVisaData) ? count($aPcaspVisaData) : 0) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Visa");
+  $getY33 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY33, "Visa");
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 
 		foreach ($aPcaspVisaData AS $aVisaEntry)
 		{
-			WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), $aVisaEntry['Visa']);
-			WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aVisaEntry['VisaValidFrom']);
-			WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aVisaEntry['VisaUntil']);
+			$getY34 = $pdf->GetY();
+   WritePdf($pdf, $nDefLSpPos,	$getY34, $aVisaEntry['Visa']);
+   $getY35 = $pdf->GetY();
+			WritePdf($pdf, $nTab2,		$getY35, "valid from: ".$aVisaEntry['VisaValidFrom']);
+   $getY36 = $pdf->GetY();
+			WritePdf($pdf, $nTab3,		$getY36, "until: ".$aVisaEntry['VisaUntil']);
 			$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			$aAddPdf[] = $aVisaEntry['VisaFileName'];				// Add PDF merken
 		} // foreach
@@ -438,19 +488,23 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Vaccination Details
 //---
-	if (count($aPcaspVacData) > 0)									// Nur wenn Daten vorhanden
+	if ((is_countable($aPcaspVacData) ? count($aPcaspVacData) : 0) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Vaccination");
+  $getY37 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY37, "Vaccination");
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 
 		foreach ($aPcaspVacData AS $aVacEntry)
 		{
-			WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), $aVacEntry['Vaccination']);
-			WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aVacEntry['VacValidFrom']);
-			WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aVacEntry['VacUntil']);
+			$getY38 = $pdf->GetY();
+   WritePdf($pdf, $nDefLSpPos,	$getY38, $aVacEntry['Vaccination']);
+   $getY39 = $pdf->GetY();
+			WritePdf($pdf, $nTab2,		$getY39, "valid from: ".$aVacEntry['VacValidFrom']);
+   $getY40 = $pdf->GetY();
+			WritePdf($pdf, $nTab3,		$getY40, "until: ".$aVacEntry['VacUntil']);
 			$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			$aAddPdf[] = $aVacEntry['VacFileName'];					// Add PDF merken
 		} // foreach
@@ -460,19 +514,23 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Default Qualification Details
 //---
-	if (count($aDefQualiDetails) > 0)								// Nur wenn Daten vorhanden
+	if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)								// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), $aDefQualiDetails[$nDefIdx]['TypBezeichnung']);
+  $getY41 = $pdf->GetY();
+		WritePdf($pdf, $nDefLSpPos,	$getY41, $aDefQualiDetails[$nDefIdx]['TypBezeichnung']);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 
 		foreach ($aDefQualiDetails AS $aDefQualiEntry)
 		{
-			WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), MakeMaxStringLen($aDefQualiEntry['QualiBezeichnung'], 30, " ", true));
-			WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aDefQualiEntry['ValidFrom']);
-			WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aDefQualiEntry['Until']);
+			$getY42 = $pdf->GetY();
+   WritePdf($pdf, $nDefLSpPos,	$getY42, MakeMaxStringLen($aDefQualiEntry['QualiBezeichnung'], 30, " ", true));
+   $getY43 = $pdf->GetY();
+			WritePdf($pdf, $nTab2,		$getY43, "valid from: ".$aDefQualiEntry['ValidFrom']);
+   $getY44 = $pdf->GetY();
+			WritePdf($pdf, $nTab3,		$getY44, "until: ".$aDefQualiEntry['Until']);
 			$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			$aAddPdf[] = $aDefQualiEntry['QualiFileName'];		// Add PDF merken
 		} // foreach
@@ -482,16 +540,19 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Eigene Qualification Details
 //---
-	if (count($aPcaspQualiData) > 0)								// Nur wenn Daten vorhanden
+	if ((is_countable($aPcaspQualiData) ? count($aPcaspQualiData) : 0) > 0)								// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 
 		foreach ($aPcaspQualiData AS $aQualiEntry)
 		{
-			WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), MakeMaxStringLen($aQualiEntry['Qualification'], 30, " ", true));
-			WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aQualiEntry['QualiValidFrom']);
-			WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aQualiEntry['QualiUntil']);
+			$getY45 = $pdf->GetY();
+   WritePdf($pdf, $nDefLSpPos,	$getY45, MakeMaxStringLen($aQualiEntry['Qualification'], 30, " ", true));
+   $getY46 = $pdf->GetY();
+			WritePdf($pdf, $nTab2,		$getY46, "valid from: ".$aQualiEntry['QualiValidFrom']);
+   $getY47 = $pdf->GetY();
+			WritePdf($pdf, $nTab3,		$getY47, "until: ".$aQualiEntry['QualiUntil']);
 			$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			$aAddPdf[] = $aQualiEntry['QualiFileName'];				// Add PDF merken
 		} // foreach
@@ -501,7 +562,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Flag requirements (Qualifications)
 //---
-	if (count($aFlagReq) > 0)										// Flagstate Typen vorhanden
+	if ((is_countable($aFlagReq) ? count($aFlagReq) : 0) > 0)										// Flagstate Typen vorhanden
 	{
 		foreach ($aFlagReq AS $aFlagReqEntry)						// Jeden auswerten
 		{
@@ -511,19 +572,23 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 			{
 				$aFlagQuali = GetPcaspFlagQualification($nPmscId, $nPcaspId, $aFlagReqEntry['ID']);
 
-				if (count($aFlagQuali) > 0)							// Nur wenn Daten vorhanden
+				if ((is_countable($aFlagQuali) ? count($aFlagQuali) : 0) > 0)							// Nur wenn Daten vorhanden
 				{
 					$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 					$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
-					WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), $aFlagQuali[$nDefIdx]['TypBezeichnung']);
+     $getY48 = $pdf->GetY();
+					WritePdf($pdf, $nDefLSpPos,	$getY48, $aFlagQuali[$nDefIdx]['TypBezeichnung']);
 					$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 					$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 
-					foreach ($aFlagQuali AS $aFlagQualiEntry)		// Alle Flag Typen anzeigen
+					foreach ($aFlagQuali AS $aFlagQualiEntry)		$getY49 = $pdf->GetY();
+      // Alle Flag Typen anzeigen
 					{
-						WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), MakeMaxStringLen($aFlagQualiEntry['QualiBezeichnung'], 30, " ", true));
-						WritePdf($pdf, $nTab2,		$pdf->GetY(), "valid from: ".$aFlagQualiEntry['ValidFrom']);
-						WritePdf($pdf, $nTab3,		$pdf->GetY(), "until: ".$aFlagQualiEntry['Until']);
+						WritePdf($pdf, $nDefLSpPos,	$getY49, MakeMaxStringLen($aFlagQualiEntry['QualiBezeichnung'], 30, " ", true));
+      $getY50 = $pdf->GetY();
+						WritePdf($pdf, $nTab2,		$getY50, "valid from: ".$aFlagQualiEntry['ValidFrom']);
+      $getY51 = $pdf->GetY();
+						WritePdf($pdf, $nTab3,		$getY51, "until: ".$aFlagQualiEntry['Until']);
 						$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 						$aAddPdf[] = $aFlagQualiEntry['QualiFileName'];			// Add PDF merken
 					} // foreach
@@ -611,13 +676,13 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 	$sSelPassPlace	= $nPassId == 1 ? "PlaceIssued"		: "PlaceIssued2";
 	$sSelPassIssued	= $nPassId == 1 ? "DATE_FORMAT(PassDateIssued, '%d.%m.%Y')"	: "DATE_FORMAT(PassDateIssued2, '%d.%m.%Y')"; 
 	$sSelPassValid	= $nPassId == 1 ? "DATE_FORMAT(PassValidUntil, '%d.%m.%Y')"	: "DATE_FORMAT(PassValidUntil2, '%d.%m.%Y')";
-	
+
 	$sSql	= 	"	SELECT		". $sSelPassNr ."		AS PassportNumber
 								, ". $sSelPassIssued ." AS PassDateIssued
 								, ". $sSelPassValid ."	AS PassValidUntil
 								, ". $sSelPassFile ."	AS PassFileName
 								, ". $sSelPassPlace ."	AS PlaceIssued
-								
+
 					FROM		PcaspStammdaten
 					WHERE		ID = ". $nPcaspId ."
 				;";	
@@ -653,13 +718,13 @@ function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId 
 	if ($bSaveFlag == true)
 	{
 		$sSavePathName = "Documents/Contracts/".$nContractRefId."/";	// Pfad erzeugen
-		
+
 		if (!is_dir($sSavePathName))									// Wenn Verzeichnis noch nicht vorhanden ...
 		{
 			if (!mkdir($sSavePathName, 0777, true))						// ... anlegen, rekursiv
 				ProtocN("PrintMissionFolder: mkdir Err. SavePathName", $sSavePathName, false, __FUNCTION__, __LINE__, "Err.log");
 		}
-		
+
 
 		if ($sMfPcaspId > 0)											// Pcasp File ?
 			$sSaveFileName = "MF_". $sMfPcaspId .".pdf";				// Filename erzeugen

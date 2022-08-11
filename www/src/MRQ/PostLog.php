@@ -61,9 +61,9 @@ $nDsnr				= $_GET['key'];									// Datensatznummer
 $sTitle				= "E-Mail Dispatch Log";						// Tabellentitel
 $sMsg				= "";											// Feld fuer Messages
 $nDefIdx			= 1;											// Default Index
-$sDbOrder			= 'ORDER BY ' . (isset($_GET['orderby']) ? $_GET['orderby'] : 'dispatched DESC');
-$aColumnheader		= array('Date',		'User', 	'Recipient', 'Subject',	'Text');	 	
-$aDbFields			= array('datetime',	'usrname', 	'Receiver',  'Subject', 'Text');
+$sDbOrder			= 'ORDER BY ' . ($_GET['orderby'] ?? 'dispatched DESC');
+$aColumnheader		= ['Date', 'User', 'Recipient', 'Subject', 'Text'];	 	
+$aDbFields			= ['datetime', 'usrname', 'Receiver', 'Subject', 'Text'];
 
 
 //---
@@ -180,22 +180,22 @@ function DisplayRows($aDbFields, $bViewPw, $sUid, $sRoleID, $sDbOrder)
 					$nMaxLen = 30;
 					$sStyle2 = "width:130px;white-space:nowrap;";
 
-					if (strlen($sText) > $nMaxLen) 
+					if (strlen((string) $sText) > $nMaxLen) 
 					{
 						if ($sFn == 'Receiver')						// show 1 email address per line 
 						{
 							$sBcc = $aUserEntry['Bcc'];				// BCC aus DB uebernehmen
-							
+
 							if ($sBcc != "")						// BCC vorhanden ?
 								$sText .= "BCC:;".$sBcc;			// BCC anhaengen.
 
-							$sText = str_replace(';', '<br>', $sText);
+							$sText = str_replace(';', '<br>', (string) $sText);
 							$sText = str_replace(',', '<br>', $sText);
 						}
 
 						$sText = ConvertStr2JsStr($sText);
 						$sOnMouseOver = "onmouseover=\"Tip(' ". $sText ." ');\" onmouseout='UnTip();'";
-						$sText = substr(str_replace('<br>', ' ', $sText), 0, $nMaxLen) . '...';
+						$sText = substr(str_replace('<br>', ' ', (string) $sText), 0, $nMaxLen) . '...';
 					}
 
 					break;
@@ -228,7 +228,8 @@ function DisplayRows($aDbFields, $bViewPw, $sUid, $sRoleID, $sDbOrder)
 
 function ReadPostLog($sUid, $sRoleID, $sDbOrder)
 {
-	$sDbRules	= ", DATE_FORMAT(pl.dispatched, '%d.%m.%Y %H:%i:%s') AS datetime, lu.LoginName AS usrname ";
+	$sAddWhereUser = null;
+ $sDbRules	= ", DATE_FORMAT(pl.dispatched, '%d.%m.%Y %H:%i:%s') AS datetime, lu.LoginName AS usrname ";
 	$sWhere 	= $sUid == 'last month' ? "WHERE pl.dispatched > DATE_ADD(CURRENT_TIMESTAMP, INTERVAL -1 MONTH)" : '';
 	$sAddWhere 	= (($sUid != 'all') && ($sUid != 'last month')) ? "fk_user = '". $sUid ."'" : '';
 
@@ -246,7 +247,7 @@ function ReadPostLog($sUid, $sRoleID, $sDbOrder)
 	{
 		$sAddWhereUser = ($sUid == 'all') ? " WHERE lu.User_ID = ". $_SESSION['UID'] ."" : " AND lu.User_ID = ". $_SESSION['UID'] ."";
 	}
-	
+
 	$sSql = "	SELECT 		pl.* 
 							". $sDbRules ." 
 				FROM 		postlog					AS	pl
@@ -307,7 +308,7 @@ function SelectUser($sOriginalFile, $sUser, $nMenuID, $sRoleID)
 	$db  		= new db();
 	$aDbUser	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	if (sizeof($aDbUser) > 0)										// Userdatensatz vorhanden?
 	{
 		HtmlTrOpen();

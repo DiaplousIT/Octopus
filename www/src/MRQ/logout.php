@@ -14,7 +14,7 @@
 	session_destroy();
 
 	$hostname = $_SERVER['HTTP_HOST'];
-	$path = dirname($_SERVER['PHP_SELF']);
+	$path = dirname((string) $_SERVER['PHP_SELF']);
 	$path = $path == '\\' ? '/' : $path;
 	$sTimestamp = time();
 

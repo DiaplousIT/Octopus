@@ -104,12 +104,12 @@ switch ($_GET['c'])
 function MakeConcludeChart($nYearFrom, $nYearTo, $nAnzTabs)
 {
 	$nImgSize 					= 500;								// Chart groesse
-	$aChartConf 				= array();							// Chart Konfiguration
+	$aChartConf 				= [];							// Chart Konfiguration
 	$aChartConf['Groesse']		= $nImgSize;						// Chart breite (Hoehe 2/3 davon)
 	$aChartConf['BalkenWertOn']	= 0;								// Wert ueber Balken anzeigen
 	$aChartConf['Titel']		= "Concluded contracts";			// Chart Titel
 	$nDefIdx					= 0;								// Default Index
-	$aChartData					= array();							// Chart Datenarray
+	$aChartData					= [];							// Chart Datenarray
 
 	$nYearTo == "" || $nYearTo == 0 ? $nYearTo = $nYearFrom : "";
 
@@ -174,7 +174,9 @@ function GetConcludeData($nYearFrom)
 
 function SetConcludeChartData(&$aChartData, $aDbData, $nDefIdx, $nYear)
 {
-	foreach ($aDbData AS  $nKey => $aDbEntry)
+	$aWert = [];
+ $aCounter = [];
+ foreach ($aDbData AS  $nKey => $aDbEntry)
 	{
 		$aCounter[$aDbEntry['Monat']]++;
 	} // foreach
@@ -215,12 +217,12 @@ function SetConcludeChartData(&$aChartData, $aDbData, $nDefIdx, $nYear)
 function MakeInvoiceMrqVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 {
 	$nImgSize 					= 500;								// Chart groesse
-	$aChartConf 				= array();							// Chart Konfiguration
+	$aChartConf 				= [];							// Chart Konfiguration
 	$aChartConf['Groesse']		= $nImgSize;						// Chart breite (Hoehe 2/3 davon)
 	$aChartConf['BalkenWertOn']	= 0;								// Wert ueber Balken anzeigen
 	$aChartConf['Titel']		= "MRQ Invoice volume";				// Chart Titel
 	$nDefIdx					= 0;								// Default Index
-	$aChartData					= array();							// Chart Datenarray
+	$aChartData					= [];							// Chart Datenarray
 	
 	$nYearTo == "" || $nYearTo == 0 ? $nYearTo = $nYearFrom : "";
 
@@ -229,10 +231,10 @@ function MakeInvoiceMrqVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 		$aDbData = GetMrqInvoiceData($nYearFrom);						// Chart Daten
 		//DebugArray($aDbData, "makeBarChart - ". __FUNCTION__ ." - ". __LINE__ ." - aDbData", "test.log");	// Debugausgabe des Arrays
 
-		if (count($aDbData) > 0)									// Daten vorhanden
+		if ((is_countable($aDbData) ? count($aDbData) : 0) > 0)									// Daten vorhanden
 		{
-			$aCounter = array();									// Array neu anlegen
-			$aWert	  = array();									// Array neu anlegen
+			$aCounter = [];									// Array neu anlegen
+			$aWert	  = [];									// Array neu anlegen
 
 			foreach ($aDbData AS  $nKey => $aDbEntry)
 			{
@@ -255,7 +257,7 @@ function MakeInvoiceMrqVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 		else
 		{
 			$aChartData[$nDefIdx]['Label'] = $nYearFrom;			// Label -> Chart Daten
-			$aChartData[$nDefIdx]['Werte'] = array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);	// Leere Daten -> Chart Daten
+			$aChartData[$nDefIdx]['Werte'] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];	// Leere Daten -> Chart Daten
 		}
 
 		$nYearFrom++;												// Jahr erhoehen
@@ -343,12 +345,12 @@ function GetMrqInvoiceSum4Month($nYearFrom, $nMonth)
 function MakeInvoiceVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 {
 	$nImgSize 					= 500;								// Chart groesse
-	$aChartConf 				= array();							// Chart Konfiguration
+	$aChartConf 				= [];							// Chart Konfiguration
 	$aChartConf['Groesse']		= $nImgSize;						// Chart breite (Hoehe 2/3 davon)
 	$aChartConf['BalkenWertOn']	= 0;								// Wert ueber Balken anzeigen
 	$aChartConf['Titel']		= "Invoice volume total";			// Chart Titel
 	$nDefIdx					= 0;								// Default Index
-	$aChartData					= array();							// Chart Datenarray
+	$aChartData					= [];							// Chart Datenarray
 
 	$nYearTo == "" || $nYearTo == 0 ? $nYearTo = $nYearFrom : "";
 
@@ -357,10 +359,10 @@ function MakeInvoiceVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 		$aDbData = GetInvoiceData($nYearFrom);						// Chart Daten
 		//DebugArray($aDbData, "makeBarChart - ". __FUNCTION__ ." - ". __LINE__ ." - aDbData", "test.log");	// Debugausgabe des Arrays
 
-		if (count($aDbData) > 0)									// Daten vorhanden
+		if ((is_countable($aDbData) ? count($aDbData) : 0) > 0)									// Daten vorhanden
 		{
-			$aCounter = array();									// Array neu anlegen
-			$aWert	  = array();									// Array neu anlegen
+			$aCounter = [];									// Array neu anlegen
+			$aWert	  = [];									// Array neu anlegen
 
 			foreach ($aDbData AS  $nKey => $aDbEntry)
 			{
@@ -383,7 +385,7 @@ function MakeInvoiceVolumeChart($nYearFrom, $nYearTo, $nAnzTabs)
 		else
 		{
 			$aChartData[$nDefIdx]['Label'] = $nYearFrom;			// Label -> Chart Daten
-			$aChartData[$nDefIdx]['Werte'] = array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);	// Leere Daten -> Chart Daten
+			$aChartData[$nDefIdx]['Werte'] = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];	// Leere Daten -> Chart Daten
 		}
 
 		$nYearFrom++;												// Jahr erhoehen
@@ -470,7 +472,8 @@ function GetInvoiceSum4Month($nYearFrom, $nMonth)
 
 function CreateBarChart($aChartConf, $aChartData)
 {
-	$aBalkenfarbe = array('darkblue', 'darkred', 'darkgreen', 'cyan', 'red');	// Farbe fuer 5 Balken
+	$aPlotListe = [];
+ $aBalkenfarbe = ['darkblue', 'darkred', 'darkgreen', 'cyan', 'red'];	// Farbe fuer 5 Balken
 
 	$aChartConf['Groesse'] 				== 0 	? $aChartConf['Groesse']			= 600 				: "";	// Chart breite (Hoehe 2/3 davon)
 	$aChartConf['Rahmenfarbe'] 			== "" 	? $aChartConf['Rahmenfarbe']		= "gray" 			: "";	// Chart Rahmenfarbe
@@ -511,7 +514,7 @@ function CreateBarChart($aChartConf, $aChartData)
 
 	if (empty($aChartData))
 	{
-		$data = array(0);
+		$data = [0];
 		$graph = new Graph(250, 60, 'auto');
 		$graph->SetScale("textlin");
 		$graph->SetShadow('gray', 2);
@@ -593,20 +596,20 @@ function CreateBarChart($aChartConf, $aChartData)
 // Balken
 //---
 //		$$pPlot = "Plot".$nKey;										// Plot Variable erzeugen
-		$$pPlot = new BarPlot($aDataEntry['Werte']);				// Werte in Balken plotten
+		${$pPlot} = new BarPlot($aDataEntry['Werte']);				// Werte in Balken plotten
 //		$$pPlot->SetFillColor('darkblue');							// Balkenfarbe
-		$$pPlot->SetFillGradient("". $aBalkenfarbe[$nKey] .":0.9","". $aBalkenfarbe[$nKey] .":1.85", GRAD_LEFT_REFLECTION);	// Balkenfarbe Gradiant
-		$$pPlot->SetColor('gray');									// Farbe fuer Linie zwischen Balken und Balkenschatten
-		$$pPlot->SetWidth(10);										// Balkenbreite in px. wobei 0.x automatische Breite bewirkt
+		${$pPlot}->SetFillGradient("". $aBalkenfarbe[$nKey] .":0.9","". $aBalkenfarbe[$nKey] .":1.85", GRAD_LEFT_REFLECTION);	// Balkenfarbe Gradiant
+		${$pPlot}->SetColor('gray');									// Farbe fuer Linie zwischen Balken und Balkenschatten
+		${$pPlot}->SetWidth(10);										// Balkenbreite in px. wobei 0.x automatische Breite bewirkt
 //		$$pPlot->SetShadow('darkgray');								// Balkenschattenfarbe
 
 
 //---
 //- Legende
 //---
-		$$pPlot->SetLegend($aChartData[$nKey]['Label']);			// Legende Balken
+		${$pPlot}->SetLegend($aChartData[$nKey]['Label']);			// Legende Balken
 
-		$aPlotListe[] = $$pPlot;									// Plot in Array einbinden
+		$aPlotListe[] = ${$pPlot};									// Plot in Array einbinden
 	} // foreach
 
 

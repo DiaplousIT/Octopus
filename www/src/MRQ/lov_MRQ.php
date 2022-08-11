@@ -81,7 +81,7 @@ $sJs =  "
 				document.data.action='". $sOriginalFile ."?B='+nMenuID+'&mode='+sMode+''; 
 				document.data.submit();
 			} // MrqStammSave()
-			
+
 		";
 
 
@@ -121,7 +121,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function MrqStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode)
 {
-	$nTabIndex	= 0;												// Tabfeld Index
+	$bExport = null;
+ $nTabIndex	= 0;												// Tabfeld Index
 	$nDefIdx	= 1;												// Default Index
 
 	$sReadOnly	= $sMode == "edit" ? false : true;
@@ -207,7 +208,7 @@ function MrqStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, 
 	HtmlMakeLabel("Bankname:", "ohne_rahmen text_norm");			// Label Bankname
 	HtmlMakeInputField("MrqBankname", "text", "width_330px", $aMrqStamm[$nDefIdx]['MrqBankname'], $sReadOnly, "", "", "", 1, "class='ohne_rahmen'", "", $bExport, $nTabIndex);
 	HtmlTrClose();
-	
+
 	HtmlTrOpen();
 	$nTabIndex++;
 	HtmlMakeLabel("Bankaddress:", "ohne_rahmen text_norm");			// Label Bankaddress

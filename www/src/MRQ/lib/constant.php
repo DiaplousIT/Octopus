@@ -183,14 +183,14 @@ $bLayoutTest				=  	$aConf['LayoutTest'];				// Layouttest
 //---
 //- TimeSheet Types
 //---
-$aTsType 	  = array('', 'No charge', 'Stand by', 'On board');
-$aUseContract = array('', 'MRQ', 'Ship Manager', 'PMSC');
+$aTsType 	  = ['', 'No charge', 'Stand by', 'On board'];
+$aUseContract = ['', 'MRQ', 'Ship Manager', 'PMSC'];
 
 
 //---
 // Charterer / Box 3 Alt. Guardcon
 //---
-$aAltGuardconBox3 = array('Charterer' => 0 , 'client_vessels' => 1, 'Box3' => 2);
+$aAltGuardconBox3 = ['Charterer' => 0, 'client_vessels' => 1, 'Box3' => 2];
 
 
 //---
@@ -200,7 +200,7 @@ define('HTML_TXT_NEWS',		1);										// News
 define('HTML_TXT_XYZ',		2);										// unbenutzt
 define('HTML_TXT_FRIENDS',	3);										// unbenutzt
 
-$aHtmlKategorien	= array();
+$aHtmlKategorien	= [];
 $aHtmlKategorien[HTML_TXT_NEWS]['ID'] = 1;
 $aHtmlKategorien[HTML_TXT_NEWS]['Kategorie'] = 'News';
 $aHtmlKategorien[HTML_TXT_NEWS]['Aktiv'] = 1;

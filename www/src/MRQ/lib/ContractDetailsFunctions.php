@@ -131,6 +131,10 @@ require_once ('lib/PdfFunctions.php');                              // Klasse PD
 
 function CreateContractDetailsPdf($pdf, $nCoId, $nAddInfoChk, $nViaPortsChk, $nStatementChk, $nTermsChk, $sComment, $nNotice = 0)
 {
+    $aContractViaPorts = null;
+    $aContractStatements = null;
+    $aContractTerms = null;
+    $aNoticeHistory = null;
     $nDefIdx            =  1;                                       // Default Index
     $nZeile             =  5;                                       // Zeilenhoehe
     $nZeilenPos         =  5 * $nZeile;                             // Zeilenposition
@@ -291,7 +295,7 @@ function CreateContractDetailsPdf($pdf, $nCoId, $nAddInfoChk, $nViaPortsChk, $nS
         $nPosTab3   = 130;                                          // Tab 3 Position
         $nPosTab4   = 145;                                          // Tab 4 Position
 
-        if (count($aContractViaPorts) > 0)                          // Viaports vorhanden?
+        if ((is_countable($aContractViaPorts) ? count($aContractViaPorts) : 0) > 0)                          // Viaports vorhanden?
         {
             $nZeilenPos += $nZeile * 3;
             $pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -329,7 +333,7 @@ function CreateContractDetailsPdf($pdf, $nCoId, $nAddInfoChk, $nViaPortsChk, $nS
         $nPosTab3   = 140;                                          // Tab 3 Position
         $nPosTab4   = 161;                                          // Tab 4 Position
 
-        if (count($aContractStatements) > 0)                        // Contract Statements vorhanden ?
+        if ((is_countable($aContractStatements) ? count($aContractStatements) : 0) > 0)                        // Contract Statements vorhanden ?
         {
             $nZeilenPos += $nZeile * 3;
             $pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -374,7 +378,7 @@ function CreateContractDetailsPdf($pdf, $nCoId, $nAddInfoChk, $nViaPortsChk, $nS
         $nPosTab3   = 140;                                          // Tab 3 Position
         $nPosTab4   = 161;                                          // Tab 4 Position
 
-        if (count($aContractTerms) > 0)                             // Contract Terms vorhanden ?
+        if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)                             // Contract Terms vorhanden ?
         {
             $nZeilenPos += $nZeile * 3;
 
@@ -423,7 +427,7 @@ function CreateContractDetailsPdf($pdf, $nCoId, $nAddInfoChk, $nViaPortsChk, $nS
 //---
     if ($nNotice == 1)
     {
-        if (count($aNoticeHistory) > 0)                             // Notice History vorhanden ?
+        if ((is_countable($aNoticeHistory) ? count($aNoticeHistory) : 0) > 0)                             // Notice History vorhanden ?
         {
             $nZeilenPos += $nZeile * 3;
 
@@ -829,7 +833,7 @@ function CreateContractPricingPdf($pdf, $aContractDetails, $aPricingData, $nZeil
 //---
 //- Tax
 //---
-    $sTaxExemption = trim($aPricingData[$nDefIdx]['TaxExemption']);
+    $sTaxExemption = trim((string) $aPricingData[$nDefIdx]['TaxExemption']);
 
     if ($sTaxExemption != "")
     {
@@ -963,6 +967,7 @@ function CreateContractPricingPdf($pdf, $aContractDetails, $aPricingData, $nZeil
 
 function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 {
+    $aPmscAdress = [];
     $nDefIdx            =  1;                                       // Default Index
     $nZeile             =  5;                                       // Zeilenhoehe
     $nZeilenPos         =  5 * $nZeile;                             // Zeilenposition
@@ -1070,19 +1075,19 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //---
 //- 1 - Daten aus Admin Tool
 //---
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         (($aGuardconSpecialData[$nDefIdx]['Box3NameLine1']   != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box3NameLine2']   != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box3OfficeLine1'] != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box3OfficeLine2'] != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box3OfficeLine3'] != "")))
     {
-        $aShipGuardName = MakeMaxStringLen(utf8_decode($aGuardconSpecialData[$nDefIdx]['Box3NameLine1']), 50, " ", true, true);
+        $aShipGuardName = MakeMaxStringLen(utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box3NameLine1']), 50, " ", true, true);
 
         WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[0]);
         $nZeileBL += $nZeile;
 
-        if (trim($aShipGuardName[1]) != "")
+        if (trim((string) $aShipGuardName[1]) != "")
         {
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[1]);
             $nZeileBL += $nZeile;
@@ -1105,7 +1110,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //- 2 - Daten aus ContractAltGuardconB3
 //---
         if (($aContractDetails[$nDefIdx]['GuardconBox3Typ'] == 2) &&
-            ((count($aCharterer) > 0) &&
+            (((is_countable($aCharterer) ? count($aCharterer) : 0) > 0) &&
             (($aCharterer[$nDefIdx]['ChartererName']   != "") ||
             ($aCharterer[$nDefIdx]['ChartererName2']   != "") ||
             ($aCharterer[$nDefIdx]['Town']   != "") ||
@@ -1113,23 +1118,23 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
             ($aCharterer[$nDefIdx]['Street'] != "") ||
             ($aCharterer[$nDefIdx]['Box3OfficeLine3'] != ""))))
         {
-            $aShipGuardName = MakeMaxStringLen(utf8_decode($aCharterer[$nDefIdx]['ChartererName']), 50, " ", true, true);
+            $aShipGuardName = MakeMaxStringLen(utf8_decode((string) $aCharterer[$nDefIdx]['ChartererName']), 50, " ", true, true);
 
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[0]);
             $nZeileBL += $nZeile;
 
-            if (trim($aShipGuardName[1]) != "")
+            if (trim((string) $aShipGuardName[1]) != "")
             {
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[1]);
                 $nZeileBL += $nZeile;
             }
 
-            $aShipGuardName2    = MakeMaxStringLen(utf8_decode($aCharterer[$nDefIdx]['ChartererName2']), 50, " ", true, true);
+            $aShipGuardName2    = MakeMaxStringLen(utf8_decode((string) $aCharterer[$nDefIdx]['ChartererName2']), 50, " ", true, true);
 
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName2[0]);
             $nZeileBL += $nZeile;
 
-            if (trim($aShipGuardName2[1]) != "")
+            if (trim((string) $aShipGuardName2[1]) != "")
             {
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName2[1]);
                 $nZeileBL += $nZeile;
@@ -1154,13 +1159,13 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
                 ($aContractDetails[$nDefIdx]['ShipGuardTown']       != "") ||
                 ($aContractDetails[$nDefIdx]['ShipGuardCountry']    != ""))
         {
-            $aShipGuardName = MakeMaxStringLen(utf8_decode($aContractDetails[$nDefIdx]['ShipGuardName']), 50, " ", true, true);
-            $aShipGuardCo   = MakeMaxStringLen(utf8_decode($aContractDetails[$nDefIdx]['ShipGuardCo']), 50, " ", true, true);
+            $aShipGuardName = MakeMaxStringLen(utf8_decode((string) $aContractDetails[$nDefIdx]['ShipGuardName']), 50, " ", true, true);
+            $aShipGuardCo   = MakeMaxStringLen(utf8_decode((string) $aContractDetails[$nDefIdx]['ShipGuardCo']), 50, " ", true, true);
 
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[0]);
             $nZeileBL += $nZeile;
 
-            if (trim($aShipGuardName[1]) != "")
+            if (trim((string) $aShipGuardName[1]) != "")
             {
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardName[1]);
                 $nZeileBL += $nZeile;
@@ -1169,7 +1174,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardCo[0]);
             $nZeileBL += $nZeile;
 
-            if (trim($aShipGuardCo[1]) != "")
+            if (trim((string) $aShipGuardCo[1]) != "")
             {
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aShipGuardCo[1]);
                 $nZeileBL += $nZeile;
@@ -1190,7 +1195,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //- 4 - Daten aus Charterer (Contract) --- wird nicht mehr benoetigt
 //---
             if (($aContractDetails[$nDefIdx]['ChartererID'] != 0) &&            // Charterer Anschrift anzeigen
-                (count($aCharterer) > 0))                                       // wenn Charterer Daten vorhanden
+                ((is_countable($aCharterer) ? count($aCharterer) : 0) > 0))                                       // wenn Charterer Daten vorhanden
             {
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCharterer[$nDefIdx]['ChartererName']);
                 $nZeileBL += $nZeile;
@@ -1203,7 +1208,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[0]);
                 $nZeileBL += $nZeile;
 
-                if (trim($aAdress[1]) != "")
+                if (trim((string) $aAdress[1]) != "")
                 {
                     WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[1]);
                     $nZeileBL += $nZeile;
@@ -1228,7 +1233,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyName[0]);
                 $nZeileBL += $nZeile;
 
-                if (trim($aCompanyName[1]) != "")
+                if (trim((string) $aCompanyName[1]) != "")
                 {
                     WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyName[1]);
                     $nZeileBL += $nZeile;
@@ -1237,7 +1242,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyCOName[0]);
                 $nZeileBL += $nZeile;
 
-                if (trim($aCompanyCOName[1]) != "")
+                if (trim((string) $aCompanyCOName[1]) != "")
                 {
                     WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyCOName[1]);
                     $nZeileBL += $nZeile;
@@ -1251,7 +1256,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
                 WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[0]);
                 $nZeileBL += $nZeile;
 
-                if (trim($aAdress[1]) != "")
+                if (trim((string) $aAdress[1]) != "")
                 {
                     WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[1]);
                     $nZeileBL += $nZeile;
@@ -1274,7 +1279,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     WritePdf($pdf, $nBlockRechts, $nZeileBR, "(i) Name: ");
     $nZeileBR += $nZeile;
 
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         (($aGuardconSpecialData[$nDefIdx]['Box4NameLine1']   != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box4NameLine2']   != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box4OfficeLine1'] != "") ||
@@ -1299,7 +1304,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscName[0]);
         $nZeileBR += $nZeile;
 
-        if (trim($aPmscName[1]) != "")
+        if (trim((string) $aPmscName[1]) != "")
         {
             WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscName[1]);
             $nZeileBR += $nZeile;
@@ -1316,7 +1321,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscAdress[0]);
         $nZeileBR += $nZeile;
 
-        if (trim($aPmscAdress[1]) != "")
+        if (trim((string) $aPmscAdress[1]) != "")
         {
             WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscAdress[1]);
             $nZeileBR += $nZeile;
@@ -1342,7 +1347,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     WritePdf($pdf, $nBlockLinks, $nZeileBL, "(ii) IMO Number: ".$aContractDetails[$nDefIdx]['IMO']);
     $nZeileBL += $nZeile;
 
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         ($aGuardconSpecialData[$nDefIdx]['Box5BIClub'] != ""))
         WritePdf($pdf, $nBlockLinks, $nZeileBL, "(iii) P&I Club:".$aGuardconSpecialData[$nDefIdx]['Box5BIClub']);
     else
@@ -1383,23 +1388,23 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     $nZeileBR += $nZeile;
     WritePdf($pdf, $nBlockRechts, $nZeileBR, "VIA transit ports if any");
     $nZeileBR += $nZeile;
-    if (count($aGuardconSpecialData) > 0)
+    if ((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0)
     {
         if ($aGuardconSpecialData[$nDefIdx]['Box8ViaPort1'] != "")
         {
-            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode($aGuardconSpecialData[$nDefIdx]['Box8ViaPort1']));
+            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box8ViaPort1']));
             $nZeileBR += $nZeile;
         }
 
         if ($aGuardconSpecialData[$nDefIdx]['Box8ViaPort2'] != "")
         {
-            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode($aGuardconSpecialData[$nDefIdx]['Box8ViaPort2']));
+            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box8ViaPort2']));
             $nZeileBR += $nZeile;
         }
 
         if ($aGuardconSpecialData[$nDefIdx]['Box8ViaPort3'] != "")
         {
-            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode($aGuardconSpecialData[$nDefIdx]['Box8ViaPort3']));
+            WritePdf($pdf, $nBlockRechts, $nZeileBR, utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box8ViaPort3']));
             $nZeileBR += $nZeile;
         }
     }
@@ -1415,7 +1420,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     WritePdf($pdf, $nBlockLinks, $nZeileBL, "9. Time and date of entry");
     $nZeileBL += $nZeile;
 
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         ($aGuardconSpecialData[$nDefIdx]['Box9EmbDate'] != ""))     // $aGuardconSpecialData[$nDefIdx]['EmbDate']
         WritePdf($pdf, $nBlockLinks, $nZeileBL, "(Cl. 1 and 3): ".$aGuardconSpecialData[$nDefIdx]['EmbDate']." - ".$aGuardconSpecialData[$nDefIdx]['EmbTime']);
     else
@@ -1426,7 +1431,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //---
 //- Block 10
 //---
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         (($aGuardconSpecialData[$nDefIdx]['Box10Emb1']   != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box10Disemb1']   != "")))
     {
@@ -1434,16 +1439,16 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         $nZeileBR += $nZeile;
         WritePdf($pdf, $nBlockRechts, $nZeileBR, "(Cl. 1 and 3):");
         $nZeileBR += $nZeile;
-        WritePdf($pdf, $nBlockRechts, $nZeileBR, "".utf8_decode($aGuardconSpecialData[$nDefIdx]['Box10Emb1'])." / ");
+        WritePdf($pdf, $nBlockRechts, $nZeileBR, "".utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box10Emb1'])." / ");
         $nZeileBR += $nZeile;
-        WritePdf($pdf, $nBlockRechts, $nZeileBR, "".utf8_decode($aGuardconSpecialData[$nDefIdx]['Box10Disemb1']));
+        WritePdf($pdf, $nBlockRechts, $nZeileBR, "".utf8_decode((string) $aGuardconSpecialData[$nDefIdx]['Box10Disemb1']));
         $nZeileBR += $nZeile;
     }
     else
     {
         WritePdf($pdf, $nBlockRechts, $nZeileBR, "10. Place of entry/exit");
         $nZeileBR += $nZeile;
-        WritePdf($pdf, $nBlockRechts, $nZeileBR, "(Cl. 1 and 3): ".utf8_decode($aContractDetails[$nDefIdx]['BoardingPoint'])." / ".utf8_decode($aContractDetails[$nDefIdx]['DropOffPoint']));
+        WritePdf($pdf, $nBlockRechts, $nZeileBR, "(Cl. 1 and 3): ".utf8_decode((string) $aContractDetails[$nDefIdx]['BoardingPoint'])." / ".utf8_decode((string) $aContractDetails[$nDefIdx]['DropOffPoint']));
         $nZeileBR += $nZeile;
     }
 
@@ -1505,12 +1510,12 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     $nZeileBL += $nZeile;
     $sRecipient = "Name of Recipient: MRQ Octopus UG";
     $aRecipient  = MakeMaxStringLen($sRecipient, 50, " ", true, true);
-    WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode($aRecipient[0]));
+    WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode((string) $aRecipient[0]));
     $nZeileBL += $nZeile;
 
-    if (trim($aRecipient[1]) != "")
+    if (trim((string) $aRecipient[1]) != "")
     {
-        WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode($aRecipient[1]));
+        WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode((string) $aRecipient[1]));
         $nZeileBL += $nZeile;
     }
 
@@ -1602,7 +1607,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         $sEmail         = $aContractDetails[$nDefIdx]['SoEmail'];
     }
 
-    $aEmail = preg_split('/[\;]+/', $sEmail, -1, PREG_SPLIT_DELIM_CAPTURE); // eMail Adressen zerlegen
+    $aEmail = preg_split('/[\;]+/', (string) $sEmail, -1, PREG_SPLIT_DELIM_CAPTURE); // eMail Adressen zerlegen
 
     $aCompanyName    = MakeMaxStringLen($sCompanyName, 50, " ", true, true);
     $sAdress =  $sZipCode." ".$sTown.", ".$sStreet;
@@ -1619,7 +1624,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //---
 //- Daten aus Admin Tool
 //---
-    if ((count($aGuardconSpecialData) > 0) &&
+    if (((is_countable($aGuardconSpecialData) ? count($aGuardconSpecialData) : 0) > 0) &&
         (($aGuardconSpecialData[$nDefIdx]['Box20Line1'] != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box20Line2'] != "") ||
          ($aGuardconSpecialData[$nDefIdx]['Box20Line3'] != "") ||
@@ -1636,11 +1641,11 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 
         $aBox20Line4 = SplitEmailAdress($aGuardconSpecialData[$nDefIdx]['Box20Line4']); // Email String aufstueckeln
 
-        if (count($aBox20Line4) > 0)                                // eMail Adressarray vorhanden ?
+        if ((is_countable($aBox20Line4) ? count($aBox20Line4) : 0) > 0)                                // eMail Adressarray vorhanden ?
         {
             foreach ($aBox20Line4 AS $aBox20Line4Entry)             // Adress Array durchlaufen
             {
-                if (trim($aBox20Line4Entry) != "")                  // Nicht leehr
+                if (trim((string) $aBox20Line4Entry) != "")                  // Nicht leehr
                 {
                     WritePdf($pdf, $nBlockLinks, $nZeileBL, "Email: ".$aBox20Line4Entry);   // drucken
                     $nZeileBL += $nZeile;                                                   // Zeilenzaehler erhoehen
@@ -1654,7 +1659,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         $nZeileBL += $nZeile;
     }
     elseif (($aContractDetails[$nDefIdx]['GuardconBox3Typ'] == 2) &&
-        ((count($aBox20Details) > 0) &&
+        (((is_countable($aBox20Details) ? count($aBox20Details) : 0) > 0) &&
         (($aBox20Details[$nDefIdx]['Box20Name']   != "") ||
         ($aBox20Details[$nDefIdx]['Box20Co']   != "") ||
         ($aBox20Details[$nDefIdx]['Box20Email'] != "") ||
@@ -1668,12 +1673,12 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 //- Daten aus Contract Alt Guardcon B3
 //---
         $aBox20Name  = MakeMaxStringLen($aBox20Details[$nDefIdx]['Box20Name'], 50, " ", true, true);
-        WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode($aBox20Name[0]));
+        WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode((string) $aBox20Name[0]));
         $nZeileBL += $nZeile;
 
-        if (trim($aBox20Name[1]) != "")
+        if (trim((string) $aBox20Name[1]) != "")
         {
-            WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode($aBox20Name[1]));
+            WritePdf($pdf, $nBlockLinks, $nZeileBL, utf8_decode((string) $aBox20Name[1]));
             $nZeileBL += $nZeile;
         }
 
@@ -1698,7 +1703,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyName[0]);
         $nZeileBL += $nZeile;
 
-        if (trim($aCompanyName[1]) != "")
+        if (trim((string) $aCompanyName[1]) != "")
         {
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aCompanyName[1]);
             $nZeileBL += $nZeile;
@@ -1718,7 +1723,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
         WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[0]);
         $nZeileBL += $nZeile;
 
-        if (trim($aAdress[1]) != "")
+        if (trim((string) $aAdress[1]) != "")
         {
             WritePdf($pdf, $nBlockLinks, $nZeileBL, $aAdress[1]);
             $nZeileBL += $nZeile;
@@ -1741,7 +1746,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 
     WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscName[0]);
     $nZeileBL += $nZeile;
-    if (trim($aPmscName[1]) != "")
+    if (trim((string) $aPmscName[1]) != "")
     {
         WritePdf($pdf, $nBlockLinks, $nZeileBL, $aPmscName[1]);
         $nZeileBL += $nZeile;
@@ -1754,7 +1759,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
     WritePdf($pdf, $nBlockRechts, $nZeileBR, "Phone: ".$aContractDetails[$nDefIdx]['PmscTelNr']);
     $nZeileBR += $nZeile;
 
-    $aPmscEmail = preg_split('/[\;]+/', $aContractDetails[$nDefIdx]['PmscEmail'], -1, PREG_SPLIT_DELIM_CAPTURE); // eMail Adressen zerlegen
+    $aPmscEmail = preg_split('/[\;]+/', (string) $aContractDetails[$nDefIdx]['PmscEmail'], -1, PREG_SPLIT_DELIM_CAPTURE); // eMail Adressen zerlegen
 
     foreach ($aPmscEmail AS $sPmscEmailEntry)
     {
@@ -1764,7 +1769,7 @@ function CreateContractPrintPdf($pdf, $sCoId, $nCDbId)
 
     WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscAdress[0]);
     $nZeileBR += $nZeile;
-    if (trim($aPmscAdress[1]) != "")
+    if (trim((string) $aPmscAdress[1]) != "")
     {
         WritePdf($pdf, $nBlockRechts, $nZeileBR, $aPmscAdress[1]);
         $nZeileBR += $nZeile;
@@ -1837,7 +1842,7 @@ Shipmanager and the PMSC.";
 //- Specific Terms
 //---
     $aContractTerms = GetMyContractTerms($nCDbId);                  // Contract Terms aus DB lesen
-    if ((count($aContractTerms) > 0) &&                             // Contract Terms vorhanden ?
+    if (((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0) &&                             // Contract Terms vorhanden ?
         ($nCtrStatWithdrawn == ""))                                 // Nicht Withdrawn
     {
         $pdf->AddPage();                                            // Neue Seite
@@ -1867,7 +1872,7 @@ Shipmanager and the PMSC.";
         ($aContractDetails[$nDefIdx]['PricingID'] != ""))
     {
         $aPricingData = GetMyPricingData($nCDbId, $aContractDetails[$nDefIdx]['PricingID']);
-        if (count($aPricingData) > 0)                               // Pricing Daten vorhanden ?
+        if ((is_countable($aPricingData) ? count($aPricingData) : 0) > 0)                               // Pricing Daten vorhanden ?
             CreateContractPricingPdf($pdf, $aContractDetails, $aPricingData, $nZeile, $sSchriftart, $nTextNormSize, $nDefLSpPos);
     }
 } // CreateContractPrintPdf()
@@ -2148,12 +2153,13 @@ function GetMyPricingData($nCoId, $nPricingId)
 
 function zeigePdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $bSaveFlag = false)
 {
+    $sSaveFileName = null;
     if ($sMailEmpfaenger != "")                                     // Wenn Mailempfaenger dann als Mail
     {
         ProtocN("ContractDetailsFunctions: sMailEmpfaenger", $sMailEmpfaenger, false, __FUNCTION__, __LINE__, "test.log");
         $sPath = "Documents/ContractDetails/";                      // PDF Pfad
         $sFileName = GetUniqueFile($sPath, "CDM.PDF");              // Eindeutigen PDF Filenamen erzeugen
-        $sFile = substr($sFileName, (strrpos($sFileName, '/') + 1));
+        $sFile = substr((string) $sFileName, (strrpos((string) $sFileName, '/') + 1));
         $pdf->Output($sFileName, 'F');                              // PDF speichern
 
 
@@ -2179,7 +2185,7 @@ function zeigePdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $bSa
 //---
         $sMailText = "Please do NOT respond to this message. Thank you.\n\n";
         $sMailText .= "Please see the Attached File!";
-        $aAddArgs = array();                                        // Argumentenarray anlegen
+        $aAddArgs = [];                                        // Argumentenarray anlegen
         $aAddArgs['Path']       = $sPath;                           // Pfad -> array
         $aAddArgs['FileName']   = $sFile;                           // Invoice -> array
         $sMsg = PostMail($sMailEmpfaenger, "", "", "Contract Details Information", $sMailText, $nCoId, "CDM", $aAddArgs);

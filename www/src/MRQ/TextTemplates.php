@@ -167,7 +167,7 @@ $sJs =  "
 				document.data.submit();
 			} // TextTemplateSelect()
 
-		
+
 			function TextColChange(nMenuId, sOriginalFile, nReederId, nBack, nTextFileCol)
 			{
 				//alert('TextColChange - nMenuId=('+nMenuId+'), nReederId=('+nReederId+'), nTextFileCol=('+nTextFileCol+')');
@@ -247,15 +247,15 @@ function TextTemplatesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	if ($nBack == 0)
 	{
-		$aColumnheader	= array("Sort No", "Text Template", "Active", "Westafrica", "Indian Ocean", "No auto insert", "Auto insert notice box",	"Auto insert Specific Notification");	// Tabellen Ueberschrift
-		$aDbFields		= array("SortNo",  "TextTemplate", 	"Activ",  "Westafrica", "IndianOcean",  "NoAutoInsert",	"AutoInsertNoticeBox",		"AutoSpecNotification");				// Datenbank Feldnamen
-		$aColumsize		= array("4%", "36%", "8", "10", "10", "10", "10", "10");																						// Spaltenbreite
+		$aColumnheader	= ["Sort No", "Text Template", "Active", "Westafrica", "Indian Ocean", "No auto insert", "Auto insert notice box", "Auto insert Specific Notification"];	// Tabellen Ueberschrift
+		$aDbFields		= ["SortNo", "TextTemplate", "Activ", "Westafrica", "IndianOcean", "NoAutoInsert", "AutoInsertNoticeBox", "AutoSpecNotification"];				// Datenbank Feldnamen
+		$aColumsize		= ["4%", "36%", "8", "10", "10", "10", "10", "10"];																						// Spaltenbreite
 	}
 	else
 	{
-		$aColumnheader	= array("Select", "Sort No", "Text Template", "Active", "Westafrica", "Indian Ocean", "No auto insert", "Auto insert notice box",	"Auto insert Specific Notification");	// Tabellen Ueberschrift
-		$aDbFields		= array("Select", "SortNo",  "TextTemplate",  "Activ",  "Westafrica", "IndianOcean",  "NoAutoInsert",	"AutoInsertNoticeBox",		"AutoSpecNotification");				// Datenbank Feldnamen
-		$aColumsize		= array("2%", "4%", "34%", "8", "10", "10", "10", "10", "10");																						// Spaltenbreite
+		$aColumnheader	= ["Select", "Sort No", "Text Template", "Active", "Westafrica", "Indian Ocean", "No auto insert", "Auto insert notice box", "Auto insert Specific Notification"];	// Tabellen Ueberschrift
+		$aDbFields		= ["Select", "SortNo", "TextTemplate", "Activ", "Westafrica", "IndianOcean", "NoAutoInsert", "AutoInsertNoticeBox", "AutoSpecNotification"];				// Datenbank Feldnamen
+		$aColumsize		= ["2%", "4%", "34%", "8", "10", "10", "10", "10", "10"];																						// Spaltenbreite
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 0, "", "", false, false, false, $aColumsize);	// Tabelle mit Ueberschrift erzeugen (lib)
@@ -278,7 +278,7 @@ function TextTemplatesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 	{
 		$aTextTemplates = GetTextTemplates($sRoleId, $nReederId, $nWestafrica, $nIndianOcean);	// Templates aus DB lesen
 
-		if (count($aTextTemplates) > 0)
+		if ((is_countable($aTextTemplates) ? count($aTextTemplates) : 0) > 0)
 		{
 			foreach ($aTextTemplates AS $nKey => $aTextTemplatesEntry)
 			{
@@ -378,7 +378,7 @@ function GetTTNextLfdNr($nReederId)
 
 function GetTextTemplates($sRoleId, $nReederId, $nWestafrica, $nIndianOcean)
 {
-	$aTextTemplates = array();										// neues Array anlegen
+	$aTextTemplates = [];										// neues Array anlegen
 
 	$sWhereAdd = $nWestafrica == 1 ? " AND Westafrica = 1 " : "";
 	$sWhereAdd .= $nIndianOcean == 1 ? " AND IndianOcean = 1 " : "";
@@ -413,7 +413,7 @@ function SaveTextTemplate($aPostData)
 {
 	global $bSqlExecAUS;											// Global Schalter Speichern aus (Deb)
 	$sMsg	= "";
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN.</h1><br>\n");
@@ -439,13 +439,13 @@ function SaveTextTemplate($aPostData)
 				$nAutoNoticebox			= 0;
 				$nAutoSpecNotification	= 0;
 				break;
-		
+
 			case "Noticebox":
 				$nNoAutoInsert			= 0;
 				$nAutoNoticebox			= 1;
 				$nAutoSpecNotification	= 0;
 				break;
-		
+
 			case "SpecNotification":
 				$nNoAutoInsert			= 0;
 				$nAutoNoticebox			= 0;
@@ -537,7 +537,7 @@ function SaveTextTemplate($aPostData)
 function SelDbIdText($nSelDbId, $sDest)
 {
 	$sText = "";
-	
+
 	$sSql = "	SELECT	TextTemplate
 				FROM 	TextTemplates
 				WHERE 	ID = ". $nSelDbId ."
@@ -608,7 +608,7 @@ function SelectReeder($nMenuID, $sRoleId, $nReederID, $sOriginalFile, $nBack, $n
 			else
 				$sSelect = "";
 
-			echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+			echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 		} // foreach
 
 		echo "</SELECT>\n";

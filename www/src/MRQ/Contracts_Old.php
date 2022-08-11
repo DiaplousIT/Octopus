@@ -560,7 +560,7 @@ switch ($nList)
 	case PROPOSED_CONTRACTS:										// 3
 		$sTitle = "Proposed contracts";
 		break;
-		
+
 	case CONCLUDED_CONTRACTS:										// 4
 		if ($nCancelFilter == 5)
 			$sTitle = "Declined Contracts";
@@ -637,7 +637,7 @@ if ($sMode == "con")
 {
 	SecureInput($_POST['ConcludeSoChange'] == "1") 	 ? InsertContractLastAction($nConId, "Contract Concluded by Ship Manager") : "";
 	SecureInput($_POST['ConcludePmscChange'] == "1") ? InsertContractLastAction($nConId, "Contract Concluded by PMSC") 	  	 : "";
-	$nPricingId = $_POST[ConcludeWithProposal] == "" && $_POST[ConcludeWithPricingId] != "" ? SecureInput($_POST[ConcludeWithPricingId]) : SecureInput($_POST[ConcludeWithProposal]);
+	$nPricingId = $_POST[\CONCLUDEWITHPROPOSAL] == "" && $_POST[\CONCLUDEWITHPRICINGID] != "" ? SecureInput($_POST[\CONCLUDEWITHPRICINGID]) : SecureInput($_POST[\CONCLUDEWITHPROPOSAL]);
 	$sMsg = ConcludeContract($nConId, $sWho, $nPricingId, $sCoId, $sRoleID, $nList);
 }
 
@@ -929,10 +929,33 @@ if ($bExport == false)
 
 function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, $sOriginalFile, $aPostData, $sMode, $sMsg, $sStep, $nList, $sCoId, $nCDBID, $bBack, $bPricing, $bCancelContract, $nCancelFilter, $aUseContract, $nReederID, $nBack2Report, $aTmpArg)
 {
-	$nDefIdx		= 1;
+	$nCtrStatConcludeBySo = null;
+ $nCtrStatConcludeByPmsc = null;
+ $sVesselFlag = null;
+ $sFlagCountry = null;
+ $sOnMouseOver = null;
+ $sBmp4YesChecked = null;
+ $sBmp4NoChecked = null;
+ $sFaChecked = null;
+ $sFaNoChecked = null;
+ $nRegionId = null;
+ $sRegionName = null;
+ $i = null;
+ $nCtrStatWithdrawn = null;
+ $nCtrStatDeclineBySo = null;
+ $nCtrStatDeclideByPmsc = null;
+ $nProposalNr = null;
+ $nAnzPricingDetails = null;
+ $nAnzOpenTerms = null;
+ $sReButton = null;
+ $sEditNewFields = null;
+ $sTabindex = null;
+ $sContractText = null;
+ $aPmscPortData = null;
+ $nDefIdx		= 1;
 	$nAnzTabs		= 10;
 	$nTabIndex		= 0;
-	$aContractData 	= array();
+	$aContractData 	= [];
 	$bExport		= false;
 	$sReadOnly		= true;
 	$bMandatory 	= false;
@@ -964,14 +987,14 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 
 	HtmlMakeInputField("li", "hidden", "", $nList, true, "", "", "", 1);
 	HtmlTrOpen();
-	
+
 	if (($nList != NEW_VOYAGE) ||
 		($nList == CONTRACTED_VOYAGES) ||
 		($nList == CONCLUDED_CONTRACTS))
 	{
 		$aContractData = GetContractData($sRoleID, $nCompanyID, $sCoId, $nCDBID, $sMode, $sStep, $nList);
 		//DebugArray($aContractData, "aContractData");
-		
+
 		$nCDBID 				= $aContractData[$nDefIdx]['ID'];
 		$nCtrStatWithdrawn 		= ($aContractData[$nDefIdx]['Withdrawn'] != "") 		? true	: false;
 		$nCtrStatDeclineBySo	= ($aContractData[$nDefIdx]['DeclinedBySo'] != "")		? true	: false;
@@ -1015,7 +1038,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 		$sOperationsSo = GetOperationsByClientId($nCompanyID);
 		HtmlMakeLabel("Operations:", "ohne_rahmen text_norm");		// Operations Shipmanager
 		HtmlMakeInputField("OperationsSo", "text", "width_250px", $sOperationsSo, false, "", "", "", 2, "class='ohne_rahmen'");
-		
+
 		HtmlLeerTd(($nAnzTabs - 7), "ohne_rahmen");
 	}
 
@@ -1041,16 +1064,16 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 			($nCtrStatConcludeBySo == false))						// aber nur wenn noch nicht concluded
 			$bReadWriteSo = false;
 
-		$sOperationsSo = trim($aContractData[$nDefIdx]['OperationsSo']) == "" ? GetOperationsByClientId($aContractData[$nDefIdx]['CompanyID']) : $aContractData[$nDefIdx]['OperationsSo'];
+		$sOperationsSo = trim((string) $aContractData[$nDefIdx]['OperationsSo']) == "" ? GetOperationsByClientId($aContractData[$nDefIdx]['CompanyID']) : $aContractData[$nDefIdx]['OperationsSo'];
 		HtmlMakeLabel("Operations:", "ohne_rahmen text_norm");		// Operations Shipmanager
 		HtmlMakeInputField("OperationsSo", "text", "width_250px", $sOperationsSo, $bReadWriteSo, "", "", "", 2, "class='ohne_rahmen'");
-		
+
 		if (($sRoleID == CLIENT_PMSC) &&							// PMSC
 			($sMode == "edit") &&									// Edit Mode
 			($nCtrStatConcludeByPmsc == false))						// aber nur wenn noch nicht concluded
 			$bReadWritePmsc = false;
 
-		$sOperationsPmsc = trim($aContractData[$nDefIdx]['OperationsPmsc']) == "" ? GetOperationsByClientId($aContractData[$nDefIdx]['fk_pmsc']) : $aContractData[$nDefIdx]['OperationsPmsc'];
+		$sOperationsPmsc = trim((string) $aContractData[$nDefIdx]['OperationsPmsc']) == "" ? GetOperationsByClientId($aContractData[$nDefIdx]['fk_pmsc']) : $aContractData[$nDefIdx]['OperationsPmsc'];
 		HtmlMakeLabel("Operations PMSC:", "ohne_rahmen text_norm");	// Operations Pmsc
 		HtmlMakeInputField("OperationsPmsc", "text", "width_250px", $sOperationsPmsc, $bReadWritePmsc, "", "", "", 2, "class='ohne_rahmen'");
 
@@ -1206,7 +1229,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 		$sNatCrew			= $aContractData[$nDefIdx]['NatCrew'];
 		$sBmp4YesNo			= strval($aContractData[$nDefIdx]['Bmp4YesNo']);
 		$sFaYesNo			= strval($aContractData[$nDefIdx]['FaYesNo']);
-		$sActInformation	= ltrim($aContractData[$nDefIdx]['ActInformation']);
+		$sActInformation	= ltrim((string) $aContractData[$nDefIdx]['ActInformation']);
 		$sDate120			= $aContractData[$nDefIdx]['Date120'];
 		$sTime120			= $aContractData[$nDefIdx]['Time120'];
 		$sDate96			= $aContractData[$nDefIdx]['Date96'];
@@ -1222,7 +1245,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 //		$sAtd6				= ltrim($aContractData[$nDefIdx]['Atd6']);
 //		$sAtd7				= ltrim($aContractData[$nDefIdx]['Atd7']);
 //		$sAtd8				= ltrim($aContractData[$nDefIdx]['Atd8']);
-		
+
 		if ($sDate120 == '01.01.1900')
 		{
 			$sDate120 = "";
@@ -1328,7 +1351,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 		$nFId = SecureInput($aPostData['FlagId']) != "" ? SecureInput($aPostData['FlagId']) : "0"; 
 //		HtmlMakeInputField("FlagId", "hidden", "", "0");			// Flag ID
 		HtmlMakeInputField("FlagId", "hidden", "", $nFId);			// Flag ID
-		
+
 		HtmlLeerTd(($nAnzTabs - 8), "ohne_rahmen");
 		HtmlTrClose();
 
@@ -1366,7 +1389,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 //		HtmlLeerTd(($nAnzTabs - 6), "ohne_rahmen");
 //		HtmlTrClose();
 
-		
+
 //---
 //- Additionals Zeile 4, 5, 6 + 7 (Freitext fuer additional travel data)
 //---
@@ -1512,7 +1535,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 		$nRegionId   = SecureInput($aPostData['Region']);			// Region ID aus Postdata lesen
 		$sRegionName = GetRegionById($nRegionId);					// Region Name ermitteln
 	}
-	
+
 	if (($sReadOnly == false) && ($sMode != "edit"))
 	{
 		if ($nRegionId != 0)										// Wenn Region bereits erfasst, nur noch anzeigen
@@ -1536,7 +1559,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 //---
 //- Region Data - PMSC Tabelle
 //---
-	echo "<script type='text/javascript'> var aUseContract = ". json_encode($aUseContract) ."; </script>";
+	echo "<script type='text/javascript'> var aUseContract = ". json_encode($aUseContract, JSON_THROW_ON_ERROR) ."; </script>";
 
 	HtmlTrOpen();
 	HtmlLeerTd(1, "ohne_rahmen");
@@ -1552,7 +1575,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 	HtmlMakeLabel("Disembarkation Time <br>(GMT hh:mm)",		"ohne_rahmen text_bold contract_info_bg");	// Label Headline DropOff Time
 	HtmlMakeLabel("Use the<br>conditions of",					"ohne_rahmen text_bold contract_info_bg width_80px");	// Label Headline Use Condition
 //	HtmlMakeLabel("Additionals",		 	"ohne_rahmen text_bold contract_info_bg");		// Label Additionals
-	
+
 	if (($sReadOnly == true) || ($sMode == "edit"))
 	{
 		HtmlMakeLabel("Total Time (h:m)",	"ohne_rahmen text_bold contract_info_bg");	// Label Headline Total Time
@@ -1563,7 +1586,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 
 	if (($sReadOnly == true) || ($sMode == "edit"))
 	{
-		if (count($aContractData) > 0)
+		if ((is_countable($aContractData) ? count($aContractData) : 0) > 0)
 		{
 			$aPmscPortData = GetPmscPortDataByContractId($aContractData[$nDefIdx]['ID']);
 			//DebugArray($aPmscPortData, "aPmscPortData");
@@ -1837,7 +1860,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 			$aPricings = GetAnzPricingDetails($nCDBID);
 			//DebugArray($aPricings, "aPricings");
 
-			$nAnzPricingDetails = count($aPricings);
+			$nAnzPricingDetails = is_countable($aPricings) ? count($aPricings) : 0;
 			HtmlTrOpen();
 			HtmlMakeLabel("Pricing Details", "ohne_rahmen text_bold", "text-align:left;", 3);	// Label Pricing Details
 
@@ -1898,10 +1921,10 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 //			{
 				$sTermFeldName = "MrqTermsID".$nTermNr;							// Feldnamen erzeugen
 				$nTermId = $aContractData[$nDefIdx][$sTermFeldName];			// TermID ermitteln
-				$aTerms = $nTermId != "" ? GetTermsById($nTermId) : array();	// Meine Terms aus DB lesen
+				$aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];	// Meine Terms aus DB lesen
 //			}
 
-			if (count($aTerms) > 0)									// Button anzeigen, wenn Term vorhanden 
+			if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)									// Button anzeigen, wenn Term vorhanden 
 			{
 				$sTermText = $aTerms[$nDefIdx]['ButtonText'];
 				HtmlMakeInputField("MRQTerms".$nTermNr, "button", "button_border", $aTerms[$nDefIdx]['ButtonText'], true, "", "", "onmouseover=\"Tip('". ConvertCR2JsCR(ConvertCR2HtmlCR($sTermText)) ."');\" onmouseout='UnTip();' onclick=\"javascript:ViewTerms('". $aTerms[$nDefIdx]['path'] ."', '". $aTerms[$nDefIdx]['filename'] ."');\"", 2, "class='ohne_rahmen'");
@@ -1932,7 +1955,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 			//protoc("nAnzOpenTerms", $nAnzOpenTerms);
 			HtmlMakeInputField("AnzOpenTerms", "hidden", "", $nAnzOpenTerms, true);		// Sperren wenn nicht alle Terms concluded
 
-			if (count($aContractTerms) > 0)
+			if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)
 			{
 				$sRemarkText = "There are Specific Modifications";
 				$sRemarkStyle = "background-color:#00FF00";
@@ -1996,7 +2019,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 				 	($sRoleID == CLIENT_REEDER))					// oder Reeder
 				{
 					echo "<TD colspan='3' class='ohne_rahmen text_bold'>Contract:&nbsp;\n";
-					$aSelProposal = array();
+					$aSelProposal = [];
 
 					for ($i = 1; $i <= $nAnzPricingDetails; $i++)
 					{
@@ -2203,7 +2226,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 					$sHinweisPmsc = "Declined by ". $aContractData[$nDefIdx]['ByPmsc'] .": ".$aContractData[$nDefIdx]['DeclinedByPmsc']." / ".$aContractData[$nDefIdx]['DeclinedByPmscTime'];
 					$sReButton	= "redec";
 				}
-			
+
 				if ($aContractData[$nDefIdx]['ConcludedBySo'] != "")
 				{
 					$sHinweisSo = "Concluded by ". $aContractData[$nDefIdx]['BySo'] .": ".$aContractData[$nDefIdx]['ConcludedBySo']." / ".$aContractData[$nDefIdx]['ConcludedBySoTime'];
@@ -2274,7 +2297,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 					$aDummy	= $db->GetSqlValue($sSql, $sFixCost);
 					unset($db);
 				}
-				
+
 //				if ($sFixCost > 0)
 //				{
 //					HtmlMakeLabel("Lupsum Agreement:", "ohne_rahmen text_norm");
@@ -2348,7 +2371,7 @@ if ($bUseStatements == true)
 			HtmlMakeInputField("StatementUnLockSo", "hidden", "", "0");		// Status Merker
 			HtmlMakeInputField("StatementUnLockPmsc", "hidden", "", "0");	// Status Merker
 			HtmlTrClose();
-		
+
 			if ($nList == CONCLUDED_CONTRACTS)
 			{
 				$aStatements = GetStatements($nCDBID);				// Statements aus DB holen
@@ -2400,7 +2423,7 @@ if ($bUseStatements == true)
 						HtmlMakeInputField("StateCaptOnBoardHours[". $nStateKey ."]",	"text", "width_40px contract_info_bg", $sCaptOnBoard, true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
 //						HtmlMakeInputField("StateCaptStandByHours[". $nStateKey ."]",	"text", "contract_info_bg", $aPostData['StateCaptStandByHours'][$nStateKey], true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
 //						HtmlMakeInputField("StateCaptOnBoardHours[". $nStateKey ."]",	"text", "contract_info_bg", $aPostData['StateCaptOnBoardHours'][$nStateKey], true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
-					
+
 //						HtmlMakeInputField("StatePmscBoardPort[". $nStateKey ."]",		"text", "width_70px contract_info_bg", $aPostData['StatePmscBoardPort'][$nStateKey],  	 true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
 						HtmlMakeInputField("StatePmscStandByDate[". $nStateKey ."]",	"text", "width_70px contract_info_bg", $aPostData['StatePmscStandByDate'][$nStateKey],  true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
 						HtmlMakeInputField("StatePmscStandByTime[". $nStateKey ."]",	"text", "width_40px contract_info_bg", $aPostData['StatePmscStandByTime'][$nStateKey],  true, "", "", "", 1, "class='ohne_rahmen contract_info_bg'");
@@ -2459,7 +2482,7 @@ if ($bUseStatements == true)
 						$bShowAddButton = true;
 					}
 
-					if (count($aStatements) == 0)
+					if ((is_countable($aStatements) ? count($aStatements) : 0) == 0)
 					{
 						HtmlTrOpen();
 						$nTabIndex++;
@@ -2542,7 +2565,7 @@ if ($bUseStatements == true)
 //							HtmlMakeInputField("StatePmscOnBoardHours[". $aStatementsEntry['ID'] ."]",	"text", "width_40px", 	$aStatementsEntry['PmscOnBoardHours'], 	$bPmscReadOnly, "", "", "onChange=\"javascript:ChkLastAction('StatementChange');\"", 1, "class='ohne_rahmen'");
 
 							if (($i == 1) && ($bShowAddButton == true))
-								HtmlMakeInputField("StateButton", "button", "button_border", "add", true, "", "", "onclick=\"javascript:AddStateField('". (count($aStatements) + 4) ."', '". $sEditNewFields ."');\"", 1, "class='ohne_rahmen'");
+								HtmlMakeInputField("StateButton", "button", "button_border", "add", true, "", "", "onclick=\"javascript:AddStateField('". ((is_countable($aStatements) ? count($aStatements) : 0) + 4) ."', '". $sEditNewFields ."');\"", 1, "class='ohne_rahmen'");
 							else
 								HtmlLeerTd(1, "ohne_rahmen");
 							$i++;
@@ -2651,7 +2674,7 @@ if ($bUseStatements == true)
 		{
 			$aNoticeHistory = GetNoticeHistory($nCDBID, "DESC");	// Notice History Text aus DB lesen
 
-			if (count($aNoticeHistory) > 0)							// Nur wenn History gefunden
+			if ((is_countable($aNoticeHistory) ? count($aNoticeHistory) : 0) > 0)							// Nur wenn History gefunden
 			{
 				foreach ($aNoticeHistory AS $aNoticeHistorEntry)
 				{
@@ -2731,7 +2754,7 @@ function CancelFilter($nList, $nMenuID, $nCancelFilter, $nReederID)
 
 	if ($nList == DECLINED_CONTRACTS)								// Filter nur in Declined Contracts
 	{
-		$aFilter = array("declined by Ship Manager", "declined by PMSC", "withdrawn by Ship Manager", "all");
+		$aFilter = ["declined by Ship Manager", "declined by PMSC", "withdrawn by Ship Manager", "all"];
 //		HtmlTrOpen();
 		echo "<TD class='norm_text ohne_rahmen' colspan='2'> View:\n";
 //		echo "<SELECT name='cf' id='cf' onChange=\"javascript:CancelFilter(this, ". $nMenuID .", ". $nList .", ". $nReederID .");\">\n";
@@ -2807,13 +2830,13 @@ function CancelFilter($nList, $nMenuID, $nCancelFilter, $nReederID)
 function CheckContractData($aPostData, &$aContractData)
 {
 	//DebugArray($aPostData, "Contracts - CheckContractData: aPostData");
-	$aMsg = array();												// Msg leer vorbelegen
+	$aMsg = [];												// Msg leer vorbelegen
 
 	$nContractId										= SecureInput($aPostData['cDbId']);
 	$aContractData['RoleID']['Value']					= SecureInput($aPostData['RoleID']);
 	$aContractData['RoleID']['Mandatory']				= 0;
 	$aContractData['RoleID']['Name']					= "Role ID";
-	
+
 	$aContractData['PortOrigin']['Value']				= SecureInput($aPostData['PortOrigin']);
 	$aContractData['PortOrigin']['Mandatory']			= 0;
 	$aContractData['PortOrigin']['Name']				= "Port Origin";
@@ -2926,7 +2949,7 @@ function CheckContractData($aPostData, &$aContractData)
 	$aContractData['Time24']['Value']					= SecureInput($aPostData['Time24']);
 	$aContractData['Time24']['Mandatory']				= 0;
 	$aContractData['Time24']['Name']					= "Approxe Time 24 hours";
-	
+
 //	$aContractData['Atd4']['Value']						= SecureInput($aPostData['Atd4']);
 //	$aContractData['Atd4']['Mandatory']					= 0;
 //	$aContractData['Atd4']['Name']						= "Add Travel Data";
@@ -2970,12 +2993,12 @@ function CheckContractData($aPostData, &$aContractData)
 			$sDropOffTime	= SecureInput($aPostData['DropOffTime'][$nPdKey]);
 			$sPmscDbId		= SecureInput($aPostData['PmscDbId'][$nPdKey]);
 			$sPmscId		= SecureInput($aPostData['PmscId'][$nPdKey]);
-		
+
 			//protoc("sPmscDbId", $sPmscDbId);
 			//protoc("nPdKey", $nPdKey);
 
-			strpos($sBoardingTime, '.') == 2 ? $sBoardingTime[2] = ':' : '';
-			strpos($sDropOffTime, '.')  == 2 ? $sDropOffTime[2]  = ':' : '';
+			strpos((string) $sBoardingTime, '.') == 2 ? $sBoardingTime[2] = ':' : '';
+			strpos((string) $sDropOffTime, '.')  == 2 ? $sDropOffTime[2]  = ':' : '';
 
 			if ($sBoardingEta == "")
 			{
@@ -3013,8 +3036,8 @@ function CheckContractData($aPostData, &$aContractData)
 				break;
 			}
 
-			$sBoardingDate = str_replace('.', ' ', $sBoardingEta);
-			$sDropOffDate  = str_replace('.', ' ', $sDropOffEta);
+			$sBoardingDate = str_replace('.', ' ', (string) $sBoardingEta);
+			$sDropOffDate  = str_replace('.', ' ', (string) $sDropOffEta);
 			$sTestBoarding = explode(' ', $sBoardingDate);
 			$sTestDropOff  = explode(' ', $sDropOffDate);
 			$BoardingDay    = $sTestBoarding[0];
@@ -3051,7 +3074,7 @@ function CheckContractData($aPostData, &$aContractData)
 			// $aOnBoardTime = CalculateTimeDiff($sBoardingEta, $sBoardingTime, $sDropOffEta, $sDropOffTime, $aGmtTimes);
 			$aOnBoardTime = CalculateTimeDiff($sBoardingEta, $sBoardingTime, $sDropOffEta, $sDropOffTime);
 			//DebugArray($aOnBoardTime, "aOnBoardTime");
-		
+
 			if (($aOnBoardTime['Std'] < 0) ||
 				($aOnBoardTime['Min'] < 0))
 			{
@@ -3082,7 +3105,7 @@ function CheckContractData($aPostData, &$aContractData)
 
 				if (($sUntil != "") && ($sUntil < $sEnd))
 					$aMsg['Warn'] = "Flagstate regulations apply. ". GetCompanyNameById($sPmscId) ." dropoff after flagstate regulation end.<br>\n";
-	
+
 				if ($sUntil == "")
 					$aMsg['Warn'] .= "Flagstate regulations apply. ". GetCompanyNameById($sPmscId) ." does not comply!<br>\n";
 			}
@@ -3097,7 +3120,7 @@ function CheckContractData($aPostData, &$aContractData)
 //		SecureInput($aPostData['StatementChange'] == "1") 		? InsertContractLastAction($nContractId, "Contract Statement Changed")	 			 : "";
 		SecureInput($aPostData['ViaPortApxChange'] == "1") 		? InsertContractLastAction($nContractId, "Via Port Aprrox. ETA Changed") 			 : "";
 	}
-	
+
 	return $aMsg;
 } // CheckContractData()
 
@@ -3140,7 +3163,8 @@ function CheckContractData($aPostData, &$aContractData)
 
 function ConcludeContract($nCwdId, $sWho, $nPricingId, $sCoId, $sRoleID, $nList)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sNoticeText = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$nDefIdx 	= 1;												// Default Index
 	$sMsg 	 	= "";												// Messagestring
 	$sTermsAdd	= "";
@@ -3251,7 +3275,10 @@ function ConcludeContract($nCwdId, $sWho, $nPricingId, $sCoId, $sRoleID, $nList)
 
 function ContractCancelation($aContractData, $aPmscPortData, $nMenuId, $nList, $nContractRefId, $sCoId)
 {
-	global $nPostCurrency; 
+	$sAcceptCostYesNo = null;
+ $sAcceptCostYesChecked = null;
+ $sAcceptCostNoChecked = null;
+ global $nPostCurrency; 
 
 	$nDefIdx				= 1;
 	$nAnzTabs				= 10;
@@ -3259,7 +3286,7 @@ function ContractCancelation($aContractData, $aPmscPortData, $nMenuId, $nList, $
 	$sCausePmscNoChecked	= "";
 
 	isset($_POST['CausePmscYesNo'])	&& $_POST['CausePmscYesNo'] != "" ? $sCausePmscYesNo	= SecureInput($_POST['CausePmscYesNo'])	: $sCausePmscYesNo = "";
-	
+
 	DebugArray($aContractData, "aContractData");					// Debug Ausgabe
 
 	$aPricingData = GetPricingDetails($aContractData[$nDefIdx]['ID'], $aContractData[$nDefIdx]['ConcludeWithPricingID']);
@@ -3445,10 +3472,11 @@ function ContractCancelation($aContractData, $aPmscPortData, $nMenuId, $nList, $
 
 function ContractsSave($aPostData, $aGetData, $aUserData)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aMsg = [];
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	global $aUseContract;											// Condition Array
 
-	$aContractData	= array();										// Contract Daten array
+	$aContractData	= [];										// Contract Daten array
 	$nDeb 			= false;										// Debug
 	$nDefIdx		= 1;											// default Index
 	$sMsg 			= "";											// Messagestring
@@ -3463,7 +3491,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData)
 	}
 
 	//DebugArray($aPostData);										// Debugausgabe des Arrays
-	
+
 
 //---
 //- Laufende Nr ermitteln
@@ -3537,7 +3565,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData)
 
 	$sBmp4YesNo == 'Yes' ? $sBmp4YesNo	= 1 : $sBmp4YesNo	= 0;
 	$sFaYesNo 	== 'Yes' ? $sFaYesNo 	= 1 : $sFaYesNo 	= 0;
-	
+
 
 //---
 //- Text (Kommunikation) aufbereiten
@@ -3553,8 +3581,8 @@ else
 	$sStatementLockSo = "";
 	$sStatementLockPmsc = "";
 }
-	
-	$sNoticeText = ltrim($sNoticeText);
+
+	$sNoticeText = ltrim((string) $sNoticeText);
 	$sNoticeText = ConvertStr($sNoticeText);
 
 	if ($sNoticeText != "")											// Wenn neuer Text vorhanden
@@ -3594,11 +3622,11 @@ else
 
 		//$aTerms = GetTermsByCompanyId($sPmscId);
 
-		strpos($sBoardingTime, '.') == 2 ? $sBoardingTime[2] = ':' : '';
-		strpos($sDropOffTime, '.')  == 2 ? $sDropOffTime[2]  = ':' : '';
-		strpos($sTime72, '.')  == 2 ? $sTime72[2]  = ':' : '';
-		strpos($sTime48, '.')  == 2 ? $sTime48[2]  = ':' : '';
-		strpos($sTime24, '.')  == 2 ? $sTime24[2]  = ':' : '';
+		strpos((string) $sBoardingTime, '.') == 2 ? $sBoardingTime[2] = ':' : '';
+		strpos((string) $sDropOffTime, '.')  == 2 ? $sDropOffTime[2]  = ':' : '';
+		strpos((string) $sTime72, '.')  == 2 ? $sTime72[2]  = ':' : '';
+		strpos((string) $sTime48, '.')  == 2 ? $sTime48[2]  = ':' : '';
+		strpos((string) $sTime24, '.')  == 2 ? $sTime24[2]  = ':' : '';
 
 
 //---
@@ -3621,14 +3649,14 @@ else
 			$aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr);	// Terms ermitteln
 			//DebugArray($aTerms, "aTerms 2");						// Debug Ausgabe
 
-			if (count($aTerms) > 0)									// Button anzeigen, wenn Term vorhanden 
+			if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)									// Button anzeigen, wenn Term vorhanden 
 			{
 				if ($aTerms[$nDefIdx]['ButtonText'] != "")			// Nur wenn Button Text vorhanden
 				{
 					//protoc("ButtonText", $aTerms[$nDefIdx]['ButtonText']);
 					$sTmpTerm = "sMrqTermsId".$nTermNr;				// Variable erzeugen
 					//protoc("sTmpTerm", $sTmpTerm);
-					$$sTmpTerm = $aTerms[$nDefIdx]['ID'];			// Wert in Variable speichern
+					${$sTmpTerm} = $aTerms[$nDefIdx]['ID'];			// Wert in Variable speichern
 				}
 			}
 		} // for
@@ -3644,7 +3672,7 @@ else
 
 		if ($nDeb == true)
 			ProtocN("Contracts: (Begin Transaction) sSqlContractStart", $sSqlContractStart, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 		if ($bSqlExecAUS == false)
 		{
 			$db 		= new db();
@@ -3815,7 +3843,7 @@ if ($bUseStatements == true)
 					$sViaEtd	= sqlPrepareDate(SecureInput($aPostData['ViaPortEtd'][$nViaKey]));
 					//$sViaApxEta	= sqlPrepareDate(SecureInput($aPostData['ViaPortApxEta'][$nViaKey]));
 					//printf("nViaKey=(%d), aViaEntry=(%s), Port=(%s)<br>\n", $nViaKey, print_r($aViaEntry, true), $aPostData['ViaPort'][$nViaKey]);
-						
+
 					$sSqlViaPorts = "	UPDATE 	ContractViaPorts
 										SET		  Port	 = '". $sViaPort ."'
 												, Eta	 = ". $sViaEta ."
@@ -3823,16 +3851,16 @@ if ($bUseStatements == true)
 										WHERE	ContractRefID = ". $nCDbId ."
 												AND ViaLfdNr = ". $nViaKey ."
 						;";
-	
+
 					if ($nDeb == true)
 						ProtocN("Contracts: sSqlViaPorts", $sSqlViaPorts, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 					if ($bSqlExecAUS == false)
 					{
 						$db 		= new db();
 						$aDbResult	= $db->execute($sSqlViaPorts);
 						unset($db);
-	
+
 						if ($aDbResult == false)
 						{
 							ProtocN("Contracts: Problems occurred when saving", $sSqlViaPorts, false, __FUNCTION__, __LINE__, "Err.log");
@@ -3896,7 +3924,7 @@ if ($bUseStatements == true)
 
 //					$sStateCaptStandByHours	= SecureInput($aPostData['StateCaptStandByHours'][$nStateKey]);
 //					$sStateCaptOnBoardHours	= SecureInput($aPostData['StateCaptOnBoardHours'][$nStateKey]);
-					
+
 					$sStatePmscStandByDate	= SecureInput($aPostData['StatePmscStandByDate'][$nStateKey]);
 					$sStatePmscStandByTime	= SecureInput($aPostData['StatePmscStandByTime'][$nStateKey]);
 					$sStatePmscBoardPort	= SecureInput($aPostData['StateCaptBoardPort'][$nStateKey]);
@@ -3954,7 +3982,7 @@ if ($bUseStatements == true)
 											WHERE	ContractRefID 	  		= ". $nCDbId ."
 													AND ID 			  		= ". $nStateKey ."
 							;";
-		
+
 						if ($nDeb == true)
 							protoc("Contracts  - ContractsSave: UPDATE sSqlStatements", $sSqlStatements, DEBUG_LOGFILE);
 					}
@@ -4000,7 +4028,7 @@ if ($bUseStatements == true)
 															, '". $sStatePmscOnBoardHours ."'
 														)	
 							;";
-		
+
 						if ($nDeb == true)
 							ProtocN("Contracts: sSqlStatements", $sSqlStatements, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 					}
@@ -4010,7 +4038,7 @@ if ($bUseStatements == true)
 						$db 		= new db();
 						$aDbResult	= $db->execute($sSqlStatements);
 						unset($db);
-	
+
 						if ($aDbResult == false)
 						{
 							ProtocN("Contracts: Problems occurred when saving", $sSqlStatements, false, __FUNCTION__, __LINE__, "Err.log");
@@ -4040,7 +4068,7 @@ if ($bUseStatements == true)
 			$sStatementLockFromPmscValue = "";
 
 			$sOperationsPmsc = MSSqlRealEscapeString(GetOperationsByClientId($sPmscId));
-			
+
 			if (($sDate24 != "") && ($sTime24 != ""))
 			{
 				$sSave24Text  = ", Save24 ";
@@ -4292,11 +4320,11 @@ if ($bUseStatements == true)
 					$sViaEta	= sqlPrepareDate(SecureInput($aPostData['ViaPortEta'][$nViaKey]));
 					$sViaEtd	= sqlPrepareDate(SecureInput($aPostData['ViaPortEtd'][$nViaKey]));
 					//$sViaApxEta	= sqlPrepareDate(SecureInput($aPostData['ViaPortApxEta'][$nViaKey]));
-					
+
 					if ($sViaPort == "")
 						continue;
 					//printf("nViaKey=(%d), aViaEntry=(%s), Port=(%s)<br>\n", $nViaKey, print_r($aViaEntry, true), $aPostData['ViaPort'][$nViaKey]);
-						
+
 					$sSqlViaPorts = "INSERT INTO ContractViaPorts
 													(
 														ContractRefID
@@ -4314,10 +4342,10 @@ if ($bUseStatements == true)
 														, ". $sViaEtd ."
 													)
 						;";
-	
+
 					if ($nDeb == true)
 						ProtocN("Contracts: sSqlViaPorts", $sSqlViaPorts, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 					if ($bSqlExecAUS == false)
 					{
 						$db 		= new db();
@@ -4345,16 +4373,16 @@ if ($bUseStatements == true)
 		if ($sMsg == "")											// Wenn kein Fehler vorliegt
 		{
 			$sSqlContractCommit = "COMMIT TRANSACTION Contracts;";
-	
+
 			if ($nDeb == true)
 				ProtocN("Contracts: ContractsSave (Commit Transaction): sSqlContractCommit", $sSqlContractCommit, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 			if ($bSqlExecAUS == false)
 			{
 				$db 		= new db();
 				$aDbResult	= $db->execute($sSqlContractCommit);
 				unset($db);
-	
+
 				if ($aDbResult == false)
 				{
 					ProtocN("Contracts: Problems occurred when Execute", $sSqlContractCommit, false, __FUNCTION__, __LINE__, "Err.log");
@@ -4412,7 +4440,8 @@ function CreateContractID($sIMO, $sRoleID, $sClientLfdNr, $nLfdContractNr)
 
 function CreateSortOptions($sDbOrder)
 {
-	switch ($sDbOrder)
+	$aSortOptions = [];
+ switch ($sDbOrder)
 	{
 		case "TimeSheet":
 			$aSortOptions[0]['name'] = 'TsDateGmt';					// Sortieren nach
@@ -4479,7 +4508,9 @@ function DateFilter($nList, $nMenuID, $nCancelFilter, $nReederID, $sDateFrom, $s
 
 function DeclineContract($nCwdId, $sWho)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sRoleID = null;
+ $nList = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$nDeb 		= false;											// Debug
 	$sMsg 		= "";												// Messagestring
 	$bSendMail	= false;											// Schalter fuer Mail versenden
@@ -4586,23 +4617,15 @@ function DeclineContract($nCwdId, $sWho)
 
 function GetContractData($sRoleID, $nCompanyID, $sCoId, $nCDBID, $sMode, $sStep, $nList)
 {
-	$sOrder = "";
+	$sAddWhere = null;
+ $sAddSelect = null;
+ $sOrder = "";
 
-	switch ($sRoleID)
-	{
-		case CLIENT_PMSC:
-			$sWhere = "WHERE fk_pmsc = ". $nCompanyID ." ";
-			break;
-
-		case CLIENT_REEDER:
-		case ClIENT_BROKER:
-			$sWhere = "WHERE CompanyID = ". $nCompanyID ." ";
-			break;
-
-		default:
-			$sWhere = "";
-			break;
-	} // switch
+	$sWhere = match ($sRoleID) {
+     CLIENT_PMSC => "WHERE fk_pmsc = ". $nCompanyID ." ",
+     CLIENT_REEDER, \CLIENT_BROKER => "WHERE CompanyID = ". $nCompanyID ." ",
+     default => "",
+ }; // switch
 
 	if ($nList == CONTRACTED_VOYAGES)
 	{
@@ -4631,7 +4654,7 @@ function GetContractData($sRoleID, $nCompanyID, $sCoId, $nCDBID, $sMode, $sStep,
 	}
 	elseif ($nList == PROPOSED_CONTRACTS)
 		$sAddWhere .= " WHERE Proposed IS NOT NULL AND Accepted IS NULL ";
-	
+
 	if ($sStep == "first")											// Auf den ersten Satz
 	{
 		$sAddSelect = "LIMIT 1";
@@ -4701,7 +4724,7 @@ function GetContractData($sRoleID, $nCompanyID, $sCoId, $nCDBID, $sMode, $sStep,
 //- Datensatz -> DB
 //--
 //	CASE	WHEN DATEDIFF(minute, c.Save24, CURRENT_TIMESTAMP) > 60  umgestellt zu TIMEDIFF (MySql), Wenn Sec dabei rauskommen, umstellen mit TIME_TO_SEC
-	
+
 	$sSql = "	SELECT		c.ID,
 							c.ContractID,
 							c.IMO,
@@ -4851,7 +4874,7 @@ function GetLfdContractNoByCompanyId($nCompanyId)
 		$aContractId = preg_split('[/]', $sContractId, 4, PREG_SPLIT_NO_EMPTY);
 		//DebugArray($aContractId, "Contracts - GetLfdContractNoByCompanyId: aContractId");
 
-		if (count($aContractId) < 4)								// Contract ID unvollstaendig
+		if ((is_countable($aContractId) ? count($aContractId) : 0) < 4)								// Contract ID unvollstaendig
 			$nLfdNr = -1;											// Fehler
 		else
 			$nLfdNr = $aContractId[3];								// Lfd Nr uebernehmen
@@ -4896,11 +4919,11 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $nReederID, $nCancelFil
 {
 	$sWhere = "";
 
-	if (stristr($sDbOrder, "DropOffEta"))
-		$sDbOrder = str_replace("DropOffEta", "DropOffEtaSort", $sDbOrder);
+	if (stristr((string) $sDbOrder, "DropOffEta"))
+		$sDbOrder = str_replace("DropOffEta", "DropOffEtaSort", (string) $sDbOrder);
 
-	if (stristr($sDbOrder, "BoardingEta"))
-		$sDbOrder = str_replace("BoardingEta", "BoardingEtaSort", $sDbOrder);
+	if (stristr((string) $sDbOrder, "BoardingEta"))
+		$sDbOrder = str_replace("BoardingEta", "BoardingEtaSort", (string) $sDbOrder);
 
 	if ($bStart == true)											// Beim Startaufruf ohne Company ID
 		$nReederID = 0;
@@ -4914,7 +4937,7 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $nReederID, $nCancelFil
 			break;
 
 		case CLIENT_REEDER:
-		case ClIENT_BROKER:
+		case \CLIENT_BROKER:
 			$sWhere = "WHERE c.CompanyID = ". $nCompanyID ." ";
 			break;
 
@@ -4984,7 +5007,7 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $nReederID, $nCancelFil
 							 ";
 				break;
 		} // switch
-		
+
 	}
 	elseif ($nList == COMPLETED_CONTRACTS)							// Completed Contracts
 	{
@@ -5360,16 +5383,16 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 	$nCols = 10;
 
 	//protoc("sRoleID", $sRoleID);
-	
+
 	if ($sRoleID == "")
 	{
-		$aColumnheader	= array("Contract ID",	"Ship Manager / Broker",	"Vessel",		"IMO",	"PMSC",		"Boarding Point",	"Boarding ETA",	"Drop Off Point",	"Drop Off ETA", "Status", "approved",			  "Granted access<br>expiration date",	"Last action",	"");
-		$aDbFields		= array("ContractID",	"CompanyName",				"VesselName",	"IMO",	"PmscName",	"BoardingPoint",	"BoardingEta",	"DropOffPoint",	 	"DropOffEta",	"Status", "ApproveDeclineByPmsc", "GrantedAccess",  					"LastAction", 	"Do");
+		$aColumnheader	= ["Contract ID", "Ship Manager / Broker", "Vessel", "IMO", "PMSC", "Boarding Point", "Boarding ETA", "Drop Off Point", "Drop Off ETA", "Status", "approved", "Granted access<br>expiration date", "Last action", ""];
+		$aDbFields		= ["ContractID", "CompanyName", "VesselName", "IMO", "PmscName", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta", "Status", "ApproveDeclineByPmsc", "GrantedAccess", "LastAction", "Do"];
 	}
 	else
 	{
-		$aColumnheader	= array("Contract ID",	"Ship Manager / Broker",	"Vessel",		"IMO",	"PMSC",		"Boarding Point",	"Boarding ETA",	"Drop Off Point",	"Drop Off ETA", "Status", "Granted access<br>expiration date",	"Last action",	"");
-		$aDbFields		= array("ContractID",	"CompanyName",				"VesselName",	"IMO",	"PmscName",	"BoardingPoint",	"BoardingEta",	"DropOffPoint",	 	"DropOffEta",	"Status", "GrantedAccess",  					"LastAction", 	"Do");
+		$aColumnheader	= ["Contract ID", "Ship Manager / Broker", "Vessel", "IMO", "PMSC", "Boarding Point", "Boarding ETA", "Drop Off Point", "Drop Off ETA", "Status", "Granted access<br>expiration date", "Last action", ""];
+		$aDbFields		= ["ContractID", "CompanyName", "VesselName", "IMO", "PmscName", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta", "Status", "GrantedAccess", "LastAction", "Do"];
 	}
 
 	$aListContracts = GetListContracts($nList, $sRoleID, $nCompanyID, $nReederID, $nCancelFilter, $sDateFrom, $sDateTo, $bStart, $sDbOrder);
@@ -5377,13 +5400,13 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 
 	HtmlTrOpen();
 	echo "<TD colspan='". $nCols ."'>\n";
-	OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", true, false, false, array(), 100, $nCols);
+	OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", true, false, false, [], 100, $nCols);
 
 
 //---
 //- Daten anzeigen
 //---
-	if (count($aListContracts) > 0)
+	if ((is_countable($aListContracts) ? count($aListContracts) : 0) > 0)
 	{
 		foreach($aListContracts AS $aDbEntry)
 		{
@@ -5544,7 +5567,7 @@ function LockFixContract($aPostData)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-		
+
 	}
 
 	$nInvoiceId = CopyInvoiceProvisioalToFinal(SecureInput($aPostData['ConcludeWithPricingId']));
@@ -5577,7 +5600,9 @@ function LockFixContract($aPostData)
 
 function MakeAutoVesselSelect($nKey, $sName, $sValue, $bReadOnly = true, $nTabIndex = 0)
 {
-	$bReadOnly == true ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
+	$sValueClass = null;
+ $sTabindex = null;
+ $bReadOnly == true ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
 	$bReadOnly == true ? $sValueClass 	.= " background_inactive"  	: "";
 
 	if (($nTabIndex > 0) && ($bReadOnly == false))
@@ -5662,7 +5687,7 @@ function MakeAutoVesselSelect($nKey, $sName, $sValue, $bReadOnly = true, $nTabIn
 //-						- $bMrqHelp, $bPmscHelp, $bSmHelp zugefuegt			-
 //---------------------------------------------------------------------------
 
-function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitle, $sMode, $nList, $sCoId, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sBodyJSFileName = "", $bBack = true, $bPricing = false, $aTmpArg = array())
+function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitle, $sMode, $nList, $sCoId, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sBodyJSFileName = "", $bBack = true, $bPricing = false, $aTmpArg = [])
 {
 	global $sBgColor;
 	global $bMrqHelp;
@@ -5671,9 +5696,9 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 
 	//DebugArray($aTmpArg, "aTmpArg");
 
-	if (strlen($sBgColor) < 7)
+	if (strlen((string) $sBgColor) < 7)
 		$sBgColor = "#FFFFFF";
-	
+
 	if ($sBodyFunction == "")
 		echo "	<body style='background-color:". $sBgColor .";'>\n";
 	else 
@@ -5743,7 +5768,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 		if ($aBerechtigung[$nBerID]['RW'] == 1)
 		{
 			echo "<input type='button' value='Propose'	class='button' onclick=\"javascript:ProposeContract('". $nMenuID ."', '". $nList ."');\">\n";
-			
+
 			if (($sRoleID == CLIENT_REEDER) ||						// Ship Manager
 				($sRoleID == CLIENT_BROKER))						// Broker
 			{
@@ -5766,7 +5791,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 		echo "<input type='button' value='Create temporary access' class='button' style='". $sTmpAccessButtonColor ."' onclick=\"javascript:CreateTmpShowAccess('". $nMenuID ."', '". $sCoId ."', '". $aTmpArg['cDbId'] ."', '". $aTmpArg['CompanyID'] ."');\">\n";
 	}
 
-	
+
 	if ((($nList == CONCLUDED_CONTRACTS) ||
 		($nList == COMPLETED_CONTRACTS)) &&
 		($sCoId != ""))
@@ -5794,21 +5819,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 //---
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "&nbsp;<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -5818,9 +5833,9 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 	{
 		$aPersContact = GetPersonalContact($sRoleID);
 		//DebugArray($aPersContact);
-		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>";
+		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
 //		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."');\">\n";
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."');\">\n";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."');\">\n";
 	}
 
 	if (($sRoleID == CLIENT_MRQ) &&
@@ -5862,7 +5877,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 //	echo "			<span class='title' id='title'>&nbsp;&nbsp;". $sTitle ." </span>";
 	echo "		</TD>\n";
 	HtmlTrClose();
-	
+
 
 //---
 //- Message
@@ -5915,16 +5930,16 @@ function OwnHtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sFunction = "
 	echo "	<META name='robots' content='noindex' />\n";
 	echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/lus.css\">\n";
 	echo "	<META http-equiv=Content-Type content=\"text/html; charset=iso-8859-1\">\n";
-	
+
 	echo "	<script type=text/javascript src=jscript/jstools.js></script>\n";
 	echo "	<script type=text/javascript src=jscript/ajax.js></script>\n";
-	
+
 	if ($sJSFile != "")
 		echo "	<script type=text/javascript src=jscript/". $sJSFile .".js></script>\n";
 
 	if ($sJSFile2 != "")
 		echo "	<script type=text/javascript src=jscript/". $sJSFile2 .".js></script>\n";
-		
+
 	if ($sJSFile3 != "")
 		echo "	<script type=text/javascript src=jscript/". $sJSFile3 .".js></script>\n";
 
@@ -5934,10 +5949,10 @@ function OwnHtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sFunction = "
 
 
 			". $sFunction ."
-			
-			
+
+
 		";
-	
+
 	echo "	-->\n";
 	echo "	</script>\n";
 	if (defined('AUTOSUGGEST') && AUTOSUGGEST) 
@@ -5983,7 +5998,7 @@ function OwnHtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sFunction = "
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = array(), $nTableWidth = 100, $nColspan = 1)
+function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = [], $nTableWidth = 100, $nColspan = 1)
 {
 	$bExport == true ? $nBorder = 1  : $nBorder = 0;
 	$bExport == true ? $nAnzLeer = 0 : "";
@@ -6062,7 +6077,7 @@ function ReopenContract($nReOpenId, $sMode)
 
 	$aSameContr = GetSameContractIDs($nReOpenId);	
 	//protoc("aSameContr", print_r($aSameContr, true), DEBUG_LOGFILE);
-	
+
 	switch ($sMode)
 	{
 		case "rewdr":												// Reopen Withdrawn
@@ -6163,7 +6178,7 @@ function SelectReeder($nMenuID, $nReederID, $nList, $nCancelFilter)
 	foreach ($aReeder AS $aReederEntry)
 	{
 		$sSelected = $nReederID == $aReederEntry['ID'] ? " selected" : "";
-		echo "<OPTION value='". $aReederEntry['ID'] ."' ". $sSelected ."> ". htmlentities($aReederEntry['ShipManagerName']) ."</OPTION>\n";
+		echo "<OPTION value='". $aReederEntry['ID'] ."' ". $sSelected ."> ". htmlentities((string) $aReederEntry['ShipManagerName']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";
@@ -6185,7 +6200,8 @@ function SelectReeder($nMenuID, $nReederID, $nList, $nCancelFilter)
 
 function SelectRegion($nMenuId, $nRegionId, $nTabIndex = 0)
 {
-	$sSelect = "";
+	$sTabindex = null;
+ $sSelect = "";
 
 	$sSql = "SELECT ID, Name FROM lov_areas WHERE deleted IS NULL ORDER BY sort, name;";
 	//ProtocN("Conracts: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -6195,17 +6211,17 @@ function SelectRegion($nMenuId, $nRegionId, $nTabIndex = 0)
 
 	if ($nTabIndex > 0)
 		$sTabindex = $nTabIndex > 0 ? "tabindex='". $nTabIndex ."'" : "";
-	
+
 	echo "<TD colspan='2' class='ohne_rahmen width_200px'>\n";
 	echo "<SELECT name='Region' id='Region' ". $sTabindex ." onchange=\"javascript:ShowPmsc('". $nMenuId ."', this.options[this.selectedIndex].value); return true;\">\n";
 	echo "<OPTION value=0> </OPTION>\n";
-	
+
 	foreach ($aRegions AS $nRegionKey => $aRegionValue)
 	{
 		$aRegionValue['ID'] == $nRegionId ? $sSelect = " selected" : $sSelect = "";
 		echo "<OPTION value='". $aRegionValue['ID'] ."' ". $sSelect ."> ". $aRegionValue['Name'] ."</OPTION>\n";
 	} // foreach
-	
+
 	echo "</SELECT>\n";
 	echo "</TD>\n";
 } // SelectRegion()
@@ -6258,52 +6274,52 @@ function SelectUseCondition($aUseContract, $nCondition, $nMyId, $nReederID, $nPm
 //		$aUseContr = array('', 'MRQ', 'X', 'X');
 
 // Alle Terms
-	if ((count($aTermsSo) > 0) &&									// SO Terms vorhanden
-		(count($aTermsPmsc) > 0) &&									// UND PMSC Terms vorhanden
-		(count($aTermMrq) > 0))										// UND MRQ Terms vorhanden
+	if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&									// SO Terms vorhanden
+		((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&									// UND PMSC Terms vorhanden
+		((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))										// UND MRQ Terms vorhanden
 	{
 		$aUseContr = $aUseContract;									// Array komplett uebernehem
 	}
-	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
-			(count($aTermsPmsc) == 0) &&							// ABER keine PMSC Terms vorhanden
-			(count($aTermMrq) == 0))								// UND keine MRQ Terms vorhanden				
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// ABER keine PMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// UND keine MRQ Terms vorhanden				
 	{
-		$aUseContr = array('', 'X', 'Ship Manager', 'X');			// Nur SO Terms
+		$aUseContr = ['', 'X', 'Ship Manager', 'X'];			// Nur SO Terms
 	}
-	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
-			(count($aTermsPmsc) > 0) &&								// ABER PMSC Terms vorhanden
-			(count($aTermMrq) == 0))								// UND keine MRQ Terms vorhanden
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// ABER PMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// UND keine MRQ Terms vorhanden
 	{
-		$aUseContr = array('', 'X', 'X', 'PMSC');					// Nur PMSC Terms
+		$aUseContr = ['', 'X', 'X', 'PMSC'];					// Nur PMSC Terms
 	}
-	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
-			(count($aTermsPmsc) == 0) &&							// UND keine PMSC Terms vorhanden
-			(count($aTermMrq) > 0))									// ABER MRQ Terms vorhanden
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// UND keine PMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// ABER MRQ Terms vorhanden
 	{
-		$aUseContr = array('', 'MRQ', 'X', 'X');					// Nur MRQ Terms
+		$aUseContr = ['', 'MRQ', 'X', 'X'];					// Nur MRQ Terms
 	}
-	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
-			(count($aTermsPmsc) > 0) &&								// UND PMSC Terms vorhanden
-			(count($aTermMrq) == 0))								// ABER keine MRQ Terms vorhanden
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// UND PMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// ABER keine MRQ Terms vorhanden
 	{
-		$aUseContr = array('', 'X', 'Ship Manager', 'PMSC');		// Nur SO + PMSC Terms
+		$aUseContr = ['', 'X', 'Ship Manager', 'PMSC'];		// Nur SO + PMSC Terms
 	}
-	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
-			(count($aTermsPmsc) == 0) &&							// ABER keine PMSC Terms vorhanden
-			(count($aTermMrq) > 0))									// ABER MRQ Terms vorhanden
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// ABER keine PMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// ABER MRQ Terms vorhanden
 	{
-		$aUseContr = array('', 'MRQ', 'Ship Manager', 'X');			// Nur SO + MRQ Terms 
+		$aUseContr = ['', 'MRQ', 'Ship Manager', 'X'];			// Nur SO + MRQ Terms 
 	}
-	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
-			(count($aTermsPmsc) > 0) &&								// ABER kPMSC Terms vorhanden
-			(count($aTermMrq) > 0))									// UND MRQ Terms vorhanden
+	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// ABER kPMSC Terms vorhanden
+			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// UND MRQ Terms vorhanden
 	{
-		$aUseContr = array('', 'MRQ', 'X', 'PMSC');					// Nur PMSC + MRQ Terms
+		$aUseContr = ['', 'MRQ', 'X', 'PMSC'];					// Nur PMSC + MRQ Terms
 	}
 
 	echo "<TD class='ohne_rahmen contract_info_bg'>\n";
 	echo "<SELECT name='UseCondition[". $nMyId ."]' id='UseCondition[". $nMyId ."]'>\n";
-	
+
 	foreach ($aUseContr AS $nContrKey => $aUseContrEntry)
 	{
 		if (($nContrKey == 0) || ($aUseContrEntry == 'X'))			// Erstes + leeres Element uebergehen
@@ -6312,7 +6328,7 @@ function SelectUseCondition($aUseContract, $nCondition, $nMyId, $nReederID, $nPm
 		$nContrKey == $nCondition ? $sSelect = " selected" : $sSelect = "";
 		echo "<OPTION value='". $nContrKey ."' ". $sSelect ."> ". $aUseContrEntry ." </OPTION>\n";
 	} // foreach
-	
+
 	echo "</SELECT>\n";
 	echo "</TD>\n";
 } // SelectUseCondition()
@@ -6384,7 +6400,8 @@ function SetzeContractsMitSameContrIdWithdrawn($nCwdId)
 
 function UnLockStatement($nContractId, $sWhich = "", $bInfo = false)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sMsg = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 
 	switch ($sWhich)
 	{
@@ -6418,7 +6435,7 @@ function UnLockStatement($nContractId, $sWhich = "", $bInfo = false)
 				WHERE	ID = ". $nContractId ." 
 			;";
 	//ProtocN("Contracts: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();
@@ -6477,7 +6494,7 @@ function WithdrawnContract($nCwdId, $sWho)
 	}
 	else
 		ProtocN("Contracts: sSqlContract", $sSqlContract, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 
 	return $sMsg;
 } // WithdrawnContract()

@@ -64,8 +64,8 @@ if ($_POST["user"] != "" && $_POST["pw"] != "")						// User + PW erfasst?
 		$nFilter		= 0;										// Filterwert
 		$nSeite			= 0;										// Seitenzahl
 		$nClientId		= '';										// Client-ID (f�r SubAdmins)
-		$aColumnheader	= array("ID",	 "Name", 	 "Login",	  "Password");	// Tabellenheader
-		$aDbFields		= array("MrqID", "UserName", "LoginName", "Password");	// DB Fields
+		$aColumnheader	= ["ID", "Name", "Login", "Password"];	// Tabellenheader
+		$aDbFields		= ["MrqID", "UserName", "LoginName", "Password"];	// DB Fields
 
 
 //---
@@ -116,14 +116,14 @@ function MrqPwOut($aDbData, $aDbFields)
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		HtmlTrOpen();
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sStyle2 	 = "";										// Style
 			$sText		 = "";										// Ausgabetext
 			$sStyleFirst = ($nZeile % 2 == 0) ? "" : "background-color:Gainsboro;";
 			$sText 		 = $aDbEntry[$sFn];		
-	
+
 			$sStyle2 = "white-space:nowrap;";
 			$sStyle  = $sStyleFirst . $sStyle2;
 
@@ -177,20 +177,20 @@ if ($bHtmlAusgabe)
 					<tr style="background-color:#B0C4DE">
 						<td colspan="2"><br>&nbsp;<span class="title">Welcome !</span>&nbsp;&nbsp;&nbsp;Please login</td>
 					</tr>
-			
+
 					<tr >
 						<td class="unten_ohne" colspan="2">&nbsp;<? echo $_GET["mode"]; ?> </td>
 					</tr>
-			
+
 					<tr >
 						<td class="unten_ohne">name:</td>
 						<td class="unten_ohne"><input type='text' name='user' autocomplete='off'></td>
 					</tr>
-			
+
 					<tr>
 						<td >password:</td><td><input type='password' name='pw' autocomplete='off'></td>
 					</tr>
-			
+
 					<tr style="background-color:#B0C4DE">
 						<td colspan="2" align="right">
 						<input type="button" class="button" value="login" onclick="submit();">&nbsp;

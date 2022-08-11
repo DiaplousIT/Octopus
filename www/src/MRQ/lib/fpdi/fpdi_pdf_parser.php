@@ -59,7 +59,7 @@ class fpdi_pdf_parser extends pdf_parser
      *
      * @var array
      */
-    public $availableBoxes = array('/MediaBox', '/CropBox', '/BleedBox', '/TrimBox', '/ArtBox');
+    public $availableBoxes = ['/MediaBox', '/CropBox', '/BleedBox', '/TrimBox', '/ArtBox'];
         
     /**
      * The constructor.
@@ -77,7 +77,7 @@ class fpdi_pdf_parser extends pdf_parser
         $this->_readPages($pages, $this->_pages);
         
         // count pages;
-        $this->_pageCount = count($this->_pages);
+        $this->_pageCount = count((array) $this->_pages);
     }
     
     /**
@@ -109,10 +109,8 @@ class fpdi_pdf_parser extends pdf_parser
     
     /**
      * Get page-resources from current page
-     *
-     * @return array|boolean
      */
-    public function getPageResources()
+    public function getPageResources(): array|bool
     {
         return $this->_getPageResources($this->_pages[$this->pageNo]);
     }
@@ -121,9 +119,8 @@ class fpdi_pdf_parser extends pdf_parser
      * Get page-resources from a /Page dictionary.
      *
      * @param array $obj Array of pdf-data
-     * @return array|boolean
      */
-    protected function _getPageResources($obj)
+    protected function _getPageResources($obj): array|bool
     {
     	$obj = $this->resolveObject($obj);
 
@@ -177,7 +174,7 @@ class fpdi_pdf_parser extends pdf_parser
      */
     protected function _getPageContent($contentRef)
     {
-        $contents = array();
+        $contents = [];
         
         if ($contentRef[0] == pdf_parser::TYPE_OBJREF) {
             $content = $this->resolveObject($contentRef);
@@ -203,10 +200,8 @@ class fpdi_pdf_parser extends pdf_parser
      * @param array $page a /Page dictionary
      * @param string $boxIndex Type of box {see {@link $availableBoxes})
      * @param float Scale factor from user space units to points
-     *
-     * @return array|boolean
      */
-    protected function _getPageBox($page, $boxIndex, $k)
+    protected function _getPageBox($page, $boxIndex, $k): array|bool
     {
         $page = $this->resolveObject($page);
         $box = null;
@@ -221,16 +216,7 @@ class fpdi_pdf_parser extends pdf_parser
             
         if (!is_null($box) && $box[0] == pdf_parser::TYPE_ARRAY) {
             $b = $box[1];
-            return array(
-                'x' => $b[0][1] / $k,
-                'y' => $b[1][1] / $k,
-                'w' => abs($b[0][1] - $b[2][1]) / $k,
-                'h' => abs($b[1][1] - $b[3][1]) / $k,
-                'llx' => min($b[0][1], $b[2][1]) / $k,
-                'lly' => min($b[1][1], $b[3][1]) / $k,
-                'urx' => max($b[0][1], $b[2][1]) / $k,
-                'ury' => max($b[1][1], $b[3][1]) / $k,
-            );
+            return ['x' => $b[0][1] / $k, 'y' => $b[1][1] / $k, 'w' => abs($b[0][1] - $b[2][1]) / $k, 'h' => abs($b[1][1] - $b[3][1]) / $k, 'llx' => min($b[0][1], $b[2][1]) / $k, 'lly' => min($b[1][1], $b[3][1]) / $k, 'urx' => max($b[0][1], $b[2][1]) / $k, 'ury' => max($b[1][1], $b[3][1]) / $k];
         } else if (!isset($page[1][1]['/Parent'])) {
             return false;
         } else {
@@ -264,7 +250,7 @@ class fpdi_pdf_parser extends pdf_parser
      */
     protected function _getPageBoxes($page, $k)
     {
-        $boxes = array();
+        $boxes = [];
 
         foreach($this->availableBoxes AS $box) {
             if ($_box = $this->_getPageBox($page, $box, $k)) {
@@ -295,9 +281,8 @@ class fpdi_pdf_parser extends pdf_parser
      * Get the rotation value of a page
      *
      * @param array $obj A /Page dictionary
-     * @return array|bool
      */
-    protected function _getPageRotation($obj)
+    protected function _getPageRotation($obj): array|bool
     {
     	$obj = $this->resolveObject($obj);
     	if (isset($obj[1][1]['/Rotate'])) {

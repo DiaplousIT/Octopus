@@ -169,14 +169,16 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PmscVettingOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $nClientId, $nDsnr)
 {
-	$bReadOnly			= $sMode == "edit" ? false : true;
-	$aColumnheader		= array("PMSC",   	"Vetting Report",	"Vetting Certificate",	"Last Vetting", 	"Next Vetting",		"ISO 28007", "Last ISO Audit");
-	$aDbFields			= array("PmscName",	"ReportFile",		"CertificateFile", 		"LastVettingDate", 	"NextVettingDate",	"IsoFile",	 "LastIsoAudit");
+	$sTabHeaderSortAdd = null;
+ $aColumnSort = null;
+ $bReadOnly			= $sMode == "edit" ? false : true;
+	$aColumnheader		= ["PMSC", "Vetting Report", "Vetting Certificate", "Last Vetting", "Next Vetting", "ISO 28007", "Last ISO Audit"];
+	$aDbFields			= ["PmscName", "ReportFile", "CertificateFile", "LastVettingDate", "NextVettingDate", "IsoFile", "LastIsoAudit"];
 	$aVettings	 		= GetPmscVettings($nClientId);				// Pmsc Vetting Daten aus DB lesen
 
-	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", $sTabHeaderSortAdd, false, false, false, array(), 100, 1, $aColumnSort);
+	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", $sTabHeaderSortAdd, false, false, false, [], 100, 1, $aColumnSort);
 
-	if (count($aVettings) > 0)										// Vetting Daten vorhanden ?
+	if ((is_countable($aVettings) ? count($aVettings) : 0) > 0)										// Vetting Daten vorhanden ?
 	{
 		foreach($aVettings  AS $aDbEntry)							// Daten durchlaufen
 		{
@@ -273,7 +275,7 @@ function PmscVettingOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 				else
 					HtmlLeerTd(3, "", $sStyleFirst);				// leere Tabs
 			}
-				
+
 			HtmlTrClose();
 			$nZeile++;												// Zeilenzaehler erhoehen
 		} // foreach

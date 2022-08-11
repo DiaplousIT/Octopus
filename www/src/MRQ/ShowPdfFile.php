@@ -144,7 +144,7 @@ function ShowPdfFileOnly($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	$sPdfFile = "Documents/Contracts/".$nContractRefId."/".$sFileName;
 	$pdf 	  = new concat_pdf();
 
-	$pdf->setFiles(array($sPdfFile));									// File Array erzeugen
+	$pdf->setFiles([$sPdfFile]);									// File Array erzeugen
 	$pdf->concat("invoice");											// PDF aneinanderhaengen
 	$pdf->Output("Invoice.pdf", "I");									// PDF anzeigen
 } // ShowPdfFileOnly
@@ -170,7 +170,7 @@ function ShowPdfFileOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 {
 	$sPdfFile = "Documents/Contracts/".$nContractRefId."/".$sInvoiceFileName;
 	$pdf 	  = new concat_pdf();
-	$aTmpArg  = array();
+	$aTmpArg  = [];
 
 	$aTmpArg['nContractRefId']	= $nContractRefId;
 	PrintDiv('TimeSheet', $aTmpArg, true);
@@ -186,10 +186,10 @@ function ShowPdfFileOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
         	protoc("ShowPdfFile - ErrInfo=Time Out erreicht", "", "Err.log");    
         	exit;
     	}
-    	usleep(2000000); 											//2 Sek warten
+    	usleep(2_000_000); 											//2 Sek warten
 	} // while
-	
-	$pdf->setFiles(array($sPdfFile, $sTmpFile));					// File Array erzeugen
+
+	$pdf->setFiles([$sPdfFile, $sTmpFile]);					// File Array erzeugen
 	$pdf->concat("invoice");										// PDF aneinanderhaengen
  	$pdf->Output("Invoice.pdf", "I");								// PDF anzeigen
 } // ShowPdfFileOut()

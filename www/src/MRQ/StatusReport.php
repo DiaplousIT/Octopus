@@ -201,7 +201,7 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$aAccess4			= array();										// Leeres Array Access for
+$aAccess4			= [];										// Leeres Array Access for
 $bStatusTimeColor	= false;											// Farbschaltungen nach Zeit
 
 
@@ -438,13 +438,13 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 		$bDontShowHere = false;
 		$aContractIds = GetContractIdsWithSameSCNo($aContractEntry['SCNo']);	// Contracte mit gleicher SCNo einlesen
 
-		if (count($aContractIds) > 0)								// Nur durchlaufen, wenn Daten vorhanden
+		if ((is_countable($aContractIds) ? count($aContractIds) : 0) > 0)								// Nur durchlaufen, wenn Daten vorhanden
 		{
 			foreach ($aContractIds AS $aContractIdsEntry)
 			{
 		 		$aProposals = GetProposalByContractID($aContractIdsEntry['ID']);
 
-	 			if (count($aProposals) == 0)						// Nur durchlaufen, wenn Daten vorhanden
+	 			if ((is_countable($aProposals) ? count($aProposals) : 0) == 0)						// Nur durchlaufen, wenn Daten vorhanden
 	 			{
 					$nList = PROPOSED_CONTRACTS;
 					$sContractId = $aContractEntry['ContractID'];
@@ -515,17 +515,17 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 		$bDontShowHere	= true;
 		$nCountProposal = 0;
 		$aContractIds	= GetContractIdsWithSameSCNo($aContractEntry['SCNo']);	// Contracte mit gleicher SCNo einlesen
-	
+
 	 	if (($aContractEntry['ConcludedByPmsc'] == "") &&			// Noch nicht Concluded by PMSC
 	 		($aContractEntry['ConcludedBySo'] == ""))				//		oder ShipManager
 	 	{
-			if (count($aContractIds) > 0)							// Nur durchlaufen, wenn Daten vorhanden
+			if ((is_countable($aContractIds) ? count($aContractIds) : 0) > 0)							// Nur durchlaufen, wenn Daten vorhanden
 			{
 		 		foreach ($aContractIds AS $aContractIdsEntry)
 				{
 					$aProposals = GetProposalByContractID($aContractIdsEntry['ID']);
 
-					if (count($aProposals) > 0)						// Proposal vorhanden
+					if ((is_countable($aProposals) ? count($aProposals) : 0) > 0)						// Proposal vorhanden
 					{
 						$nCountProposal++;							// Proposalzaehler erhoehen
 						$bDontShowHere = false;						// Anzeigen
@@ -543,7 +543,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 				$sPrButtonColorGelb  = "background-color:#FFFF00;color:#000000;";	// Button Farbe Gelb
 				$sPrButtonColorGruen = "background-color:#00FF00;color:#000000;";	// Button Farbe Gruen
 
-				if (count($aContractIds) == $nCountProposal)		// Es liegen fuer alle Proposals vor
+				if ((is_countable($aContractIds) ? count($aContractIds) : 0) == $nCountProposal)		// Es liegen fuer alle Proposals vor
 				{
 					$sButtonColor = $sPrButtonColorGruen;			// Button Gruen
 					$sColorInfo	  = "All proposals submitted";		// Button Info
@@ -626,7 +626,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	echo "</TABLE>\n";
 	echo "</TD>\n";
-	
+
 
 //---
 //- Concluded
@@ -684,7 +684,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 				$sButtonColor = "background-color:#00FF00;";		// Farbe auf Gruen setzen
 			else
 				$sButtonColor = $sButtonColorGrau;					// Sonst bleibt es grau
-			
+
 			$sColorInfo .= " | ". $aContractEntry['VesselName'] ." | ". MyEscapeString(GetCompanyNameById($aContractEntry['CompanyID'])) ." / ". MyEscapeString(GetCompanyNameById($aContractEntry['PmscID'])) ." / ". $sContractId;
 
 			if ($nEintrag % 2 == 0)
@@ -785,7 +785,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 	$nEintrag = 0;
 	$aWeapons = GetPendingWeapons(0);								// Waffen Daten aus DB holen
 
-	if (count($aWeapons > 0))										// Pending Weapons vorhanden ?
+	if (is_countable($aWeapons > 0) ? count($aWeapons > 0) : 0)										// Pending Weapons vorhanden ?
 	{
 		foreach ($aWeapons AS $nWeaponsKey => $aWeaponsEntry)
 		{
@@ -823,8 +823,8 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$nEintrag = 0;
 	$aPcasp = GetPendingPcasp();
-	
-	if (count($aPcasp > 0))											// Pending PCASP vorhanden ?
+
+	if (is_countable($aPcasp > 0) ? count($aPcasp > 0) : 0)											// Pending PCASP vorhanden ?
 	{
 		foreach ($aPcasp AS $nPcaspKey => $aPcaspEntry)
 		{
@@ -851,7 +851,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	echo "</TABLE>\n";
 	echo "</TD>\n";
-	
+
 
 //---
 //- Assessment
@@ -862,7 +862,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if (count($aAssessment > 0))									// Poor oder VeryPoor Assessment vorhanden ?
+	if (is_countable($aAssessment > 0) ? count($aAssessment > 0) : 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
@@ -924,7 +924,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 		{
 			$aPmscTerms = GetNotApprovedTerms($aPmscClientsEntry['ID'], $i);
 
-			if (count($aPmscTerms) > 0)
+			if ((is_countable($aPmscTerms) ? count($aPmscTerms) : 0) > 0)
 			{
 				if ($nEintrag % 2 == 0)
 					HtmlTrOpen();									// TR Oeffnen
@@ -950,7 +950,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aInvoices = GetNotApprovedInvoices();							// Not approved Invoices aus DB lesen
 
-	if (count($aInvoices > 0))										// Not Approved Invoices vorhanden ?
+	if (is_countable($aInvoices > 0) ? count($aInvoices > 0) : 0)										// Not Approved Invoices vorhanden ?
 	{
 		foreach ($aInvoices AS $aInvoicesEntry)						// Alle Eintraege durchlaufen
 		{
@@ -1008,7 +1008,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aPersContactData = GetPersContractRequest();					// Pers Contact Request Daten aus DB holen
 
-	if (count($aPersContactData > 0))								// Pers Contact Daten vorhanden ?
+	if (is_countable($aPersContactData > 0) ? count($aPersContactData > 0) : 0)								// Pers Contact Daten vorhanden ?
 	{
 		foreach ($aPersContactData AS $nPersContactKey => $aPersContactEntry)
 		{
@@ -1029,7 +1029,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 			}
 		} // foreach
 	}
-	
+
 	echo "</TABLE>\n";
 	echo "</TD>\n";
 
@@ -1138,7 +1138,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 			($aContractEntry['Withdrawn'] == "") &&
 			($aContractEntry['DeclinedBySo'] == "") &&
 			($aContractEntry['DeclinedByPmsc'] == "") &&
-			(count($aProposals) == 0))
+			((is_countable($aProposals) ? count($aProposals) : 0) == 0))
 		{
 			$nList = PROPOSED_CONTRACTS;
 			$sContractId = $aContractEntry['ContractID'];
@@ -1197,7 +1197,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 			($aContractEntry['Withdrawn'] == "") &&
 			($aContractEntry['DeclinedBySo'] == "") &&
 			($aContractEntry['DeclinedByPmsc'] == "") &&
-			(count($aProposals) > 0))
+			((is_countable($aProposals) ? count($aProposals) : 0) > 0))
 		{
 			$nList = PROPOSED_CONTRACTS;
 			$sContractId = $aContractEntry['ContractID'];
@@ -1294,7 +1294,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 
 	echo "</TABLE>\n";
 	echo "</TD>\n";
-	
+
 
 //---
 //- Concluded
@@ -1437,7 +1437,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if (count($aAssessment > 0))									// Poor oder VeryPoor Assessment vorhanden ?
+	if (is_countable($aAssessment > 0) ? count($aAssessment > 0) : 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
@@ -1503,7 +1503,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 	$nEintrag = 0;
 	$aWeapons = GetPendingWeapons($nCompanyId);						// Waffen Daten aus DB holen
 
-	if (count($aWeapons > 0))										// Pending Weapons vorhanden ?
+	if (is_countable($aWeapons > 0) ? count($aWeapons > 0) : 0)										// Pending Weapons vorhanden ?
 	{
 		foreach ($aWeapons AS $nWeaponsKey => $aWeaponsEntry)
 		{
@@ -1596,7 +1596,7 @@ function SoStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginal
 		$sButtonColorGelb  = "background-color:#DCDCDC;color:#000000;";	// Button Farbe Grau
 		$sButtonColorGruen = "background-color:#DCDCDC;color:#000000;";	// Button Farbe Grau
 	}
-	
+
 	$aContractData = GetContractData($sRoleID, $nCompanyId, $aAccess4, "", $sFilterVessel);		// Contract Daten aus DB lesen
 
 
@@ -1635,13 +1635,13 @@ function SoStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginal
 		$bDontShowHere = false;
 		$aContractIds = GetContractIdsWithSameSCNo($aContractEntry['SCNo']);	// Contracte mit gleicher SCNo einlesen
 
-		if (count($aContractIds) > 0)								// Nur durchlaufen, wenn Daten vorhanden
+		if ((is_countable($aContractIds) ? count($aContractIds) : 0) > 0)								// Nur durchlaufen, wenn Daten vorhanden
 		{
 			foreach ($aContractIds AS $aContractIdsEntry)
 			{
 				$aProposals = GetProposalByContractID($aContractIdsEntry['ID']);
 
-				if (count($aProposals) == 0)
+				if ((is_countable($aProposals) ? count($aProposals) : 0) == 0)
 				{
 					$nList = PROPOSED_CONTRACTS;
 					$sContractId = $aContractEntry['ContractID'];
@@ -1679,13 +1679,13 @@ function SoStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginal
 		{
 			if ($nEintrag % 2 == 0)									// Max 2 Buttons pro Zeile
 				HtmlTrOpen();										// TR Oeffnen
-	
+
 			$sButtonText = $aContractEntry['VesselName']. " ".$aContractEntry['BoardingEta'];
 			HtmlMakeInputField("Proposed:".$nKey, "button", "button_small", $sButtonText, true, $sButtonColor, "", "onmouseover=\"Tip('". ConvertCR2JsCR(ConvertCR2HtmlCR($sColorInfo)) ."');\" onmouseout='UnTip()'; onclick=\"javascript:OpenContract('". $nMenuID ."', '". $sContractId ."', '". $nList ."', '". $aContractEntry['SCNo'] ."');\"", 1, "class='ohne_rahmen'");
-	
+
 			if ($nEintrag % 2 != 0)									// Max 2 Buttons pro Zeile
 				HtmlTrClose();										// TR Schliessen
-	
+
 			$nEintrag++;
 		}
 	} // foreach
@@ -1715,13 +1715,13 @@ foreach ($aSameContracts AS $nKey => $aContractEntry)			// Gruppierung durchlauf
  	if (($aContractEntry['ConcludedByPmsc'] == "") &&				// Noch nicht Concluded by PMSC
  		($aContractEntry['ConcludedBySo'] == ""))					//		oder ShipManager
  	{
-		if (count($aContractIds) > 0)								// Nur durchlaufen, wenn Daten vorhanden
+		if ((is_countable($aContractIds) ? count($aContractIds) : 0) > 0)								// Nur durchlaufen, wenn Daten vorhanden
 		{
 	 		foreach ($aContractIds AS $aContractIdsEntry)
 			{
 				$aProposals = GetProposalByContractID($aContractIdsEntry['ID']);
 
-				if (count($aProposals) > 0)							// Proposal vorhanden
+				if ((is_countable($aProposals) ? count($aProposals) : 0) > 0)							// Proposal vorhanden
 				{
 					$nCountProposal++;								// Proposal Zaehler erhoehen
 					$bDontShowHere = false;							// Anzeigen
@@ -1735,11 +1735,11 @@ foreach ($aSameContracts AS $nKey => $aContractEntry)			// Gruppierung durchlauf
 		{
 			if ($nEintrag % 2 == 0)									// Max 2 Buttons pro Zeile
 				HtmlTrOpen();										// TR Oeffnen
-	
+
 			$sPrButtonColorGelb  = "background-color:#FFFF00;color:#000000;";	// Button Farbe Gelb
 			$sPrButtonColorGruen = "background-color:#00FF00;color:#000000;";	// Button Farbe Gruen
 
-			if (count($aContractIds) == $nCountProposal)			// Es liegen fuer alle Proposals vor
+			if ((is_countable($aContractIds) ? count($aContractIds) : 0) == $nCountProposal)			// Es liegen fuer alle Proposals vor
 			{
 				$sButtonColor = $sPrButtonColorGruen;				// Button Gruen
 				$sColorInfo	  = "All proposals submitted";			// Button Info
@@ -1749,13 +1749,13 @@ foreach ($aSameContracts AS $nKey => $aContractEntry)			// Gruppierung durchlauf
 				$sButtonColor = $sPrButtonColorGelb;				// Button Gelb
 				$sColorInfo	  = " Proposals missing";				// Button Info
 			}
-	
+
 			$sButtonText = $aContractEntry['VesselName']. " ".$aContractEntry['BoardingEta'];
 			HtmlMakeInputField("Proposed:".$nKey, "button", "button_small", $sButtonText, true, $sButtonColor, "", "onmouseover=\"Tip('". ConvertCR2JsCR(ConvertCR2HtmlCR($sColorInfo)) ."');\" onmouseout='UnTip()'; onclick=\"javascript:OpenContract('". $nMenuID ."', '". $sContractId ."', '". $nList ."', '". $aContractEntry['SCNo'] ."');\"", 1, "class='ohne_rahmen'");
-	
+
 			if ($nEintrag % 2 != 0)									// Max 2 Buttons pro Zeile
 				HtmlTrClose();										// TR Schliessen
-	
+
 			$nEintrag++;											// Buttonzaehler erhoehen
 		}
  	}
@@ -1821,7 +1821,7 @@ echo "</TD>\n";
 
 	echo "</TABLE>\n";
 	echo "</TD>\n";
-	
+
 
 //---
 //- Concluded
@@ -1964,7 +1964,7 @@ echo "</TD>\n";
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if (count($aAssessment > 0))									// Poor oder VeryPoor Assessment vorhanden ?
+	if (is_countable($aAssessment > 0) ? count($aAssessment > 0) : 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
@@ -2072,7 +2072,8 @@ echo "</TD>\n";
 
 function GetAssessmentData($sRoleId, $nCompanyId)
 {
-	switch ($sRoleId)
+	$sAddWhere = null;
+ switch ($sRoleId)
 	{
 		case CLIENT_MRQ:
 			$sAddWhere = "";
@@ -2091,7 +2092,7 @@ function GetAssessmentData($sRoleId, $nCompanyId)
 							, c.ContractID
 							, DATE_FORMAT(cpr.AssessmentDate, '%d.%m.%Y')	AS	AssessmentDatum
 							, DATE_FORMAT(cpr.AssessmentDate, '%H:%i:%s')	AS	AssessmentZeit
-							
+
 				FROM		ContractPostReports		AS	cpr 
 				LEFT JOIN	Contracts				AS	c	ON	c.ID = cpr.ContractRefID
 				WHERE		cpr.PrActive = 1
@@ -2137,7 +2138,7 @@ function GetAssessmentData($sRoleId, $nCompanyId)
 
 function GetBW_ReportData($sType = "B")
 {
-	$aReports  = array();
+	$aReports  = [];
 	$sTable    = $sType == "B" ? "BiannualReports" : "WeeklyReports";
 	$sDate	   = date('Ym01', mktime(0, 0, 0, (date("m") - 2), 1, date("Y")));
 
@@ -2195,7 +2196,8 @@ function GetClientIdsByRole($sRoleId)
 
 function GetContractIdsWithSameSCNo($nContractRefId, $nCtrWithoutPmsc = 0)
 {
-	$sAddWhere .= $nCtrWithoutPmsc == 0 ? " AND CtrWithoutPmsc = 0 " : " AND CtrWithoutPmsc = 1 ";
+	$sAddWhere = null;
+ $sAddWhere .= $nCtrWithoutPmsc == 0 ? " AND CtrWithoutPmsc = 0 " : " AND CtrWithoutPmsc = 1 ";
 
 	$sSql = "	SELECT		ID
 				FROM		Contracts
@@ -2248,7 +2250,9 @@ function GetContractIdsWithSameSCNo($nContractRefId, $nCtrWithoutPmsc = 0)
 
 function GetContractData($sRoleID, $nCompanyId, $aAccess4, $sFilterClient = "", $sFilterVessel = "")
 {
-	$sWhereAdd = "";
+	$nPostKey = null;
+ $sVessels = null;
+ $sWhereAdd = "";
 
 	switch ($sRoleID)
 	{
@@ -2275,16 +2279,16 @@ function GetContractData($sRoleID, $nCompanyId, $aAccess4, $sFilterClient = "", 
 			break;
 
 		case CLIENT_REEDER:
-			if (count($aAccess4) > 0)
+			if ((is_countable($aAccess4) ? count($aAccess4) : 0) > 0)
 			{
 				$sCompanies = $nCompanyId.",";
-			
+
 				foreach ($aAccess4 AS $aAccess4Entry)
 				{
 					$sCompanies .= $aAccess4Entry['fk_client'].", ";
 					$sVessels	.= $aAccess4Entry['fk_vessel'].", ";
 				} // foreach
-			
+
 				$sCompanies = substr_replace($sCompanies, "", -2);	// letztes Komma entfernen
 				$sVessels = substr_replace($sVessels, "", -2);		// letztes Komma entfernen
 				$sWhereAdd = "AND (c.CompanyID = ". $nCompanyId ." OR (c.CompanyID IN (". $sCompanies .") AND cv.fk_vessel IN (". $sVessels ."))) ";
@@ -2416,7 +2420,10 @@ function GetContractData($sRoleID, $nCompanyId, $aAccess4, $sFilterClient = "", 
 
 function GetListSameContractNo($sRoleID, $sFilterClient, $aAccess4, $sFilterVessel)
 {
-	$sAddWhere .= "	WHERE Proposed IS NOT NULL
+	$sAddWhere = null;
+ $sVessels = null;
+ $nCompanyId = null;
+ $sAddWhere .= "	WHERE Proposed IS NOT NULL
 					AND Completed IS NULL
 					AND Withdrawn IS NULL
 					AND DeclinedBySo IS NULL
@@ -2429,7 +2436,7 @@ function GetListSameContractNo($sRoleID, $sFilterClient, $aAccess4, $sFilterVess
 		case CLIENT_MRQ:
 			if ($sFilterClient != "")
 			{
-				$aTmp	= preg_split('/[\:]+/', $sFilterClient, -1, PREG_SPLIT_DELIM_CAPTURE);
+				$aTmp	= preg_split('/[\:]+/', (string) $sFilterClient, -1, PREG_SPLIT_DELIM_CAPTURE);
 				$nId 	= $aTmp[0];
 				$sRole	= $aTmp[1];
 
@@ -2449,23 +2456,23 @@ function GetListSameContractNo($sRoleID, $sFilterClient, $aAccess4, $sFilterVess
 			break;
 
 		case CLIENT_REEDER:
-			if (count($aAccess4) > 0)
+			if ((is_countable($aAccess4) ? count($aAccess4) : 0) > 0)
 			{
 				$sCompanies = $sFilterClient.",";
-			
+
 				foreach ($aAccess4 AS $aAccess4Entry)
 				{
 					$sCompanies .= $aAccess4Entry['fk_client'].", ";
 					$sVessels	.= $aAccess4Entry['fk_vessel'].", ";
 				} // foreach
-			
+
 				$sCompanies = substr_replace($sCompanies, "", -2);	// letztes Komma entfernen
 				$sVessels = substr_replace($sVessels, "", -2);		// letztes Komma entfernen
 				$sAddWhere .= "AND (c.CompanyID = ". $sFilterClient ." OR (c.CompanyID IN (". $sCompanies .") AND cv.fk_vessel IN (". $sVessels ."))) ";
 			}
 			else
 				$sAddWhere .= " AND c.CompanyID = ". $sFilterClient ." ";
-				
+
 			break;
 
 		case CLIENT_PMSC:
@@ -2533,7 +2540,7 @@ function GetListSameContractNo($sRoleID, $sFilterClient, $aAccess4, $sFilterVess
 function GetNotApprovedInvoices()
 {
 	$sAddWhere 		= "";
-	$aOpenInvoices	= array();
+	$aOpenInvoices	= [];
 
 	$sSql = "	SELECT 		fi.*
 							, c.VesselName
@@ -2541,7 +2548,7 @@ function GetNotApprovedInvoices()
 							, lc.Name							AS	SoName
 							, lc2.Name							AS	PmscName
 							, DATE_FORMAT(Issued, '%d.%m.%Y')	AS	IssueDate
-		
+
 				FROM 		InvoiceFinal						AS	fi
 				LEFT JOIN	Contracts							AS 	c	ON	c.ID 	= fi.ContractRefID
 				LEFT JOIN	lov_clients							AS	lc	ON	lc.ID	= c.CompanyID
@@ -2575,7 +2582,7 @@ function GetNotApprovedInvoices()
 
 function GetNotApprovedPcaspFiles()
 {
-	$aPcaspNotApprovedFiles = array();
+	$aPcaspNotApprovedFiles = [];
 
 	$sSqlVisa = "	SELECT  	pv.*
 								, pst.GivenNames	AS	GivenName
@@ -2658,7 +2665,7 @@ function GetNotApprovedPcaspFiles()
 	unset($db);
 
 	$i = 0;
-	if (count($aVisa) > 0)
+	if ((is_countable($aVisa) ? count($aVisa) : 0) > 0)
 	{
 		$i++;
 
@@ -2671,7 +2678,7 @@ function GetNotApprovedPcaspFiles()
 		} // foreach
 	}
 
-	if (count($aSmb) > 0)
+	if ((is_countable($aSmb) ? count($aSmb) : 0) > 0)
 	{
 		$i++;
 
@@ -2684,7 +2691,7 @@ function GetNotApprovedPcaspFiles()
 		} // foreach
 	}
 
-	if (count($aVac) > 0)
+	if ((is_countable($aVac) ? count($aVac) : 0) > 0)
 	{
 		$i++;
 
@@ -2697,7 +2704,7 @@ function GetNotApprovedPcaspFiles()
 		} // foreach
 	}
 
-	if (count($aQuali) > 0)
+	if ((is_countable($aQuali) ? count($aQuali) : 0) > 0)
 	{
 		$i++;
 
@@ -2709,8 +2716,8 @@ function GetNotApprovedPcaspFiles()
 			$aPcaspNotApprovedFiles[$i]['Type'] 		= "Quali";
 		} // foreach
 	}
-	
-	if (count($aDefQuali) > 0)
+
+	if ((is_countable($aDefQuali) ? count($aDefQuali) : 0) > 0)
 	{
 		$i++;
 
@@ -2723,7 +2730,7 @@ function GetNotApprovedPcaspFiles()
 		} // foreach
 	}
 
-	if (count($aDefS10) > 0)
+	if ((is_countable($aDefS10) ? count($aDefS10) : 0) > 0)
 	{
 		$i++;
 
@@ -3094,7 +3101,7 @@ function SelectFilter($nMenuId, $sRoleId, $nCompanyId, $sOriginalFile, $sFilterC
 		$db  		= new db();
 		$aVessels	= $db->GetDBAssoc($sSql);
 		unset($db);
-	
+
 		echo "<TD class='norm_text ohne_rahmen' colspan='3'> Select Vessel:\n";
 		echo "<SELECT name='fv' id='fv'>\n";
 		echo "<OPTION value='0'>All</OPTION>\n";
@@ -3104,10 +3111,10 @@ function SelectFilter($nMenuId, $sRoleId, $nCompanyId, $sOriginalFile, $sFilterC
 			$sSelect = $sFilterVessel == $aVesselsEntry['VesselIMO'] ? 'selected' : '';
 			echo "<OPTION value='". $aVesselsEntry['VesselIMO'] ."' ". $sSelect ."> ". $aVesselsEntry['VesselName'] ." </OPTION>\n";
 		} // foreach
-	
+
 		echo "</SELECT>\n";
 		echo "</TD>\n";
-	
+
 		$nRestTabs = $nRestTabs - 3;
 	}
 
@@ -3117,7 +3124,7 @@ function SelectFilter($nMenuId, $sRoleId, $nCompanyId, $sOriginalFile, $sFilterC
 //---
 	if ($sRoleId == CLIENT_PMSC)									// ShipManager Auswahl nur PMSC
 	{
-	
+
 		$sSql = "	SELECT 		DISTINCT
 								CompanyID
 								, Name			AS 	CompanyName
@@ -3133,16 +3140,16 @@ function SelectFilter($nMenuId, $sRoleId, $nCompanyId, $sOriginalFile, $sFilterC
 		echo "<TD class='norm_text ohne_rahmen' colspan='3'> Select Ship Manager:\n";
 		echo "<SELECT name='fc' id='fc'>\n";
 		echo "<OPTION value='0'>All</OPTION>\n";
-	
+
 		foreach ($aSm AS $nKey => $aSmEntry)
 		{
 			$sSelect = $sFilterVessel == $aSmEntry['CompanyID'] ? 'selected' : '';
 			echo "<OPTION value='". $aSmEntry['CompanyID'] ."' ". $sSelect ."> ". $aSmEntry['CompanyName'] ." </OPTION>\n";
 		} // foreach
-	
+
 		echo "</SELECT>\n";
 		echo "</TD>\n";
-	
+
 		$nRestTabs = $nRestTabs - 3;
 	}
 
@@ -3151,7 +3158,7 @@ function SelectFilter($nMenuId, $sRoleId, $nCompanyId, $sOriginalFile, $sFilterC
 //- Filter: Button
 //---
 	HtmlMakeInputField("SetFilter", "button", "button_border", "Show", true, "", "", "onclick=\"javascript:funFilter(this, '". $sOriginalFile ."', '". $nMenuId ."');\"", $nRestTabs, "class='ohne_rahmen'", "&nbsp;&nbsp;<SPAN id='reading' class='ohne_rahmen info'>&nbsp;</SPAN>");
-	
+
 	HtmlTrClose();													// TR schliessen
 	HtmlSubTableEnd();												// Sub Table schliessen
 } // SelectFilter()

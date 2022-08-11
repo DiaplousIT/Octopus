@@ -57,9 +57,9 @@ SortAssocArrayByMultipleKeys();
 
 function MakeAssocArrayToArray($aMultiArray)
 {
-	$aNewArray = array();
+	$aNewArray = [];
 
-	if (count($aMultiArray) == 1)
+	if ((is_countable($aMultiArray) ? count($aMultiArray) : 0) == 1)
 	{
 		foreach ($aMultiArray AS $aMultiArrayEntry)
 		{
@@ -96,19 +96,20 @@ function MakeAssocArrayToArray($aMultiArray)
 
 function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUseSeparator = true, $bBackInArray = false)
 {
-	$sMyString = $sTextString;
+	$aMyString = [];
+ $sMyString = $sTextString;
 
 	if ($bUseSeparator == true)							// Trennen mit Separator
 	{
-		if (strlen($sMyString) > $nMaxStrLen)
+		if (strlen((string) $sMyString) > $nMaxStrLen)
 		{
-			$sMyString = substr($sMyString, 0, $nMaxStrLen);
+			$sMyString = substr((string) $sMyString, 0, $nMaxStrLen);
 
-			if (($nPos = strrpos($sMyString, $sTrennzeichen, -1)) > 0)
+			if (($nPos = strrpos($sMyString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sMyString = substr($sMyString, 0, $nPos);
 			}
-			elseif (($nPos = strrpos($sMyString, $sTrennzeichen, -1)) > 0)
+			elseif (($nPos = strrpos($sMyString, (string) $sTrennzeichen, -1)) > 0)
 			{
 				$sMyString = substr_replace($sMyString, '', strlen($sMyString) - 1, 1);
 			}
@@ -116,15 +117,15 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 	}
 	else												// String einfach abschneiden
 	{
-		$sMyString = substr($sMyString, 0, $nMaxStrLen);
+		$sMyString = substr((string) $sMyString, 0, $nMaxStrLen);
 	}
 
 	if ($bBackInArray == true)
 	{
 		$sTest = $sMyString;
-		$sRest = substr($sTextString, strlen($sMyString));
+		$sRest = substr((string) $sTextString, strlen((string) $sMyString));
 		$aMyString[0] = $sMyString;
-		$aMyString[1] = substr($sTextString, strlen($sMyString));
+		$aMyString[1] = substr((string) $sTextString, strlen((string) $sMyString));
 		return $aMyString;
 	}
 	else
@@ -153,7 +154,7 @@ function MakeMaxStringLen($sTextString, $nMaxStrLen, $sTrennzeichen = ",", $bUse
 
 function MultiArray2Array($aMultiArray, $sArrayElement = "")
 {
-	$aNormArray = array();											// leeres Array anlegen
+	$aNormArray = [];											// leeres Array anlegen
 
 	if ((is_array($aMultiArray) == true) ||							// Ist Array ?
 		($sArrayElement != ""))										// Arrayelement definiert
@@ -226,29 +227,28 @@ function SlKeyArray2String($aSlKeys)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = array()) 
+function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = []) 
 {
 	$sFunction = '';									// String nimmt den kompl. Funktionsinhalt auf
 
-	while (list($key) = each($aSortOptions)) 
-	{
-		if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
-			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';
-		else 
-			$sFunction .= 'if ($a["' . $aSortOptions[$key]['name'] . '"]<>$b["' . $aSortOptions[$key]['name'] . '"]) { return ($a["' . $aSortOptions[$key]['name'] . '"] ';
-
-		if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC")) 
-			$sFunction .= '<';
-		else 
-			$sFunction .= '>';
-
-		if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
-			$sFunction .= ' strtolower($b["' . $aSortOptions[$key]['name'] . '"])) ? 1 : -1; } else';
-		else 
-			$sFunction .= ' $b["' . $aSortOptions[$key]['name'] . '"]) ? 1 : -1; } else';
-	}
+	foreach (array_keys($aSortOptions) as $key) {
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+   			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';
+   		else 
+   			$sFunction .= 'if ($a["' . $aSortOptions[$key]['name'] . '"]<>$b["' . $aSortOptions[$key]['name'] . '"]) { return ($a["' . $aSortOptions[$key]['name'] . '"] ';
+     if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC")) 
+   			$sFunction .= '<';
+   		else 
+   			$sFunction .= '>';
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+   			$sFunction .= ' strtolower($b["' . $aSortOptions[$key]['name'] . '"])) ? 1 : -1; } else';
+   		else 
+   			$sFunction .= ' $b["' . $aSortOptions[$key]['name'] . '"]) ? 1 : -1; } else';
+ }
 	$sFunction .= ' { return 0; }';
-	usort($aArray, create_function('$a, $b', $sFunction));
+	usort($aArray, function ($a, $b) use ($sFunction) {
+     eval($sFunction);
+ });
 } // SortAssocArrayByMultipleKeys()
 
 

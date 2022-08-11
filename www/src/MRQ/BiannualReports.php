@@ -109,7 +109,7 @@ $sJs =  "
 			function OpenWindowShowFile(sPath, sFile) 
 			{
 				//alert('sPath=('+sPath+'), sFile=('+sFile+')');
-			
+
 				if (sPath.lastIndexOf('/') == sPath.length - 1)
 					sOpenFile = sPath+sFile;
 				else
@@ -207,13 +207,13 @@ function BiannualReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	if ($sRoleID == CLIENT_MRQ)										// MRQ Header
 	{
-		$aColumnheader	= array("Contents", "Date", 		"uploaded", 	"by", 			"Keywords");
-		$aDbFields		= array("Contents", "ReportDate",	"UploadedDate", "UploadedBy",	"Keywords");
+		$aColumnheader	= ["Contents", "Date", "uploaded", "by", "Keywords"];
+		$aDbFields		= ["Contents", "ReportDate", "UploadedDate", "UploadedBy", "Keywords"];
 	}
 	else															// SO + PMSC Header 
 	{
-		$aColumnheader	= array("Contents", "Date");
-		$aDbFields		= array("Contents", "ReportDate");
+		$aColumnheader	= ["Contents", "Date"];
+		$aDbFields		= ["Contents", "ReportDate"];
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);	// Tab Header erzeugen
@@ -238,14 +238,14 @@ function BiannualReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 			$sStyle2 	= "";										// Style
 			$sOption 	= "";										// Option
 			$nShowArt	= 1;										// 0 = Anzeige, 1 = Inputfield
-		
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "";									// Leerer Hintergrund
 			else
 				$sStyleFirst = "background-color:Gainsboro;";		// Farbiger Hintergrund
-		
+
 			$sText 		= $aReportEntry[$sFn];						// Tabellentext uebernehmen
-		
+
 			switch ($sFn)
 			{
 				case "Keywords":
@@ -273,8 +273,8 @@ function BiannualReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 			else
 				HtmlMakeLabel($sText, "norm_text", $sStyle);		// Anzeigen
 		} // foreach
-	
-	
+
+
 //---
 //-	Buttons
 //---
@@ -304,7 +304,7 @@ function BiannualReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 				}
 			}
 
-			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[Path] ."', '". $aReportEntry[Filename]." ');\"", 1, "style='". $sStyle ."'");
+			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[\PATH] ."', '". $aReportEntry[\FILENAME]." ');\"", 1, "style='". $sStyle ."'");
 		}
 
 		HtmlTrClose();												// TR Schliessen
@@ -329,7 +329,7 @@ function DeleteBiannualReport($aPostData, $nDsnr)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
-	
+
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -340,13 +340,13 @@ function DeleteBiannualReport($aPostData, $nDsnr)
  				SET 	Aktiv	= 0
  				WHERE 	ID		= ". $nDsnr ."
  			;";
-	
+
 	if ($bSqlExecAUS == false)										// Speichern aktiviert ?
 	{
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("BiannualReports: Problems occurred when deleting", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -372,10 +372,10 @@ function DeleteBiannualReport($aPostData, $nDsnr)
 
 function GetBiannualReportData($sDateFrom, $sSearchFor)
 {
-	$aReports  = array();
+	$aReports  = [];
 	$sAddWhere = "";
 
-	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper($sSearchFor) ."%' " : "";
+	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper((string) $sSearchFor) ."%' " : "";
 
 	$sSql = "	SELECT 		r.*
 							, DATE_FORMAT(r.ReportDate, '%d.%m.%Y')		AS	ReportDate
@@ -409,7 +409,7 @@ function SaveBiannualReport($aPostData, $nDsnr)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
-	
+
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -417,7 +417,7 @@ function SaveBiannualReport($aPostData, $nDsnr)
 	}
 
 	$sContents	 = SecureInput($aPostData['Contents']);						// Content Text uebernehmen
-	$sKeywords 	 = strtoupper(SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
+	$sKeywords 	 = strtoupper((string) SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
 	$sReportDate = SecureInput(sqlPrepareDate($aPostData['ReportDate']));	// Report Date uebernehmen
 
  	$sSql = "	UPDATE 	BiannualReports
@@ -432,7 +432,7 @@ function SaveBiannualReport($aPostData, $nDsnr)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("BiannualReports: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -441,7 +441,7 @@ function SaveBiannualReport($aPostData, $nDsnr)
 	}
 	else
 		ProtocN("BiannualReports: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	return $sMsg;
 } // SaveBiannualReport()
 
@@ -464,13 +464,13 @@ function SearchForExist($sSearchFor)
 
 	$sSql = "	SELECT 		r.Keywords
 				FROM 		BiannualReports		AS	r
-				WHERE 		r.Keywords like '%". strtoupper($sSearchFor) ."%'
+				WHERE 		r.Keywords like '%". strtoupper((string) $sSearchFor) ."%'
 							AND r.Aktiv = 1
 			;";
 	//ProtocN("BiannualReports: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();												// Neues Datenbankobjekt
 	$aDummy = $db->execute($sSql);									// Query
-	
+
 	if ($db->num_rows() > 0)										// Passenden Datenbankeintrag gefunden
 		$nGefunden = 1;												// Keyword gefunden
 

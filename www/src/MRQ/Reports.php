@@ -59,7 +59,7 @@ $bLocal 	= false;												// localer Modus
 $bDebug 	= false;												// Debug Modus
 $nDebLevel	= 0;													// Debug Level
 
-$aPar		= array();												// Parameter Array
+$aPar		= [];												// Parameter Array
 $aPar['WithoutNegativ']	= false;									// Negative PCASP rausfiltern
 $aPar['CheckDays']		= 0;										// Check mit Tagen in Zukunft
 $aPar['Smb'] 			= true;										// Check mit Seamans Book
@@ -79,64 +79,64 @@ if (defined('CONSOLANWENDUNG'))
 {
 	foreach ($argv AS $nKey => $arg) 
 	{
-		if (strtolower($arg) == '-d')								// Debugmodus gewuenscht
+		if (strtolower((string) $arg) == '-d')								// Debugmodus gewuenscht
 		{
 			$nDebLevel	= is_numeric($argv[$nKey + 1]) ? $argv[$nKey + 1] : 0;	// Debuglevel uebernehmen
 			$bDebug 	= is_numeric($argv[$nKey + 1]) ? true : false;			// Debugmodus aktivieren
 		}
 
 
-		if (strtolower($arg) == '-n')								// Negative ausblenden
+		if (strtolower((string) $arg) == '-n')								// Negative ausblenden
 		{
 			$aPar['WithoutNegativ']	= true;							// Flag setzen
 		}
 
-		if (strtolower($arg) == '-tg')								// Auswertungstage gewuenscht
+		if (strtolower((string) $arg) == '-tg')								// Auswertungstage gewuenscht
 		{
 			$aPar['CheckDays']	= is_numeric($argv[$nKey + 1]) ? $argv[$nKey + 1] : 0;	// Tage uebernehmen
 		}
 
-		if (strtolower($arg) == '-se')								// Set Expired in DB
+		if (strtolower((string) $arg) == '-se')								// Set Expired in DB
 		{
 			$aPar['SetExpired']	= true;								// Set automaticaly Expired ON
 		}
 
-		if (strtolower($arg) == '-old')								// Auch alte Eintraege (normal = ab heute)
+		if (strtolower((string) $arg) == '-old')								// Auch alte Eintraege (normal = ab heute)
 		{
 			$aPar['Old'] = true;									// Flag setzen
 		}
 
-		if (strtolower($arg) == '-onefile')							// Report in eine Datei
+		if (strtolower((string) $arg) == '-onefile')							// Report in eine Datei
 		{
 			$aPar['OneFile'] = true;								// Alle Daten in eine Datei
 		}
 
-		if (strtolower($arg) == '-mail')							// Mail Versand der Report Dateien
+		if (strtolower((string) $arg) == '-mail')							// Mail Versand der Report Dateien
 		{
 			$aPar['Mail'] = true;									// Mail Versand aktivieren
 		}
 
-		if (strtolower($arg) == '-smb')								// Seamansbook
+		if (strtolower((string) $arg) == '-smb')								// Seamansbook
 		{
 			$aPar['Smb'] = false;									// Seamansbook von Pruefung auschliessen
 		}
 
-		if (strtolower($arg) == '-visa')							// Visa
+		if (strtolower((string) $arg) == '-visa')							// Visa
 		{
 			$aPar['Visa'] = false;									// Visa von Pruefung auschliessen
 		}
 
-		if (strtolower($arg) == '-vaccination')						// Vaccination
+		if (strtolower((string) $arg) == '-vaccination')						// Vaccination
 		{
 			$aPar['Vaccination'] = false;							// Vaccination von Pruefung auschliessen
 		}
 
-		if (strtolower($arg) == '-flagstatereq')					// FlagstateReq
+		if (strtolower((string) $arg) == '-flagstatereq')					// FlagstateReq
 		{
 			$aPar['FlagstateReq'] = false;							// FlagstateReq von Pruefung auschliessen
 		}
 
-		if (strtolower($arg) == '-help')							// Hilfe angefordert 
+		if (strtolower((string) $arg) == '-help')							// Hilfe angefordert 
 		{
 			ShowHelp($sVersion);									// Hilfe mit Version anzeigen
 			exit();
@@ -167,7 +167,11 @@ ReportsOut($aPar);
 
 function ReportsOut($aPar)
 {
-	global $bDebug;
+	$aPcaspSmb = null;
+ $aPcaspVaccination = null;
+ $aPcaspVisa = null;
+ $aFlagReq = null;
+ global $bDebug;
 	global $nDebLevel;
 
 	$aPmsc = GetMyPmsc();
@@ -220,8 +224,8 @@ function ReportsOut($aPar)
 function AnalyzeResult($aPar, $aCheckArray)
 {
 	$bTest 						= false;							// Testmodus
-	$aAddArgs					= array();							// Argumentenarray anlegen
-	$aAddArgs['Attachment']		= array();							// Attachment Array in Argumentenarray anlegen
+	$aAddArgs					= [];							// Argumentenarray anlegen
+	$aAddArgs['Attachment']		= [];							// Attachment Array in Argumentenarray anlegen
 
 	$sDefaultFileName	= '.pdf';									// PDF Extension
 	$sPath 				= "Documents/Reports";						// Pfad
@@ -233,7 +237,7 @@ function AnalyzeResult($aPar, $aCheckArray)
 		$sFilename			= GetRandFilename($sDefaultFileName);		// Filenamen erzeugen
 		$sDestFile			= $sPath.'/'.$sFilename;					// Zielverzeichnis
 		//ProtocN("Reports: sDestFile", $sDestFile, false, __FUNCTION__, __LINE__, "test.log");
-	
+
 		if ($bTest == true)
 			t($aCheckArray);
 		else
@@ -258,7 +262,7 @@ function AnalyzeResult($aPar, $aCheckArray)
 				$sReportFileName	= "REPORT_".date('Ymd')."_".$sPmscName.$sDefaultFileName;		// Default Filenamen anlegen
 				$sFilename			= GetRandFilename($sReportFileName);	// Filenamen erzeugen
 				$sDestFile			= $sPath.'/'.$sFilename;				// Zielverzeichnis
-	
+
 				//ProtocN("Reports: sDestFile", $sDestFile, false, __FUNCTION__, __LINE__, "test.log");
 
 				$pdf  = new PDF();											// Neues PDF Object
@@ -306,7 +310,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 	$nDefIdx	 = 1;												// Default Index
 	$nCheckDate	 = date('Ymd', mktime(0, 0, 0, date("m"), (date("d") + $aPar['CheckDays']), date("Y")));
 	$nToday		 = $aPar['Old'] == false ? date('Ymd') : "20000101";	// heute setzen
-	$aCheckArray = array();											// Ergebnis Array
+	$aCheckArray = [];											// Ergebnis Array
 
 	foreach ($aPmsc AS $nPmscKey => $aPmscEntry)
 	{
@@ -360,7 +364,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 				if ($aPar['Smb'] == true)							// Check mit Seamans Book
 				{
-					if (count($aPcaspSmb) > 0)
+					if ((is_countable($aPcaspSmb) ? count($aPcaspSmb) : 0) > 0)
 					{
 						$aCheckArray[$aPcaspStammdatenEntry['PcaspID']]['SmbUntil'] = NOT_EXPIRED;
 						$aCheckArray[$aPcaspStammdatenEntry['PcaspID']]['SmCardUntil'] = NOT_EXPIRED;
@@ -416,7 +420,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 				{
 					$aDefQualiDetails = GetPcaspFlagQualification($aPmscEntry['PmscID'], $aPcaspStammdatenEntry['PcaspID'], 1, 0);
 
-					if (count($aDefQualiDetails) > 0)
+					if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
 					{
 						foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 						{
@@ -451,7 +455,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 					$aDefQualiDetails = GetPcaspQualificationDetails($aPcaspStammdatenEntry['PcaspID'], 0);
 
-					if (count($aDefQualiDetails) > 0)
+					if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
 					{
 						foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 						{
@@ -485,8 +489,8 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 					foreach ($aFlagReq AS $nFlagRegKey => $aFlagReqEntry)
 					{
 						$aDefQualiDetails = GetPcaspFlagQualification($aPmscEntry['PmscID'], $aPcaspStammdatenEntry['PcaspID'], $aFlagReqEntry['ID']);
-							
-						if (count($aDefQualiDetails) > 0)
+
+						if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
 						{
 							foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 							{
@@ -523,7 +527,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 	if ($aPar['Vaccination'] == true)								// Check mit Vaccination
 	{
-		if (count($aPcaspVaccination) > 0)
+		if ((is_countable($aPcaspVaccination) ? count($aPcaspVaccination) : 0) > 0)
 		{
 			foreach ($aPcaspVaccination AS $nPcaspVaccinationKey => $aPcaspVaccinationEntry)
 			{
@@ -549,7 +553,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 	if ($aPar['Visa'] == true)										// Check mit Visa
 	{
-		if (count($aPcaspVisa) > 0)
+		if ((is_countable($aPcaspVisa) ? count($aPcaspVisa) : 0) > 0)
 		{
 			foreach ($aPcaspVisa AS $nPcaspVisaKey => $aPcaspVisaEntry)
 			{
@@ -619,7 +623,7 @@ function GetMyPcaspStammdaten($nFilter)
 	global $nDebLevel;
 
 	$sAddWhere = ($nFilter == true) ? " AND Status != 3" : "";
-	
+
 	$sSql = "	SELECT 	*
 						, ID											AS	PcaspID
 						, DATE_FORMAT(PassValidUntil, '%Y%m%d')			AS	PassValidUntil
@@ -638,7 +642,7 @@ function GetMyPcaspStammdaten($nFilter)
 	$db  		= new db();
 	$aDbData	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aDbData;
 } // GetMyPcaspStammdaten()
 
@@ -756,7 +760,7 @@ function GetMyPcaspVisa()
 
 function RemoveBlank($sVar)
 {
-	return str_replace(" ", "", $sVar);
+	return str_replace(" ", "", (string) $sVar);
 } // RemoveBlank()
 
 
@@ -787,7 +791,7 @@ function ShowHelp($sVersion)
 	printf("  -smb    	\t\t Without Seamansbook Check\n");				// Check ohne Seamansbook
 	printf("  -Vaccination  \t\t Without Visa Check\n");				// Check ohne Vaccination
 	printf("  -Visa   	\t\t Without Visa Check\n");					// Check ohne Visa
-	
+
 	printf("  -help		\t\t This help\n");
 	printf("\n");
 	printf("Copyright 2015 L&S. %s\n\n", $sVersion);
@@ -800,7 +804,7 @@ function t($aCheckArray)
 	{
 		if ($aCheckArrayEntry['Vaccination'] == 1)
 		{ 
-			if (count($aCheckArrayEntry['Vac']) > 0)
+			if ((is_countable($aCheckArrayEntry['Vac']) ? count($aCheckArrayEntry['Vac']) : 0) > 0)
 			{
 				DebugArray($aCheckArrayEntry['Vac'], "Reports - ". __FUNCTION__ ." - ". __LINE__ ." - aCheckArrayEntry['Vac']", DEBUG_LOGFILE);
 			}

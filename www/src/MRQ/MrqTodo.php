@@ -82,7 +82,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 if ($sRoleID != CLIENT_MRQ)											// Nur MRQ
 	die("Not authorized to use!!");
 
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
 
 
 //---
@@ -266,7 +266,7 @@ function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $nProjektId)
 
 	HtmlSubTableStart();											// Neue Tabelle
 
-	if (count($aToDoData) > 0)										// Daten vorhanden
+	if ((is_countable($aToDoData) ? count($aToDoData) : 0) > 0)										// Daten vorhanden
 	{
 		foreach($aToDoData AS $nKey => $sVar)
 		{
@@ -281,7 +281,7 @@ function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $nProjektId)
 
 			HtmlTrOpen();											// TR Oeffnen
 			echo "<td style='". $sStyleFirst ." width:60px'> &nbsp; </td>\n";
-			$sText = html_entity_decode($sVar['ToDo'], ENT_NOQUOTES);
+			$sText = html_entity_decode((string) $sVar['ToDo'], ENT_NOQUOTES);
 			echo "<td class='todo width_70pr'>". $sText ."</td>\n";
 
 			if ($aBerechtigung[$nBerID]['RW'] == 1)
@@ -312,8 +312,9 @@ function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $nProjektId)
 
 function ShowHistory($sName, $nProjektId)
 {
-	$aColumnheader	= array("Kategorie", "Text", 	 "Erfasst am", "Erfasst von", "Erledigt am", "Erledigt von");	 	
-	$aDbFields		= array("Kategorie", "ToDoText", "Erfasst",    "UserName",	  "Erledigt",	 "ErledigtVon");
+	$nFilter = null;
+ $aColumnheader	= ["Kategorie", "Text", "Erfasst am", "Erfasst von", "Erledigt am", "Erledigt von"];	 	
+	$aDbFields		= ["Kategorie", "ToDoText", "Erfasst", "UserName", "Erledigt", "ErledigtVon"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter, 0, "", "", false);
 
 	$aHistory = GetToDoHistory($nProjektId);
@@ -337,7 +338,7 @@ function ShowHistory($sName, $nProjektId)
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ToDoText":
-					$sText = html_entity_decode($sText, ENT_NOQUOTES);
+					$sText = html_entity_decode((string) $sText, ENT_NOQUOTES);
 					break;
 
 				default:
@@ -484,7 +485,8 @@ function OwnHtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sFunction = "
 
 function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOriginalFile, $sMode, $sHelpFile = "", $sMsg = "", $nProjektId = "", $bHistory = false)
 {
-	global $bMrqHelp;
+	$sRoleID = null;
+ global $bMrqHelp;
 	global $bPmscHelp;
 	global $bSmHelp;
 
@@ -506,23 +508,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOrigi
 		echo "<input type='button' value='History' class='button' onclick=\"return Perform('". $sOriginalFile ."', '". $nMenuID ."', 'History', '". $nProjektId ."');\">\n";
 
 
-	if ($sHelpFile != "")											// Helpfilename vorhanden?
-	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-	
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-	
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+	if ($sHelpFile != "")											$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
 	}
@@ -836,7 +826,7 @@ function SaveToDoEntry($nDsnr, $aPostData, $sTable)
 	$sOldToDoText = "";
 	$nKategorie		= SecureInput($aPostData['ToDoKat']);
 	$nProjekt		= SecureInput($aPostData['p']);
-	$sToDoText		= htmlentities(stripslashes($aPostData['todotext']), ENT_NOQUOTES);	// strip_tags(stripslashes($sPostVar))
+	$sToDoText		= htmlentities(stripslashes((string) $aPostData['todotext']), ENT_NOQUOTES);	// strip_tags(stripslashes($sPostVar))
 	$sSaveText		= "";
 
 	if ($sToDoText == "")
@@ -916,14 +906,14 @@ function KonvertText($sText, $bFlag = false)
 
 	if ($bFlag == false)
 	{
-		$sText = str_replace("\n", "<br>", $sText);
+		$sText = str_replace("\n", "<br>", (string) $sText);
 		$sText = str_replace('#ANMKA#', '<span class="todoHinweis">-', $sText);
 		$sText = str_replace('#ANMKE#', '</span>', $sText);
 		$sText = str_replace('#ANMERL#', '<span class="todoErledigt">-ERLEDIGT</span>', $sText);
 	}
 	else
 	{
-		$sText = str_replace("<br>", "\n", $sText);
+		$sText = str_replace("<br>", "\n", (string) $sText);
 		$sText = str_replace('#ANMKA#', '-', $sText);
 		$sText = str_replace('#ANMKE#', '', $sText);
 		$sText = str_replace('#ANMERL#', '-ERLEDIGT', $sText);

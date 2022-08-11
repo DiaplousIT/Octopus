@@ -17,7 +17,7 @@
 class PDF extends FPDI
 {
 	public  $sSchriftart	= "Times";
-	private $nZPos			= 3;
+	private int $nZPos			= 3;
 	private $nWithWatermark	= 0;
 	private $sProgName		= "";
 	public  $nZeile			= 5;
@@ -119,12 +119,11 @@ class PDF extends FPDI
 
 class concat_pdf extends FPDI 
 {
-	var $files = array();
+	var $files = [];
  
-	function concat_pdf($orientation='P',$unit='mm',$format='A4') 
-	{
-		parent::fpdi($orientation,$unit,$format);
-	}
+	function __construct($orientation='P', $unit='mm', $format='A4')
+ {
+ }
  
 	function setFiles($files) 
 	{

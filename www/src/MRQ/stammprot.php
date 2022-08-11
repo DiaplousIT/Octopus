@@ -64,8 +64,8 @@ $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $nDsnr			= $_GET['key'];										// Datensatznummer
 $sTable			= "stammlog";										// DB Tabellenname
 $sTitle			= "Stammdaten Protokoll";							// Tabellentitel
-$aColumnheader	= array("Datum",       "Benutzer", "Beschreibung", "Erledigt", "Erledigt am", "Erledigt von");	 	
-$aDbFields		= array("DatumZeit",   "Benutzer", "Logtext",      "Erledigt", "ErlAm",       "Erl_Von");
+$aColumnheader	= ["Datum", "Benutzer", "Beschreibung", "Erledigt", "Erledigt am", "Erledigt von"];	 	
+$aDbFields		= ["DatumZeit", "Benutzer", "Logtext", "Erledigt", "ErlAm", "Erl_Von"];
 $sMsg			= "";												// Feld fuer Messages
 $bReadOnly		= TRUE;							
 $bShowAll		= FALSE;											// Nur unerledigte Protokolleintraege anzeigen
@@ -82,7 +82,7 @@ if (isset($_GET['a']) && $_GET['a'] == "all")
 
 if (isset($_GET['a']) && $_GET['a'] == "dispatch")
 	DispatchAll($sTable);
-	
+
 if ($sMode == "edit")							// Edit Modus?
 {
 	if ($aBerechtigung[$nBerID]['RW'] == 1)
@@ -90,10 +90,10 @@ if ($sMode == "edit")							// Edit Modus?
 	else
 		$sMsg = "You are not entitled!";
 }
-		
+
 if ($sMode == "save")							// Save Modus?
 	SaveErlVermerk($sTable, $nDsnr, $_POST);	// Daten Speichern
-		
+
 
 //---
 //- HTML Header Bereich erzeugen
@@ -158,10 +158,10 @@ function StammProtOut($aDbFields, $aBerechtigung, $nBerID, $nMenuID, $bReadOnly,
 				$sText	= $aStammEntry[$sFn];
 				$nId	= $aStammEntry['ID'];						// Stammprotokoll ID
 				$nWidth = "";										// Spaltenbreiten 
-	
+
 				if (constant('APL_DEBUG'))							// Debug Modus
 					printf("aDbFields=(%s), nDbKey=(%s), sFn=(%s), aStammEntry[$sFn]=(%s), nId=(%s), nDsnr=(%s)<br>\n", $aDbFields, $nDbKey, $sFn, $sText, $nId, $nDsnr);	
-			
+
 				switch ($sFn)										// Auswerten den Feldnamens
 				{
 					case "Erledigt":								// Erledigt
@@ -175,7 +175,7 @@ function StammProtOut($aDbFields, $aBerechtigung, $nBerID, $nMenuID, $bReadOnly,
 							$nDontEdit = 0;
 							if ($aStammEntry[$sFn] == 1)
 								$sChk = "checked";
-	
+
 							$sText = $aStammEntry[$sFn];
 							echo "<TD align=center> <INPUT type=checkbox name=". $nId .":". $sFn ." id=". $nId ." value='". $sText ."' ". $sChk ."> </TD>\n";
 						}
@@ -192,7 +192,7 @@ function StammProtOut($aDbFields, $aBerechtigung, $nBerID, $nMenuID, $bReadOnly,
 						break;
 				} // switch
 			} // foreach
-		
+
 			if ($bReadOnly == TRUE)									// Im Anzeigemode kann auf Edit gewechselt werden
 			{
 				if ($nId == $nDontEdit)
@@ -216,7 +216,7 @@ function StammProtOut($aDbFields, $aBerechtigung, $nBerID, $nMenuID, $bReadOnly,
 	}
 	echo "	</tr>\n";
 } // StammProtOut()
-	
+
 
 //---------------------------------------------------------------------------
 //- Name		:	SaveErlVermerk											-
@@ -254,7 +254,7 @@ function SaveErlVermerk($sTable, $nDsnr, $aPostData)
 		$db = new db();
 		$aRetValue = $db->execute($sSql);
 		unset($db);
-		
+
 		if ($aRetValue == false)
 			return FALSE;
 	}
@@ -287,7 +287,7 @@ function ReadStProt($sTable, $bErl = FALSE, $bAll = FALSE)
 	$db 	 = new db();
 	$aDbData = $db->GetDBAssoc($sSql);
 	if ($db->num_rows() == 0)
-		$aDbData = array();
+		$aDbData = [];
 	unset($db);
 
 	return $aDbData;
@@ -306,7 +306,8 @@ function ReadStProt($sTable, $bErl = FALSE, $bAll = FALSE)
 
 function DispatchAll($sTable)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aPostData = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 
 	if ($bSqlExecAUS == true)
 	{
@@ -329,7 +330,7 @@ function DispatchAll($sTable)
 		$db = new db();
 		$aRetValue = $db->execute($sSql);
 		unset($db);
-		
+
 		if ($aRetValue == false)
 			return FALSE;
 	}

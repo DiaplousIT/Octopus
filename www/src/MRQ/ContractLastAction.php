@@ -169,10 +169,11 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function LastActionOut($aBerechtigung, $nBerID, $nMenuID, $nContractId, $sRoleId, $nList, $aTmpArg)
 {
-	$nDefIdx		= 1;											// Default Index
-	
-	$aColumnheader	= array("Contract ID",	"Last Action",	"Performed by", "Date<br>(System)",	"Time<br>(System)",	"Viewed from", 	"Date<br>(System)",	"Time<br>(System)", "");
-	$aDbFields		= array("ContractID",	"ActionText",	"DoneByUser",	"ActionDate",		"ActionTime",		"SeenByUser", 	"SeenDate",			"SeenTime", 		"Seen");
+	$sName = null;
+ $nDefIdx		= 1;											// Default Index
+
+	$aColumnheader	= ["Contract ID", "Last Action", "Performed by", "Date<br>(System)", "Time<br>(System)", "Viewed from", "Date<br>(System)", "Time<br>(System)", ""];
+	$aDbFields		= ["ContractID", "ActionText", "DoneByUser", "ActionDate", "ActionTime", "SeenByUser", "SeenDate", "SeenTime", "Seen"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
 	$aContractData	= GetContractDataById($nContractId);
@@ -190,7 +191,7 @@ function LastActionOut($aBerechtigung, $nBerID, $nMenuID, $nContractId, $sRoleId
 		$nSeenButton	= false;									// Seen Button anzeigen
 
 		HtmlTrOpen();												// TR oeffnen
-		
+
 		foreach ($aDbFields AS $sFn)
 		{
 			$nId			= $aDbEntry['ID'];						// Contract ID

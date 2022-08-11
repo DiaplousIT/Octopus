@@ -22,91 +22,91 @@ class pdf_parser
      *
      * @var integer
      */
-    const TYPE_NULL = 0;
+    public const TYPE_NULL = 0;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_NUMERIC = 1;
+    public const TYPE_NUMERIC = 1;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_TOKEN = 2;
+    public const TYPE_TOKEN = 2;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_HEX = 3;
+    public const TYPE_HEX = 3;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_STRING = 4;
+    public const TYPE_STRING = 4;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_DICTIONARY = 5;
+    public const TYPE_DICTIONARY = 5;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_ARRAY = 6;
+    public const TYPE_ARRAY = 6;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_OBJDEC = 7;
+    public const TYPE_OBJDEC = 7;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_OBJREF = 8;
+    public const TYPE_OBJREF = 8;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_OBJECT = 9;
+    public const TYPE_OBJECT = 9;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_STREAM = 10;
+    public const TYPE_STREAM = 10;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_BOOLEAN = 11;
+    public const TYPE_BOOLEAN = 11;
 
     /**
      * Type constant
      *
      * @var integer
      */
-    const TYPE_REAL = 12;
+    public const TYPE_REAL = 12;
 
     /**
      * Define the amount of byte in which the initial keyword of a PDF document should be searched.
@@ -114,13 +114,6 @@ class pdf_parser
      * @var int
      */
     static public $searchForStartxrefLength = 5500;
-
-	/**
-     * Filename
-     *
-     * @var string
-     */
-    public $filename;
     
     /**
      * File resource
@@ -175,7 +168,7 @@ class pdf_parser
      *
      * @var array
      */
-    protected $_objStreamCache = array();
+    protected $_objStreamCache = [];
     
     /**
      * Constructor
@@ -184,10 +177,8 @@ class pdf_parser
      * @throws InvalidArgumentException
      * @throws Exception
      */
-	public function __construct($filename)
+	public function __construct(public $filename)
     {
-        $this->filename = $filename;
-        
         $this->_f = @fopen($this->filename, 'rb');
         
         if (!$this->_f) {
@@ -199,14 +190,14 @@ class pdf_parser
         require_once('lib/fpdi/pdf_context.php');
         $this->_c = new pdf_context($this->_f);
 
-        $this->_xref = array();
+        $this->_xref = [];
         try {
             $this->_readXref($this->_xref, $this->_findXref());
         } catch (Exception $e) {
             $this->_extractXref($this->_xref);
         }
 
-        if (!isset($this->_xref['xref']) || count($this->_xref['xref']) == 0) {
+        if (!isset($this->_xref['xref']) || (is_countable($this->_xref['xref']) ? count($this->_xref['xref']) : 0) == 0) {
             throw new Exception('Unable to find xref table.');
         }
         
@@ -342,28 +333,24 @@ class pdf_parser
                     $result['maxObject'] = 0;
             	}
             	
-            	$this->_xref['xref'][$xrefStreamObjDec[1]] = array($xrefStreamObjDec[2] => $offset);
+            	$this->_xref['xref'][$xrefStreamObjDec[1]] = [$xrefStreamObjDec[2] => $offset];
             	
-                $xrefStream = $this->resolveObject(array(self::TYPE_OBJREF, $xrefStreamObjDec[1], $xrefStreamObjDec[2]));
+                $xrefStream = $this->resolveObject([self::TYPE_OBJREF, $xrefStreamObjDec[1], $xrefStreamObjDec[2]]);
                 
                 if (isset($xrefStream[1][1]['/Type']) && $xrefStream[1][1]['/Type'][1] == '/XRef') {
                     $xrefStreamData = $this->_unFilterStream($xrefStream);
 
                     if (isset($xrefStream[1][1]['/Index']))
-                        $sections = count($xrefStream[1][1]['/Index'][1])/2; 
+                        $sections = (is_countable($xrefStream[1][1]['/Index'][1]) ? count($xrefStream[1][1]['/Index'][1]) : 0)/2; 
                     else 
                         $sections = 1;
                         
-                    $entryFieldSize = array(
-                        $xrefStream[1][1]['/W'][1][0][1],
-                        $xrefStream[1][1]['/W'][1][1][1],
-                        $xrefStream[1][1]['/W'][1][2][1]
-                    );
+                    $entryFieldSize = [$xrefStream[1][1]['/W'][1][0][1], $xrefStream[1][1]['/W'][1][1][1], $xrefStream[1][1]['/W'][1][2][1]];
                     
                     $offset = 0;
                     
                     if (!isset($result['xref'])) {
-                        $result['xref'] = array();
+                        $result['xref'] = [];
                     } 
                     
                     $result['_isXrefStream'] = true;
@@ -382,7 +369,7 @@ class pdf_parser
                             $result['maxObject'] = $size;
                         
                         for ($entry = 0; $entry < $entries; $entry++) {
-                            $fields = array(1, 0, 0);
+                            $fields = [1, 0, 0];
                             if ($entryFieldSize[0] > 0) {
                                 if ($entryFieldSize[0] == 1) {   
                                     $fields[0] = ord($xrefStreamData[$offset++]);  
@@ -412,7 +399,7 @@ class pdf_parser
                                     // 1 = object no bzw. $objNum 
                                     // 2 = gen
                                     if (!isset($result['xref'][$objNum]))
-                                        $result['xref'][$objNum] = array();
+                                        $result['xref'][$objNum] = [];
                                         
                                     if (!array_key_exists($gen = $fields[2], $result['xref'][$objNum])) {
                                         $result['xref'][$objNum][$gen] = null;
@@ -422,7 +409,7 @@ class pdf_parser
                                     // 1 = offset 
                                     // 2 = gen
                                     if (!isset($result['xref'][$objNum]))
-                                        $result['xref'][$objNum] = array();
+                                        $result['xref'][$objNum] = [];
                                     
                                     if (!array_key_exists($gen = $fields[2], $result['xref'][$objNum])) {
                                         $result['xref'][$objNum][$gen] = $fields[1];
@@ -432,13 +419,10 @@ class pdf_parser
                                     // 1 = stream object number
                                     // 2 = index within the stream object
                                     if (!isset($result['xref'][$objNum]))
-                                        $result['xref'][$objNum] = array();
+                                        $result['xref'][$objNum] = [];
                                     
                                     if (!isset($result['objStreams'][$objNum]) && (!isset($result['xref'][$objNum]) || !array_key_exists($gen = $fields[2], $result['xref'][$objNum]))) {
-                            	    	$result['objStreams'][$objNum] = array(
-                                            $fields[1],
-                                            $fields[2]
-                            	    	);
+                            	    	$result['objStreams'][$objNum] = [$fields[1], $fields[2]];
                             	    	
                             	    	$result['objStreamObjects'][$fields[1]] = 1;
                                     } 
@@ -450,8 +434,8 @@ class pdf_parser
                     }
                     
                     if (!isset($result['trailer'])) {
-                        $result['trailer'] = array(self::TYPE_DICTIONARY, array());
-                        $allowed = array('/Size', '/Root', '/Encrypt', '/Info', '/ID');
+                        $result['trailer'] = [self::TYPE_DICTIONARY, []];
+                        $allowed = ['/Size', '/Root', '/Encrypt', '/Info', '/ID'];
                         for ($i = 0, $n = count($allowed); $i < $n; $i++) {
                             if (isset($xrefStream[1][1][$allowed[$i]])) {
                                 $result['trailer'][1][$allowed[$i]] = $xrefStream[1][1][$allowed[$i]];
@@ -503,7 +487,7 @@ class pdf_parser
         $data = $differentLineEndings = $m = null;
         unset($data, $differentLineEndings, $m);
 
-        $linesCount = count($lines);
+        $linesCount = is_countable($lines) ? count($lines) : 0;
         $start = 1;
 
         // Catch corrupted documents where start count is invalid
@@ -533,7 +517,7 @@ class pdf_parser
                         break;
                     case 3:
                         if (!isset($result['xref'][$start]))
-                            $result['xref'][$start] = array();
+                            $result['xref'][$start] = [];
 
                         if (!array_key_exists($gen = (int) $pieces[1], $result['xref'][$start])) {
                             $result['xref'][$start][$gen] = $pieces[2] == 'n' ? (int) $pieces[0] : null;
@@ -587,7 +571,7 @@ class pdf_parser
                 $generation = $match[2][0];
 
                 if (!isset($result['xref'][$objId]))
-                    $result['xref'][$objId] = array();
+                    $result['xref'][$objId] = [];
 
                 $lastFound = $match[0][1];
 
@@ -598,7 +582,7 @@ class pdf_parser
             if (false !== ($pos = strpos($this->_c->buffer, 'trailer'))) {
                 $this->_c->reset($start + $pos + 7);
                 if (!isset($result['trailer'])) {
-                    $result['trailer'] = array();
+                    $result['trailer'] = [];
                 }
 
                 $trailer = $this->_readValue($this->_c);
@@ -654,13 +638,13 @@ class pdf_parser
                     $result = substr ($c->buffer, $c->offset, $match - $c->offset);
                     $c->offset = $match + 1;
 
-                    return array (self::TYPE_HEX, $result);
+                    return [self::TYPE_HEX, $result];
                 }
                 break;
             case	'<<':
                 // This is a dictionary.
 
-                $result = array();
+                $result = [];
 
                 // Recurse into this function until we reach
                 // the end of the dictionary.
@@ -675,19 +659,19 @@ class pdf_parser
 
                     // Catch missing value
                     if ($value[0] == self::TYPE_TOKEN && $value[1] == '>>') {
-                        $result[$key] = array(self::TYPE_NULL);
+                        $result[$key] = [self::TYPE_NULL];
                         break;
                     }
 
                     $result[$key] = $value;
                 }
 
-                return array (self::TYPE_DICTIONARY, $result);
+                return [self::TYPE_DICTIONARY, $result];
 
             case	'[':
                 // This is an array.
 
-                $result = array();
+                $result = [];
 
                 // Recurse into this function until we reach
                 // the end of the array.
@@ -703,7 +687,7 @@ class pdf_parser
                     $result[] = $value;
                 }
 
-                return array (self::TYPE_ARRAY, $result);
+                return [self::TYPE_ARRAY, $result];
 
             case '(':
                 // This is a string
@@ -728,7 +712,7 @@ class pdf_parser
                 $result = substr($c->buffer, $c->offset, $pos - $c->offset - 1);
                 $c->offset = $pos;
 
-                return array (self::TYPE_STRING, $result);
+                return [self::TYPE_STRING, $result];
 
             case 'stream':
                 $tempPos = $c->getPos() - strlen($c->buffer);
@@ -765,7 +749,7 @@ class pdf_parser
                     // round trip will start at a new offset
                 }
 
-                return array(self::TYPE_STREAM, $v);
+                return [self::TYPE_STREAM, $v];
 
             default:
                 if (is_numeric($token)) {
@@ -782,9 +766,9 @@ class pdf_parser
                             if (($tok3 = $this->_readToken($c)) !== false) {
                                 switch ($tok3) {
                                     case 'obj':
-                                        return array(self::TYPE_OBJDEC, (int)$token, (int)$tok2);
+                                        return [self::TYPE_OBJDEC, (int)$token, (int)$tok2];
                                     case 'R':
-                                        return array(self::TYPE_OBJREF, (int)$token, (int)$tok2);
+                                        return [self::TYPE_OBJREF, (int)$token, (int)$tok2];
                                 }
                                 // If we get to this point, that numeric value up
                                 // there was just a numeric value. Push the extra
@@ -797,16 +781,16 @@ class pdf_parser
                     }
 
                     if ($token === (string)((int)$token))
-                        return array(self::TYPE_NUMERIC, (int)$token);
+                        return [self::TYPE_NUMERIC, (int)$token];
                     else
-                        return array(self::TYPE_REAL, (float)$token);
+                        return [self::TYPE_REAL, (float)$token];
                 } else if ($token == 'true' || $token == 'false') {
-                    return array(self::TYPE_BOOLEAN, $token == 'true');
+                    return [self::TYPE_BOOLEAN, $token == 'true'];
                 } else if ($token == 'null') {
-                    return array(self::TYPE_NULL);
+                    return [self::TYPE_NULL];
                 } else {
                     // Just a token. Return it.
-                    return array(self::TYPE_TOKEN, $token);
+                    return [self::TYPE_TOKEN, $token];
                 }
         }
     }
@@ -820,6 +804,8 @@ class pdf_parser
      */
     public function resolveObject($objSpec)
     {
+        $objectPos = [];
+        $sc = null;
         $c = $this->_c;
 
         // Exit if we get invalid data
@@ -849,10 +835,10 @@ class pdf_parser
 
                 if ($header[0] != self::TYPE_OBJDEC || $header[1] != $objSpec[1] || $header[2] != $objSpec[2]) {
                     $toSearchFor = $objSpec[1] . ' ' . $objSpec[2] . ' obj';
-                    if (preg_match('/' . $toSearchFor . '/', $c->buffer)) {
-                        $c->offset = strpos($c->buffer, $toSearchFor) + strlen($toSearchFor);
+                    if (preg_match('/' . $toSearchFor . '/', (string) $c->buffer)) {
+                        $c->offset = strpos((string) $c->buffer, $toSearchFor) + strlen($toSearchFor);
                         // reset stack
-                        $c->stack = array();
+                        $c->stack = [];
                     } else {
                         throw new Exception(
                             sprintf("Unable to find object (%s, %s) at expected location.", $objSpec[1], $objSpec[2])
@@ -863,11 +849,7 @@ class pdf_parser
                 // If we're being asked to store all the information
                 // about the object, we add the object ID and generation
                 // number for later use
-                $result = array (
-                    self::TYPE_OBJECT,
-                    'obj' => $objSpec[1],
-                    'gen' => $objSpec[2]
-                );
+                $result = [self::TYPE_OBJECT, 'obj' => $objSpec[1], 'gen' => $objSpec[2]];
 
                 $this->_currentObj =& $result;
 
@@ -896,16 +878,12 @@ class pdf_parser
             } else if(isset($this->_xref['objStreams'][$objSpec[1]])) {
 
                 $this->_currentObj =& $result;
-                $result = array (
-                    self::TYPE_OBJECT,
-                    'obj' => $objSpec[1],
-                    'gen' => $objSpec[2]
-                );
+                $result = [self::TYPE_OBJECT, 'obj' => $objSpec[1], 'gen' => $objSpec[2]];
 
                 $streamObjId = $this->_xref['objStreams'][$objSpec[1]][0];
 
                 if (!isset($this->_objStreamCache[(string)$streamObjId])) {
-                    $objStreamRef = array(self::TYPE_OBJREF, $streamObjId, 0);
+                    $objStreamRef = [self::TYPE_OBJREF, $streamObjId, 0];
                     $oReadPlain = $this->_readPlain;
                     $this->_readPlain = true;
                     $objStream = $this->resolveObject($objStreamRef);
@@ -925,10 +903,7 @@ class pdf_parser
                         $objectPos[$objNo] = $firstOffset+$offset;
                     }
 
-                    $this->_objStreamCache[(string)$streamObjId] = array(
-                        'sc' => $sc,
-                        'objectPos' => $objectPos
-                    );
+                    $this->_objStreamCache[(string)$streamObjId] = ['sc' => $sc, 'objectPos' => $objectPos];
                 } else {
                     extract($this->_objStreamCache[(string)$streamObjId]);
                 }
@@ -941,8 +916,7 @@ class pdf_parser
                 $this->_readPlain = $oReadPlain;
 
                 if (count($this->_objStreamCache) > 2) {
-                    reset($this->_objStreamCache);
-                    $k = key($this->_objStreamCache);
+                    $k = array_key_first($this->_objStreamCache);
                     unset($this->_objStreamCache[$k]);
                 }
             } else {
@@ -1031,7 +1005,7 @@ class pdf_parser
                         }
                     }
 
-                    $c->offset = $m[0][1] + strlen($m[0][0]);
+                    $c->offset = $m[0][1] + strlen((string) $m[0][0]);
 
                     return $this->_readToken($c);
                 }
@@ -1081,7 +1055,7 @@ class pdf_parser
      */
     protected function _unFilterStream($obj)
     {
-        $filters = array();
+        $filters = [];
 
         if (isset($obj[1][1]['/Filter'])) {
             $filter = $obj[1][1]['/Filter'];
@@ -1105,7 +1079,7 @@ class pdf_parser
                 case '/Fl':
                     if (function_exists('gzuncompress')) {
                         $oStream = $stream;
-                        $stream = (strlen($stream) > 0) ? @gzuncompress($stream) : '';
+                        $stream = (strlen((string) $stream) > 0) ? @gzuncompress($stream) : '';
                     } else {
                         throw new Exception(
                             sprintf('To handle %s filter, please compile php with zlib support.', $filter[1])
@@ -1114,8 +1088,8 @@ class pdf_parser
 
                     if ($stream === false) {
                         $tries = 0;
-                        while ($tries < 8 && ($stream === false || strlen($stream) < strlen($oStream))) {
-                            $oStream = substr($oStream, 1);
+                        while ($tries < 8 && ($stream === false || strlen($stream) < strlen((string) $oStream))) {
+                            $oStream = substr((string) $oStream, 1);
                             $stream = @gzinflate($oStream);
                             $tries++;
                         }
@@ -1147,7 +1121,7 @@ class pdf_parser
             }
         }
 
-        if (count($filters) > 0 && isset($obj[1][1]['/DecodeParms']) && isset($obj[1][1]['/DecodeParms'][1]['/Predictor'])) {
+        if ((is_countable($filters) ? count($filters) : 0) > 0 && isset($obj[1][1]['/DecodeParms']) && isset($obj[1][1]['/DecodeParms'][1]['/Predictor'])) {
             require_once('lib/fpdi/filters/FilterPredictor.php');
             $decoder = new FilterPredictor();
 

@@ -131,7 +131,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function NewsOut($nUID, $sRoleID)
 {
-	$nCols = 8;
+	$nRoleID = null;
+ $nCols = 8;
 
 	$aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS, "DESC");	// News aus DB lesen
 	//DebugArray($aNews, "MrqNews - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);	// Debugausgabe des Arrays
@@ -139,7 +140,7 @@ function NewsOut($nUID, $sRoleID)
 	$aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);	// Gelesene rausfiltern
 	//DebugArray($aNewsTexte, "MrqNews - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (count($aNewsTexte) > 0)										// Noch News vorhanden
+	if ((is_countable($aNewsTexte) ? count($aNewsTexte) : 0) > 0)										// Noch News vorhanden
 	{
 		foreach ($aNewsTexte AS $nKey => $aNewsTexteEntry)			// alle Durchlaufen / Anzeigen
 		{
@@ -147,7 +148,7 @@ function NewsOut($nUID, $sRoleID)
 			HtmlSubTableStart($nCols, "", "");						// Neue Tabelle
 			HtmlEmptyTabColums($nCols);								// Tabel formatieren
 			HtmlTrOpen();											// TR Open
-			HtmlMakeLabel(html_entity_decode($aNewsTexteEntry['HtmlText'], ENT_NOQUOTES), "ohne_rahmen", "border:1px solid #A0A0A0;", ($nCols - 1));	// Daten anzeigen
+			HtmlMakeLabel(html_entity_decode((string) $aNewsTexteEntry['HtmlText'], ENT_NOQUOTES), "ohne_rahmen", "border:1px solid #A0A0A0;", ($nCols - 1));	// Daten anzeigen
 			HtmlMakeInputField("Seen", "button", "button_small",  "Seen", false, "background-color:#DCDCDC;", "", "onclick=\"javascript:SetNewsSeen('". $aNewsTexteEntry['ID'] ."', '". $aNewsTexteEntry['Kategorie'] ."', '". $aNewsTexteEntry['ClientID'] ."');\"", 1, "class='or'");
 			HtmlTrClose();											// TR Close
 			HtmlSubTableEnd();										// Neue Tabelle Ende
@@ -172,7 +173,7 @@ function NewsOut($nUID, $sRoleID)
 function SetSeen($nNewsId, $nKatId, $nClientId, $nUserId)
 {
 	global $bSqlExecAUS;
-	$aMsg  = array();
+	$aMsg  = [];
 	$sMsg  = "";
 	$sInfo = "";
 
@@ -205,7 +206,7 @@ function SetSeen($nNewsId, $nKatId, $nClientId, $nUserId)
 //---
 //- Seen setzen
 //---
-	if (count($aDummy) > 0)											// DB Eintrag gefunden = Update
+	if ((is_countable($aDummy) ? count($aDummy) : 0) > 0)											// DB Eintrag gefunden = Update
 	{
 		$sSql = "	UPDATE 	NewsSeen
 					SET 	SeenDate	= CURRENT_TIMESTAMP
@@ -238,7 +239,7 @@ function SetSeen($nNewsId, $nKatId, $nClientId, $nUserId)
 		$aDbResult	= $db->execute($sSql);							// Query
 	else
 		ProtocN("MrqNews: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	unset($db);														// DB Object zerstoeren
 } // SetSeen()
 

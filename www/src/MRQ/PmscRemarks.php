@@ -163,7 +163,7 @@ function SavePmscRemarks($aPostData, $aGetData)
 	$nPmscId = SecureInput($aGetData['C']);
 	$sRemark = SecureInput($aPostData['remark']);
 
-	$sSql 	= "UPDATE dropoffs SET Remarks = '". ltrim(ConvertStr2JsStr($sRemark)) ."' WHERE ID = ". $nPmscId .";";
+	$sSql 	= "UPDATE dropoffs SET Remarks = '". ltrim((string) ConvertStr2JsStr($sRemark)) ."' WHERE ID = ". $nPmscId .";";
 	//ProtocN("PmscRemarks: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 		= new db();
 	$aDbResult	= $db->execute($sSql);

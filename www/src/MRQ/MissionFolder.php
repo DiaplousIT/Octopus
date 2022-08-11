@@ -145,7 +145,7 @@ $sJSFileName        = "MissionFolder";                              // JavaScrip
 $sBodyJSFileName    = "wz_tooltip";                                 // JavaScript File
 $sHelpFile          = "MissionFolder";                              // Hilfedatei
 $sOriginalFile      = basename(__FILE__);                           // Original Filename
-$sMode              = isset($_GET['mode']) ? $_GET['mode'] : "";    // Modus uebernehmen
+$sMode              = $_GET['mode'] ?? "";    // Modus uebernehmen
 $nDsnr              = $_GET['key'];                                 // Datensatz ID
 $sTitle             = "Transit Folder";                             // Fenstertitel
 $bBack              = true;                                         // Ruecksprung / close
@@ -155,7 +155,7 @@ $sMsg               = "";                                           // Fehlernac
 $nDefIdx            = 1;                                            // Default Index
 $nReederID          = 0;                                            // Reeder ID
 $bSwitchAccess      = false;                                        // Access Schalten
-$aTmpArg            = array();                                      // Temp Array
+$aTmpArg            = [];                                      // Temp Array
 
 
 //---
@@ -287,6 +287,11 @@ HtmlFoot($sName);
 
 function MissionFolderOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRefId, $nList, $sRoleID, $nClientID, $sOriginalFile, $aAccess4, $nWaIoRegion)
 {
+    $nCDBID = null;
+    $nAnzPcasp = null;
+    $nAnzWeapon = null;
+    $aPmscPortData = [];
+    $aMfData = null;
     $nDefIdx    = 1;                                                // Default Index
     $nAnzTabs   = 11;                                               // Anzahl Tabs
 
@@ -606,6 +611,7 @@ function MissionFolderOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractR
 
 function CreatePcaspMissionFolder($aNewMf, $nContractRefId)
 {
+    $aAddPdf = [];
     foreach ($aNewMf AS $nNewMfKey => $aNewMfEntry)
     {
         $pdf  = new PDF();                                          // Neues PDF Object
@@ -813,7 +819,7 @@ function GetMissionFolderDaten($nContractRefId, &$nAnzPcasp, &$nAnzWeapon)
     unset($db);
 
     $nAnzWeapon = $aDummy[$nDefIdx]['AnzWeapon'];
-    $nAnzPcasp = count($aMfData) - $nAnzWeapon;
+    $nAnzPcasp = (is_countable($aMfData) ? count($aMfData) : 0) - $nAnzWeapon;
 
     return $aMfData;
 } // GetMissionFolderDaten()
@@ -1017,6 +1023,7 @@ function GetUserDaten($nUID)
 
 function GetWeaponFiles($pdf, $nMfDsnr, $nWeaponID, $nContractRefId)
 {
+    $aAddPdf = [];
     $nDefIdx = 1;                                                   // Default Index
 
     $sSql = "   SELECT      PurchaseDocument
@@ -1069,7 +1076,7 @@ function MailMissionFolder($aPostData, $nContractRefId, $sRoleID, $nUID)
 {
     global $bMailExecAUS;
     $nDefIdx         = 1;
-    $aMailAttachment = array();
+    $aMailAttachment = [];
     $sMailMsg        = "";
     $sPcaspPath      = "Documents/Contracts/". $nContractRefId ."/";
     $sMfFilePath     = "uploads/Contracts/". $nContractRefId ."/MF/";
@@ -1094,7 +1101,7 @@ function MailMissionFolder($aPostData, $nContractRefId, $sRoleID, $nUID)
     }
     //DebugArray($aUser, "MissionFolder - ". __FUNCTION__ ." - ". __LINE__ ." - aUser", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-    if ((count($aPostData['MailCheck']) > 0) ||                     // Nur wenn Files selektiert wurden
+    if (((is_countable($aPostData['MailCheck']) ? count($aPostData['MailCheck']) : 0) > 0) ||                     // Nur wenn Files selektiert wurden
         ($aPostData['MailCheckP'][0] == 1)   ||                     //  oder PCASP
         ($aPostData['MailCheckW'][0] == 1))                         //  oder Weapons
     {
@@ -1122,7 +1129,7 @@ function MailMissionFolder($aPostData, $nContractRefId, $sRoleID, $nUID)
             } // foreach
         }
 
-        if (count($aPostData['MailCheck']) > 0)                     // Uploaded Files ?
+        if ((is_countable($aPostData['MailCheck']) ? count($aPostData['MailCheck']) : 0) > 0)                     // Uploaded Files ?
         {
             foreach ($aPostData['MailCheck'] AS $nMailKey => $aMailEntry)   // Selektierte Files
             {
@@ -1212,9 +1219,9 @@ function SaveMissionFolder($aPostData, $nContractRefId)
     $nDefIdx = 1;
     $sMsg    = "";
     $bNew    = false;
-    $aNewMf  = array();
-    $aPcaspMf  = array();
-    $aWeaponMf = array();
+    $aNewMf  = [];
+    $aPcaspMf  = [];
+    $aWeaponMf = [];
 
     if ($bSqlExecAUS == true)
     {
@@ -1233,7 +1240,7 @@ function SaveMissionFolder($aPostData, $nContractRefId)
 //---
 //- Pcasp speichern
 //---
-        if (count($aPostData['MfPcaspId']) > 0)                     // PCASP vorhanden ?
+        if ((is_countable($aPostData['MfPcaspId']) ? count($aPostData['MfPcaspId']) : 0) > 0)                     // PCASP vorhanden ?
         {
             foreach ($aPostData['MfPcaspId'] AS $nMfKey => $aMfEntry)
             {
@@ -1255,7 +1262,7 @@ function SaveMissionFolder($aPostData, $nContractRefId)
                 $db             = new db();                         // Neues DB Object
                 $aMfCheckData   = $db->GetDBAssoc($sSqlMfCheck);    // Query
                 unset($db);                                         // DB Object zerstoeren
-                count($aMfCheckData) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
+                (is_countable($aMfCheckData) ? count($aMfCheckData) : 0) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
 
                 if ($bNew == false)                                 // Update
                 {
@@ -1327,7 +1334,7 @@ function SaveMissionFolder($aPostData, $nContractRefId)
 //---
         //DebugArray($aPostData, "MissionFolder - ". __FUNCTION__ ." - ". __LINE__ ." - PostData", DEBUG_LOGFILE);  // Debugausgabe des Arrays
 
-        if (count($aPostData['MfWeaponID']) > 0)                    // Weapons vorhanden ?
+        if ((is_countable($aPostData['MfWeaponID']) ? count($aPostData['MfWeaponID']) : 0) > 0)                    // Weapons vorhanden ?
         {
             foreach ($aPostData['MfWeaponID'] AS $nMfKey => $aMfEntry)
             {
@@ -1349,7 +1356,7 @@ function SaveMissionFolder($aPostData, $nContractRefId)
                 $db             = new db();                         // Neues DB Object
                 $aMfCheckData   = $db->GetDBAssoc($sSqlMfCheck);    // Query
                 unset($db);                                         // DB Object zerstoeren
-                count($aMfCheckData) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
+                (is_countable($aMfCheckData) ? count($aMfCheckData) : 0) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
 
                 if ($bNew == false)                                 // Update
                 {
@@ -1441,7 +1448,7 @@ function SaveMissionFolder($aPostData, $nContractRefId)
 function SelectPcaspPass($nPcaspId, $nMfKey, $nPassId)
 {
     $nDefIdx = 1;
-    $aPass = array('1', '2');
+    $aPass = ['1', '2'];
 
     //DebugArray($aPass, "MissionFolder - SelectPcaspPass - $aPass");       // Debug Ausgabe
 
@@ -1546,7 +1553,7 @@ function SwitchUplAccess($nDsnr, $sSwitchAcc, $sAccess)
 {
     global $bSqlExecAUS;
     $sMsg       = "";
-    $sDbAccess  = $sAccess == s ? " AccessSm " : " AccessPmsc ";
+    $sDbAccess  = $sAccess == \S ? " AccessSm " : " AccessPmsc ";
 
     if ($bSqlExecAUS == true)
         printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -1610,7 +1617,7 @@ function TransitFolderFiles($aBerechtigung, $nBerID, $nAnzTabs, $nMenuId, $nCont
     $nDefIdx        = 1;                                            // Default Index
     $sMfPath        = "uploads/Contracts/". $nContractRefId ."/MF/"; // Pfad
     $bTmpUplAccess  = false;
-    $aAcc4          = array();
+    $aAcc4          = [];
 
     //DebugArray($aAccess4, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aAccess4", DEBUG_LOGFILE);
 
@@ -1686,7 +1693,7 @@ function TransitFolderFiles($aBerechtigung, $nBerID, $nAnzTabs, $nMenuId, $nCont
 
     HtmlTrOpen();                                                   // TR Oeffnen
 
-    if (count($aTfFiles) > 0)
+    if ((is_countable($aTfFiles) ? count($aTfFiles) : 0) > 0)
     {
         HtmlMakeLabel("Filename", "text_table_header", "", 2);      // Label anzeigen
         HtmlMakeLabel("File", "text_table_header", "", 1);          // Label anzeigen
@@ -1708,7 +1715,7 @@ function TransitFolderFiles($aBerechtigung, $nBerID, $nAnzTabs, $nMenuId, $nCont
         HtmlLeerTd(($nAnzTabs - 6), "ohne_rahmen");                 // Leere Tab Felder
         HtmlTrOpen();                                               // TR Oeffnen
 
-        if (count($aAccess4) > 0)                                   // Access 4 vorhanden
+        if ((is_countable($aAccess4) ? count($aAccess4) : 0) > 0)                                   // Access 4 vorhanden
         {
             foreach ($aAccess4 AS $aAccess4Entry)                   // Berechtigung durchlaufen
                 $aAcc4[] =  $aAccess4Entry['fk_client'];            //  Berechtigte ID uebernehmen
@@ -1797,7 +1804,7 @@ function TransitFolderFiles($aBerechtigung, $nBerID, $nAnzTabs, $nMenuId, $nCont
     //DebugArray($aTfFiles, "MissionFolder - TransitFolderFiles - SM aTfFiles". __FUNCTION__ ." - ". __LINE__ ." - aTfFiles", DEBUG_LOGFILE);   // Debugausgabe des Arrays
     HtmlTrOpen();                                                   // TR Oeffnen
 
-    if (count($aTfFiles) > 0)
+    if ((is_countable($aTfFiles) ? count($aTfFiles) : 0) > 0)
     {
         HtmlMakeLabel("Filename", "text_table_header", "", 2);      // Label anzeigen
         HtmlMakeLabel("File", "text_table_header", "", 1);          // Label anzeigen
@@ -1916,7 +1923,7 @@ function VerkettePdfFiles($nContractRefId, $aAddPdf)
             ProtocN("MissionFolder: mkdir Err. s1stFilePathName", $s1stFilePathName, false, __FUNCTION__, __LINE__, "Err.log");
     }
 
-    if (count($aAddPdf) > 0)                                        // Files vorhanden ?
+    if ((is_countable($aAddPdf) ? count($aAddPdf) : 0) > 0)                                        // Files vorhanden ?
     {
         foreach ($aAddPdf AS $nAddPdfKey => $aAddPdfEntry)
         {
@@ -1937,7 +1944,7 @@ function VerkettePdfFiles($nContractRefId, $aAddPdf)
                 $sPath = "uploads/Client/". $nPmscId ."/WEAPONS/";  // Upload Pfad
             }
 
-            $aFiles = array();                                      // Array erzeugen
+            $aFiles = [];                                      // Array erzeugen
             $aFiles[] = $s1stFile;                                  // erstes File ins Array
             //DebugArray($aFiles, "MissionFolder - VerkettePdfFiles ". __FUNCTION__ ." - ". __LINE__ ." - aFiles1", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
@@ -1953,7 +1960,7 @@ function VerkettePdfFiles($nContractRefId, $aAddPdf)
                     if ($aPdfFile != "")
                     {
                         $sAddFileName = $sPath.$aPdfFile;
-                        $sFileExt = strtoupper(GetExtension($sAddFileName));
+                        $sFileExt = strtoupper((string) GetExtension($sAddFileName));
                         //ProtocN("MissionFolder: sFileExt", $sFileExt, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
                         switch ($sFileExt)
@@ -2027,7 +2034,7 @@ $nTest = 0;
                         //ProtocN("MissionFolder: nWeaponId", $nWeaponId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
                         //ProtocN("MissionFolder: aSFile", $aSFile, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
                         //ProtocN("MissionFolder: nKey", $nKey, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-                        $pdfW->setFiles(array($aSFile));            // File Array erzeugen
+                        $pdfW->setFiles([$aSFile]);            // File Array erzeugen
                         $pdfW->concat("cp");                        // PDF aneinanderhaengen
                     }
                 } // foreach

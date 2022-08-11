@@ -65,7 +65,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 if ($sRoleID != CLIENT_MRQ)											// Nur MRQ
 	die("Not authorized to use!!");
 
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
 
 //ProtocN("AdmTools: ", "", false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 

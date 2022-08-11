@@ -145,7 +145,7 @@ $sJs =  "
 					window.open(sOpenFile, 'Name');
 				}
 			} // OpenWindowShowfile()
-						
+
 		";
 
 
@@ -205,9 +205,9 @@ function ReederMyPmscOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOr
 {
 	$nZeile 		= 0;
 	$nDefIdx		= 1;
-	$aColumnheader	= array("PMSC",		"activated",	"Term 1",	"Term 2",	"Term 3",	"Term Westafrica");		// DB Headline
-	$aDbFields		= array("PmscName",	"PmscAktiv",	"Term1",	"Term2",	"Term3",	"TermWestafrica");		// DB Felder
-	$aColumsize		= array("27%", 		"5%",			"17%",		"17%",		"17%",		"17%");					// Spaltenbreite
+	$aColumnheader	= ["PMSC", "activated", "Term 1", "Term 2", "Term 3", "Term Westafrica"];		// DB Headline
+	$aDbFields		= ["PmscName", "PmscAktiv", "Term1", "Term2", "Term3", "TermWestafrica"];		// DB Felder
+	$aColumsize		= ["27%", "5%", "17%", "17%", "17%", "17%"];					// Spaltenbreite
 
 	$bReadOnly = $sMode == "edit" ? false : true;
 
@@ -360,7 +360,8 @@ function ReederMyPmscOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOr
 
 function GetMyPmsc($nReederId, $sActive)
 {
-	$sSqlRp	= "	SELECT		rp.*
+	$aNewPmsc = [];
+ $sSqlRp	= "	SELECT		rp.*
 				FROM		ReederPmsc				AS	rp
 				WHERE		ReederID = ". $nReederId ."
 			;";
@@ -378,7 +379,7 @@ function GetMyPmsc($nReederId, $sActive)
 	//ProtocN("ReederMyPmsc: sSqlCl", $sSqlCl, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$aClient	= $db->GetDBAssoc($sSqlCl);
 	unset($db);
-	
+
 
 //---
 //- DB Arrays zu einem neuen Array zusammenfuegen
@@ -448,7 +449,7 @@ function GetMyPmsc($nReederId, $sActive)
 
 function OwnFilter($sActiv, $sOriginalFile, $nMenuID)
 {
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 	echo "&nbsp;&nbsp;View: <SELECT name='active' id='active' onChange=\"javascript:FilterMe(this);\">\n";
 
 	foreach ($aActiv AS $nKey => $sEntry)
@@ -481,7 +482,7 @@ function SaveReederMyPmsc($aPostData, $nDatensatz, $nReederID, $nPmscID)
 	$sDSatz = "-1";
 	$sMsg	= "";
 	$sAktiv = 0;
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -490,11 +491,11 @@ function SaveReederMyPmsc($aPostData, $nDatensatz, $nReederID, $nPmscID)
 
 	foreach ($aPostData AS $nPostKey => $sPostVar)					// Variablen aus POST herausziehen
 	{
-		if (strlen($nPostKey) >= 10)
+		if (strlen((string) $nPostKey) >= 10)
 		{
-			if (substr_compare($nPostKey, "PmscAktiv:", 0, 10) == 0)	// Kennzeichen im POST Var enthalten ?
+			if (substr_compare((string) $nPostKey, "PmscAktiv:", 0, 10) == 0)	// Kennzeichen im POST Var enthalten ?
 			{
-				$aTmp = preg_split('/[\:]+/', $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
+				$aTmp = preg_split('/[\:]+/', (string) $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
 				$sIdentifier = $aTmp[0];
 				$sDSatz		 = $aTmp[1];
 			}
@@ -518,7 +519,7 @@ function SaveReederMyPmsc($aPostData, $nDatensatz, $nReederID, $nPmscID)
 		$bUpdate = false;											// Anlegen 
 		$sAktiv = 1;												// + aktivieren
 	}
-	
+
 	if ($bUpdate == false)											// Einfuegen neuen Satz
 	{
 		$sSql	= 	"	INSERT INTO ReederPmsc
@@ -605,7 +606,7 @@ function SelectReeder($nMenuID, $nReederID, $sOriginalFile, $sActive)
 		else 
 			$sSelect = "";
 
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";

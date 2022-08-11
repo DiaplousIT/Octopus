@@ -30,7 +30,7 @@ class FPDI extends FPDF_TPL
      *
      * @string
      */
-    const VERSION = '1.5.2';
+    public const VERSION = '1.5.2';
 
     /**
      * Actual filename
@@ -44,7 +44,7 @@ class FPDI extends FPDF_TPL
      *
      * @var fpdi_pdf_parser[]
      */
-    public $parsers = array();
+    public $parsers = [];
     
     /**
      * Current parser
@@ -86,7 +86,7 @@ class FPDI extends FPDF_TPL
      *
      * @var array
      */
-    protected $_importedPages = array();
+    protected $_importedPages = [];
     
     /**
      * Set a source-file.
@@ -218,7 +218,7 @@ class FPDI extends FPDF_TPL
         $box = $pageBoxes[$boxName];
         
         $this->tpl++;
-        $this->_tpls[$this->tpl] = array();
+        $this->_tpls[$this->tpl] = [];
         $tpl =& $this->_tpls[$this->tpl];
         $tpl['parser'] = $parser;
         $tpl['resources'] = $parser->getPageResources();
@@ -295,7 +295,7 @@ class FPDI extends FPDF_TPL
         if ($adjustPageSize == true && is_null($x) && is_null($y)) {
             $size = $this->getTemplateSize($tplIdx, $w, $h);
             $orientation = $size['w'] > $size['h'] ? 'L' : 'P';
-            $size = array($size['w'], $size['h']);
+            $size = [$size['w'], $size['h']];
             
             if (is_subclass_of($this, 'TCPDF')) {
             	$this->setPageFormat($size, $orientation);
@@ -319,7 +319,7 @@ class FPDI extends FPDF_TPL
 					$this->PageBreakTrigger = $this->h - $this->bMargin;
 					$this->CurOrientation = $orientation;
 					$this->CurPageSize = $size;
-					$this->PageSizes[$this->page] = array($this->wPt, $this->hPt);
+					$this->PageSizes[$this->page] = [$this->wPt, $this->hPt];
 				}
             } 
         }
@@ -345,7 +345,7 @@ class FPDI extends FPDF_TPL
                 try {
                     $nObj = $this->currentParser->resolveObject($this->_objStack[$filename][$n][1]);
                 } catch (Exception $e) {
-                    $nObj = array(pdf_parser::TYPE_OBJECT, pdf_parser::TYPE_NULL);
+                    $nObj = [pdf_parser::TYPE_OBJECT, pdf_parser::TYPE_NULL];
                 }
 
                 $this->_newobj($this->_objStack[$filename][$n][0]);
@@ -374,33 +374,33 @@ class FPDI extends FPDF_TPL
         foreach($this->_tpls AS $tplIdx => $tpl) {
             $this->_newobj();
     		$currentN = $this->n; // TCPDF/Protection: rem current "n"
-    		
+
     		$this->_tpls[$tplIdx]['n'] = $this->n;
     		$this->_out('<<' . $filter . '/Type /XObject');
             $this->_out('/Subtype /Form');
             $this->_out('/FormType 1');
-            
+
             $this->_out(sprintf('/BBox [%.2F %.2F %.2F %.2F]', 
-                (isset($tpl['box']['llx']) ? $tpl['box']['llx'] : $tpl['x']) * $this->k,
-                (isset($tpl['box']['lly']) ? $tpl['box']['lly'] : -$tpl['y']) * $this->k,
-                (isset($tpl['box']['urx']) ? $tpl['box']['urx'] : $tpl['w'] + $tpl['x']) * $this->k,
-                (isset($tpl['box']['ury']) ? $tpl['box']['ury'] : $tpl['h'] - $tpl['y']) * $this->k
+                ($tpl['box']['llx'] ?? $tpl['x']) * $this->k,
+                ($tpl['box']['lly'] ?? -$tpl['y']) * $this->k,
+                ($tpl['box']['urx'] ?? $tpl['w'] + $tpl['x']) * $this->k,
+                ($tpl['box']['ury'] ?? $tpl['h'] - $tpl['y']) * $this->k
             ));
-            
+
             $c = 1;
             $s = 0;
             $tx = 0;
             $ty = 0;
-            
+
             if (isset($tpl['box'])) {
                 $tx = -$tpl['box']['llx'];
                 $ty = -$tpl['box']['lly']; 
-                
+
                 if ($tpl['_rotationAngle'] <> 0) {
                     $angle = $tpl['_rotationAngle'] * M_PI/180;
                     $c = cos($angle);
                     $s = sin($angle);
-                    
+
                     switch($tpl['_rotationAngle']) {
                         case -90:
                            $tx = -$tpl['box']['lly'];
@@ -420,16 +420,16 @@ class FPDI extends FPDF_TPL
                 $tx = -$tpl['x'] * 2;
                 $ty = $tpl['y'] * 2;
             }
-            
+
             $tx *= $this->k;
             $ty *= $this->k;
-            
+
             if ($c != 1 || $s != 0 || $tx != 0 || $ty != 0) {
                 $this->_out(sprintf('/Matrix [%.5F %.5F %.5F %.5F %.5F %.5F]',
                     $c, $s, -$s, $c, $tx, $ty
                 ));
             }
-            
+
             $this->_out('/Resources ');
 
             if (isset($tpl['resources'])) {
@@ -441,14 +441,14 @@ class FPDI extends FPDF_TPL
                 if (isset($this->_res['tpl'][$tplIdx])) {
                     $res = $this->_res['tpl'][$tplIdx];
 
-                    if (isset($res['fonts']) && count($res['fonts'])) {
+                    if (isset($res['fonts']) && (is_countable($res['fonts']) ? count($res['fonts']) : 0)) {
                         $this->_out('/Font <<');
                         foreach ($res['fonts'] as $font)
                             $this->_out('/F' . $font['i'] . ' ' . $font['n'] . ' 0 R');
                         $this->_out('>>');
                     }
-                    if (isset($res['images']) && count($res['images']) ||
-                       isset($res['tpls']) && count($res['tpls']))
+                    if (isset($res['images']) && (is_countable($res['images']) ? count($res['images']) : 0) ||
+                       isset($res['tpls']) && (is_countable($res['tpls']) ? count($res['tpls']) : 0))
                     {
                         $this->_out('/XObject <<');
                         if (isset($res['images'])) {
@@ -472,14 +472,14 @@ class FPDI extends FPDF_TPL
             $newN = $this->n; // TCPDF: rem new "n"
             $this->n = $currentN; // TCPDF: reset to current "n"
 
-            $buffer = ($this->compress) ? gzcompress($tpl['buffer']) : $tpl['buffer'];
+            $buffer = ($this->compress) ? gzcompress((string) $tpl['buffer']) : $tpl['buffer'];
 
             if (is_subclass_of($this, 'TCPDF')) {
             	$buffer = $this->_getrawstream($buffer);
-            	$this->_out('/Length ' . strlen($buffer) . ' >>');
+            	$this->_out('/Length ' . strlen((string) $buffer) . ' >>');
             	$this->_out("stream\n" . $buffer . "\nendstream");
             } else {
-	            $this->_out('/Length ' . strlen($buffer) . ' >>');
+	            $this->_out('/Length ' . strlen((string) $buffer) . ' >>');
 	    		$this->_putstream($buffer);
             }
     		$this->_out('endobj');
@@ -506,7 +506,7 @@ class FPDI extends FPDF_TPL
 
         //Begin a new object
         if (!$onlyNewObj) {
-            $this->offsets[$objId] = is_subclass_of($this, 'TCPDF') ? $this->bufferlen : strlen($this->buffer);
+            $this->offsets[$objId] = is_subclass_of($this, 'TCPDF') ? $this->bufferlen : strlen((string) $this->buffer);
             $this->_out($objId . ' 0 obj');
             $this->_currentObjId = $objId; // for later use with encryption
         }
@@ -521,10 +521,9 @@ class FPDI extends FPDF_TPL
      *
      * @param mixed $value A PDF-Value. Structure of values see cases in this method
      */
-    protected function _writeValue(&$value)
+    protected function _writeValue(mixed &$value)
     {
         if (is_subclass_of($this, 'TCPDF')) {
-            parent::_prepareValue($value);
         }
         
         switch ($value[0]) {
@@ -547,7 +546,7 @@ class FPDI extends FPDF_TPL
     			// structure and move on.
 
     			$this->_straightOut('[');
-                for ($i = 0; $i < count($value[1]); $i++) {
+                for ($i = 0; $i < (is_countable($value[1]) ? count($value[1]) : 0); $i++) {
     				$this->_writeValue($value[1][$i]);
     			}
 
@@ -561,10 +560,10 @@ class FPDI extends FPDF_TPL
 
     			reset ($value[1]);
 
-    			while (list($k, $v) = each($value[1])) {
-    				$this->_straightOut($k . ' ');
-    				$this->_writeValue($v);
-    			}
+    			foreach ($value[1] as $k => $v) {
+           $this->_straightOut($k . ' ');
+           $this->_writeValue($v);
+       }
 
     			$this->_straightOut('>>');
     			break;
@@ -576,8 +575,8 @@ class FPDI extends FPDF_TPL
     			$cpfn =& $this->currentParser->filename;
     			if (!isset($this->_doneObjStack[$cpfn][$value[1]])) {
     			    $this->_newobj(false, true);
-    			    $this->_objStack[$cpfn][$value[1]] = array($this->n, $value);
-                    $this->_doneObjStack[$cpfn][$value[1]] = array($this->n, $value);
+    			    $this->_objStack[$cpfn][$value[1]] = [$this->n, $value];
+                    $this->_doneObjStack[$cpfn][$value[1]] = [$this->n, $value];
                 }
                 $objId = $this->_doneObjStack[$cpfn][$value[1]][0];
 
@@ -639,11 +638,11 @@ class FPDI extends FPDF_TPL
 				} else if ((!$this->InFooter) AND isset($this->footerlen[$this->page]) AND ($this->footerlen[$this->page] > 0)) {
 					// puts data before page footer
 					$pagebuff = $this->getPageBuffer($this->page);
-					$page = substr($pagebuff, 0, -$this->footerlen[$this->page]);
-					$footer = substr($pagebuff, -$this->footerlen[$this->page]);
+					$page = substr((string) $pagebuff, 0, -$this->footerlen[$this->page]);
+					$footer = substr((string) $pagebuff, -$this->footerlen[$this->page]);
 					$this->setPageBuffer($this->page, $page . $s . $footer);
 					// update footer position
-					$this->footerpos[$this->page] += strlen($s);
+					$this->footerpos[$this->page] += strlen((string) $s);
 				} else {
 					// set page data
 					$this->setPageBuffer($this->page, $s, true);

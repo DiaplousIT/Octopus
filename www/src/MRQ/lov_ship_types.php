@@ -49,8 +49,8 @@ $sTable			= "lov_ship_types";									// DB Tabellenname
 $sLogTable		= "Ship Types";										// Logfile Tabelle
 $sTitle			= "Ship Types";										// Tabellentitel
 $sJSFileName	= "lov_ship_types";									// JavaScript File
-$aColumnheader	= array("Type");
-$aDbFields		= array("ShipType");
+$aColumnheader	= ["Type"];
+$aDbFields		= ["ShipType"];
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -92,7 +92,7 @@ if ($sMode == "edit") {												// Edit aktiviert?
 if ($sMode == "save") {												// Save Modus?
 	$nReceiveID = SaveMe($_POST, $nDsnr, $aDbFields, $sTable, $sLogTable);	// Aenderungen speichern
 }
- 
+
 if ($sMode == "delete") {
 	$sMsg = DeleteMe($nDsnr, $sTable, $nUID);
 }
@@ -114,11 +114,11 @@ $sJs =  "
 		document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&Seite=$nSeite&m=". $_GET['m'] ."&key='+key+'&mode='+mode;
 		document.data.submit();
 	} // SubmitShipTypes
-	
+
 	function perform(mode, key) {
 		PerformShipTypes(mode, key);
 	} // SubmitMe
-	
+
 ";
 
 
@@ -213,12 +213,12 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 	$nOffset 		= 0;
 
 	$aDbData = $aOrigDbData;
-	
+
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
 		$nId		= $aDbEntry['ID'];								// Bnr ID
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sType 		= "text";									// default Textfeld
@@ -226,14 +226,14 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$sStyle2 	= "";										// Style
 			$sOption 	= "";										// Option
 			$nShowArt	= $bReadOnly ? 0 : 1;						// 0 = nur Anzeige, 1 = Inputfield
-			
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				default:
@@ -257,7 +257,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 					echo "<TD ". $sStyle .">". $sText ."</TD>\n";
 			}
 		} // foreach
-	
+
 		$sStyle = "style=". $sStyleFirst . "'";
 		if ($bReadOnly == true)
 		{
@@ -294,7 +294,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 	echo "<input type='hidden' name='Seite' id='Seite' value=". $nSeite .">";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value=". $nReceiveID .">";
 } // DisplayRows()
@@ -315,15 +315,16 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$nReceiveId = null;
+ global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
-	
+
 	//DebugArray($aPostData);										// Debugausgabe des Arrays
 
 	$sType		= SecureInput($aPostData['ShipType']);
-	$sType		= trim($sType);
-		
+	$sType		= trim((string) $sType);
+
 	if ($nDsnr == 0 && $sType != '')
 	{
 
@@ -342,7 +343,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable)
 			$aDbResult	= $db->execute($sSql);
 			$nReceiveId	= $db->insert_id();
 			unset($db);
-				
+
 			if ($aDbResult == false)
 				return 0;
 		}
@@ -357,7 +358,7 @@ function SaveMe($aPostData, $nDsnr, $aDbFields, $sTable, $sLogTable)
 					WHERE 	ID=". $nDsnr .";";
 
 		//protoc("SaveMe UPDATE: sSql", $sSql, DEBUG_LOGFILE);
-		
+
 		if ($bSqlExecAUS == false)
 		{
 			$db 		= new db();
@@ -391,10 +392,10 @@ function DeleteMe($nDsnr, $sTable, $nUID)
 
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT AUS DB GELOESCHT </h1><br>\n");
-	
+
 	$sRetValue = "";
 	//printf("DeleteMe: nDsnr=(%s)<br>\n", $nDsnr);
-	
+
 	$sSql 		= "UPDATE $sTable SET deleted = CURRENT_TIMESTAMP, deletedBy = $nUID WHERE ID = $nDsnr;";
 	//ProtocN("lov_ship_types: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 

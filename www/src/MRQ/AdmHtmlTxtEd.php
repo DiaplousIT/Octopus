@@ -71,7 +71,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 if ($sRoleID != CLIENT_MRQ)											// Nur MRQ
 	die("Not authorized to use!!");
 
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
 
 
 //---
@@ -102,7 +102,7 @@ $sJs =  "
 				//alert('Editor starten');
 				//makeWhizzyWig('HtmlTxt', 'all');
 				makeWhizzyWig('HtmlTxt', 'fontname fontsize bold italic  |  color hilite  |  left center right justify  |  indent outdent  |  undo redo  |  html');
-		
+
 				//buttonPath='textbuttons';							// Textbuttons
 	 			//whizzywig('bold italic color undo redo html');
 			}
@@ -161,12 +161,13 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function AdmHtmlTextOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMode, $nKatId, $aHtmlKategorien, $nDsnr)
 {
-	$nDefIdx 	 = 1;												// Defaultindex
+	$nTabIndex = null;
+ $nDefIdx 	 = 1;												// Defaultindex
 	$nMaxColspan = 8;												// Max Tabellenspalten
 
 	$bReadOnly = (($sMode == "Edit") || ($sMode == "New")) ? false : true;			// Read Only Modus setzen
 	$sReadOnly = $bReadOnly == true ? "class='background_inactive' readonly" : "";	// Schreibschutz ON
-	
+
 	HTMLSpaceline("or", $nMaxColspan, 1, 30);						// Abstandshalter
 	HtmlSubTableStart($nMaxColspan);								// Neue Tabelle
 	HtmlEmptyTabColums($nMaxColspan);								// Tabel formatieren
@@ -189,7 +190,7 @@ function AdmHtmlTextOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMod
 
 		HtmlMakeLabel("Valid from:", "text_norm", "", 1);			// Feld Label
 		HtmlMakeInputField("ValidFrom", "text", "mr width_70px", $aHtmlTextData[$nDefIdx]['ValidFrom'], $bReadOnly, "", "tabindex='". ++$nTabIndex ."'", "onchange=\"javascript:CheckNewsValidDate(this);\"", 1);
-		
+
 		HtmlMakeLabel("Valid to:", "text_norm", "", 1);				// Feld Label
 		HtmlMakeInputField("ValidTo", "text", "mr width_70px", $aHtmlTextData[$nDefIdx]['ValidTo'], $bReadOnly, "", "tabindex='". ++$nTabIndex ."'", "onchange=\"javascript:CheckNewsValidDate(this);\"", 1);
 
@@ -260,10 +261,10 @@ function GetHtmlTextData($nKatId, $nDsnr)
 	$db 			= new db();										// Neues DB Object
 	$aHtmlTextData	= $db->GetDBAssoc($sSql);						// Query
 	unset($db);														// DB Object zerstoeren
-	
+
 	return $aHtmlTextData;											// Daten array zurueck
 } // GetHtmlTextData()
- 
+
 
 //---------------------------------------------------------------------------
 //- Name		:	ListAdmHtmlText											-
@@ -282,29 +283,31 @@ function GetHtmlTextData($nKatId, $nDsnr)
 
 function ListAdmHtmlText($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMode, $nKatId, $aHtmlKategorien)
 {
-	$sMode == "Edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
+	$sName = null;
+ $aColumnSort = null;
+ $sMode == "Edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
 
 	$aTexte	= MyGetAdmHtmlTexte($nKatId);							// Texte einlesen
 	//DebugArray($aTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
 	if ($nKatId == HTML_TXT_NEWS)									// News auflisten
 	{
-		$aColumnheader	= array("Text", 	"Ship Manager", "PMSC", 	"Valid from",	"Valid to",	"Date Captured", "Captured by");	// Tabellen Ueberschrift
-		$aDbFields		= array("HtmlText", "ShowSm", 		"ShowPmsc", "ValidFrom",	"ValidTo",	"DateCaptured",	 "CapturedBy");		// Tabellen DB Felder
-		$aColumsize		= array("60%", 		"2%", 			"2%",		"8%",			"8%",		"10%",			 "10%");			// Tabellen Spaltenbreite
+		$aColumnheader	= ["Text", "Ship Manager", "PMSC", "Valid from", "Valid to", "Date Captured", "Captured by"];	// Tabellen Ueberschrift
+		$aDbFields		= ["HtmlText", "ShowSm", "ShowPmsc", "ValidFrom", "ValidTo", "DateCaptured", "CapturedBy"];		// Tabellen DB Felder
+		$aColumsize		= ["60%", "2%", "2%", "8%", "8%", "10%", "10%"];			// Tabellen Spaltenbreite
 		//$aColumnSort	= array(true,		false,			false,		true,			true,		true,			 true);				// Tabellen Sort
 	}
 	else 
 	{
-		$aColumnheader	= array("Text", 	"Date Captured", "Captured by");	// Tabellen Ueberschrift
-		$aDbFields		= array("HtmlText", "DateCaptured",	 "CapturedBy");		// Tabellen DB Felder
-		$aColumsize		= array("80%", 		"10%", 			 "10%");			// Tabellen Spaltenbreite
+		$aColumnheader	= ["Text", "Date Captured", "Captured by"];	// Tabellen Ueberschrift
+		$aDbFields		= ["HtmlText", "DateCaptured", "CapturedBy"];		// Tabellen DB Felder
+		$aColumsize		= ["80%", "10%", "10%"];			// Tabellen Spaltenbreite
 		//$aColumnSort	= array(false,		false,			 false);			// Tabellen Sort
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", "", false, false, false, $aColumsize, 100, 1, $aColumnSort);
 
-	if (count($aTexte) > 0)											// Text vorhanden ?
+	if ((is_countable($aTexte) ? count($aTexte) : 0) > 0)											// Text vorhanden ?
 	{
 		foreach($aTexte AS $aDbEntry)								// Ueber alle Texte
 		{
@@ -327,7 +330,7 @@ function ListAdmHtmlText($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMo
 				switch ($sFn)										// Auswerten den Feldnamens
 				{
 					case "HtmlText":								// Html Text
-						$sText = html_entity_decode($sText, ENT_NOQUOTES);	// Text umwandeln
+						$sText = html_entity_decode((string) $sText, ENT_NOQUOTES);	// Text umwandeln
 						break;
 
 					case "ShowSm":									// Checkbox Show SM
@@ -514,9 +517,11 @@ function OwnHtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sFunction = "
 
 function SaveAdmHtmlText($nKatId, $nDsnr, $aPostData)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$bUpdate = null;
+ $nNewID = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
-	
+
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -524,7 +529,7 @@ function SaveAdmHtmlText($nKatId, $nDsnr, $aPostData)
 	}
 
 	$nKatId		= SecureInput(sqlPrepareNumber($aPostData['HtmlKat']));	// Kategorie ID einlesen
-	$sHtmlTxt	= htmlentities(stripslashes(MSSqlRealEscapeString($aPostData['HtmlTxt'])), ENT_NOQUOTES);	// strip_tags(stripslashes($sPostVar))
+	$sHtmlTxt	= htmlentities(stripslashes((string) MSSqlRealEscapeString($aPostData['HtmlTxt'])), ENT_NOQUOTES);	// strip_tags(stripslashes($sPostVar))
 	$sValidFrom	= sqlPrepareDate(SecureInput($aPostData['ValidFrom']));	// Valid From einlesen
 	$sValidTo	= sqlPrepareDate(SecureInput($aPostData['ValidTo']));	// Valid To einlesen
 
@@ -581,14 +586,14 @@ function SaveAdmHtmlText($nKatId, $nDsnr, $aPostData)
 				;";
 	}
 	//ProtocN("AdmHtmlTxtEd: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)										// Speichern aktiviert ?
 	{
 		$db 		= new db();										// Neues DB Object
 		$aDbResult	= $db->execute($sSql);							// Query
 		$nNewID		= $bUpdate == true ? $nDsnr : $db->insert_id();	// Neue ID merken
 		unset($db);													// DB Object zerstoeren
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("AdmHtmlTxtEd: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -648,7 +653,7 @@ function SelectHtmlKategorie($nMenuID, $sOriginalFile, $nKatId, $aHtmlKategorien
 		$nKatId == $aHtmlKategorienEntry['ID'] ? $sSelect = " selected" : $sSelect = "";
 		echo "<OPTION value='". $aHtmlKategorienEntry['ID'] ."' ". $sSelect .">". $aHtmlKategorienEntry['Kategorie'] ."</OPTION>\n";
 	} // foreach
-	
+
 	echo "</SELECT>\n";												// Select ende
 	echo "</TD>\n";													// TD ende
 	HtmlTrClose();													// TR Schliessen

@@ -32,7 +32,7 @@ require_once('lib/functions.php');									// Locale Lib Funktion
 
 $data = '';
 
-$sSrc = isset($_GET['src']) ? $_GET['src'] : '';
+$sSrc = $_GET['src'] ?? '';
 //protoc("ajax-get-data - sSrc", $sSrc, "test.log");
 
 switch ($sSrc) 
@@ -58,7 +58,7 @@ switch ($sSrc)
 			echo $aDbData[2]['ID'];
 		}
 		break;
-		
+
 	case 'ClientClient':
 		// Existenz und Eindeutigkeit eines client namen anhand der folgenden 3 parameter pruefen
     	$nOwner = $_GET['owner']; 									// Role ID
@@ -80,7 +80,7 @@ switch ($sSrc)
 			echo $aDbData[2]['ID'];
 		}
 		break;
-		
+
 	case 'clientrole':
     	$nId = $_GET['id'];
     	$sSql = "SELECT role FROM lov_clients WHERE ID = ". $nId .";";
@@ -94,7 +94,7 @@ switch ($sSrc)
 
 		echo RoleId2Text($aDbData[1]['role']);
     	break;
-    	
+
 	case 'userrole':
     	$nId = $_GET['id'];
     	$sRole = GetUserRoleByUserId($nId);
@@ -115,7 +115,7 @@ switch ($sSrc)
 
 		echo $aDbData[1]['name'];
 		break;
-		
+
 	case 'vessel_imo':
     	$nId = $_GET['id'];
     	$sSql = "SELECT imo FROM lov_vessels WHERE ID = ". $nId .";";
@@ -129,7 +129,7 @@ switch ($sSrc)
 
 		echo $aDbData[1]['imo'];
 		break;
-		
+
 	case 'boardings':
 		// Existenz und Eindeutigkeit eines boarding points anhand der folgenden 3 parameter pruefen
     	$nRegionId = $_GET['rid']; 									// Region ID
@@ -152,7 +152,7 @@ switch ($sSrc)
 			echo $aDbData[2]['ID'];
 		}
     	break;
-		
+
 	case 'dropoffs':
 		// Existenz und Eindeutigkeit eines drop off points anhand der folgenden 2 parameter pruefen
 		// Es gilt: jeder boarding point soll nur einmal einen drop off point 'xxxx' haben
@@ -201,7 +201,7 @@ switch ($sSrc)
 
 		//DebugArray($aDbData, "ajax-get-data : VesselNameByImo");
 
-    	echo utf8_encode($aDbData[1]['VesselName']);
+    	echo utf8_encode((string) $aDbData[1]['VesselName']);
 		break;
 
 	case 'ClientDataById':
@@ -217,9 +217,9 @@ switch ($sSrc)
 
 		//DebugArray($aDbData, "ajax-get-data : ClientDataById");
 
-		echo json_encode($aDbData[1]);
+		echo json_encode($aDbData[1], JSON_THROW_ON_ERROR);
 		break;
-		
+
 	/*
 	 * Fuer My Brokers [Details]:
 	 * Client-Daten (Broker) fuer einen Ship Manager (ebenfalls Client) aus den Stammdaten (lov_clients) lesen.
@@ -263,9 +263,9 @@ switch ($sSrc)
 		}
 		//DebugArray($aDbData, "ajax-get-data : ClientClientDataById");
 
-		echo json_encode($aDbData[1]);
+		echo json_encode($aDbData[1], JSON_THROW_ON_ERROR);
 		break;
-		
+
 	case 'VesselDataById':											// Schiffsdaten incl. Typ, Country und Flagge lesen
     	$nId = $_GET['id'];
     	$sSql = "SELECT 		*
@@ -286,10 +286,10 @@ switch ($sSrc)
 
 		//DebugArray($aDbData, "ajax-get-data : VesselDataById");
 
-		echo json_encode($aDbData[1]);
+		echo json_encode($aDbData[1], JSON_THROW_ON_ERROR);
 		// Achtung: json_encode() funktioniert nicht mit (z.B.): "Sao Tom? and Pr?ncipe"; hier wird 'null' zurueckgeliefert!
 		break;
-		
+
 	case 'VesselBaseDataByImo':										// kompl Vesselarray Anhand der IMO
 		$sImo = $_GET['imo'];    	
 		// Schiffsdaten incl. Typ, Country und Flagge lesen
@@ -310,12 +310,12 @@ switch ($sSrc)
 		//DebugArray($aDbData, "ajax-get-data : VesselBaseDataByImo");
 
 		//$aDbData[1] = preg_replace( "/\"(\d+)\"/", '$1', $aDbData[1] ); 
-		echo isset($aDbData[1]) ? json_encode($aDbData[1]) : '';
+		echo isset($aDbData[1]) ? json_encode($aDbData[1], JSON_THROW_ON_ERROR) : '';
 		break;
 
 	case 'VesselDataByImo':											// kompl Vesselarray Anhand der IMO
 		$sImo = $_GET['imo'];
- 
+
 		$sSql = "	SELECT		cv.* 
 								, lv.IMO								AS	IMO 
 								, lv.name
@@ -329,7 +329,7 @@ switch ($sSrc)
 								, cou.country							AS	Country
 								, cou.flag								AS	Flagfile
 								, p.PuIName								AS	PuIName
-								
+
 					FROM		client_vessels							AS	cv
 					LEFT JOIN	lov_vessels								AS	lv	ON	lv.ID = cv.fk_vessel 
 					LEFT JOIN	lov_ship_types							AS	lst	ON	lst.ID = lv.fk_type 
@@ -340,7 +340,7 @@ switch ($sSrc)
 								AND lv.deleted IS NULL
 								AND lv.IMO='". $sImo ."'
 				;";
-    	
+
 		//ProtocN("ajax-get-data: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 		$db = new db();
@@ -350,7 +350,7 @@ switch ($sSrc)
 		//DebugArray($aDbData, "ajax-get-data : VesselDataByImo", "test.log");
 
 		$aDbData[1] = preg_replace( "/\"(\d+)\"/", '$1', $aDbData[1] );
-		echo json_encode($aDbData[1]);
+		echo json_encode($aDbData[1], JSON_THROW_ON_ERROR);
 		//ProtocN("ajax-get-data: json_last_error()", json_last_error(), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 		//echo $aDbData[1];
 		//protoc("aDbData json", print_r(json_encode($aDbData[1]), true), DEBUG_LOGFILE);
@@ -375,7 +375,7 @@ switch ($sSrc)
 
 		echo $aDbData[1]['imo'];
 		break;
-		
+
 	case 'VesselIDByIMO':
     	$sIMO = $_GET['imo']; 										// IMO number
     	$sSql = "SELECT ID FROM lov_vessels WHERE deleted IS NULL AND IMO = '". $sIMO ."';";
@@ -439,7 +439,7 @@ switch ($sSrc)
 			echo $aDbData[2]['ID'];
 		}
 		break;
-		
+
 	case 'FlagById':
     	$nId = $_GET['id']; // Country-ID
     	$sSql = "SELECT flag FROM lov_countries WHERE ID = ". $nId .";";
@@ -451,7 +451,7 @@ switch ($sSrc)
 
 		//DebugArray($aDbData, "ajax-get-data : FlagById");
 
-		echo htmlentities($aDbData[1]['flag']);
+		echo htmlentities((string) $aDbData[1]['flag']);
 		break;
 
 	case 'WeaponSN':

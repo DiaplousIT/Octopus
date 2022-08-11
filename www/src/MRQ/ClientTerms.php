@@ -77,7 +77,7 @@ $nFilter		= 0;												// Filterwert
 $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $sListe			= $_GET['lst'];										// zugehoeriges Listenformular von dem der Aufruf stammt
 $nDsnr			= $_GET['key'];										// Client ID
-$aTmpArg 		= array();
+$aTmpArg 		= [];
 
 
 //---
@@ -110,7 +110,7 @@ $aTmpArg['Back2Report'] = $nBack2Report;
 
 if ($sRoleID == '' && isset($_POST['role']))						// gemerkte Role wieder verwenden
 	$sRoleID = SecureInput($_POST['role']);
-	
+
 if (!isset($_GET['m']) && isset($_POST['menu']))					// gemerkte Menuekennung wieder verwenden
 	$_GET['m'] = SecureInput($_POST['menu']);
 
@@ -138,13 +138,13 @@ switch ($sRoleID)													// Titel anpassen an die Role
 
 if ($sRoleID != '') 
 {
-	$aColumnheader	= array("Contents",	"Button ID",		"Button text",	"uploaded",	"by",		"Valid from",	"approved",	"at",			"by",		"active<br>from", 	"Active");
-	$aDbFields		= array("comment",	"ContractButtonID",	"ButtonText",	"uploaded",	"uploader",	"datefrom",		"approved",	"approvedAt",	"approver",	"ActiveFrom",		"Active");
+	$aColumnheader	= ["Contents", "Button ID", "Button text", "uploaded", "by", "Valid from", "approved", "at", "by", "active<br>from", "Active"];
+	$aDbFields		= ["comment", "ContractButtonID", "ButtonText", "uploaded", "uploader", "datefrom", "approved", "approvedAt", "approver", "ActiveFrom", "Active"];
 } 
 else 
 {
-	$aColumnheader	= array("Contents", "Button ID",		"Button text",	"uploaded",	"by",		"Valid from",	"approved",	"at",			"by",		"active<br>from", 	"Active");
-	$aDbFields		= array("comment",	"ContractButtonID",	"ButtonText",	"uploaded",	"uploader",	"datefrom",		"approved",	"approvedAt",	"approver",	"ActiveFrom", 		"Active");
+	$aColumnheader	= ["Contents", "Button ID", "Button text", "uploaded", "by", "Valid from", "approved", "at", "by", "active<br>from", "Active"];
+	$aDbFields		= ["comment", "ContractButtonID", "ButtonText", "uploaded", "uploader", "datefrom", "approved", "approvedAt", "approver", "ActiveFrom", "Active"];
 }
 
 
@@ -204,7 +204,7 @@ $sJs =  "
 					case 'back':
 					case 'close':
 						//	RefreshOpener() 						// das wird bereits beim Speichern gemacht
-						 
+
 						if (popup && !popup.closed)					// 	wenn das Uploadfenster noch geoeffnet ist, dann wird es nun geschlossen 
 							popup.close();
 
@@ -380,9 +380,9 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 	$nTabIndex  	= 0;	
 	$nZeile 		= 0;
 
-	$bApprove = (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
+	$bApprove = (strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
 
-	if (count($aDbData) > 0)
+	if ((is_countable($aDbData) ? count($aDbData) : 0) > 0)
 	{
 		foreach($aDbData as $nDbKey => $aDbEntry)
 		{
@@ -448,7 +448,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 						break;
 
 					case "Name":
-						$sText		= htmlentities($sText);
+						$sText		= htmlentities((string) $sText);
 						$sStyle2 	= "width:300px;";
 						break;
 
@@ -472,7 +472,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 							else
 								echo "<TD ". $sStyle ." align=center><img src=\"images/ok.jpg\" border=0></TD>\n";
 							break;
-	
+
 						case "approved":
 							if ($sText == '') 
 								echo "<TD ". $sStyle ." align=center><img src=\"images/nok.jpg\" border=0></TD>\n";
@@ -490,8 +490,8 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 					switch ($sFn) 
 					{
 						case "Active":								// Active setzen
-							if ((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
-								(strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN"))
+							if ((strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
+								(strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN"))
 							{
 								$sChkAktiv = (($sText == '') || ($sText == 0))  ? "" : "checked";
 								echo "<td style=". $sStyle ." align=center><input type='checkbox' style=". $sStyle ." name='Active' value='". $nId ."' $sChkAktiv></td>\n";
@@ -508,10 +508,10 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 								}
 							}
 							break;
-	
+
 						case "approved":							// Approved setzen
-							if ((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
-								(strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN"))
+							if ((strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
+								(strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "EDIT_INTERN"))
 							{
 								$sChk = $sText != '' ?  "checked" : "";
 								echo "<td style=". $sStyle ." align=center><input type='checkbox' style=". $sStyle ." name='approved' value='". $nId ."' $sChk></td>\n";
@@ -529,14 +529,14 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 							if ($bDropdown == true)
 								SelectContractButton($sText);		// Button selektieren
 							break;
-	
+
 						default:
 							echo "<TD><input type=text ". $sStyle ." name='". $sFn ."' value='". $sText ."' ". $sOption ."></TD>\n";
 							break;
 					} // switch $sFn
 				}
 			} // foreach
-	
+
 			$sStyle = "style=". $sStyleFirst . "'";
 
 			if ($bReadOnly == true) 
@@ -571,7 +571,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 					echo "<TD class='width_10px' $sStyle colspan='2'>&nbsp;</TD>\n";
 				}
 			}
-		
+
 			$nZeile++;
 		} // foreach
 	}
@@ -596,7 +596,7 @@ function DisplayClient($nClientID)
 		$sText = ReadClient($nClientID);
 
 	echo "<TR><TD class='text_bold ohne_rahmen'>&nbsp;&nbsp;&nbsp;Company:\n";
-	echo htmlentities($sText);
+	echo htmlentities((string) $sText);
 	echo "</TD></TR>\n";
 } // DisplayClient()
 
@@ -648,14 +648,15 @@ function ReadClient($nClientID)
 
 function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$sSql = null;
+ global $bSqlExecAUS;
 
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
 		DebugArray($aPostData);										// Debugausgabe des Arrays
 	}
-	
+
 	$sValidFrom  = isset($aPostData['datefrom']) ? sqlPrepareDate(SecureInput($aPostData['datefrom']), "0:0:1") : 'NULL';
 	$sComment	 = SecureInput($aPostData['comment']);
 	$sButtonId	 = SecureInput($aPostData['ContractButtonId']);
@@ -666,7 +667,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 	$nAktive == 0 ? $sButtonId = 0 : "";
 
 	//ProtocN("ClientTerms: nAktive", $nAktive, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($nDsnr > 0)													// hier gibt es nur Updates 
 	{
 		$nCheckID = "";
@@ -697,7 +698,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 				$db 		= new db();
 				$aDbResult	= $db->execute($sSqlDel);
 				unset($db);
-				
+
 				if ($aDbResult == false)							// Alte Button ID loeschen
 				{
 					ProtocN("ClientTerms: Problems occurred when saving", $sSqlDel, false, __FUNCTION__, __LINE__, "Err.log");
@@ -726,7 +727,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-		
+
 		if ($aDbResult == false)
 		{
 			ProtocN("ClientTerms: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -769,7 +770,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-		
+
 		if ($aDbResult == false)
 		{
 			ProtocN("ClientTerms: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -795,7 +796,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 
 function SelectContractButton($nButtonId)
 {
-	$aContractButtons = array("Button 1", "Button 2", "Button 3", "Westafrica");
+	$aContractButtons = ["Button 1", "Button 2", "Button 3", "Westafrica"];
 
 	echo "<TD class='norm_text ohne_rahmen'>\n";
 	echo "<SELECT name='ContractButtonId' id='ContractButtonId'>\n";
@@ -839,7 +840,7 @@ function SelectPMSC($nMenuID, $nClientID, $sRoleID, $sOriginalFile, $sActive)
 	HtmlTrOpen();
 	echo "<TD class='norm_text ohne_rahmen'> Select PMSC:\n";
 	echo "<SELECT class='width_180px' name='Pmsc' id='Pmsc' onChange=\"self.location='". $sOriginalFile ."?B=". $nMenuID ."&amp;r=". $sRoleID ."&amp;client=' + this.options[this.selectedIndex].value; return true;\">\n";
-	
+
 	echo "<OPTION value=''>&nbsp;</OPTION>\n";
 
 	foreach ($aPmsc AS $aPmscEntry)
@@ -868,7 +869,7 @@ function SelectPMSC($nMenuID, $nClientID, $sRoleID, $sOriginalFile, $sActive)
 function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile, $sActive)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
 					WHERE		deleted IS NULL 
@@ -898,7 +899,7 @@ function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile, $sActive)
 		{
 			$sSelect = "";
 		}
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 	echo "</select>\n";
 

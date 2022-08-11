@@ -49,10 +49,10 @@ $nSeite			= "0";												// Seitenzahl
 $nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
 $nAnzahl		= 0;												// Anzahl Datensaetze aus DB
 $nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
+$nFilter		= $_GET['filter'] ?? '';
 
-$aColumnheader	= array("No",   	"Company Name",	"Town", "Zip Code", "Street",   "Country",  "Bank", 		"Contact Person",   "Phone",	'Mobile',   "eMail", "activated");
-$aDbFields		= array("LfdNr",	"Name",			"Town",	"ZipCode",	"Street",	"Country", 	"Bankname", 	"Contact",  		"TelNr",	'TelNr2',	"Email", "activated");
+$aColumnheader	= ["No", "Company Name", "Town", "Zip Code", "Street", "Country", "Bank", "Contact Person", "Phone", 'Mobile', "eMail", "activated"];
+$aDbFields		= ["LfdNr", "Name", "Town", "ZipCode", "Street", "Country", "Bankname", "Contact", "TelNr", 'TelNr2', "Email", "activated"];
 $sDbOrder		= "ORDER BY ";
 
 
@@ -136,7 +136,7 @@ $sJs =  "
 					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_LOGISTIC."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
 					return;
 				}
-				
+
 				if (mode == 'terms') 
 				{
 					popup = window.open('ClientTerms.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&m=close&r=".CLIENT_LOGISTIC."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');

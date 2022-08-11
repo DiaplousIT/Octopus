@@ -68,7 +68,7 @@ $sRoleID	= $_SESSION['Role'];									// Role ID merken
 if ($sRoleID != CLIENT_MRQ)
 	die("Not authorized to use!!");
 
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) != "ADMIN" ? header("Location:menu.php") : "";
 
 
 //---
@@ -153,12 +153,13 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function EmailAlertsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $nDsnr)
 {
-	$nZeile	= 0;
+	$sActive = null;
+ $nZeile	= 0;
 
 	$sMode == "edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
 
-	$aColumnheader	= array("ID", "Mailtyp", "Subject", "Text", "MRQ Copy");
-	$aDbFields		= array("ID", "Mailtyp", "Betreff", "Text", "Mrq");
+	$aColumnheader	= ["ID", "Mailtyp", "Subject", "Text", "MRQ Copy"];
+	$aDbFields		= ["ID", "Mailtyp", "Betreff", "Text", "Mrq"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2);
 
 	$aDbData = GetEmailAlerts($sActive);							// eMail Alerts aus DB holen
@@ -217,7 +218,7 @@ function EmailAlertsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 			} // switch $sFn
 
 			$sStyle = $sStyleFirst . $sStyle2;						// Style verbinden
-			
+
 			if (($nDsnr == $nId) &&									// Datensatz identisch
 				($bReadOnly == false) &&							// 	und Edit Modus
 				($bNoEdit == false))								//  und Feld nicht gesperrt
@@ -267,7 +268,8 @@ function EmailAlertsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 function GetEmailAlerts()
 {
-	$sSql	= 	"	SELECT		*
+	$sWhereAdd = null;
+ $sSql	= 	"	SELECT		*
 					FROM		EmAlert
 								". $sWhereAdd ."
 				;";
@@ -292,7 +294,8 @@ function GetEmailAlerts()
 
 function SaveEmailAlerts($aPostData, $nDsnr)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sSql = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
 
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?

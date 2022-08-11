@@ -235,8 +235,8 @@ function PcaspMdQualiOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 
 	$sMode == "edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
 
-	$aColumnheader	= array("Qualification", "activ");
-	$aDbFields		= array("Bezeichnung",	 "Aktiv");
+	$aColumnheader	= ["Qualification", "activ"];
+	$aDbFields		= ["Bezeichnung", "Aktiv"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2);
 
 	if ($sMode == "new")											// Neuen Satz einfuegen
@@ -408,7 +408,8 @@ function EditMdQualiType($nMenuID, $nDsnr, $sOriginalFile)
 
 function GetQualificationData($nQualiTypId, $sActive)
 {
-	switch ($sActive) 
+	$sWhereAdd = null;
+ switch ($sActive) 
 	{
 		case 'active':
 			$sWhereAdd .= "AND pmq.Aktiv = 1 ";
@@ -544,7 +545,7 @@ function SavePcaspMdQuali($aPostData, $nDsnr, $nQualiTypId)
 		}
 		else
 			ProtocN("PcaspMdQuali: sSqlQType", $sSqlQType, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 	}
 	else
 	{
@@ -558,7 +559,7 @@ function SavePcaspMdQuali($aPostData, $nDsnr, $nQualiTypId)
 		}
 		else
 			isset($aPostData['Aktiv']) && $aPostData['Aktiv'] != "" ? $nAktiv = 1 : $nAktiv = 0;	// Aktiv ?
-			
+
 		if ($bSqlExecAUS == true)									// Speichern aktiviert ?
 		{
 			ProtocN("PcaspMdQuali: nDsnr", $nDsnr, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -599,7 +600,7 @@ function SavePcaspMdQuali($aPostData, $nDsnr, $nQualiTypId)
 		if ($bSqlExecAUS == false)									// Speichern aktiviert ?
 		{
 			$aDbResult	= $db->execute($sSql);
-	
+
 			if ($aDbResult == false)
 			{
 				ProtocN("PcaspMdQuali: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -608,7 +609,7 @@ function SavePcaspMdQuali($aPostData, $nDsnr, $nQualiTypId)
 		}
 		else
 			ProtocN("PcaspMdQuali: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 		if ($bUpdate == false)										// Insert ?
 			$nNewQualiId = $db->insert_id();						// neue ID uebernehmen
 
@@ -633,7 +634,7 @@ function SavePcaspMdQuali($aPostData, $nDsnr, $nQualiTypId)
 
 function SelectActiv($sActiv, $sOriginalFile, $nMenuID)
 {
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 	echo "&nbsp;&nbsp;View: <SELECT name='active' id='active' onChange=\"javascript:ActFilter(this);\">\n";
 
 	foreach ($aActiv AS $nKey => $sEntry)
@@ -658,7 +659,7 @@ function SelectActiv($sActiv, $sOriginalFile, $nMenuID)
 
 function SelectCountry()
 {
-	$aNewArray = array();
+	$aNewArray = [];
 
 	$sSqlCountries	= 	"	SELECT		lc.ID				AS	CountryID
 										, lc.country		AS	CountryName
@@ -752,7 +753,7 @@ function SelectQualificationTyp($nMenuID, $nQualiTypId, $sOriginalFile, $sActive
 		else 
 			$sSelect = "";
 
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['TypBezeichnung']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['TypBezeichnung']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";

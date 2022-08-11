@@ -126,8 +126,8 @@ $sJs =  "
 						break;
 				} // switch
 			} // Perform()
-		
-	
+
+
 		";
 
 
@@ -180,9 +180,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function AdmGuardconP1ChangeOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $nContractRefId, $sContractId)
 {
-	$nAnzTabs = 6;
+	$sReadOnly = null;
+ $nAnzTabs = 6;
 	$nDefIdx  = 1;
-	$aGuardconData = array();
+	$aGuardconData = [];
 
 	$bReadOnly = ($sMode == "Edit") ? false : true;					// Schreibmodus festlegen
 
@@ -191,7 +192,7 @@ function AdmGuardconP1ChangeOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 
 	HtmlMakeLabel("Contract ID:", "text_table_header", "", 1);		// Headline Filename Spalte
 	HtmlMakeInputField("ContractId", "text", "", $sContractId, $sReadOnly, "", "", "onchange=\"javascript:Perform('". $sOriginalFile ."', '". $nMenuID ."', 'SEL', 0);\"", 2, "class='or text_table_header'");
-	
+
 	if ($nContractRefId > 0)
 	{
 		$aGuardconData = GetGuardconSpecialData($nContractRefId);	// Guardcon Special Daten aus DB holen
@@ -411,7 +412,7 @@ function SaveAdmGuardconP1Change($aPostData)
 	global $bSqlExecAUS;
 	$sMsg = "";														// Messagestring
 	$sSql = "";
-	$aGuardconData = array();
+	$aGuardconData = [];
 
 	if ($bSqlExecAUS == true)
 	{
@@ -447,7 +448,7 @@ function SaveAdmGuardconP1Change($aPostData)
 	$aGuardconData 		= GetGuardconSpecialData($nContractRefId);	// DB Datensatz vorhanden
 	//DebugArray($aGuardconData, "AdmGuardconP1Change - ". __FUNCTION__ ." - ". __LINE__ ." - aGuardconData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (count($aGuardconData) > 0)									// Update
+	if ((is_countable($aGuardconData) ? count($aGuardconData) : 0) > 0)									// Update
 	{
 		$sSql = 	"	UPDATE 	GuardconSpecial
 						SET		Box3NameLine1 	 	= '". $sBox3NameLine1 ."'
@@ -542,7 +543,7 @@ function SaveAdmGuardconP1Change($aPostData)
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-	
+
 			if ($aDbResult == false)						// Query fehler
 			{
 				ProtocN("AdmGuardconP1Change: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");

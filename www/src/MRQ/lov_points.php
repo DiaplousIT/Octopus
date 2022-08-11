@@ -63,10 +63,10 @@ isset($_GET['u'])  && $_GET['u']  != ""  ? $nRegionID  = $_GET['u'] 				: $nRegi
 isset($_POST['u']) && $_POST['u'] != ""  ? $nRegionID  = SecureInput($_POST['u']) 	: "";					// 		oder POST speichern
 isset($_GET['n'])  && $_GET['n']  == "1" ? $bNewRegion = true						: $bNewRegion = false;	// Neuer User mit Defaulteinstellungen
 
-	
-	
-strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $gast = true: $gast = false;
- 
+
+
+strtoupper((string) GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $gast = true: $gast = false;
+
 
 $sLogTable		= "Points";											// DB Tabellenname fuer Logbuch
 $sHelpFile		= "points";											// Hilfedatei
@@ -76,8 +76,8 @@ $table = "lov_points";
 
 $title = "Ports";
 
-$aFields 		= array("Name", "Lat", "Lng", "Zoom");
-$aColumnheader 	= array("Port/Point", "Latitude", "Longitude", "Zoom");
+$aFields 		= ["Name", "Lat", "Lng", "Zoom"];
+$aColumnheader 	= ["Port/Point", "Latitude", "Longitude", "Zoom"];
 $primarykey		= "ID";
 
 $mode = $_GET["mode"];
@@ -128,9 +128,9 @@ if ($mode == "saveedit")
 {
 	// Aenderungen speichern
 	// wenn keyfield geaendert wurde, muss ueberprueft werden, ob es den wert schon gibt. andernfalls...
-	
+
 	isset($_POST['lsv']) ? $bLSV = true : $bLSV = false;
-	
+
 	$sql = "UPDATE ". $table ." SET ";
 	// alle felder durchlaufen..
 	foreach ($aFields as $fieldname)
@@ -152,7 +152,7 @@ if ($mode == "saveedit")
 	$db 		= new db();
 	$aDbResult	= $db->execute($sql);
 	unset($db);
-	
+
 	if ($aDbResult == false)
 		$message = "An error occured when saving the data.";
 	else 
@@ -290,21 +290,11 @@ if ($gast==true)
 
 			if ($sHelpFile != "")
 			{
-				switch ($sRoleID)									// Role ID auswerten
-				{
-					case CLIENT_REEDER:								// Reeder
-					case CLIENT_BROKER:								// Broker
-					$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-					break;
-
-				case CLIENT_PMSC:									// PMSC
-					$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-					break;
-
-				default:											// MRQ
-					$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-					break;
-				} // switch
+				$sHelpFileName = match ($sRoleID) {
+        CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+        CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+        default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+    }; // switch
 
 				if ($sHelpFileName != "")
 					echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";

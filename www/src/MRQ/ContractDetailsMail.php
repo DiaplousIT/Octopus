@@ -178,8 +178,8 @@ HtmlFoot($sName);												// HTML Seitenende (lib)
 
 function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $nImo)
 {
-	$aColumnheader	= array("Contract ID",	"Vessel",		"IMO",	"PMSC",		"Boarding Point",	"Boarding ETA",	"Drop Off Point",	"Drop Off ETA");
-	$aDbFields		= array("ContractID",	"VesselName",	"IMO",	"PmscName",	"BoardingPoint",	"BoardingEta",	"DropOffPoint",	 	"DropOffEta");
+	$aColumnheader	= ["Contract ID", "Vessel", "IMO", "PMSC", "Boarding Point", "Boarding ETA", "Drop Off Point", "Drop Off ETA"];
+	$aDbFields		= ["ContractID", "VesselName", "IMO", "PmscName", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta"];
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
@@ -188,7 +188,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $
 	foreach($aListContract AS $aDbEntry)							// Contracte auflisten
 	{
 		HtmlTrOpen();
-		
+
 		foreach ($aDbFields AS $sFn)
 		{
 			$nId			= $aDbEntry['ContractID'];				// Contract ID
@@ -200,7 +200,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $
 				$sStyleFirst = "background-color:Gainsboro;";
 			else 
 				$sStyleFirst = "background-color: #FFFFFF; ";
-	
+
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
 			switch ($sFn)											// Auswerten den Feldnamens
@@ -270,12 +270,12 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 	HtmlTrOpen();
 	HtmlEmptyTabColums($nCols);										// Tab Spaltenanzahl festlegen
 	HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);					// Leerzeile ausgeben (Abstand)
-	
+
 	HtmlTrOpen();
 	HtmlMakeLabel("Contract", "ohne_rahmen text_label");								// Label Contract ID
 	HtmlLeerTd(($nCols - 1), "ohne_rahmen");											// Leer
 	HtmlTrClose();
-	
+
 	HtmlTrOpen();
 	HtmlMakeLabel("ID:", "ohne_rahmen text_bold");										// Label Contract ID
 	HtmlMakeLabel($aContractDetails[$nDefIdx]['ContractID'], "ohne_rahmen text_norm");	// Contract ID
@@ -347,7 +347,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Via Ports
 //---
-	if (count($aContractViaPorts) > 0)								// Viaports vorhanden?
+	if ((is_countable($aContractViaPorts) ? count($aContractViaPorts) : 0) > 0)								// Viaports vorhanden?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
@@ -373,7 +373,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Statements
 //---
-	if (count($aContractStatements) > 0)							// Contract Statements vorhanden ?
+	if ((is_countable($aContractStatements) ? count($aContractStatements) : 0) > 0)							// Contract Statements vorhanden ?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
@@ -416,14 +416,14 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Terms
 //---
-	if (count($aContractTerms) > 0)									// Contract Terms vorhanden ?
+	if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)									// Contract Terms vorhanden ?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
 		$sChk = $nTermsChk == 1 ? "checked" : "";
 		echo "<TD class='ohne_rahmen text_bold' colspan='". $nCols ."'> <INPUT type='checkbox' name='TermsChk' id='TermsChk' value='' ". $sChk ."> <span class='text_label'> Specific contract modifications </span></TD>\n";
 		HtmlTrClose();
-	
+
 		foreach ($aContractTerms AS $aTermEntry)					// Contract Terms ausgeben
 		{
 			HtmlTrOpen();
@@ -447,7 +447,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 	HtmlTrClose();
 
 	HtmlMakeInputField("MailAdresse", "hidden", "", "",	true, "", "", "", 1);
-	
+
 	HtmlSubTableEnd();
 } // ContractDetailsMailOut()
 
@@ -497,7 +497,7 @@ function GetContracts($nCompanyId, $nImo)
 	//printf("nCompanyId=(%s), nImo=(%s)<br>\n", $nCompanyId, $nImo);
 
 	$sWhereImo 		= $nImo 		!= 0 ? "AND c.IMO = '". $nImo ."'" 			: "";
-	
+
 	$sSql = "	SELECT		c.ID 										AS ID 
 							, c.ContractID								AS ContractID 
 							, c.CompanyID								AS CompanyID
@@ -558,7 +558,7 @@ function SelectVessel($nMenuID, $nCompanyId, $nImo)
 	foreach ($aVessels AS $aVesselEntry)
 	{
 		$sSelected = $nImo == $aVesselEntry['IMO'] ? " selected" : "";
-		echo "<OPTION value='". $aVesselEntry['IMO'] ."' ". $sSelected ."> ". htmlentities($aVesselEntry['VesselName']) ." / ". $aVesselEntry['IMO'] ." </OPTION>\n";
+		echo "<OPTION value='". $aVesselEntry['IMO'] ."' ". $sSelected ."> ". htmlentities((string) $aVesselEntry['VesselName']) ." / ". $aVesselEntry['IMO'] ." </OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";

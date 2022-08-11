@@ -96,7 +96,7 @@ $bDebug 	= false;										// Debug Modus
 //-						- $sCcEmpaenger + $sBccEmpfaenger nur wenn vorhanden-
 //---------------------------------------------------------------------------
 
-function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment = array())
+function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment = [])
 {
 	global $bDebug;
 	global $bSendMail;
@@ -124,20 +124,20 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sEmpfaenger != "")										// Nur wenn Empfaenger vorhanden
 	{
-		$i = strchr($sEmpfaenger, ';');
+		$i = strchr((string) $sEmpfaenger, ';');
 
 		if ($i !== false)
 		{
-			$aAddr = explode(';', $sEmpfaenger);
+			$aAddr = explode(';', (string) $sEmpfaenger);
 		}
 		else
 		{
-			$i = strchr($sEmpfaenger, ',');
+			$i = strchr((string) $sEmpfaenger, ',');
 
 			if ($i !== false)
-				$aAddr = explode(',', $sEmpfaenger);
+				$aAddr = explode(',', (string) $sEmpfaenger);
 			else
-				$aAddr = array($sEmpfaenger);
+				$aAddr = [$sEmpfaenger];
 		}
 
 		if (count($aAddr) > 0)											// Nur wenn Adr vorhanden
@@ -155,20 +155,20 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sCcEmpaenger != "")										// Nur wenn CC vorhanden
 	{
-		$i = strchr($sCcEmpaenger, ';');
+		$i = strchr((string) $sCcEmpaenger, ';');
 
 		if ($i !== false)
 		{
-			$aCcAddr = explode(';', $sCcEmpaenger);
+			$aCcAddr = explode(';', (string) $sCcEmpaenger);
 		}
 		else
 		{
-			$i = strchr($sCcEmpaenger, ',');
+			$i = strchr((string) $sCcEmpaenger, ',');
 
 			if ($i !== false)
-				$aCcAddr = explode(',', $sCcEmpaenger);
+				$aCcAddr = explode(',', (string) $sCcEmpaenger);
 			else
-				$aCcAddr = array($sCcEmpaenger);
+				$aCcAddr = [$sCcEmpaenger];
 		}
 
 		if (count($aCcAddr) > 0)										// Nur wenn CC vorhanden
@@ -186,20 +186,20 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sBccEmpfaenger != "")										// Nur wenn BCC vorhanden
 	{
-		$i = strchr($sBccEmpfaenger, ';');
+		$i = strchr((string) $sBccEmpfaenger, ';');
 
 		if ($i !== false)
 		{
-			$aBccAddr = explode(';', $sBccEmpfaenger);
+			$aBccAddr = explode(';', (string) $sBccEmpfaenger);
 		}
 		else
 		{
-			$i = strchr($sBccEmpfaenger, ',');
+			$i = strchr((string) $sBccEmpfaenger, ',');
 
 			if ($i !== false)
-				$aBccAddr = explode(',', $sBccEmpfaenger);
+				$aBccAddr = explode(',', (string) $sBccEmpfaenger);
 			else
-				$aBccAddr = array($sBccEmpfaenger);
+				$aBccAddr = [$sBccEmpfaenger];
 		}
 
 		if (count($aBccAddr) > 0)										// Nur wenn BCC vorhanden
@@ -213,11 +213,11 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 
 	$mail->Subject  =  $sBetreff;
 	$mail->IsHTML(false);                               			// als HTML-E-Mail senden
-	$mail->Body     =  str_replace("\n", "<br>\n", utf8_decode($sText));
+	$mail->Body     =  str_replace("\n", "<br>\n", utf8_decode((string) $sText));
 	$mail->AltBody  =  $sText;
 
 
-	if (count($aMailAttachment) > 0)								// Attachment vorhanden?
+	if ((is_countable($aMailAttachment) ? count($aMailAttachment) : 0) > 0)								// Attachment vorhanden?
 	{
 		foreach ($aMailAttachment AS $aMailAttach)
 		{
@@ -283,14 +283,14 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //-						- $bDbProtoc zugefuegt (Datenbankprotokoll)			-
 //---------------------------------------------------------------------------
 
-function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = array(), $bDbProtoc = true)
+function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = [], $bDbProtoc = true)
 {
 	global $bDebug;													// Debug Modus
 	global $bSendMail;												// Mail Versand
 	global $bActivateTestEmail;										// Test Email Adresse aktivieren
 	global $sTestEmailAddress;										// Test Email Adresse
 
-	$aMailAttachment = array();
+	$aMailAttachment = [];
 	$sErr = "";
 
 
@@ -306,7 +306,7 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$sBccEmpfaenger = "";
 	}
 
-	if (count($aAddArgs['Attachment']) > 0)
+	if ((is_countable($aAddArgs['Attachment']) ? count($aAddArgs['Attachment']) : 0) > 0)
 	{
 		foreach ($aAddArgs['Attachment'] AS $aAttachment)
 		{
@@ -333,7 +333,7 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$nUID 	  = $_SESSION['UID'];								// User ID
 		$sBetreff = sqlPrepareText($sBetreff);
 		$sText 	  = sqlPrepareText($sText);
-		$sText 	  = str_replace("\n", "<br>", $sText);
+		$sText 	  = str_replace("\n", "<br>", (string) $sText);
 
 		if ($nContractId == 0)
 			$nContractId = 'NULL';
@@ -400,30 +400,13 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 
 function GetMailAbsenderByTyp($sTyp)
 {
-	switch ($sTyp)
-	{
-		case "CDM":													// Contract Details Information
-		case "CI":													// Contract Informations
-			$sMailAbs = EMAILABS_CONTRACT;
-			break;
-
-		case "CA":													// Contract Access (tmp access)
-		case "LOG":													// Login Info Mail
-			$sMailAbs= EMAILABS_LOGIN;
-			break;
-
-		case "SYS":													// System Info Mail
-			$sMailAbs = EMAILABS_SYSTEM;
-			break;
-
-		case "TF":													// Transit Folder
-			$sMailAbs = EMAILABS_TRANSIT;
-			break;
-
-		default:													// Undefiniert z.B. ANY
-			$sMailAbs = EMAILABS_SYSTEM;
-			break;
-	} // switch
+	$sMailAbs = match ($sTyp) {
+     "CDM", "CI" => EMAILABS_CONTRACT,
+     "CA", "LOG" => EMAILABS_LOGIN,
+     "SYS" => EMAILABS_SYSTEM,
+     "TF" => EMAILABS_TRANSIT,
+     default => EMAILABS_SYSTEM,
+ }; // switch
 
 	return $sMailAbs;
 } // GetMailAbsenderByTyp()

@@ -38,7 +38,8 @@
 
 {
 
-	if ($aBerechtigung[$nBerID]['RW'] != 1)					// Keine Schreibberechtigung ?
+	$aData = [];
+ if ($aBerechtigung[$nBerID]['RW'] != 1)					// Keine Schreibberechtigung ?
 	{
 		$AllowEdit = false;
 		$AllowDelete = false;
@@ -48,13 +49,13 @@
 
 	// startkey, zum gehen wir zurueck, wenn wir nur ein select machen
 	 echo "<input type='hidden' name='startkey' id='startkey' value=".$_GET["key"].">";
- 	
-	
-	 	
+
+
+
  	echo "<table class='table' border=0>\n";
 
- 	
- 	
+
+
 //  ---------------------------------------------------------------------------------------- //
 //  ----------------------- die spaltenkoepfe ---------------------------  //
 //  ---------------------------------------------------------------------------------------- //
@@ -62,7 +63,7 @@
  	echo "<thead ><tr>\n";
  	foreach ($aColumnheader as $k) 
  		echo "<th class='tabheader'>".$k."</th>\n";
- 	
+
  	// damit oben die linie auch fuer select, edit etc. erscheint...
  	if ($AllowSelect == true)
  		echo "<th class='tabheader'>&nbsp;</th>\n";
@@ -70,7 +71,7 @@
 		echo "<th class='tabheader'>&nbsp;</th>\n";
  	if ($AllowEdit == true)
  		echo "<th class='tabheader'>&nbsp;</th>\n";
- 	
+
  	if ($insert == true)
  	{
  		// save / cancel
@@ -80,14 +81,14 @@
  	}
  	echo "</tr></thead>\n";
  	//--------------- ENDE spaltenkoepfe --------------//
- 	
- 	
- 	
- 	
+
+
+
+
 //--------------- -------------------------------------------------------------//
 //--------------------------- Neuen Satz hinzufuegen ------------------------------------ //
 //--------------- -------------------------------------------------------------//
-	
+
  	if ($insert==true)
  	{
  		$style = "style='width:100px'";
@@ -110,25 +111,25 @@
 					echo "<td><input type=text id='".$fieldname."' name='".$fieldname."' ".$style."></td>\n";
 			}  // switch
 		}
-		
+
 		// die links fuer save und cancel.... 
 		echo "<td style='padding-right:5pt'><a href='javascript:doit(\"saveadd\",\"".$aData[$primarykey]."\");'>save</a></td>";
  		echo "<td style='padding-right:5pt'><a href='".$original_file."?B=". $nMenuID ."&u=".$nAreaID."&mode=cancel'>cancel</a></td>\n";
  	}
 //--------------------------- ENDE Neuen Satz hinzufuegen ------------------------------------ // 	
- 	
 
- 	
- 	
+
+
+
 // ---------------- die inhalte -----------------
  	$zeile = 0;
- 	
- 	
+
+
  	// durchlauf durch alle zeilen des rs
  	$style="style='width:100px'";
 	while($aData=mssql_fetch_array($resultset))
 	{
-			
+
 		// wird sind im Modus Sichern oder Abbrechen also Save / Cancel
 		// muessen wir das inputfield anzeigen ?
 		// naemlich dann, wenn modus savecancel 
@@ -136,15 +137,15 @@
 			$UseInputfield=true;
 		else
 			$UseInputfield=false;
-			
+
 		echo "<tr>";
-		
+
 		// -----------------  anzeige der Werte aller Spalten einer zeile
-		
+
 		foreach ($aFields as $fieldname) 
 		{
 			 $text = $aData[$fieldname];
-			 
+
 			 if ($UseInputfield == true)
 			 {
 			 	if ($fieldname == "region") 
@@ -189,9 +190,9 @@
 			 }
  		}
 
- 		
+
  		// ------------------- die Links in einer Zeile anzeigen, so sie denn gezeigt werden soll
- 		
+
  		if($savecancel==true)
  		{
  			if($UseInputfield==true)    // speichern - abbrechen anzeigen 
@@ -215,22 +216,23 @@
  		echo "</tr>\n";
  		$zeile+=1;
  	}
- 
+
 	echo "</table>\n";
  	echo "</form>\n";
 }   // end of function writeGrid
 
 function zBuildRegionOrigin($region,$gesperrt=false)
 	{
-		
-	$sql = "SELECT * FROM lov_region_origin";
+
+	$text = null;
+ $sql = "SELECT * FROM lov_region_origin";
 	$result = mssql_query($sql);
-		
+
 	if ($gesperrt==false)
 	{
 			$format="style='width:130px'";
 			echo "<SELECT ".$format." name='region' id='region' >";
-			if(trim($region)==""){echo "<option></option>";	}
+			if(trim((string) $region)==""){echo "<option></option>";	}
 			while($row = mssql_fetch_object($result))
 			{
 				$s="<OPTION value=".$row->region;
@@ -270,7 +272,7 @@ function zBuildRegionOrigin($region,$gesperrt=false)
 function SelectArea($nMenuID, $nAreaID, $sOriginalFile)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);									// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_areas
 					WHERE		deleted IS NULL
@@ -284,7 +286,7 @@ function SelectArea($nMenuID, $nAreaID, $sOriginalFile)
 	$nLat = 0.0;
 	$nLng = 0.0;
 	$nZoom = 4;
-	
+
 	echo "<TD class='norm_text ohne_rahmen'> Select Area:\n";
 	echo "<SELECT class='width_180px' name='area' id='area' onChange=\"self.location='". $sOriginalFile ."?B=". $nMenuID ."&u=' + this.options[this.selectedIndex].value; return true;\">\n";
 	echo "<OPTION value=''> </OPTION>\n";
@@ -317,7 +319,7 @@ function SelectArea($nMenuID, $nAreaID, $sOriginalFile)
 function DisplayArea($nAreaID)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);									// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_areas
 					WHERE		ID = ". $nAreaID ."
@@ -337,5 +339,5 @@ function DisplayArea($nAreaID)
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);									// Leerzeile ausgeben (Abstand)
 
 } // DisplayArea()
- 
+
 ?>
