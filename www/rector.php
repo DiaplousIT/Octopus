@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-use Rector\CodeQuality\Rector\Class_\RemoveExtraParametersRector;
-use Rector\CodeQuality\Rector\Class_\RemoveUnusedVariableInCatchRector;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
+use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
+use Rector\Php80\Rector\Catch_\RemoveUnusedVariableInCatchRector;
 use Rector\Config\RectorConfig;
 use Rector\Set\ValueObject\LevelSetList;
 
@@ -33,7 +34,8 @@ return static function (RectorConfig $rectorConfig): void {
 	__DIR__ . '/src/MRQ/lib/cl_db_mysqli.php',
 	__DIR__ . '/src/MRQ/adm/lib/cl_db_mysqli.php',
 	RemoveExtraParametersRector::class,
-	RemoveUnusedVariableInCatchRector::class
+	RemoveUnusedVariableInCatchRector::class,
+        RemoveUnusedVariableAssignRector::class
     ]);
 
     // register a single rule
