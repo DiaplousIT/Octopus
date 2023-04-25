@@ -649,17 +649,17 @@ $bEmailAUS   = false;                                               // email ver
 //---
 //- Vars belegen
 //---
-$aBerechtigung      = $_SESSION['Auth'];                            // Berechtigungsarray
-$nMenuID            = $_GET['B'];                                   // MenuID
+$aBerechtigung      = $_SESSION['Auth'] ?? [];                      // Berechtigungsarray
+$nMenuID            = $_GET['B'] ?? 0;                              // MenuID
 $nBerID             = -1;                                           // BerechtigungsID
 $sName              = "Contracts";                                  // Name HTML Funktion
 $sJSFileName        = "Contracts";                                  // JavaScript File
 $sBodyJSFileName    = "wz_tooltip";                                 // JavaScript File
 $sHelpFile          = "Contracts";                                  // Hilfedatei
 $sOriginalFile      = basename(__FILE__);                           // Original Filename
-$sMode              = $_GET['mode'];                                // Modus uebernehmen
-$sStep              = $_GET['step'];                                // Blaetterfunktion
-$sCoId              = $_GET['key'];                                 // DatDebugArray($aMsg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aMsg");ensatznummer
+$sMode              = $_GET['mode'] ?? "";                          // Modus uebernehmen
+$sStep              = $_GET['step'] ?? "";                          // Blaetterfunktion
+$sCoId              = $_GET['key'] ?? "";                           // DatDebugArray($aMsg, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aMsg");ensatznummer
 $sTitle             = "Contract";                                   // Fenstertitel
 $bBack              = true;                                         // Ruecksprung / close
 $bExport            = false;                                        // Export -> csv File
@@ -697,57 +697,58 @@ $sRoleID    = $_SESSION['Role'];                                    // Role ID m
 
 if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
     $nReederID = $aUserData[$nDefIdx]['fk_company'];
+else
+    $nReederID = 0;
 if ($sRoleID == CLIENT_PMSC)
     $nReederID = 0;
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-$_GET['df'] == "undefined"      ? $_GET['df'] = ""      : "";       // Es gibt Browser, die setzen einfach undefined
-$_GET['dt'] == "undefined"      ? $_GET['dt'] = ""      : "";       //      i.E. Chromium
-$_GET['orderby'] == "undefined" ? $_GET['orderby'] = "" : "";
+isset($_GET['df']) && $_GET['df'] == "undefined" ? $_GET['df'] = ""      : "";       // Es gibt Browser, die setzen einfach undefined
+isset($_GET['dt']) && $_GET['dt'] == "undefined"      ? $_GET['dt'] = ""      : "";       //      i.E. Chromium
+isset($_GET['orderby']) && $_GET['orderby'] == "undefined" ? $_GET['orderby'] = "" : "";
 
-isset($_GET['cf'])      && $_GET['cf']      != ""   ? $nCancelFilter     = $_GET['cf']      : "";                               // Cancel Filter
-isset($_GET['cl'])      && $_GET['cl']      == "0"  ? $bBack             = false            : $bBack            = true;         // Back Button (Close / Back)
-isset($_GET['CoId'])    && $_GET['CoId']    != ""   ? $sCoId             = $_GET['CoId']    : "";                               // Contract ID (Lang Form)
-isset($_GET['CRep'])    && $_GET['CRep']    != ""   ? $nBack2Report      = $_GET['CRep']    : $nBack2Report     = "";           // Kommt aus Report ?
-isset($_GET['df'])      && $_GET['df']      != ""   ? $sDateFrom         = $_GET['df']      : $sDateFrom        = $sStartDate;  // Start Date
-isset($_GET['dt'])      && $_GET['dt']      != ""   ? $sDateTo           = $_GET['dt']      : $sDateTo          = "";           // Bis Date
-isset($_GET['fix'])     && $_GET['fix']     == "1"  ? $bLockFix          = true             : $bLockFix         = false;        // Lock
-isset($_GET['l'])       && $_GET['l']       == "1"  ? $bLock             = true             : $bLock            = false;        // Lock
-isset($_GET['li'])      && $_GET['li']      != ""   ? $nList             = $_GET['li']      : $nList            = 0;            // Listen Mode
-isset($_GET['mfrm'])    && $_GET['mfrm']    != ""   ? $nMfRemove         = $_GET['mfrm']    : $nMfRemove        = 0;            // Mission Folder remove
-isset($_GET['p'])       && $_GET['p']       == "1"  ? $bPricing          = true             : $bPricing         = false;        // Pricing
-isset($_GET['rv'])      && $_GET['rv']      != ""   ? $nRemoveTmpCtrId   = $_GET['rv']      : $nRemoveTmpCtrId  = 0;            // Remove Tmp Contract ID
-isset($_GET['sm'])      && $_GET['sm']      != ""   ? $nReederID         = $_GET['sm']      : "";                               // Reeder ID
-isset($_GET['st'])      && $_GET['st']      == "1"  ? $bStart            = true             : $bStart           = false;        // Start
-isset($_GET['SCNo'])    && $_GET['SCNo']    != ""   ? $nSCNo             = $_GET['SCNo']    : $nSCNo            = 0;            // Same Contract No
-isset($_GET['sw'])      && $_GET['sw']      != ""   ? $sWho              = $_GET['sw']      : $sWho             = "";
-isset($_GET['ul'])      && $_GET['ul']      != ""   ? $sUnlock           = $_GET['ul']      : $sUnlock          = "";           // Unlock
-isset($_GET['tp'])      && $_GET['tp']      != ""   ? $nTogglePmscNoPmsc = $_GET['tp']      : "";                               // Toggle Pmsc / No Pmsc
+if(isset($_GET['cf']) && $_GET['cf'] != "") $nCancelFilter = (int) $_GET['cf'];             // Cancel Filter
+$bBack = ($_GET['cl'] ?? 0) == 1 ? false : true ; // Back Button (Close / Back)
+if(isset($_GET['CoId']) && $_GET['CoId'] != "") $sCoId = (string) ($_GET['CoId']); // Contract ID (Lang Form)
+$nBack2Report = ($_GET['CRep'] ?? ""); // Kommt aus Report ?
+$sDateFrom = (string) ($_GET['df'] ?? $sStartDate); // Start Date
+$sDateTo = (string) ($_GET['dt'] ?? ""); // Bis Date
+$bLockFix = (bool) ($_GET['fix'] ?? false); // Lock
+$bLock = (bool) ($_GET['l'] ?? false); // Lock
+$nList = (int) ($_GET['li'] ?? 0); // Listen Mode
+$nMfRemove = (int) ($_GET['mfrm'] ?? 0); // Mission Folder remove
+$bPricing = (bool) ($_GET['p'] ?? false); // Pricing
+$nRemoveTmpCtrId = (int) ($_GET['rv'] ?? 0); // Remove Tmp Contract ID
+if(isset($_GET['sm']) && $_GET['sm'] != "") $nReederID = (int) ($_GET['sm']); // Reeder ID
+$bStart = (bool) ($_GET['st'] ?? false); // Start
+$nSCNo = (int) ($_GET['SCNo'] ?? 0); // Same Contract No
+$sWho = (string) ($_GET['sw'] ?? "");
+$sUnlock = (string) ($_GET['ul'] ?? ""); // Unlock
+$nTogglePmscNoPmsc = (int) ($_GET['tp'] ?? -1); // Toggle Pmsc / No Pmsc
 
-isset($_GET['orderby']) && $_GET['orderby'] != ""   ? $sDbOrder .= $_GET['orderby']         : $sDbOrder         .= "c.SCNo DESC";   // DB Order
+$sDbOrder .= (string) ($_GET['orderby'] ?? "c.SCNo DESC"); // DB Order
 
-isset($_GET['cwd'])     && $_GET['cwd']     != ""   ? $nCwdId       = SecureInput($_GET['cwd'])     : "";
-isset($_GET['dec'])     && $_GET['dec']     != ""   ? $nDecId       = SecureInput($_GET['dec'])     : "";
-isset($_GET['con'])     && $_GET['con']     != ""   ? $nConId       = SecureInput($_GET['con'])     : "";
-isset($_GET['rewdr'])   && $_GET['rewdr']   != ""   ? $nReOpenId    = SecureInput($_GET['rewdr'])   : "";
-isset($_GET['redec'])   && $_GET['redec']   != ""   ? $nReOpenId    = SecureInput($_GET['redec'])   : "";
-isset($_GET['recon'])   && $_GET['recon']   != ""   ? $nReOpenId    = SecureInput($_GET['recon'])   : "";
-isset($_GET['RF'])      && $_GET['RF']      != ""   ? $nRegFilterId = SecureInput($_GET['RF'])      : 0;
+if(isset($_GET['cwd']) && $_GET['cwd'] != "") $nCwdId = (int) SecureInput($_GET['cwd']);
+if(isset($_GET['dec']) && $_GET['dec'] != "") $nDecId = (int) SecureInput($_GET['dec']);
+if(isset($_GET['con']) && $_GET['con'] != "") $nConId = (int) SecureInput($_GET['con']);
+if(isset($_GET['rewdr']) && $_GET['rewdr'] != "") $nReOpenId = (int) SecureInput($_GET['rewdr']);
+if(isset($_GET['redec']) && $_GET['redec'] != "") $nReOpenId = (int) SecureInput($_GET['redec']);
+if(isset($_GET['recon']) && $_GET['recon'] != "") $nReOpenId = (int) SecureInput($_GET['recon']);
+$nRegFilterId = (int) SecureInput($_GET['RF'] ?? 0);
 
-isset($_POST['CompanyID'])  && $_POST['CompanyID']  != "" ? $nCompanyID     = SecureInput($_POST['CompanyID'])  : $nCompanyID = GetCompanyIdByUserId($_SESSION['UID']);
-isset($_POST['CoId'])       && $_POST['CoId']       != "" ? $sCoId          = SecureInput($_POST['CoId'])       : "";
-isset($_POST['cDbId'])      && $_POST['cDbId']      != "" ? $nCDBID         = SecureInput($_POST['cDbId'])      : "";       // Contract DB ID
-isset($_POST['cf'])         && $_POST['cf']         != "" ? $nCancelFilter  = SecureInput($_POST['cf'])         : "";
-isset($_POST['DateFrom'])   && $_POST['DateFrom']   != "" ? $sDateFrom      = SecureInput($_POST['DateFrom'])   : ""; //$sDateFrom  = $sStartDate;
-isset($_POST['DateTo'])     && $_POST['DateTo']     != "" ? $sDateTo        = SecureInput($_POST['DateTo'])     : ""; //$sDateTo        = "";
-isset($_POST['reeder'])     && $_POST['reeder']     != "" ? $nReederID      = SecureInput($_POST['reeder'])     : "";
-isset($_POST['RegFilter'])  && $_POST['RegFilter']  != "" ? $nRegFilterId   = SecureInput($_POST['RegFilter'])  : "";
+$nCompanyID = SecureInput($_POST['CompanyID'] ?? GetCompanyIdByUserId($_SESSION['UID']));
+if(isset($_POST['CoId']) && $_POST['CoId'] != "") $sCoId = (string) SecureInput($_POST['CoId']);
+$nCDBID = (int) SecureInput($_POST['cDbId'] ?? 0);       // Contract DB ID
+if(isset($_POST['cf']) && $_POST['cf'] != "") $nCancelFilter = (int) SecureInput($_POST['cf']);
+if(isset($_POST['DateFrom']) && $_POST['DateFrom']   != "") $sDateFrom = (string) SecureInput($_POST['DateFrom']);
+if(isset($_POST['DateTo']) && $_POST['DateTo'] != "") $sDateTo = (string) SecureInput($_POST['DateTo']);
+if(isset($_POST['reeder']) && $_POST['reeder'] != "") $nReederID = (int) SecureInput($_POST['reeder']);
+if(isset($_POST['RegFilter']) && $_POST['RegFilter'] != "") $nRegFilterId = (int) SecureInput($_POST['RegFilter']);
 
-isset($_POST['li'])         && $_POST['li']         != ""  && $nList == 0   ? $nList        = SecureInput($_POST['li']) : "";
-isset($_POST['ApproveDeclineByPmsc']) && $_POST['ApproveDeclineByPmsc'] != "" ? $nApproveDeclineByPmsc  = SecureInput($_POST['ApproveDeclineByPmsc']) : $nApproveDeclineByPmsc = 0;
-
+if(isset($_POST['li']) && $_POST['li'] != "" && $nList == 0) $nList = (int) SecureInput($_POST['li']);
+$nApproveDeclineByPmsc = (int) SecureInput($_POST['ApproveDeclineByPmsc'] ?? 0);
 
 //---
 //- Approved Declined By Pmsc setzen
@@ -798,7 +799,7 @@ if (($_SESSION['TmpShow'] == 1) &&
 //---
 //- Contract DB ID aus Contract ID ermitteln
 //---
-if (($nCDBID == "") &&                                              // Keine Contract DB ID
+if ((!$nCDBID) &&                                              // Keine Contract DB ID
     ($sCoId != "") &&                                               // Contract ID Lange Version vorhanden
     ($nList != TMP_CONTRACTS))                                      // Kein Temp Contract
 {
@@ -825,7 +826,7 @@ if (($nCDBID == "") &&                                              // Keine Con
 //--
 //ProtocN("Contracts: nTogglePmscNoPmsc", $nTogglePmscNoPmsc, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 $nCtrWithoutPmsc = IsWithoutPmsc($sRoleID, $nReederID, $nCDBID, $nList, $sCoId);    // Mit / Ohne Pmsc Beteiligung
-$bShowPmscToggle = ($nList == NEW_VOYAGE)  && ($nCtrWithoutPmsc == 1) && ($nCDBID == "") ? true : false;
+$bShowPmscToggle = ($nList == NEW_VOYAGE)  && ($nCtrWithoutPmsc == 1) && (!$nCDBID) ? true : false;
 //ProtocN("Contracts: nCtrWithoutPmsc", $nCtrWithoutPmsc, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 $nCtrWithoutPmsc = $nTogglePmscNoPmsc > -1 ? $nTogglePmscNoPmsc : $nCtrWithoutPmsc;
 //ProtocN("Contracts: nTogglePmscNoPmsc", $nTogglePmscNoPmsc, true, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -868,6 +869,7 @@ if ($nList == NEW_VOYAGE)
 }
 else
 {
+    var_dump($nCDBID);
     $nWaIoRegion = GetOceanRegionByContractId($nCDBID);                 // Ocean Region aus Contract lesen
     //ProtocN("Contracts: nWaIoRegion", $nWaIoRegion, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 }
