@@ -65,7 +65,7 @@ $sJSFileName		= "";											// JavaScript File
 $sBodyJSFileName	= "wz_tooltip";									// JavaScript File
 $sHelpFile			= "ContractPostReports";						// Hilfedatei
 $sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= isset($_GET['mode']) ? $_GET['mode'] : "";	// Modus uebernehmen
+$sMode 				= $_GET['mode'] ?? "";	// Modus uebernehmen
 $nDsnr				= $_GET['key'];									// Datensatz ID
 $sTitle				= "Contract Post Reports";						// Fenstertitel
 $bBack				= true;											// Ruecksprung / close
@@ -75,7 +75,7 @@ $sMsg				= "";											// Fehlernachrichten
 $nClientId			= -1;											// Client ID
 $nDefIdx			= 1;											// Default Index
 $nReederID			= 0;											// Reeder ID
-$aTmpArg			= array();										// Temp Array
+$aTmpArg			= [];										// Temp Array
 
 //---
 //- BerechtigungsID ermitteln
@@ -250,7 +250,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 //---
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "PostReport");
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
-	
+
 	if ($nList == CONCLUDED_CONTRACTS)								// Nur anzeigen, wenn concluded
 	{
 
@@ -263,7 +263,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Incident Report PMSC", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_PMSC) &&							// PMSC darf uploaden
-			(count($aPrData) < $nMaxUpload)) &&
+			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPirPmsc",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PirPmsc', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -295,7 +295,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Transit Report PMSC", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_PMSC) &&							// PMSC darf uploaden
-			(count($aPrData) < $nMaxUpload)) &&
+			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPmrPmsc",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PmrPmsc', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -319,7 +319,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 
 		PostAssessmentPmsc($nContractRefId, $sMode, $nList, $sRoleID);
 		HtmlSubTableEnd();
-		
+
 
 //---
 //- Reeder
@@ -337,7 +337,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Incident Report Captain", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_REEDER)	&&						// Reeder darf uploaden
-			(count($aPrData) < $nMaxUpload)) &&
+			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPirReeder",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PirReeder', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -369,7 +369,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Transit Report Captain", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_REEDER)	&&						// Reeder darf uploaden
-			(count($aPrData) < $nMaxUpload)) &&
+			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPmrReeder",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PmrReeder', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -394,7 +394,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 
 	PostAssessmentSo($nContractRefId, $sMode, $nList, $sRoleID);
 	HtmlSubTableEnd();
-	
+
 } // PostReportsOut()
 
 
@@ -423,12 +423,12 @@ function PostAssessmentPmsc($nContractRefId, $sMode, $nList, $sRoleID)
 	//	ProtocN("ContractPosrtReports: sMode", $sMode, false, __FUNCTION__, __LINE__);
 	//	ProtocN("ContractPosrtReports: nList", $nList, false, __FUNCTION__, __LINE__);
 	//	ProtocN("ContractPosrtReports: sRoleID", $sRoleID, false, __FUNCTION__, __LINE__);
-	
+
 	if (($sMode == "edit") &&										// Nur wenn edit concluded
 		($nList == CONCLUDED_CONTRACTS) &&							//		Contract concluded
 		($sRoleID == CLIENT_PMSC))									//		Pmsc
 		$bReadOnly = false;
-	
+
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "PostAssessmentPmsc");
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
@@ -438,7 +438,7 @@ function PostAssessmentPmsc($nContractRefId, $sMode, $nList, $sRoleID)
 	HtmlTrClose();													// TR schliessen
 
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 0, 10);					// Leerzeile
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlLeerTd(1, "");												// Leere Tab Felder
 	HtmlMakeLabel("Cooperation Master/ Crew", "text_norm", "", 2);
@@ -448,7 +448,7 @@ function PostAssessmentPmsc($nContractRefId, $sMode, $nList, $sRoleID)
 	HtmlTrClose();													// TR schliessen
 
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 0, 5);					// Leerzeile
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlMakeLabel("excellent", "text_norm", "", 1);
 	if ($bReadOnly == true)
@@ -591,12 +591,12 @@ function PostAssessmentSo($nContractRefId, $sMode, $nList, $sRoleID)
 	//	ProtocN("ContractPosrtReports: sMode", $sMode, false, __FUNCTION__, __LINE__);
 	//	ProtocN("ContractPosrtReports: nList", $nList, false, __FUNCTION__, __LINE__);
 	//	ProtocN("ContractPosrtReports: sRoleID", $sRoleID, false, __FUNCTION__, __LINE__);
-	
+
 	if (($sMode == "edit") &&										// Nur wenn edit concluded
 		($nList == CONCLUDED_CONTRACTS) &&							//		Contract concluded
 		($sRoleID == CLIENT_REEDER))								//		Ship Owner
 		$bReadOnly = false;
-	
+
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "PostAssessmentSo");
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
@@ -606,7 +606,7 @@ function PostAssessmentSo($nContractRefId, $sMode, $nList, $sRoleID)
 	HtmlTrClose();													// TR schliessen
 
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 0, 10);					// Leerzeile
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlLeerTd(1, "");												// Leere Tab Felder
 	HtmlMakeLabel("Vessel Preparation", "text_norm", "", 2);
@@ -617,7 +617,7 @@ function PostAssessmentSo($nContractRefId, $sMode, $nList, $sRoleID)
 	HtmlTrClose();													// TR schliessen
 
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 0, 5);					// Leerzeile
-	
+
 	HtmlTrOpen();													// TR oeffnen
 	HtmlMakeLabel("excellent", "text_norm", "", 1);
 	if ($bReadOnly == true)
@@ -764,7 +764,8 @@ function PostAssessmentSo($nContractRefId, $sMode, $nList, $sRoleID)
 
 function DeletePostReport($aPostData, $nDsnr, $nContractRefId)
 {
-	global $bSqlExecAUS;
+	$sSqlPr = null;
+ global $bSqlExecAUS;
 	$sMsg = "";
 
 	if ($bSqlExecAUS == true)
@@ -867,9 +868,10 @@ function GetPostReportAssessmentDaten($nContractRefId)
 
 function SaveAssessment($aPostData, $nContractRefId, $sRoleID)
 {
-	global $bSqlExecAUS;
+	$sSqlPr = null;
+ global $bSqlExecAUS;
 	$sMsg	= "";
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN.</h1><br>\n");
@@ -881,7 +883,7 @@ function SaveAssessment($aPostData, $nContractRefId, $sRoleID)
 	$sContractRefID			= SecureInput($aPostData['ContractRefID']);
 
 	$sSoAssessmentRemarks	= SecureInput($aPostData['SoAssessmentRemarks']);
-	
+
 	$sVesselPrepExcellent		= isset($aPostData['VesselPrep']) && $aPostData['VesselPrep'] == "VesselPrepExcellent"	? 1 : 0;
 	$sVesselPrepGood 			= isset($aPostData['VesselPrep']) && $aPostData['VesselPrep'] == "VesselPrepGood" 		? 1 : 0;
 	$sVesselPrepAcceptable		= isset($aPostData['VesselPrep']) && $aPostData['VesselPrep'] == "VesselPrepAcceptable"	? 1 : 0;
@@ -929,7 +931,7 @@ function SaveAssessment($aPostData, $nContractRefId, $sRoleID)
 	$sCommunicationGood 		= isset($aPostData['Communication']) && $aPostData['Communication'] == "CommunicationGood"			? 1 : 0;
 	$sCommunicationAcceptable	= isset($aPostData['Communication']) && $aPostData['Communication'] == "CommunicationAcceptable"	? 1 : 0;
 	$sCommunicationPoor			= isset($aPostData['Communication']) && $aPostData['Communication'] == "CommunicationPoor" 			? 1 : 0;
-	
+
 	if ($sId == "")													// Insert
 	{
 		if ($sRoleID == CLIENT_REEDER)

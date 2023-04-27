@@ -84,9 +84,9 @@ $sRoleID	= $_SESSION['Role'];									// Role ID merken
 if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
 	$nReederID = $aUserData[$nDefIdx]['fk_company'];
 
-	
+
 clearstatcache();													// Cache loeschen
-	
+
 
 //---
 //- HTML Ueberparameter auswerten
@@ -203,8 +203,8 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 function PuIClubOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $nReederID, $sActive)
 {
 	$nZeile 		= 0;
-	$aColumnheader	= array("Name",		"Town", 	"Zip Code",		"Street",		"Country",		"Contact Person",	"Phone",	"eMail",	"from",		"activated", "approved");
-	$aDbFields		= array("PuIName",	"PuITown",	"PuIPostcode", 	"PuIStreet",	"PuICountry",	"PuIContact",  		"PuITel",	"PuIeMail",	"PuIFrom",	"PuIActiv",  "Approved");
+	$aColumnheader	= ["Name", "Town", "Zip Code", "Street", "Country", "Contact Person", "Phone", "eMail", "from", "activated", "approved"];
+	$aDbFields		= ["PuIName", "PuITown", "PuIPostcode", "PuIStreet", "PuICountry", "PuIContact", "PuITel", "PuIeMail", "PuIFrom", "PuIActiv", "Approved"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 1);
 
 	$aDbData = GetPuIData($nReederID, $sActive);					// P&I Daten aus DB holen
@@ -253,9 +253,9 @@ function PuIClubOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $
 					break;
 			} // switch $sFn
 		} // foreach
-	
+
 		$sStyle = "style=". $sStyleFirst . "'";
-		
+
 
 //---
 //-	Buttons
@@ -321,8 +321,8 @@ function DeletePuI($nDsnr, $nUID)
 
 function GetPuIData($nReederID, $sActive)
 {
-	switch ($sActive) 
-	{
+	$sWhereAdd = null;
+    switch ($sActive) {
 		case 'active':
 			$sWhereAdd .= "AND p.PuIActiv = 1 ";
 			break;
@@ -334,7 +334,7 @@ function GetPuIData($nReederID, $sActive)
 		case 'all':
 			break;	
 	} // switch $sActive
-	
+
 	$sSql	= "	SELECT		p.*
 							, DATE_FORMAT(p.PuIFrom, '%d.%m.%Y')	AS	PuIFrom
 							, DATE_FORMAT(p.PuIUntil, '%d.%m.%Y')	AS	PuIUntil
@@ -366,7 +366,7 @@ function GetPuIData($nReederID, $sActive)
 
 function OwnFilter($sActiv, $sOriginalFile, $nMenuID)
 {
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 	echo "&nbsp;&nbsp;View: <SELECT name='active' id='active' onChange=\"javascript:FilterMe(this);\">\n";
 
 	foreach ($aActiv AS $nKey => $sEntry)
@@ -423,7 +423,7 @@ function SelectReeder($nMenuID, $nReederID, $sOriginalFile, $sActive)
 		else 
 			$sSelect = "";
 
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";

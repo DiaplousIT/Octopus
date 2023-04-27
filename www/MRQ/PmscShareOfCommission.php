@@ -62,7 +62,7 @@ $sListe			= $_GET['lst'];										// zugehoeriges Listenformular von dem der Au
 $sMsg			= "";												// Fehlertext
 $nFilter		= 0;												// Filterwert
 $nDefIdx		= 1;												// Default Index
-$aTmpArg		= array();											// Temp Args
+$aTmpArg		= [];											// Temp Args
 
 
 //---
@@ -187,16 +187,18 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PmscShareOfCommissionOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMode, $nPmscId, $sRoleID, $nWaIoRegion)
 {
-	global $nPostCurrency;											// Global Nachkommastellen
+	$nSoID = null;
+    $aShCommEntry = [];
+    global $nPostCurrency;											// Global Nachkommastellen
 	$nDefIdx		= 1;											// Default Index 
 	$nMaxCol 		= 8;											// Max Tab Spalten
-	$aUseShCommIds	= array();										// Array
+	$aUseShCommIds	= [];										// Array
 
 	$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;		// Edit Modus ? 
 
 	$aShComm = GetShareOfCommissions($nPmscId, $nWaIoRegion);		// Commissionsdaten aus DB lesen
 	$aSo = GetShipOwner($nSoID);									// Ship Manager aus DB
-	
+
 	HtmlSubTableStart($nMaxCol, "table_ohneRahmen", "border:dotted black 1px;", "", "CommissionTab");
 	HtmlEmptyTabColums($nMaxCol, "table_ohneRahmen");				// Spalten formatieren
 
@@ -222,7 +224,7 @@ function PmscShareOfCommissionOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalF
 //---
 //- ShipOwner Commissions
 //---
-	if (count($aShComm) == 0)										// Nur Defaul anzeigen
+	if ((is_countable($aShComm) ? count($aShComm) : 0) == 0)										// Nur Defaul anzeigen
 	{
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Default", "ohne_rahmen text_bold", "", 2);	// Label - Name
@@ -411,7 +413,9 @@ function GetShipOwner($nSoID)
 
 function SavePmscShareOfCommissions($aPostData)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sKey = null;
+ $sVal = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg = "";														// Fehler Message
 
 	if ($bSqlExecAUS == true)										// Speichern aktiviert ?
@@ -431,7 +435,7 @@ function SavePmscShareOfCommissions($aPostData)
 			$nDsnr = $nSoKey;
 			$nSoId = $aSoEntry;
 			//printf("nDsnr=(%s), nSoId=(%s)<br>\n", $nDsnr, $nSoId);
-			
+
 			$sCommissionTeam 	 = SecureInput(sqlPrepareNumber($aPostData['ShCommTeam'][$nSoKey]));
 			$sCommissionMobili 	 = SecureInput(sqlPrepareNumber($aPostData['ShCommMobili'][$nSoKey]));
 			$sCommissionDemobili = SecureInput(sqlPrepareNumber($aPostData['ShCommDemobili'][$nSoKey]));
@@ -454,7 +458,7 @@ function SavePmscShareOfCommissions($aPostData)
 									, Aktiv 			 	= ". $nAktiv ."
 									". $sAddSet ."
 						WHERE		ID = ". $nDsnr ."
-			
+
 					;";
 			//ProtocN("PmscShareOfCommission: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -463,7 +467,7 @@ function SavePmscShareOfCommissions($aPostData)
 				$db 		= new db();
 				$aDbResult	= $db->execute($sSql);
 				unset($db);
-	
+
 				if ($aDbResult == false)
 				{
 					ProtocN("PmscShareOfCommission: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -518,7 +522,7 @@ function SavePmscShareOfCommissions($aPostData)
 				$sVal = " , 1";
 			}
 
-			if ((count($aAnzTest) == 0) &&
+			if (((is_countable($aAnzTest) ? count($aAnzTest) : 0) == 0) &&
 				($sSoId != 0))
 			{
 				$sSqlDefault = "INSERT INTO PmscShareOfCommission 
@@ -560,7 +564,7 @@ function SavePmscShareOfCommissions($aPostData)
 				else
 					ProtocN("PmscShareOfCommission: sSqlDefault", $sSqlDefault, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 			}
-			
+
 
 			$sSql	= "	INSERT INTO PmscShareOfCommission 
 										(
@@ -592,7 +596,7 @@ function SavePmscShareOfCommissions($aPostData)
 										)
 					;";
 			//ProtocN("PmscShareOfCommission: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
+
 
 			if ($bSqlExecAUS == false)
 			{
@@ -624,7 +628,7 @@ function SavePmscShareOfCommissions($aPostData)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function SelectShipOwner($aSo, $nShCommId, $nSoId, $aUseShCommIds = array())
+function SelectShipOwner($aSo, $nShCommId, $nSoId, $aUseShCommIds = [])
 {
 	echo "<TD colspan='2' class='ohne_rahmen'>\n";
 

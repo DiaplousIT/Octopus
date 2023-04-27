@@ -36,101 +36,140 @@
 //- In diesem Modul enthaltene Funktionen
 //---
 
-/*
- * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.u.).
- */
+    /*
+     * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.u.).
+     */
 
-require_once ('lib/constant.php');  								// Datenbankverbindung aufbauen
-require_once ('lib/wuerth.php');									// Lib Funktionen
-require_once ('lib/functions.php');									// Lib Funktionen
-require_once ('lov_clients_code.php');  							// gemeinsame Funktionen fuer die Clients
+    require_once('lib/constant.php');                                // Datenbankverbindung aufbauen
+    require_once('lib/wuerth.php');                                    // Lib Funktionen
+    require_once('lib/functions.php');                                    // Lib Funktionen
+    require_once('lov_clients_code.php');                            // gemeinsame Funktionen fuer die Clients
 
 // ShowGET();
 // ShowPOST();
 
-$bSqlExecAUS = false;												// speichern der Datensaetze
+    $bSqlExecAUS = false;                                                // speichern der Datensaetze
 
 
 //---
 //- Vars belegen
 //---
-$nUID			= $_SESSION['UID'];									// User ID
-$aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
-$nMenuID		= $_GET['B'];										// MenuID
-$nBerID			= -1;												// BerechtigungsID
-$sName			= "PMSC";											// Name HTML Funktion
-$sHelpFile		= "PMSC";											// Hilfedatei
-$sOriginalFile  = basename(__FILE__);								// Original Filename
+    $nUID = $_SESSION['UID'];                                    // User ID
+    $aBerechtigung = $_SESSION['Auth'];                                // Berechtigungsarray
+    $nMenuID = $_GET['B'];                                        // MenuID
+    $nBerID = -1;                                                // BerechtigungsID
+    $sName = "PMSC";                                            // Name HTML Funktion
+    $sHelpFile = "PMSC";                                            // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                                // Original Filename
 
-$sMode 			= $_GET["mode"];									// Modus uebernehmen
-$nDsnr			= $_GET["key"];										// Datensatznummer
-$sLogTable		= "PMSC";											// Logfile Tabelle
-$sTitle			= "PMSC";											// Tabellentitel
-$bReadOnly		= true;												// Default nur Tabelle anzeigen
-$nSeite			= "0";												// Seitenzahl
-$nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
-$nAnzahl		= 0;												// Anzahl Datensaetze aus DB
-$nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
-$nRegFilterId	= isset($_GET['RegFilter']) ? $_GET['RegFilter'] : '';
+    $sMode = $_GET["mode"];                                    // Modus uebernehmen
+    $nDsnr = $_GET["key"];                                        // Datensatznummer
+    $sLogTable = "PMSC";                                            // Logfile Tabelle
+    $sTitle = "PMSC";                                            // Tabellentitel
+    $bReadOnly = true;                                                // Default nur Tabelle anzeigen
+    $nSeite = "0";                                                // Seitenzahl
+    $nMaxRows = 20;                                                // Max Anzahl Zeile pro Seite
+    $nAnzahl = 0;                                                // Anzahl Datensaetze aus DB
+    $nReceiveID = 0;
+    $nFilter = $_GET['filter'] ?? '';
+    $nRegFilterId = $_GET['RegFilter'] ?? '';
 
-$aColumnheader	= array("No",   	"Company Name", "Town", "Country",  "Bank", 		"Contact Person",   "West africa",	"Indian Ocean",	"Phone",	'Mobile',   "eMail", "activated");
-$aDbFields		= array("LfdNr",	"Name",			"Town",	"Country", 	"Bankname", 	"Contact",  		"Westafrica",	"IndianOcean",	"TelNr",	'TelNr2',	"Email", "activated");
-$sDbOrder		= "ORDER BY lc.Name";
+    $aColumnheader = [
+        "No",
+        "Company Name",
+        "Town",
+        "Country",
+        "Bank",
+        "Contact Person",
+        "West africa",
+        "Indian Ocean",
+        "Phone",
+        'Mobile',
+        "eMail",
+        "activated",
+    ];
+    $aDbFields = [
+        "LfdNr",
+        "Name",
+        "Town",
+        "Country",
+        "Bankname",
+        "Contact",
+        "Westafrica",
+        "IndianOcean",
+        "TelNr",
+        'TelNr2',
+        "Email",
+        "activated",
+    ];
+    $sDbOrder = "ORDER BY lc.Name";
 
 
 //---
 //- BerechtigungsID ermitteln
 //---
-if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
-	die("Not authorized to use!!");
+    if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1) {
+        die("Not authorized to use!!");
+    }
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $_GET['orderby'] : $sDbOrder = "ORDER BY lc.Name";
-if ($sDbOrder == '' && isset($_POST['orderby']))					// gemerkte Sortierung wieder verwenden
-	$sDbOrder = SecureInput($_POST['orderby']);
+    isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $_GET['orderby'] : $sDbOrder = "ORDER BY lc.Name";
+    if ($sDbOrder == '' && isset($_POST['orderby']))                    // gemerkte Sortierung wieder verwenden
+    {
+        $sDbOrder = SecureInput($_POST['orderby']);
+    }
 
-if ($nFilter == '' && isset($_POST['filter']))
-	$nFilter = SecureInput($_POST['filter']);
+    if ($nFilter == '' && isset($_POST['filter'])) {
+        $nFilter = SecureInput($_POST['filter']);
+    }
 
-if ($nFilter == '')
-	$nFilter = 1;													// defalt = active
+    if ($nFilter == '') {
+        $nFilter = 1;
+    }                                                    // defalt = active
 
-if ($nRegFilterId == '' && isset($_POST['RegFilter']))
-	$nRegFilterId = SecureInput($_POST['RegFilter']);
+    if ($nRegFilterId == '' && isset($_POST['RegFilter'])) {
+        $nRegFilterId = SecureInput($_POST['RegFilter']);
+    }
 
-if ($nRegFilterId == '')
-	$nRegFilterId = 0;												// defalt = active
+    if ($nRegFilterId == '') {
+        $nRegFilterId = 0;
+    }                                                // defalt = active
 
-if (isset($_GET['Seite']) && $_GET['Seite'] != "")
-	$nSeite = $_GET['Seite'];
-else
-{
-	isset($_POST['Seite']) && $_POST['Seite'] != "" ? $nSeite = SecureInput($_POST['Seite']) : $nSeite = 0;
-	if ($sMode == "next")
-		$nSeite++;
+    if (isset($_GET['Seite']) && $_GET['Seite'] != "") {
+        $nSeite = $_GET['Seite'];
+    } else {
+        isset($_POST['Seite']) && $_POST['Seite'] != "" ? $nSeite = SecureInput($_POST['Seite']) : $nSeite = 0;
+        if ($sMode == "next") {
+            $nSeite++;
+        }
 
-	if ($sMode == "previous")
-		$nSeite--;
-}
+        if ($sMode == "previous") {
+            $nSeite--;
+        }
+    }
 
-if ($sMode == "edit")												// Edit aktiviert?
-	$bReadOnly = false;												// Felder freigeben
+    if ($sMode == "edit")                                                // Edit aktiviert?
+    {
+        $bReadOnly = false;
+    }                                                // Felder freigeben
 
-if ($sMode == "delete")												// Delete
-	$sMsg = DeleteMe($nDsnr, $nUID);								// Eintrag loeschen
+    if ($sMode == "delete")                                                // Delete
+    {
+        $sMsg = DeleteMe($nDsnr);
+    }                                // Eintrag loeschen
 
 
-if ($sMode != 'edit')
-	$nDsnr = 0;
+    if ($sMode != 'edit') {
+        $nDsnr = 0;
+    }
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 			var popup = null; // dies ist das Detailfenster falls nicht null
 
@@ -142,7 +181,7 @@ $sJs =  "
 				 if (o)
 				 	o.innerHTML = 'reading data ...';
 
-				 self.location='". $sOriginalFile ."?B=". $nMenuID ."&filter=' + selected; 
+				 self.location='".$sOriginalFile."?B=".$nMenuID."&filter=' + selected; 
 			} // funFilter()
 
 
@@ -154,7 +193,7 @@ $sJs =  "
 				 if (o)
 				 	o.innerHTML = 'reading data ...';
 
-				 self.location='". $sOriginalFile ."?B=". $nMenuID ."&RegFilter=' + selected; 
+				 self.location='".$sOriginalFile."?B=".$nMenuID."&RegFilter=' + selected; 
 			} // funRegFilter()
 
 
@@ -168,35 +207,35 @@ $sJs =  "
 
 				if (mode == 'details') 
 				{
-					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_PMSC."&key='+key, 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=920');
+					popup = window.open('ClientDetails.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_PMSC."&key='+key, 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=920');
 					return;
 				}
 
 				if (mode == 'Flagstate') 
 				{
-					popup = window.open('ClientFlagstateReg.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_PMSC."&cl='+key+'', 'ClientFlagstateReg', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
+					popup = window.open('ClientFlagstateReg.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_PMSC."&cl='+key+'', 'ClientFlagstateReg', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
 					return;
 				}
 
 				if (mode == 'Vetting') 
 				{
-					popup = window.open('PmscVetting.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_PMSC."&cl='+key+'', 'PmscVetting', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1110, height=765');
+					popup = window.open('PmscVetting.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_PMSC."&cl='+key+'', 'PmscVetting', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1110, height=765');
 					return;
 				}
 
 				if (mode == 'insert') 
 				{
-					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_PMSC."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
-					return;
-				}
-				
-				if (mode == 'terms') 
-				{
-					popup = window.open('ClientTerms.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&m=close&r=".CLIENT_PMSC."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');
+					popup = window.open('ClientDetails.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_PMSC."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=765');
 					return;
 				}
 
-				document.cc.action=\"". $sOriginalFile ."?B=". $nMenuID ."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
+				if (mode == 'terms') 
+				{
+					popup = window.open('ClientTerms.php?B=".$nMenuID."&lst=".$sOriginalFile."&m=close&r=".CLIENT_PMSC."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');
+					return;
+				}
+
+				document.cc.action=\"".$sOriginalFile."?B=".$nMenuID."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
 				document.cc.submit();
 			} // perform()
 
@@ -214,7 +253,7 @@ $sJs =  "
 
 			function SelFilter(nMenuID)
 			{
-				document.cc.action='". $sOriginalFile ."?B='+nMenuID+'';
+				document.cc.action='".$sOriginalFile."?B='+nMenuID+'';
 				document.cc.submit();
 			} // ShowFromTo()
 
@@ -224,75 +263,99 @@ $sJs =  "
 //---
 //- DB Vars
 //---
-$sDbFilter = '';
+    $sDbFilter = '';
 
-switch ($nFilter) 
-{
-	case 0: 														// all
-		$sDbFilter = "WHERE role = '".CLIENT_PMSC."'"; 
-		break;
+    switch ($nFilter) {
+        case 0:                                                        // all
+            $sDbFilter = "WHERE role = '".CLIENT_PMSC."'";
+            break;
 
-	case 1: 														// active
-		$sDbFilter = "WHERE lc.deleted IS NULL AND lc.activated IS NOT NULL AND role = '".CLIENT_PMSC."' ";
-		break;
+        case 1:                                                        // active
+            $sDbFilter = "WHERE lc.deleted IS NULL AND lc.activated IS NOT NULL AND role = '".CLIENT_PMSC."' ";
+            break;
 
-	case 2: 														// non active
-		$sDbFilter = "WHERE lc.deleted IS NOT NULL AND lc.activated IS NULL AND role = '".CLIENT_PMSC."'";
-		break;
-} // switch
+        case 2:                                                        // non active
+            $sDbFilter = "WHERE lc.deleted IS NOT NULL AND lc.activated IS NULL AND role = '".CLIENT_PMSC."'";
+            break;
+    } // switch
 
-switch ($nRegFilterId)
-{
-	case WESTAFRICA: 												// active
-		$sDbFilter .= "AND Westafrica = 1";
-		break;
+    switch ($nRegFilterId) {
+        case WESTAFRICA:                                                // active
+            $sDbFilter .= "AND Westafrica = 1";
+            break;
 
-	case INDIANOCEAN: 												// non active
-		$sDbFilter .= "AND IndianOcean = 1";
-		break;
-} // switch
+        case INDIANOCEAN:                                                // non active
+            $sDbFilter .= "AND IndianOcean = 1";
+            break;
+    } // switch
 
 
-$sSql		= " SELECT 		* 
+    $sSql = " SELECT 		* 
 				FROM 		lov_clients AS lc 
-					 		". $sDbFilter ." 
-							". $sDbOrder ."
+					 		".$sDbFilter." 
+							".$sDbOrder."
 				;";
 //ProtocN("lov_PMSC: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-$db  	 = new db();
-$aDbData = $db->GetDBAssoc($sSql);
-unset($db);
-$nAnzahl = sizeof($aDbData);
-$nAnzTabs = 3;
+    $db = new db();
+    $aDbData = $db->GetDBAssoc($sSql);
+    unset($db);
+    $nAnzahl = sizeof($aDbData);
+    $nAnzTabs = 3;
 
 
 //---
 //- HTML Start Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);	// HTML Header aufbauen (lib)
-OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nDsnr, $_GET['m'], $nReceiveID, $nAnzTabs);	// HTML Body mit Buttons erzeugen (lib)
-SelectFilter($nMenuID, $nFilter, $sOriginalFile, 'PMSC', $nAnzTabs, $nRegFilterId);
-echo "<TR><TD colspan='". $nAnzTabs ."' >\n";
-OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly, 4, $nFilter);
+    HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);    // HTML Header aufbauen (lib)
+    OwnHtmlBody(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $sTitle,
+        $sMode,
+        $sOriginalFile,
+        $sHelpFile,
+        $sMsg,
+        $nDsnr,
+        $_GET['m'],
+        $nReceiveID,
+        $nAnzTabs
+    );    // HTML Body mit Buttons erzeugen (lib)
+    SelectFilter($nMenuID, $nFilter, $sOriginalFile, 'PMSC', $nAnzTabs, $nRegFilterId);
+    echo "<TR><TD colspan='".$nAnzTabs."' >\n";
+    OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly, 4, $nFilter);
 
 //---
 //- PMSC Eigener Daten-/Tabellenbereich
 //---
-DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nDsnr, false, $nAnzTabs);
+    DisplayRows(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $aDbData,
+        $aDbFields,
+        $aColumnheader,
+        $bReadOnly,
+        $nDsnr,
+        false,
+        $nAnzTabs
+    );
 
 //---
 //- HTML End Bereich erzeugen
 //---
-HtmlTabHeaderFoot();
-OwnHtmlBodyFoot($nSeite, $sDbOrder, $nFilter);	// Body Ende
-HtmlFoot($sName);								// HTML Seitenende (lib)
+    HtmlTabHeaderFoot();
+    OwnHtmlBodyFoot($nSeite, $sDbOrder, $nFilter);    // Body Ende
+    HtmlFoot($sName);                                // HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
 //--- 
 
-/*
- * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.o.).
- */
+    /*
+     * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.o.).
+     */
 
 ?>

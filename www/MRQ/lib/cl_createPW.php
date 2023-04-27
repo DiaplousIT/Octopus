@@ -15,16 +15,16 @@ class cl_createpw
 
 		for ($i = 1; $i <= $nLen; $i++)
 		{
-			Switch (mt_rand(0, 2))
+			Switch (random_int(0, 2))
 			{
 				case 0:
-					$password .= mt_rand(0, 9);
+					$password .= random_int(0, 9);
 					break;
 				case 1:
-					$password .= chr(mt_rand(97, 122));
+					$password .= chr(random_int(97, 122));
 					break;
 				case 2:
-					$password .= chr(mt_rand(65, 90));
+					$password .= chr(random_int(65, 90));
 					break;
 			} // switch
 		} // for

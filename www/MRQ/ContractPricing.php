@@ -88,7 +88,7 @@ $bContractStatus 	= false;										// Contract Status
 $bTs			 	= false;										// Aus Timesheet aufgerufen
 
 
-$aInvLabel = array('Other');
+$aInvLabel = ['Other'];
 
 
 //---
@@ -124,7 +124,7 @@ if (isset($_GET['pi']))
 {
 	if ($_GET['pi'] != "")
 	{
-		$aTmp = preg_split('/[\:]+/', $_GET['pi'], -1, PREG_SPLIT_DELIM_CAPTURE); 
+		$aTmp = preg_split('/[\:]+/', (string) $_GET['pi'], -1, PREG_SPLIT_DELIM_CAPTURE); 
 		$nPricingId = $aTmp[0];
 		$nPricingLabel = $aTmp[1];
 	}
@@ -265,17 +265,23 @@ if ($bExport == false)
 
 function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $aPostData, $sRoleID, $aInvLabel, $nContractRefId, $nPricingId, $sMode, $bExport, $bTs, $aTmpArg)
 {
-	global $nPostCurrency;											// Global Nachkommastellen
+	$aPricing = [];
+ $aTermMrq = null;
+ $aUplFile = null;
+ $sFixSum = null;
+ $sValueSum = null;
+ $sValueGrandTotal = null;
+ global $nPostCurrency;											// Global Nachkommastellen
 
 	$nAnzTabs 		 = 9;											// Anz Tab Spalten
 	$nDefIdx		 = 1;											// Default Index
-	$aPricingData 	 = array();										// Pricing Array
+	$aPricingData 	 = [];										// Pricing Array
 	$sReadOnly		 = true;										// Read Only
 	$nTabIndex		 = 0;											// Tabindex
 	$sPricingRemarks = "";											// Buffer Remark
 	$bFix		 	 = false;										// Fixkost Flag
 
-	echo "<script type='text/javascript'> var aInvLabel = ". json_encode($aInvLabel) ."; </script>";
+	echo "<script type='text/javascript'> var aInvLabel = ". json_encode($aInvLabel, JSON_THROW_ON_ERROR) ."; </script>";
 
 	$nWaIoRegion = GetOceanRegionByContractId($nContractRefId);		// Ocean Region aus Contract lesen
 	//ProtocN("ContractPricing: nWaIoRegion", $nWaIoRegion, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -361,47 +367,47 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 
 	if ($nWaIoRegion != WESTAFRICA)									// Mobilisation + Demobilisation nicht in Westafrica
 	{
-		if ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
-			(count($aTermsPmsc) > 0) &&								// UND PMSC Terms vorhanden
-			(count($aTermMrq) > 0))									// UND MRQ Terms vorhanden
+		if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
+			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// UND PMSC Terms vorhanden
+			(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))									// UND MRQ Terms vorhanden
 		{
 			$aUseContr = $aUseContract;								// Array komplett uebernehem
 		}
-		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
-				(count($aTermsPmsc) == 0) &&						// ABER keine PMSC Terms vorhanden
-				(count($aTermMrq) == 0))							// UND keine MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// ABER keine PMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// UND keine MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'X', 'Ship Manager', 'X');		// Nur SO Terms
+			$aUseContr = ['', 'X', 'Ship Manager', 'X'];		// Nur SO Terms
 		}
-		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
-				(count($aTermsPmsc) > 0) &&							// ABER PMSC Terms vorhanden
-				(count($aTermMrq) == 0))							// UND keine MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// ABER PMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// UND keine MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'X', 'X', 'PMSC');				// Nur PMSC Terms
+			$aUseContr = ['', 'X', 'X', 'PMSC'];				// Nur PMSC Terms
 		}
-		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
-				(count($aTermsPmsc) == 0) &&						// UND keine PMSC Terms vorhanden
-				(count($aTermMrq) > 0))								// ABER MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// UND keine PMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// ABER MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'MRQ', 'X', 'X');				// Nur MRQ Terms
+			$aUseContr = ['', 'MRQ', 'X', 'X'];				// Nur MRQ Terms
 		}
-		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
-				(count($aTermsPmsc) > 0) &&							// UND PMSC Terms vorhanden
-				(count($aTermMrq) == 0))							// ABER keine MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// UND PMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// ABER keine MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'X', 'Ship Manager', 'PMSC');	// Nur SO + PMSC Terms
+			$aUseContr = ['', 'X', 'Ship Manager', 'PMSC'];	// Nur SO + PMSC Terms
 		}
-		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
-				(count($aTermsPmsc) == 0) &&						// ABER keine PMSC Terms vorhanden
-				(count($aTermMrq) > 0))								// ABER MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// ABER keine PMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// ABER MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'MRQ', 'Ship Manager', 'X');		// Nur SO + MRQ Terms
+			$aUseContr = ['', 'MRQ', 'Ship Manager', 'X'];		// Nur SO + MRQ Terms
 		}
-		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
-				(count($aTermsPmsc) > 0) &&							// ABER kPMSC Terms vorhanden
-				(count($aTermMrq) > 0))								// UND MRQ Terms vorhanden
+		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
+				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// ABER kPMSC Terms vorhanden
+				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// UND MRQ Terms vorhanden
 		{
-			$aUseContr = array('', 'MRQ', 'X', 'PMSC');				// Nur PMSC + MRQ Terms
+			$aUseContr = ['', 'MRQ', 'X', 'PMSC'];				// Nur PMSC + MRQ Terms
 		}
 		//DebugArray($aUseContr, "ContractPricing - ". __FUNCTION__ ." - ". __LINE__ ." - aUseContr", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
@@ -462,7 +468,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 				if ($aTerms[$nTermNr]['ButtonID'] == 4)				// Westafrica Term 
 					continue;										// uebergehen
 
-				if ((count($aTerms) > 0) &&							// Button anzeigen, wenn Term vorhanden
+				if (((is_countable($aTerms) ? count($aTerms) : 0) > 0) &&							// Button anzeigen, wenn Term vorhanden
 					($aTerms[$nTermNr]['ID'] != ""))
 				{
 					HtmlMakeInputField("Terms".$nContrKey.".".$nTermNr,   "button", "button_border", $aTerms[$nTermNr]['ButtonText'], true, "", "", "onclick=\"javascript:ViewTerms('". $aTerms[$nTermNr]['path'] ."', '". $aTerms[$nTermNr]['filename'] ."');\"", 2, "class='ohne_rahmen'");
@@ -486,7 +492,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 		//DebugArray($aContractData, "ContractPricing - ". __FUNCTION__ ." - ". __LINE__ ." - aContractData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 		$nTermId = $aContractData[$nDefIdx][$sTermFeldName];		// TermID ermitteln
 		//ProtocN("ContractPricing: nTermId", $nTermId, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		$aPmscTerm = $nTermId != "" ? GetTermsById($nTermId) : array();	// Meine Terms aus DB lesen
+		$aPmscTerm = $nTermId != "" ? GetTermsById($nTermId) : [];	// Meine Terms aus DB lesen
 		//DebugArray($aPmscTerm, "ContractPricing - ". __FUNCTION__ ." - ". __LINE__ ." - aPmscTerm", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 		HtmlMakeInputField("PmscTerms",   "button", "button_border", $aPmscTerm[$nDefIdx]['ButtonText'], true, "", "", "onclick=\"javascript:ViewTerms('". $aPmscTerm[$nDefIdx]['path'] ."', '". $aPmscTerm[$nDefIdx]['filename'] ."');\"", 2, "class='ohne_rahmen'");
 		HtmlMakeInputField("PmscTermsId", "hidden", "", $nTermId);
@@ -502,7 +508,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 //---
 //- Uploaded Files
 //---
-	if (count($aUplFile) > 0)										// Upload File Daten vorhanden ?
+	if ((is_countable($aUplFile) ? count($aUplFile) : 0) > 0)										// Upload File Daten vorhanden ?
 	{
 		$sPath = "uploads/Pricing/";								// Path festlegen
 
@@ -677,7 +683,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 	$sInvLabel = "Other";
 	$aInvPart = GetInvPart($sInvLabel);								// Invoice Part Array einlesen
 	$sJsArrayName = "a".$sInvLabel."Part";
-	echo "<script type='text/javascript'> var ". $sJsArrayName ." = ". json_encode($aInvPart) ."; </script>";
+	echo "<script type='text/javascript'> var ". $sJsArrayName ." = ". json_encode($aInvPart, JSON_THROW_ON_ERROR) ."; </script>";
 
 	//DebugArray($aInvPart, "ContractPricing - ". __FUNCTION__ ." - ". __LINE__ ." - aInvPart", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	//ProtocN("ContractPricing: count(aInvPart)", count($aInvPart), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -859,7 +865,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 function ContractPricingSave($aPostData, $nContractRefId, $nPricingId, $nPricingLabel, $bTs, $aUserData)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
-	$aRet 			= array();										// Return Array
+	$aRet 			= [];										// Return Array
 	$aRet['Msg'] 	= "";
 	$aRet['ID'] 	= "";
 	$bSendAlert		= false;										// eMail Alert senden
@@ -1067,7 +1073,7 @@ function ContractPricingSave($aPostData, $nContractRefId, $nPricingId, $nPricing
 	}
 	else
 		ProtocN("ContractPricing: sSqlPricing", $sSqlPricing, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
+
 	$bSendAlert = true;
 
 	$sNoticeUserName	= "";
@@ -1084,7 +1090,7 @@ function ContractPricingSave($aPostData, $nContractRefId, $nPricingId, $nPricing
 		$sNoticeCompanyName = GetCompanyNameById(GetCompanyIdByUserId($_SESSION['myid']));
 		$sNoticeText = $sNoticeCompanyName ." : ". $sNoticeUserName ." : ". ChangeDegreeSign($aContractData[$nDefIdx]['Embarkation']) ." : ". ChangeDegreeSign($aContractData[$nDefIdx]['Disembarkation']) ." : US$ ". $sGrandTotal;
 
-		$aAddArgs = array();										// Argumentenarray anlegen
+		$aAddArgs = [];										// Argumentenarray anlegen
 		$aAddArgs['RemText'] = $sNoticeText;						// Remark Text
 
 		if ($aRet['Msg'] == "")										// Wenn kein Fehler vorlag, senden
@@ -1143,7 +1149,7 @@ function GetContractData($nContractRefId)
 
 function GetPricingData($nContractRefId, $nPricingId)
 {
-	$aPricings = array();
+	$aPricings = [];
 
 	$sSql = "	SELECT 		cp.*
 							, cp.SecTeamMembersUsd24					AS	TeamPerDay
@@ -1176,7 +1182,7 @@ function GetPricingData($nContractRefId, $nPricingId)
 
 function GetUploadedPricingFile($nPricingId)
 {
-	$aUplFile = array();											// Upload File Array anlegen
+	$aUplFile = [];											// Upload File Array anlegen
 	$sSql = "	SELECT 		*
 							, DATE_FORMAT(Datum, '%d.%m.%Y')	AS	UplDate
 				FROM 		PricingUploads
@@ -1186,7 +1192,7 @@ function GetUploadedPricingFile($nPricingId)
 	$db  		= new db();											// Neues DB Object
 	$aUplFile	= $db->GetDBAssoc($sSql);							// Query
 	unset($db);														// DB Object zerstoeren
-	
+
 	return $aUplFile;												// Zurueck mit Upload File Daten
 } // GetUploadedPricingFile()
 
@@ -1235,7 +1241,8 @@ function IsContractConcluded($nContractRefId)
 
 function ToggleUplApprove($nFileId, $nApprPricId, $nToggleAppr)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aRet = [];
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sSql = "	UPDATE 	PricingUploads
 				SET		Approved	= ". $nToggleAppr ."
 				WHERE	ID 	  			= ". $nFileId ."

@@ -472,6 +472,7 @@ function CreatePdfInvoiceFinalAttachment($pdf, $aContractDetails, $aInvoiceData,
 
 function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $aInvoiceAmount = [];
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -486,7 +487,7 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $nPostDiffProz      =   2;                                      // Nachkommastellen Diff Prozent
     $sSchriftart        = "Arial";                                  // Schriftart
-    $aSumCommission     = array();                                  // Commissionbetraege
+    $aSumCommission     = [];                                  // Commissionbetraege
     $bFix               = false;                                    // Fix Cost
     $bComMin            = false;                                    // Minimum Commission
 
@@ -576,7 +577,7 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
     $nTotalNetto            = $bTaxExemption == false           ? $nGrandTotal - $nTaxDutySum : $nGrandTotal;
 
-    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
+    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -662,7 +663,7 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     $nAdrZeilenPos = $pdf->nZeilenPos;
     $pdf->SetFont($sSchriftart, '', $nTextSmall);                   // Normalschrift
     $sTxt = "MRQ Octopus UG";
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
     $pdf->nZeilenPos += 3;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
     $pdf->nZeilenPos += $nZeile;
@@ -681,8 +682,10 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normalschrift
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 5, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
+    $nAdrZeilenPos += 5;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -703,12 +706,12 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, "Ship: ");
 
     $aVesselName = MakeMaxStringLen($aContractDetails[$nDefIdx]['VesselName'], 24, " ", true, true);        // Lange Zeile auftrennen
-    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode($aVesselName[0]));                              // Gekuerzte Zeile ausgeben
+    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding($aVesselName[0], 'ISO-8859-1'));                              // Gekuerzte Zeile ausgeben
     $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
 
     if (trim($aVesselName[1]) != "")                                                                        // Rest der Zeile vorhanden?
     {
-        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode(trim($aVesselName[1])));                    // Rest der Zeile ausgeben
+        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding(trim($aVesselName[1]), 'ISO-8859-1'));                    // Rest der Zeile ausgeben
         $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
     }
 
@@ -717,10 +720,10 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     $pdf->nZeilenPos += $nZeile;
 
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Entry Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['BoardingPoint']));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['BoardingPoint'], 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Exit Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['DropOffPoint']));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['DropOffPoint'], 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile * 2;
 
 
@@ -1001,6 +1004,7 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
 
 function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $nReceivedTax = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -1016,8 +1020,8 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
-    $aSumCommission     = array();                                  // Commissionbetraege
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
+    $aSumCommission     = [];                                  // Commissionbetraege
     $bFix               = false;                                    // Festkosten berechnen default aus
     $bComMin            = false;                                    // Schalter fuer Minimum Commission
     $nDefIdx            = 1;                                        // Default Index
@@ -1112,7 +1116,7 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
     $nTotalNetto            = $bTaxExemption == false           ? $nGrandTotal - $nTaxDutySum : $nGrandTotal;
 
-    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
+    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -1193,7 +1197,7 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     $nAdrZeilenPos = $pdf->nZeilenPos;
     $pdf->SetFont($sSchriftart, '', $nTextSmall);                   // Normalschrift
     $sTxt = "MRQ Octopus UG";
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
     $pdf->nZeilenPos += 3;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
     $pdf->nZeilenPos += $nZeile;
@@ -1212,8 +1216,10 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normalschrift
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 5, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
+    $nAdrZeilenPos += 5;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -1236,12 +1242,12 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, "Ship: ");
 
     $aVesselName = MakeMaxStringLen($aContractDetails[$nDefIdx]['VesselName'], 24, " ", true, true);        // Lange Zeile auftrennen
-    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode($aVesselName[0]));                              // Gekuerzte Zeile ausgeben
+    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding($aVesselName[0], 'ISO-8859-1'));                              // Gekuerzte Zeile ausgeben
     $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
 
     if (trim($aVesselName[1]) != "")                                                                        // Rest der Zeile vorhanden?
     {
-        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode(trim($aVesselName[1])));                    // Rest der Zeile ausgeben
+        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding(trim($aVesselName[1]), 'ISO-8859-1'));                    // Rest der Zeile ausgeben
         $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
     }
 
@@ -1250,10 +1256,10 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     $pdf->nZeilenPos += $nZeile;
 
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Entry Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['BoardingPoint']));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['BoardingPoint'], 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Exit Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['DropOffPoint']));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['DropOffPoint'], 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile * 3;
 
 
@@ -1654,7 +1660,7 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
     $bFix               = false;                                    // Festkosten default nein
     $nDefIdx            = 1;                                        // Default Index
     $nAnzOtherLines     = 4;                                        // Other + TrOther Zeilen
@@ -1739,7 +1745,7 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
     $sTeamDaysText          = (abs($nSectTeamDays) > 1)         ? "days" : "day";   // Day Text
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
 
-    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
+    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -1800,12 +1806,12 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
         ($aContractDetails[$nDefIdx]['ShipStreet'] != ""))
     {
         $aCompanyName    = MakeMaxStringLen($aContractDetails[$nDefIdx]['ShipCompany'], 55, " ", true, true);   // Lange Zeile auftrennen
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aCompanyName[0]));                           // Gekuerzte Zeile ausgeben
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aCompanyName[0], 'ISO-8859-1'));                           // Gekuerzte Zeile ausgeben
         $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
 
         if (trim($aCompanyName[1]) != "")                                                                       // Rest der Zeile vorhanden?
         {
-            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode(trim($aCompanyName[1])));                 // Rest der Zeile ausgeben
+            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding(trim($aCompanyName[1]), 'ISO-8859-1'));                 // Rest der Zeile ausgeben
             $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
         }
 
@@ -1813,19 +1819,19 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
         {
 //          WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aContractDetails[$nDefIdx]['ShipCompanyCO']));
             $aCO = MakeMaxStringLen($aContractDetails[$nDefIdx]['ShipCompanyCO'], 55, " ", true, true);         // Lange Zeile auftrennen
-            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aCO[0]));
+            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".mb_convert_encoding($aCO[0], 'ISO-8859-1'));
             $pdf->nZeilenPos += $nZeile;
 
             if (trim($aCO[1]) != "")                                                                            // Rest der Zeile vorhanden?
             {
-                WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode(trim($aCO[1])));                      // Rest der Zeile ausgeben
+                WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding(trim($aCO[1]), 'ISO-8859-1'));                      // Rest der Zeile ausgeben
                 $pdf->nZeilenPos += $nZeile;                                                                    // Zeilenvorschub
             }
         }
 
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['ShipStreet']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['ShipStreet'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile * 2;
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['ShipZipCode']."  ".utf8_decode($aContractDetails[$nDefIdx]['ShipTown']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['ShipZipCode']."  ".mb_convert_encoding($aContractDetails[$nDefIdx]['ShipTown'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile * 3;
     }
     else
@@ -1846,8 +1852,10 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normalschrift
     $sVat = (ltrim($aContractDetails[$nDefIdx]['VesselVatId']) != "") ? ltrim($aContractDetails[$nDefIdx]['VesselVatId']) : ltrim($aContractDetails[$nDefIdx]['SoVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$sVat);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 7, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$sVat);
+    $nAdrZeilenPos += 7;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -1869,33 +1877,33 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
     WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, "Ship: ");
 
     $aVesselName = MakeMaxStringLen($aContractDetails[$nDefIdx]['VesselName'], 24, " ", true, true);        // Lange Zeile auftrennen
-    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode($aVesselName[0]));                              // Gekuerzte Zeile ausgeben
+    WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding($aVesselName[0], 'ISO-8859-1'));                              // Gekuerzte Zeile ausgeben
     $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
 
     if (trim($aVesselName[1]) != "")                                                                        // Rest der Zeile vorhanden?
     {
-        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, utf8_decode(trim($aVesselName[1])));                    // Rest der Zeile ausgeben
+        WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, mb_convert_encoding(trim($aVesselName[1]), 'ISO-8859-1'));                    // Rest der Zeile ausgeben
         $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
     }
 
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Int.Reference No.: ");
     $aIntRefNo = MakeMaxStringLen($aContractDetails[$nDefIdx]['IntRefNo'], 24, " ", true, true);            // Lange Zeile auftrennen
-    WritePdf($pdf, $nSpalte1, $pdf->nZeilenPos, utf8_decode($aIntRefNo[0]));                                // Gekuerzte Zeile ausgeben
+    WritePdf($pdf, $nSpalte1, $pdf->nZeilenPos, mb_convert_encoding($aIntRefNo[0], 'ISO-8859-1'));                                // Gekuerzte Zeile ausgeben
     WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, "IMO: ");
     WritePdf($pdf, $nSpalte3,   $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['IMO']);
     $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
 
     if (trim($aIntRefNo[1]) != "")                                                                          // Rest der Zeile vorhanden?
     {
-        WritePdf($pdf, $nSpalte1, $pdf->nZeilenPos, utf8_decode(trim($aIntRefNo[1])));                      // Rest der Zeile ausgeben
+        WritePdf($pdf, $nSpalte1, $pdf->nZeilenPos, mb_convert_encoding(trim($aIntRefNo[1]), 'ISO-8859-1'));                      // Rest der Zeile ausgeben
         $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
     }
 
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Entry Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($sEmbarkation));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($sEmbarkation, 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Exit Point: ");
-    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($sDisembarkation));
+    WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($sDisembarkation, 'ISO-8859-1'));
 
     $pdf->nZeilenPos += $nZeile;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Date/Time (GMT): ");
@@ -2192,9 +2200,9 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
 
     $pdf->nZeilenPos += $nZeile * 2;
     $pdf->SetTextColor(0, 0, 0);                                    // Textfarbe einstellen
-    WritePdf($pdf, $nDefLSpPos,  $pdf->nZeilenPos, utf8_decode("Name of Recipient: "));
+    WritePdf($pdf, $nDefLSpPos,  $pdf->nZeilenPos, mb_convert_encoding("Name of Recipient: ", 'ISO-8859-1'));
     $pdf->SetTextColor($nNewColor, 0, 0);                       // Textfarbe einstellen
-    WritePdf($pdf, $pdf->GetX(), $pdf->nZeilenPos, utf8_decode($sBankdetails1));
+    WritePdf($pdf, $pdf->GetX(), $pdf->nZeilenPos, mb_convert_encoding($sBankdetails1, 'ISO-8859-1'));
     $pdf->nZeilenPos += 4;
 
     if ($sBankdetails1a != "")
@@ -2312,7 +2320,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
     $nAdrZeilenPos = $pdf->nZeilenPos;
     $pdf->SetFont($sSchriftart, '', $nTextSmall);                   // Normalschrift
     $sTxt = "MRQ Octopus UG";
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
     $pdf->nZeilenPos += 3;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
     $pdf->nZeilenPos += $nZeile;
@@ -2325,12 +2333,12 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
         ($aContractDetails[$nDefIdx]['ShipStreet'] != ""))
     {
         $aCompanyName    = MakeMaxStringLen($aContractDetails[$nDefIdx]['ShipCompany'], 55, " ", true, true);   // Lange Zeile auftrennen
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aCompanyName[0]));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aCompanyName[0], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile;
 
         if (trim($aCompanyName[1]) != "")                                                                       // Rest der Zeile vorhanden?
         {
-            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode(trim($aCompanyName[1])));                 // Rest der Zeile ausgeben
+            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding(trim($aCompanyName[1]), 'ISO-8859-1'));                 // Rest der Zeile ausgeben
             $pdf->nZeilenPos += $nZeile;                                                                        // Zeilenvorschub
         }
 
@@ -2338,17 +2346,17 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
         {
 //          WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aContractDetails[$nDefIdx]['ShipCompanyCO']));
             $aCO = MakeMaxStringLen($aContractDetails[$nDefIdx]['ShipCompanyCO'], 55, " ", true, true);         // Lange Zeile auftrennen
-            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aCO[0]));
+            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".mb_convert_encoding($aCO[0], 'ISO-8859-1'));
             $pdf->nZeilenPos += $nZeile;
 
             if (trim($aCO[1]) != "")                                                                            // Rest der Zeile vorhanden?
             {
-                WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode(trim($aCO[1])));                      // Rest der Zeile ausgeben
+                WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding(trim($aCO[1]), 'ISO-8859-1'));                      // Rest der Zeile ausgeben
                 $pdf->nZeilenPos += $nZeile;                                                                    // Zeilenvorschub
             }
         }
 
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['ShipStreet']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['ShipStreet'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile * 2;
         WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['ShipZipCode']." ".$aContractDetails[$nDefIdx]['ShipTown']);
         $pdf->nZeilenPos += $nZeile * 3;
@@ -2357,7 +2365,7 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
     {
         WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['SoName']);
         $pdf->nZeilenPos += $nZeile;
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['SoStreet'])." ".$aContractDetails[$nDefIdx]['SoHouseNo']);
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['SoStreet'], 'ISO-8859-1')." ".$aContractDetails[$nDefIdx]['SoHouseNo']);
         $pdf->nZeilenPos += $nZeile * 2;
         WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['SoZip']." ".$aContractDetails[$nDefIdx]['SoTown']);
         $pdf->nZeilenPos += $nZeile;
@@ -2372,12 +2380,17 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
     $pdf->SetFont($sSchriftart, '', $nBankdetailSize);                  // Normalschrift
     $sVat = (ltrim($aContractDetails[$nDefIdx]['VesselVatId']) != "") ? ltrim($aContractDetails[$nDefIdx]['VesselVatId']) : ltrim($aContractDetails[$nDefIdx]['SoVat']);
     WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Youssef Fakie");
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += ($nZeileBankDetails * 2), "Tel.: +49 (0)151 571 674 51");
-    //~ WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "Fax.: +49 (0)421 5907-4144");
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "billing@mrquality.de");
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += $nZeileBankDetails, "www.mrquality.de");
+    $nAdrZeilenPos += ($nZeileBankDetails * 2);
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Tel.: +49 (0)151 571 674 51");
+    //~ $nAdrZeilenPos += $nZeileBankDetails;
+    //~ WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Fax.: +49 (0)421 5907-4144");
+    $nAdrZeilenPos += $nZeileBankDetails;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "billing@mrquality.de");
+    $nAdrZeilenPos += $nZeileBankDetails;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "www.mrquality.de");
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normalschrift
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += ($nZeileBankDetails * 4), "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += ($nZeileBankDetails * 4);
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
     $pdf->nZeilenPos = 100;                                         // Y Pos neu definieren
@@ -2482,6 +2495,13 @@ function CreatePdfReminderSo($pdf, $nInvoiceId, $nContractRefId)
 
 function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
 {
+    $bDraft = null;
+    $sAdrName2 = null;
+    $sAdrCo = null;
+    $sTiteltext = null;
+    $sOrigInvDate = null;
+    $sOrigInvNr = null;
+    $sInvoiceSum = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -2501,7 +2521,7 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
     $nBlockRStartX      = 104;
     $nBlockREndX        = 195;
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
     $bFix               = false;                                    // Festkosten default nein
     $nDefIdx            = 1;                                        // Default Index
     $nAnzOtherLines     = 4;                                        // Other + TrOther Zeilen
@@ -2589,7 +2609,7 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
             $nAdrZeilenPos = $pdf->nZeilenPos;
             $pdf->SetFont($sSchriftart, '', $nTextSmall);                   // Normalschrift
             $sTxt = "MRQ Octopus UG";
-            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+            WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
             $pdf->nZeilenPos += 3;
             WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
             break;
@@ -2612,12 +2632,12 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
                 ($aContractDetails[$nDefIdx]['ShipStreet']  != ""))
             {
                 $aAdrName   = MakeMaxStringLen($aContractDetails[$nDefIdx]['ShipCompany'], 55, " ", true, true);    // Lange Zeile auftrennen
-                $sAdrName1  = utf8_decode($aAdrName[0]);            // Adressname 1
-                $sAdrName2  = (trim($aAdrName[1]) != "") ? utf8_decode(trim($aAdrName[1])) : "";
-                $sAdrCo     = ($aContractDetails[$nDefIdx]['ShipCompanyCO'] != "") ? utf8_decode($aContractDetails[$nDefIdx]['ShipCompanyCO']) : "";
-                $sAdrStreet = utf8_decode($aContractDetails[$nDefIdx]['ShipStreet']);
+                $sAdrName1  = mb_convert_encoding($aAdrName[0], 'ISO-8859-1');            // Adressname 1
+                $sAdrName2  = (trim($aAdrName[1]) != "") ? mb_convert_encoding(trim($aAdrName[1]), 'ISO-8859-1') : "";
+                $sAdrCo     = ($aContractDetails[$nDefIdx]['ShipCompanyCO'] != "") ? mb_convert_encoding($aContractDetails[$nDefIdx]['ShipCompanyCO'], 'ISO-8859-1') : "";
+                $sAdrStreet = mb_convert_encoding($aContractDetails[$nDefIdx]['ShipStreet'], 'ISO-8859-1');
                 $sAdrZip    = $aContractDetails[$nDefIdx]['ShipZipCode'];
-                $sAdrTown   = utf8_decode($aContractDetails[$nDefIdx]['ShipTown']);
+                $sAdrTown   = mb_convert_encoding($aContractDetails[$nDefIdx]['ShipTown'], 'ISO-8859-1');
             }
             else
             {
@@ -2690,14 +2710,22 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextFooter);              // Kleinscrift
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "For questions please contact MRQ:");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  4, "Youssef Fakie");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "Project Management");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  5, "Tel. +49 (0)151 571 674 51");
-    //~ WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "Fax +49 (0)421 5907-4144");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "billing@mrquality.de");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  3, "www.mrquality.de");
-    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos +=  8, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos +=  3;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "For questions please contact MRQ:");
+    $nAdrZeilenPos +=  4;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "Youssef Fakie");
+    $nAdrZeilenPos +=  3;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "Project Management");
+    $nAdrZeilenPos +=  5;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "Tel. +49 (0)151 571 674 51");
+    //~ $nAdrZeilenPos +=  3;
+    //~ WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "Fax +49 (0)421 5907-4144");
+    $nAdrZeilenPos +=  3;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "billing@mrquality.de");
+    $nAdrZeilenPos +=  3;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "www.mrquality.de");
+    $nAdrZeilenPos +=  8;
+    WritePdf($pdf, $nAdrRSpPos + 20, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -2717,7 +2745,7 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
     $pdf->nZeilenPos += $nZeile;
 
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normal
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Transit: ". utf8_decode($sEmbarkation) ." to ". utf8_decode($sDisembarkation));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Transit: ". mb_convert_encoding($sEmbarkation, 'ISO-8859-1') ." to ". mb_convert_encoding($sDisembarkation, 'ISO-8859-1'));
     $pdf->nZeilenPos += $nZeile;
 
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);                // Normal
@@ -2836,6 +2864,19 @@ function CreatePdfStorno($pdf, $nInvoiceId, $nContractRefId, $sType)
 
 function CreateInvoiceSoPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $nShareOfCommission = null;
+    $nCommissionSecTeam = null;
+    $nCommissionMobili = null;
+    $nCommissionDemobili = null;
+    $nCommissionOther = null;
+    $nSumCommissionSecTeam = null;
+    $nSumCommissionMobili = null;
+    $nSumCommissionDemobili = null;
+    $nSumCommissionOther = null;
+    $aProvisionalInvoiceData = [];
+    $nTax = null;
+    $nReceived = null;
+    $sBankdetails0 = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -2851,7 +2892,7 @@ function CreateInvoiceSoPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
     $bFix               = false;                                    // Festkosten default nein
     $bFixPlusTeamKost   = false;                                    // Festpreis + Teamkosten fuer Additional Time
     $nDefIdx            = 1;                                        // Default Index
@@ -2988,9 +3029,9 @@ function CreateInvoiceSoPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft
         ($aContractDetails[$nDefIdx]['ShipTown'] != "") &&
         ($aContractDetails[$nDefIdx]['ShipStreet'] != ""))
     {
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['ShipCompany']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['ShipCompany'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile;
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aContractDetails[$nDefIdx]['ShipCompanyCO']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".mb_convert_encoding($aContractDetails[$nDefIdx]['ShipCompanyCO'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile;
         WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['ShipStreet']);
         $pdf->nZeilenPos += $nZeile * 2;
@@ -3014,8 +3055,10 @@ function CreateInvoiceSoPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['SoVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 7, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['SoVat']);
+    $nAdrZeilenPos += 7;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -3622,6 +3665,17 @@ function CreateInvoiceSoPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft
 
 function CreateInvoiceSoFinalPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $nShareOfCommission = null;
+    $nCommissionSecTeam = null;
+    $nCommissionMobili = null;
+    $nCommissionDemobili = null;
+    $nCommissionOther = null;
+    $nSumCommissionSecTeam = null;
+    $nSumCommissionMobili = null;
+    $nSumCommissionDemobili = null;
+    $nSumCommissionOther = null;
+    $nTax = null;
+    $sBankdetails0 = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -3637,7 +3691,7 @@ function CreateInvoiceSoFinalPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
     $bFix               = false;                                    // Festkosten default nein
     $bFixPlusTeamKost   = false;                                    // Festpreis + Teamkosten fuer Additional Time
     $nDefIdx            = 1;                                        // Default Index
@@ -3759,9 +3813,9 @@ function CreateInvoiceSoFinalPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
         ($aContractDetails[$nDefIdx]['ShipTown'] != "") &&
         ($aContractDetails[$nDefIdx]['ShipStreet'] != ""))
     {
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($aContractDetails[$nDefIdx]['ShipCompany']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($aContractDetails[$nDefIdx]['ShipCompany'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile;
-        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".utf8_decode($aContractDetails[$nDefIdx]['ShipCompanyCO']));
+        WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "c/o ".mb_convert_encoding($aContractDetails[$nDefIdx]['ShipCompanyCO'], 'ISO-8859-1'));
         $pdf->nZeilenPos += $nZeile;
         WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, $aContractDetails[$nDefIdx]['ShipStreet']);
         $pdf->nZeilenPos += $nZeile * 2;
@@ -3785,8 +3839,10 @@ function CreateInvoiceSoFinalPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['SoVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 7, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['SoVat']);
+    $nAdrZeilenPos += 7;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -4319,6 +4375,8 @@ function CreateInvoiceSoFinalPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
 
 function CreateInvoicePmscPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $bFixPlusTeamKost = null;
+    $nProvisionalAmount = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -4334,9 +4392,9 @@ function CreateInvoicePmscPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDra
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
 
-    $aInvoiceAmount     = array();                                  // Rechnungsbetraege
-    $aSumCommission     = array();                                  // Commissionbetraege
-    $aProvisionalInvoiceData = array();                             // Provisional Invoice Data
+    $aInvoiceAmount     = [];                                  // Rechnungsbetraege
+    $aSumCommission     = [];                                  // Commissionbetraege
+    $aProvisionalInvoiceData = [];                             // Provisional Invoice Data
     $bFix               = false;                                    // Festkosten berechnen default aus
     $nDefIdx            = 1;                                        // Default Index
     $nAnzOtherLines     = 6;                                        // Other + TrOther Zeilen
@@ -4603,7 +4661,7 @@ function CreateInvoicePmscPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDra
     $nAdrZeilenPos = $pdf->nZeilenPos;
     $pdf->SetFont($sSchriftart, '', $nTextSmall);
     $sTxt = "MRQ Octopus UG";
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
     $pdf->nZeilenPos += 3;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
     $pdf->nZeilenPos += $nZeile;
@@ -4622,8 +4680,10 @@ function CreateInvoicePmscPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDra
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 5, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
+    $nAdrZeilenPos += 7;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -5204,6 +5264,8 @@ function CreateInvoicePmscPdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDra
 
 function CreateInvoiceAttachment($pdf, $aContractDetails, $aInvoiceData, $aInvoiceAmount, $aShareOfCommission, $aSumCommission, $aProvisionalInvoiceData, $nPartPayment, $sSchriftart, $nTextNormSize, $nDefLSpPos, $nSpalte1, $nSpalte2, $nSumSpalte2, $nZeile, $sId, $bFinal)
 {
+    $bFix = null;
+    $bFixPlusTeamKost = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx = 1;
@@ -5458,6 +5520,9 @@ function CreateInvoiceAttachment($pdf, $aContractDetails, $aInvoiceData, $aInvoi
 
 function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $aProvisionalInvoiceData = [];
+    $bFixPlusTeamKost = null;
+    $nTmpSum = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =   1;                                      // Default Index
@@ -5471,7 +5536,7 @@ function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContract
     $nLineFooter        = 271;                                      // Footer Startzeile
     $nTextLabelSize     =  12;                                      // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
-    $aSumCommission     = array();                                  // Commissionbetraege
+    $aSumCommission     = [];                                  // Commissionbetraege
     $bFix               = false;                                    // Fix Cost
 
     $nSumCommissionSecTeam  = 0;                                    // MRQ Commission fuer Team
@@ -5542,7 +5607,7 @@ function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContract
     $nAdrZeilenPos = $pdf->nZeilenPos;
     $pdf->SetFont($sSchriftart, '', $nTextSmall);
     $sTxt = "MRQ Octopus UG";
-    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode($sTxt));
+    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding($sTxt, 'ISO-8859-1'));
     $pdf->nZeilenPos += 3;
     WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, "Marcusallee 16 - 28359 Bremen");
     $pdf->nZeilenPos += $nZeile;
@@ -5561,8 +5626,10 @@ function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContract
 //- Anschrift Rechts
 //---
     $pdf->SetFont($sSchriftart, '', $nTextNormSize);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 18, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
-    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos += 5, "Bremen, ".date('d.m.Y'));
+    $nAdrZeilenPos += 18;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Invoice recipient VAT: ".$aContractDetails[$nDefIdx]['PmscVat']);
+    $nAdrZeilenPos += 5;
+    WritePdf($pdf, $nAdrRSpPos, $nAdrZeilenPos, "Bremen, ".date('d.m.Y'));
 
 
 //---
@@ -6030,7 +6097,7 @@ function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContract
 //- Bankdaten
 //---
     $sTxt = "MRQ Octopus UG";
-    $sBankdetails0 =  utf8_decode($sTxt);
+    $sBankdetails0 =  mb_convert_encoding($sTxt, 'ISO-8859-1');
     $sBankdetails1 =  $aContractDetails[$nDefIdx]['MrqBankname']." ". chr(149) ." ";
     $sBankdetails1 .= "No: ".$aContractDetails[$nDefIdx]['MrqAccount']." ". chr(149) ." ";
     $sBankdetails1 .= "Code: ".$aContractDetails[$nDefIdx]['MrqBankcode'];
@@ -6062,6 +6129,9 @@ function CreateInvoiceMrq2PmscPdf($pdf, $aInvoiceAmount, $nInvoiceId, $nContract
 
 function xCreateInvoicePdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft, $bIssue)
 {
+    $aProvisionalInvoiceData = [];
+    $nProvisionalAmount = null;
+    $nZwischensumme = null;
     global $nPostCurrency;                                          // Nachkommastellen
 
     $nDefIdx            =  1;                                       // Default Index
@@ -6071,7 +6141,7 @@ function xCreateInvoicePdf($pdf, $nInvoiceId, $nContractRefId, $bFinal, $bDraft,
     $nTextNormSize      = 10;                                       // Normale Schriftgroesse
     $nTextLabelSize     = 12;                                       // Label Schriftgroesse
     $sSchriftart        = "Arial";                                  // Schriftart
-    $aInvoiceAmount     =  array();                                 // Rechnungsbetraege
+    $aInvoiceAmount     =  [];                                 // Rechnungsbetraege
 
     $nDefIdx            =  1;                                       // Default Index
     $nAnzOtherLines     = 6;                                        // Other + TrOther Zeilen
@@ -6673,8 +6743,8 @@ function GetLfdContrNr($sRefString)
 {
     $sLfdNr = "";
 
-    if (($nPos = strrpos($sRefString, '/', 0)) > 0)
-        $sLfdNr = substr($sRefString, $nPos);
+    if (($nPos = strrpos((string) $sRefString, '/', 0)) > 0)
+        $sLfdNr = substr((string) $sRefString, $nPos);
 
     return $sLfdNr;
 } // GetLfdContrNr()
@@ -6696,15 +6766,23 @@ function GetLfdContrNr($sRefString)
 
 function GetMyInvoiceData($nInvoiceId, $nCoId, $bFinal)
 {
+    if ($nInvoiceId == null)
+    {
+        return null;
+    }
     global $nReminderDays;
     $sTable = $bFinal == true ? "InvoiceFinal" : "InvoiceProvisional";
 
-    $sSql = "   SELECT      *
-                            , DATE_FORMAT(BoardingDateTime, '%d.%m.%Y')                                             AS  BoardingDate
-                            , DATE_FORMAT(BoardingDateTime, '%H:%i')                                                AS  BoardingTime
-                            , DATE_FORMAT(DropOffDateTime, '%d.%m.%Y')                                              AS  DropOffDate
-                            , DATE_FORMAT(DropOffDateTime, '%H:%i')                                                 AS  DropOffTime
-                            , DATE_FORMAT(InvoiceDateSo, '%d.%m.%Y')                                                AS  InvoiceDateSo
+    $sSql = "   SELECT      *";
+
+    if ($bFinal == true) {
+        $sSql .= "              , DATE_FORMAT(BoardingDateTime, '%d.%m.%Y')                                             AS  BoardingDate
+                                , DATE_FORMAT(BoardingDateTime, '%H:%i')                                                AS  BoardingTime
+                                , DATE_FORMAT(DropOffDateTime, '%d.%m.%Y')                                              AS  DropOffDate
+                                , DATE_FORMAT(DropOffDateTime, '%H:%i')                                                 AS  DropOffTime ";
+    }
+
+    $sSql .= "              , DATE_FORMAT(InvoiceDateSo, '%d.%m.%Y')                                                AS  InvoiceDateSo
                             , DATE_FORMAT(InvoiceDatePmsc, '%d.%m.%Y')                                              AS  InvoiceDatePmsc
                             , DATE_FORMAT(InvoiceDateMrq, '%d.%m.%Y')                                               AS  InvoiceDateMrq
                             , DATE_FORMAT(DATE_ADD(InvoiceDateSo, INTERVAL ". $nReminderDays ." DAY), '%d.%m.%Y')   AS  DueDate
@@ -6818,7 +6896,7 @@ function GetShareOfCommissions($nPmscId, $nSoId, $nContractRefId, $nLine)
     $aShareOfCommission = $db->GetDBAssoc($sSql);
     unset($db);
 
-    if (count($aShareOfCommission) == 0)
+    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) == 0)
     {
         $sSql = "   SELECT      ShareOfCommission
                                 , CommissionTeam
@@ -6945,14 +7023,14 @@ function PrintPriceListe($nContractRefId, $nSCNo)
     $pdf->Rect($nDefLSpPos, 27, $nDefRSpPos, 9, 'F');               // Rechteck ausmalen
     $pdf->SetTextColor(255, 255, 255);                              // Textfarbe einstellen
 
-    WritePdf($pdf, $nSpalte1,           $nHeadlinePos, utf8_decode("PMSC"));
-    WritePdf($pdf, $nSpalte2,           $nHeadlinePos, utf8_decode("Proposals"));
-    WritePdf($pdf, $nSpalte3,           $nHeadlinePos, utf8_decode("Price (USD)"));
-    WritePdf($pdf, $nSpalte4,           $nHeadlinePos, utf8_decode("Number of days"));
-    WritePdf($pdf, ($nSpalte5 + 15),    $pdf->nZeilenPos, utf8_decode("Additional days"));
+    WritePdf($pdf, $nSpalte1,           $nHeadlinePos, mb_convert_encoding("PMSC", 'ISO-8859-1'));
+    WritePdf($pdf, $nSpalte2,           $nHeadlinePos, mb_convert_encoding("Proposals", 'ISO-8859-1'));
+    WritePdf($pdf, $nSpalte3,           $nHeadlinePos, mb_convert_encoding("Price (USD)", 'ISO-8859-1'));
+    WritePdf($pdf, $nSpalte4,           $nHeadlinePos, mb_convert_encoding("Number of days", 'ISO-8859-1'));
+    WritePdf($pdf, ($nSpalte5 + 15),    $pdf->nZeilenPos, mb_convert_encoding("Additional days", 'ISO-8859-1'));
     $pdf->nZeilenPos += ($nZeile - 1);
-    WritePdf($pdf, $nSpalte5,   $pdf->nZeilenPos, utf8_decode("Team (USD)"));
-    WritePdf($pdf, $nSpalte6,   $pdf->nZeilenPos, utf8_decode("Standby (USD)"));
+    WritePdf($pdf, $nSpalte5,   $pdf->nZeilenPos, mb_convert_encoding("Team (USD)", 'ISO-8859-1'));
+    WritePdf($pdf, $nSpalte6,   $pdf->nZeilenPos, mb_convert_encoding("Standby (USD)", 'ISO-8859-1'));
     $pdf->nZeilenPos += 6;
 
     $pdf->SetTextColor(0, 0, 0);                                    // Textfarbe einstellen
@@ -6971,16 +7049,16 @@ function PrintPriceListe($nContractRefId, $nSCNo)
             {
 
                 $aCompanyName = MakeMaxStringLen($aPriceListDetailsEntry['PmscName'], 26, " ", true, true); // Lange Zeile auftrennen
-                WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, utf8_decode($aCompanyName[0]));
+                WritePdf($pdf, $nSpalte1,   $pdf->nZeilenPos, mb_convert_encoding($aCompanyName[0], 'ISO-8859-1'));
 
                 if (trim($aCompanyName[1]) != "")                                                                       // Rest der Zeile vorhanden?
                 {
                     $pdf->nZeilenPos += $nZeile;                                                                            // Zeilenvorschub
-                    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, utf8_decode(trim($aCompanyName[1])));                 // Rest der Zeile ausgeben
+                    WritePdf($pdf, $nDefLSpPos, $pdf->nZeilenPos, mb_convert_encoding(trim($aCompanyName[1]), 'ISO-8859-1'));                 // Rest der Zeile ausgeben
                 }
             }
 
-            WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, utf8_decode("Proposal ").$nPriceListKey);
+            WritePdf($pdf, $nSpalte2,   $pdf->nZeilenPos, mb_convert_encoding("Proposal ", 'ISO-8859-1').$nPriceListKey);
             WritePdf($pdf, $nSpalte3r,  $pdf->nZeilenPos, number_format($aPriceListDetailsEntry['GrandTotal'], $nPostCurrency, ',', '.'), "R");
             WritePdf($pdf, $nSpalte4r,  $pdf->nZeilenPos, number_format($aPriceListDetailsEntry['Days'], $nPostCurrency, ',', '.'), "R");
             WritePdf($pdf, $nSpalte5r,  $pdf->nZeilenPos, number_format($aPriceListDetailsEntry['AddTeam'], $nPostCurrency, ',', '.'), "R");
@@ -7014,7 +7092,7 @@ function zeigePdf($pdf, $sMailEmpfaenger = "", $nCoId = 0)
     {
         $sPath = "Documents/ContractDetails/";                      // PDF Pfad
         $sFileName = GetUniqueFile($sPath, "CDM.PDF");              // Eindeutigen PDF Filenamen erzeugen
-        $sFile = substr($sFileName, (strrpos($sFileName, '/') + 1));
+        $sFile = substr((string) $sFileName, (strrpos((string) $sFileName, '/') + 1));
         $pdf->Output($sFileName, 'F');                              // PDF speichern
 
 
@@ -7041,7 +7119,7 @@ function zeigePdf($pdf, $sMailEmpfaenger = "", $nCoId = 0)
         ProtocN("InvoiceFunctions: sMailEmpfaenger", $sMailEmpfaenger, false, __FUNCTION__, __LINE__, "test.log");
         $sMailText = "Please do NOT respond to this message. Thank you.\n\n";
         $sMailText .= "Please see the Attached File!";
-        $aAddArgs = array();                                        // Argumentenarray anlegen
+        $aAddArgs = [];                                        // Argumentenarray anlegen
         $aAddArgs['Path']       = $sPath;                           // Pfad -> array
         $aAddArgs['FileName']   = $sFile;                           // Invoice -> array
         $sMsg = PostMail($sMailEmpfaenger, "", "", "Contract Details Information", $sMailText, $nCoId, "CDM", $aAddArgs);

@@ -886,7 +886,7 @@ function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = array())
 {
 	$sFunction = '';									// String nimmt den kompl. Funktionsinhalt auf
 
-	while (list($key) = each($aSortOptions)) 
+	foreach ($aSortOptions as $key => $value) 
 	{
 		if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
 			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';

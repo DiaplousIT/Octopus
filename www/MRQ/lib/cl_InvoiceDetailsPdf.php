@@ -22,8 +22,8 @@
 class PDF extends FPDI
 {
     public  $sSchriftart    = "Times";
-    private $nZeile         = 5;
-    private $nZPos          = 3;
+    private int $nZeile         = 5;
+    private int|float $nZPos          = 3;
     private $nWithWatermark = 0;
     public  $nZeilenPos     = 30;
     public  $sLogo          = "";
@@ -35,7 +35,7 @@ class PDF extends FPDI
     public  $nLineFooter    = 0;
     public  $nFontSizeFooter = 0;
     public  $nWithBankData   = 0;
-    public  $aContractDetails = array();
+    public  $aContractDetails = [];
 
 
     function Header()
@@ -164,7 +164,7 @@ class PDF extends FPDI
 //---
 //- Footer Block 1
 //---
-            WritePdf($this, $nDefLSpPos,  $nBl1Zeile, utf8_decode("MRQ Octopus UG"));
+            WritePdf($this, $nDefLSpPos,  $nBl1Zeile, mb_convert_encoding("MRQ Octopus UG", 'ISO-8859-1'));
             $nBl1Zeile += 3;
             WritePdf($this, $nDefLSpPos,  $nBl1Zeile, "Marcusallee 16 ".chr(149)." 28359 Bremen");
             $nBl1Zeile += 3;

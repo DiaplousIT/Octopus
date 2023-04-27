@@ -74,7 +74,10 @@ function Hte_Perform(sOriginalFile, nMenuId, sMode, nKatId, sKey, nTmp, nStatus)
 
 	if (bGo == true)
 	{
-		document.data.action=sOriginalFile+'?B='+nMenuId+'&mode='+sMode+'&k='+nKatId+'&key='+sKey+'';
+		document.data.action=sOriginalFile+'?B='+nMenuId+'&mode='+sMode+'&k='+nKatId;
+		if (sKey !== undefined) {
+			document.data.action += '&key='+sKey;
+		}
 		document.data.submit();
 	}
 } // Hte_Perform()

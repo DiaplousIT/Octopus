@@ -12,72 +12,73 @@
 //---
 //- In diesem Modul enthaltene Funktionen
 //---
-/*
-DlBlankFormOut();
-GetBlankFormFiles();
-*/
+    /*
+    DlBlankFormOut();
+    GetBlankFormFiles();
+    */
 
 
-require_once('lib/constant.php');  									// Datenbankverbindung aufbauen
-require_once('lib/wuerth.php');										// Lib Funktionen
-require_once('lib/functions.php');
+    require_once('lib/constant.php');                                    // Datenbankverbindung aufbauen
+    require_once('lib/wuerth.php');                                        // Lib Funktionen
+    require_once('lib/functions.php');
 
 
 //ShowGET();
 //ShowPOST();
 
 
-$bSqlExecAUS = false;												// speichern der Datensaetze (Global)
+    $bSqlExecAUS = false;                                                // speichern der Datensaetze (Global)
 
 
 //---
 //- Vars belegen
 //---
-$aBerechtigung		= $_SESSION['Auth'];							// Berechtigungsarray
-$nMenuID			= $_GET['B'];									// MenuID
-$nBerID				= -1;											// BerechtigungsID
-$nUID				= $_SESSION['UID'];								// User ID
-$sRoleID			= $_SESSION['Role'];							// Role ID 
-$sName				= "DlBlankForm";								// Name HTML Funktion
-$sJSFileName		= "";											// JavaScript File
-$sBodyJSFileName	= "wz_tooltip";									// JavaScript File
-$sHelpFile			= "DlBlankForm";								// Hilfedatei
-$sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= $_GET['mode'];								// Modus uebernehmen
-$nDsnr				= $_GET['key'];									// Client ID
-$sTitle				= "Blank Forms";								// Fenstertitel
-$bBack				= true;											// Ruecksprung / close
-$bExport 			= false;										// Export -> csv File
-$bDeb				= false;										// Debugschalter
-$sMsg				= "";											// Fehlernachrichten
-$nDefIdx			= 1;											// Default Index
-$nCols				= 4;											// Anz. Spalten
+    $aBerechtigung = $_SESSION['Auth'];                            // Berechtigungsarray
+    $nMenuID = $_GET['B'];                                    // MenuID
+    $nBerID = -1;                                            // BerechtigungsID
+    $nUID = $_SESSION['UID'];                                // User ID
+    $sRoleID = $_SESSION['Role'];                            // Role ID
+    $sName = "DlBlankForm";                                // Name HTML Funktion
+    $sJSFileName = "";                                            // JavaScript File
+    $sBodyJSFileName = "wz_tooltip";                                    // JavaScript File
+    $sHelpFile = "DlBlankForm";                                // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                            // Original Filename
+    $sMode = $_GET['mode'];                                // Modus uebernehmen
+    $nDsnr = $_GET['key'];                                    // Client ID
+    $sTitle = "Blank Forms";                                // Fenstertitel
+    $bBack = true;                                            // Ruecksprung / close
+    $bExport = false;                                        // Export -> csv File
+    $bDeb = false;                                        // Debugschalter
+    $sMsg = "";                                            // Fehlernachrichten
+    $nDefIdx = 1;                                            // Default Index
+    $nCols = 4;                                            // Anz. Spalten
 
 
 //---
 //- BerechtigungsID ermitteln
 //---
-if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
-	die("Not authorized to use!!");
+    if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1) {
+        die("Not authorized to use!!");
+    }
 
 
 //---
 //- Userdaten festhalten
 //---
-$aUserData	= GetUserDetailsByUserId($nUID);						// Userdaten in Array ablegen
-$sRoleID	= $_SESSION['Role'];									// Role ID merken
-	
+    $aUserData = GetUserDetailsByUserId($nUID);                        // Userdaten in Array ablegen
+    $sRoleID = $_SESSION['Role'];                                    // Role ID merken
+
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_GET['filter'])	&& $_GET['filter']	!= ""	? $nFilter	= $_GET['filter']	: $nFilter	= 1;
+    isset($_GET['filter']) && $_GET['filter'] != "" ? $nFilter = $_GET['filter'] : $nFilter = 1;
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 			function BlankFormUpload(nMenuId, sOriginalFile)
 			{
@@ -112,19 +113,19 @@ $sJs =  "
 				 if (o)
 				 	o.innerHTML = 'reading data ...';
 
-				 self.location='". $sOriginalFile ."?B=". $nMenuID ."&filter=' + selected; 
+				 self.location='".$sOriginalFile."?B=".$nMenuID."&filter=' + selected; 
 			} // funFilter()
 
 
 			function OpenWindowShowFile(nMenuId, sPath, sFile, bPic, nClientId)
 			{
 				//alert('OpenWindowShowFile: nMenuId=('+nMenuId+'), sPath=('+sPath+'), sFile=('+sFile+'), bPic=('+bPic+'), nClientId=('+nClientId+')');
-			
+
 				sOpenFile = sPath+sFile;
 				//alert('Upload_File: sOpenFile=('+sOpenFile+')');
 				window.open(sOpenFile, 'Name');
 			} // OpenWindowShowfile()
-			
+
 
 		";
 
@@ -135,15 +136,15 @@ $sJs =  "
 HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);
 HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, "", $nDsnr, "", "", "", "", 50, $aTmpArg);
 
-switch ($sMode)														// Modus auswerten
-{
-	case "delete":													// loeschen
-	case "save":													// speichern
-	case "reaktivate":												// reaktivieren
-		SaveDlBlankForm($_POST, $nDsnr, $sMode);					// Daten speichern
-		break;
-		
-} // switch
+    switch ($sMode)                                                        // Modus auswerten
+    {
+        case "delete":                                                    // loeschen
+        case "save":                                                    // speichern
+        case "reaktivate":                                                // reaktivieren
+            SaveDlBlankForm($_POST, $nDsnr, $sMode);                    // Daten speichern
+            break;
+
+    } // switch
 
 if ($sRoleID == CLIENT_MRQ)											// MRQ
 	SelectFilter($nMenuID, $nFilter, $sOriginalFile);				// kann filtern
@@ -157,11 +158,9 @@ HtmlBodyFoot($sName);												// HTML Bodyende (lib)
 HtmlFoot($sName);													// HTML Seitenende (lib)
 
 
-
 //---
 //- Funktionen ----------------------------------------
 //--- 
-
 
 
 //---------------------------------------------------------------------------
@@ -181,115 +180,189 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile, $sMode, $nDsnr, $sRoleID, $nFilter)
-{
-	$nCols = 3;														// Tabspalten
-	$sPath = "Documents/BlankForms/";								// Pfad setzen
+    function DlBlankFormOut(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuId,
+        $sName,
+        $sOriginalFile,
+        $sMode,
+        $nDsnr,
+        $sRoleID,
+        $nFilter
+    ) {
+        $nCols = 3;                                                        // Tabspalten
+        $sPath = "Documents/BlankForms/";                                // Pfad setzen
 
-	$bReadOnly = $sMode == "edit" ? false : true;
+        $bReadOnly = $sMode == "edit" ? false : true;
 
-	$aBlFiles = GetBlankFormFiles($nFilter);						// Blank Form files aus DB lesen
-	//DebugArray($aBlFiles, "DlBlankForm - DlBlankFormOut - aBlFiles");
+        $aBlFiles = GetBlankFormFiles($nFilter);                        // Blank Form files aus DB lesen
+        //DebugArray($aBlFiles, "DlBlankForm - DlBlankFormOut - aBlFiles");
 
-	if (count($aBlFiles) > 0)										// Datensaetze vorhanden ?
-	{
-		$aColumnheader	= array("Filecomment",		"File", 		"Uploaded");	 	// Tabellen Spaltenname
-		$aDbFields		= array("FormFileComment",	"FormFileName", "FormUplDate");		// Tabellen DB Name
-		$aColumsize		= array("70%", 				"10%",			"10%",	"10%");		// Tabellen Spaltenbreite
-		HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", "", false, false, false, $aColumsize);
-		
-		foreach($aBlFiles as $nDbKey => $aBlFilesEntry)
-		{
-			HtmlTrOpen();											// TR Oeffnen
-			$nId = $aBlFilesEntry['ID'];							// Datensatz ID
+        if ((is_countable($aBlFiles) ? count(
+                $aBlFiles
+            ) : 0) > 0)                                        // Datensaetze vorhanden ?
+        {
+            $aColumnheader = ["Filecomment", "File", "Uploaded"];        // Tabellen Spaltenname
+            $aDbFields = ["FormFileComment", "FormFileName", "FormUplDate"];        // Tabellen DB Name
+            $aColumsize = ["70%", "10%", "10%", "10%"];        // Tabellen Spaltenbreite
+            HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", "", false, false, false);
 
-			foreach ($aDbFields as $nKey => $sFn)
-			{
-				$sText		= "";									// Ausgabetext
-				$sStyle2 	= "";									// Style
-				$bEdit		= false;								// Darf Editiert werden
-				
-				if ($nZeile % 2 == 0)
-					$sStyleFirst = "";
-				else 
-					$sStyleFirst = "background-color:Gainsboro;";
+            foreach ($aBlFiles as $nDbKey => $aBlFilesEntry) {
+                HtmlTrOpen();                                            // TR Oeffnen
+                $nId = $aBlFilesEntry['ID'];                            // Datensatz ID
 
-				$sText 		= $aBlFilesEntry[$sFn];					// DB Eintrag uebernehmen
-				$sStyle2 	= "";
+                foreach ($aDbFields as $nKey => $sFn) {
+                    $sText = "";                                    // Ausgabetext
+                    $sStyle2 = "";                                    // Style
+                    $bEdit = false;                                // Darf Editiert werden
 
-				switch ($sFn)										// Tabellenfelder auswerten
-				{
-					case "FormFileComment":
-						$bEdit = true;
-						break;
+                    if ($nZeile % 2 == 0) {
+                        $sStyleFirst = "";
+                    } else {
+                        $sStyleFirst = "background-color:Gainsboro;";
+                    }
 
-					case "FormFileName":
-						$sText 	 = GetExtensionSymbol($nMenuId, $sPath, $aBlFilesEntry['FormFileName'], 15, 15, 0);
-						$sStyle2 = "text-align:center;";
-						break;
+                    $sText = $aBlFilesEntry[$sFn];                    // DB Eintrag uebernehmen
+                    $sStyle2 = "";
 
-					default:
-						break;
-				} // switch $sFn
+                    switch ($sFn)                                        // Tabellenfelder auswerten
+                    {
+                        case "FormFileComment":
+                            $bEdit = true;
+                            break;
 
-				$sStyle = $sStyleFirst . $sStyle2;
+                        case "FormFileName":
+                            $sText = GetExtensionSymbol($nMenuId, $sPath, $aBlFilesEntry['FormFileName'], 15, 15, 0);
+                            $sStyle2 = "text-align:center;";
+                            break;
 
-				if (($bEdit == true) &&
-					($bReadOnly == false) &&
-					($nDsnr == $nId))
-					HtmlMakeInputField($sFn, "text", "width_450px", $sText, $bReadOnly, $sStyle, "", "", 1, "style='". $sStyle ."'");
-				else
-					HtmlMakeLabel($sText, "norm_text", $sStyle);
-			} // foreach
+                        default:
+                            break;
+                    } // switch $sFn
+
+                    $sStyle = $sStyleFirst.$sStyle2;
+
+                    if (($bEdit == true) &&
+                        ($bReadOnly == false) &&
+                        ($nDsnr == $nId)) {
+                        HtmlMakeInputField(
+                            $sFn,
+                            "text",
+                            "width_450px",
+                            $sText,
+                            $bReadOnly,
+                            $sStyle,
+                            "",
+                            "",
+                            1,
+                            "style='".$sStyle."'"
+                        );
+                    } else {
+                        HtmlMakeLabel($sText, "norm_text", $sStyle);
+                    }
+                } // foreach
 
 
 //---
 //-	Buttons
 //---
-			if ($bReadOnly == true) 
-			{
-				if (($aBerechtigung[$nBerID]['RW'] == 1) ||			// Schreibberechtigt
-					($sRoleID == CLIENT_MRQ))						// Oder MRQ
-					HtmlMakeInputField("Edit", "button", "button_border width_50px", "Edit", true, "", "", "onclick=\"javascript:BlankFormPerform('". $sOriginalFile ."', '". $nMenuId ."', 'edit', '". $nId ."');\"", 1, "style='". $sStyle ."'");
-				else 
-					HtmlLeerTd(1, "ohne_rahmen", $sStyle);			// Leere Tab Felder
+                if ($bReadOnly == true) {
+                    if (($aBerechtigung[$nBerID]['RW'] == 1) ||            // Schreibberechtigt
+                        ($sRoleID == CLIENT_MRQ))                        // Oder MRQ
+                    {
+                        HtmlMakeInputField(
+                            "Edit",
+                            "button",
+                            "button_border width_50px",
+                            "Edit",
+                            true,
+                            "",
+                            "",
+                            "onclick=\"javascript:BlankFormPerform('".$sOriginalFile."', '".$nMenuId."', 'edit', '".$nId."');\"",
+                            1,
+                            "style='".$sStyle."'"
+                        );
+                    } else {
+                        HtmlLeerTd(1, "ohne_rahmen", $sStyle);
+                    }            // Leere Tab Felder
 
-				if ($sRoleID == CLIENT_MRQ)							// Nur MRQ darf loeschen
-				{
-					if ($aBlFilesEntry['FormFileAktiv'] == 1)
-						HtmlMakeInputField("Delete", "button", "button_border width_70px", "delete", true, "", "", "onclick=\"javascript:BlankFormPerform('". $sOriginalFile ."', '". $nMenuId ."', 'delete', '". $nId ."');\"", 1, "style='". $sStyle ."'");
-					else
-						HtmlMakeInputField("Aktivate", "button", "button_border width_70px", "reaktivate", true, "", "", "onclick=\"javascript:BlankFormPerform('". $sOriginalFile ."', '". $nMenuId ."', 'reaktivate', '". $nId ."');\"", 1, "style='". $sStyle ."'");
-				}
-				else 
-					HtmlLeerTd(1, "ohne_rahmen", $sStyle);			// Leere Tab Felder
-			}
-			else 
-			{
-				if ($nDsnr == $nId)	
-				{
-					HtmlMakeInputField("Save",   "button", "button_border width_50px", "save",   true, "", "", "onclick=\"javascript:BlankFormPerform('". $sOriginalFile ."', '". $nMenuId ."', 'save', '". $nId ."');\"", 1, "style='". $sStyle ."'");
-					HtmlMakeInputField("Cancel", "button", "button_border width_50px", "cancel", true, "", "", "onclick=\"javascript:BlankFormPerform('". $sOriginalFile ."', '". $nMenuId ."', 'cancel', '". $nId ."');\"", 1, "style='". $sStyle ."'");
-				} 
-				else 
-					HtmlLeerTd(2, "ohne_rahmen", $sStyle);			// Leere Tab Felder
-			}
+                    if ($sRoleID == CLIENT_MRQ)                            // Nur MRQ darf loeschen
+                    {
+                        if ($aBlFilesEntry['FormFileAktiv'] == 1) {
+                            HtmlMakeInputField(
+                                "Delete",
+                                "button",
+                                "button_border width_70px",
+                                "delete",
+                                true,
+                                "",
+                                "",
+                                "onclick=\"javascript:BlankFormPerform('".$sOriginalFile."', '".$nMenuId."', 'delete', '".$nId."');\"",
+                                1,
+                                "style='".$sStyle."'"
+                            );
+                        } else {
+                            HtmlMakeInputField(
+                                "Aktivate",
+                                "button",
+                                "button_border width_70px",
+                                "reaktivate",
+                                true,
+                                "",
+                                "",
+                                "onclick=\"javascript:BlankFormPerform('".$sOriginalFile."', '".$nMenuId."', 'reaktivate', '".$nId."');\"",
+                                1,
+                                "style='".$sStyle."'"
+                            );
+                        }
+                    } else {
+                        HtmlLeerTd(1, "ohne_rahmen", $sStyle);
+                    }            // Leere Tab Felder
+                } else {
+                    if ($nDsnr == $nId) {
+                        HtmlMakeInputField(
+                            "Save",
+                            "button",
+                            "button_border width_50px",
+                            "save",
+                            true,
+                            "",
+                            "",
+                            "onclick=\"javascript:BlankFormPerform('".$sOriginalFile."', '".$nMenuId."', 'save', '".$nId."');\"",
+                            1,
+                            "style='".$sStyle."'"
+                        );
+                        HtmlMakeInputField(
+                            "Cancel",
+                            "button",
+                            "button_border width_50px",
+                            "cancel",
+                            true,
+                            "",
+                            "",
+                            "onclick=\"javascript:BlankFormPerform('".$sOriginalFile."', '".$nMenuId."', 'cancel', '".$nId."');\"",
+                            1,
+                            "style='".$sStyle."'"
+                        );
+                    } else {
+                        HtmlLeerTd(2, "ohne_rahmen", $sStyle);
+                    }            // Leere Tab Felder
+                }
 
-			HtmlTrClose();											// TR Schliessen
-			$nZeile++;
-		} // foreach
-		
-		HtmlTabHeaderFoot();										// Tabelheader ende
-	}
-	else
-	{
-		HTMLSpaceline("", $nCols, 1, 10);							// Leerzeile ausgeben (Abstand)
-		HtmlTrOpen();												// TR oeffnen
-		HtmlMakeLabel("No Files available!", "ohne_rahmen text_bold_rot", "", $nCols);
-		HtmlTrClose();												// TR oeffnen
-	}
+                HtmlTrClose();                                            // TR Schliessen
+                $nZeile++;
+            } // foreach
 
-} // DlBlankFormOut()
+            HtmlTabHeaderFoot();                                        // Tabelheader ende
+        } else {
+            HTMLSpaceline("", $nCols, 1, 10);                            // Leerzeile ausgeben (Abstand)
+            HtmlTrOpen();                                                // TR oeffnen
+            HtmlMakeLabel("No Files available!", "ohne_rahmen text_bold_rot", "", $nCols);
+            HtmlTrClose();                                                // TR oeffnen
+        }
+
+    } // DlBlankFormOut()
 
 
 //---------------------------------------------------------------------------
@@ -301,39 +374,39 @@ function DlBlankFormOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFil
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetBlankFormFiles($nFilter)
-{
-	$sWhere	= "";
+    function GetBlankFormFiles($nFilter)
+    {
+        $bAktiv = null;
+        $sWhere = "";
 
-	switch ($nFilter)
-	{
-		case 0:														// All
-			break;
+        switch ($nFilter) {
+            case 0:                                                        // All
+                break;
 
-		case 1:														// Nur Aktive
-			$sWhere	= " WHERE	FormFileAktiv = 1";
-			break;
+            case 1:                                                        // Nur Aktive
+                $sWhere = " WHERE	FormFileAktiv = 1";
+                break;
 
-		case 2:														// deaktivierte
-			$sWhere	= " WHERE	FormFileAktiv = 0";
-			break;
-	} // switch
+            case 2:                                                        // deaktivierte
+                $sWhere = " WHERE	FormFileAktiv = 0";
+                break;
+        } // switch
 
-	$nAktiv = $bAktiv == true ? 1 : 0;
-	$sSql = "	SELECT 		bff.*
+        $nAktiv = $bAktiv == true ? 1 : 0;
+        $sSql = "	SELECT 		bff.*
 							, DATE_FORMAT(bff.FormUplDate, '%d.%m.%Y')		AS	FormUplDate
 				FROM 		BlankFormFiles	AS	bff
-				". $sWhere ."
+				".$sWhere."
 				ORDER BY	FormFileComment
 			;";
-	//ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
-	$db  		= new db();
-	$aBlFiles	= $db->GetDBAssoc($sSql);
-	unset($db);
+        //ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	return $aBlFiles;
-} // GetBlankFormFiles()
+        $db = new db();
+        $aBlFiles = $db->GetDBAssoc($sSql);
+        unset($db);
+
+        return $aBlFiles;
+    } // GetBlankFormFiles()
 
 
 //---------------------------------------------------------------------------
@@ -347,57 +420,54 @@ function GetBlankFormFiles($nFilter)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function SaveDlBlankForm($aPostData, $nDsnr, $sMode)
-{
-	global $bSqlExecAUS;
-	$sMsg	= "";
+    function SaveDlBlankForm($aPostData, $nDsnr, $sMode)
+    {
+        $sDoDb = null;
+        global $bSqlExecAUS;
+        $sMsg = "";
 
-	if ($bSqlExecAUS == true)
-	{
-		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN.</h1><br>\n");
-		DebugArray($aPostData, "PostData");
-	}
+        if ($bSqlExecAUS == true) {
+            printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN.</h1><br>\n");
+            DebugArray($aPostData, "PostData");
+        }
 
-	$sFormFileComment = SecureInput($aPostData['FormFileComment']);
+        $sFormFileComment = SecureInput($aPostData['FormFileComment']);
 
-	switch ($sMode)
-	{
-		case "delete":
-			$sDoDb = " FormFileAktiv	= 0";
-			break;
+        switch ($sMode) {
+            case "delete":
+                $sDoDb = " FormFileAktiv	= 0";
+                break;
 
-		case "save":
-			$sDoDb = " FormFileComment	= '". $sFormFileComment ."'";
-			break;
+            case "save":
+                $sDoDb = " FormFileComment	= '".$sFormFileComment."'";
+                break;
 
-		case "reaktivate":
-			$sDoDb = " FormFileAktiv	= 1";
-			break;
-	} // switch
+            case "reaktivate":
+                $sDoDb = " FormFileAktiv	= 1";
+                break;
+        } // switch
 
-	$sSql = "	UPDATE 	BlankFormFiles
-				SET		". $sDoDb ."
-				WHERE	ID = ". $nDsnr ."
+        $sSql = "	UPDATE 	BlankFormFiles
+				SET		".$sDoDb."
+				WHERE	ID = ".$nDsnr."
 			;";
 
-	//ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	if ($bSqlExecAUS == false)
-	{
-		$db 		= new db();
-		$aDbResult	= $db->execute($sSql);
-		unset($db);
+        //ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        if ($bSqlExecAUS == false) {
+            $db = new db();
+            $aDbResult = $db->execute($sSql);
+            unset($db);
 
-		if ($aDbResult == false)
-		{
-			ProtocN("DlBlankForm: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
-			$sMsg .= "DlBlankForm: Problems occurred when saving<br>";
-		}
-	}
-	else
-		ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+            if ($aDbResult == false) {
+                ProtocN("DlBlankForm: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
+                $sMsg .= "DlBlankForm: Problems occurred when saving<br>";
+            }
+        } else {
+            ProtocN("DlBlankForm: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        }
 
-	return $sMsg;				
-} // SaveDlBlankForm()
+        return $sMsg;
+    } // SaveDlBlankForm()
 
 
 //---------------------------------------------------------------------------
@@ -409,27 +479,26 @@ function SaveDlBlankForm($aPostData, $nDsnr, $sMode)
 //- change:																	-
 //---------------------------------------------------------------------------
 
-function SelectFilter($nMenuID, $nFilterID, $sOriginalFile)
-{
-	HTMLSpaceline("ohne_rahmen", 1, 1, 5);							// Leerzeile ausgeben (Abstand)
+    function SelectFilter($nMenuID, $nFilterID, $sOriginalFile)
+    {
+        HTMLSpaceline("ohne_rahmen", 1, 1, 5);                            // Leerzeile ausgeben (Abstand)
 
-	$aFilterData = array('all','active','deleted');
+        $aFilterData = ['all', 'active', 'deleted'];
 
-	HtmlTrOpen();													// TR oeffnen
-	echo "<TD class='norm_text ohne_rahmen'> Select files:\n";
-	echo "<SELECT class='width_100px' name='filter' id='filter' onchange='funFilter(this);'>\n";
+        HtmlTrOpen();                                                    // TR oeffnen
+        echo "<TD class='norm_text ohne_rahmen'> Select files:\n";
+        echo "<SELECT class='width_100px' name='filter' id='filter' onchange='funFilter(this);'>\n";
 
-	foreach ($aFilterData AS $nKey => $aFilterEntry)
-	{
-		$sSelect = $nFilterID == $nKey ? 'selected' : '';
-		echo "<OPTION value='". $nKey ."' ". $sSelect .">$aFilterEntry</OPTION>\n";
-	} // foreach
+        foreach ($aFilterData AS $nKey => $aFilterEntry) {
+            $sSelect = $nFilterID == $nKey ? 'selected' : '';
+            echo "<OPTION value='".$nKey."' ".$sSelect.">$aFilterEntry</OPTION>\n";
+        } // foreach
 
-	echo "</SELECT>\n";
-	echo "&nbsp;&nbsp;<SPAN id='reading' class='ohne_rahmen info'>&nbsp;</SPAN>\n";
-	echo "</TD>\n";
-	HtmlTrClose();													// TR schliessen
-} // SelectFilter()
+        echo "</SELECT>\n";
+        echo "&nbsp;&nbsp;<SPAN id='reading' class='ohne_rahmen info'>&nbsp;</SPAN>\n";
+        echo "</TD>\n";
+        HtmlTrClose();                                                    // TR schliessen
+    } // SelectFilter()
 
 
 ?>

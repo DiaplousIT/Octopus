@@ -4,9 +4,9 @@ require('../fpdf.php');
 class PDF extends FPDF
 {
 // Current column
-var $col = 0;
+public $col = 0;
 // Ordinate of column start
-var $y0;
+public $y0;
 
 function Header()
 {

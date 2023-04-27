@@ -120,7 +120,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 {
 	$nAnzTabs 		= 9;
 	$nDefIdx		= 1;
-	$aPricingData 	= array();
+	$aPricingData 	= [];
 	$bExport		= false;
 	$sReadOnly		= true;
 
@@ -319,7 +319,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 	$sComment = "The above is NO PRELIMINARY INVOICE but an information about expected cost.<br>The above proposal does not bind the PMSC until finally confirmed from either side.";
 	HtmlMakeLabel($sComment, "ohne_rahmen text_norm", "", 7);				// Headline
 	HtmlTrClose();															// TR Schliessen
-	
+
 	HtmlSubTableEnd();
 } // ContractPricingOut()
 

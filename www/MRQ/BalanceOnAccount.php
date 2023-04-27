@@ -154,7 +154,9 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $aPostData, $nContractId, $sRoleId, $nClientId, $sDateFrom, $sDateTo, $nContractSel)
 {
-	global $nPostCurrency; 
+	$sStyle = null;
+ $nSaveAktAmount = null;
+ global $nPostCurrency;
 	$nAmountNow		 = 0;
 	$nDefIdx		 = 1;											// Default Index
 	$nZeile			 = 0;
@@ -163,15 +165,15 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	HtmlTrOpen();													// TR oeffnen
 
-	$aColumnheader	= array("Vessel",		"Contract Nr",	"Account No.",	"PM", "Amount Change US$",	"Date");
-	$aDbFields		= array("VesselName",	"ContractID",	"AccountNo",	"PM", "AmountChange",	 	"BuchungsDatum");
+	$aColumnheader	= ["Vessel", "Contract Nr", "Account No.", "PM", "Amount Change US$", "Date"];
+	$aDbFields		= ["VesselName", "ContractID", "AccountNo", "PM", "AmountChange", "BuchungsDatum"];
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
 	$aBordero = GetBorderoData($sRoleId, $nClientId, $sDateFrom, $sDateTo, $nContractSel);	// Contracte mit Invoices aus DB holen
 	//DebugArray($aBordero, "BalanceOnAccount - BalanceOnAcountOut - aBordero");
 
-	if (count($aBordero) > 0)										// Daten vorhanden ?
+	if ((is_countable($aBordero) ? count($aBordero) : 0) > 0)										// Daten vorhanden ?
 	{
 		foreach($aBordero AS $aDbEntry)								// Bordero Array durchlaufen
 		{
@@ -179,7 +181,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 			if ($nAktAmount == 0)									// Konto ausgeglichen
 				continue;											// naechsten Satz
-	
+
 			if ($bFirst == true)
 			{
 				$nSaveContrRefId = $aDbEntry['ContractRefID'];
@@ -207,7 +209,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 			}
 
 			HtmlTrOpen();											// TR oeffnen
-		
+
 			foreach ($aDbFields AS $sFn)							// Db Felder durchlaufen
 			{
 				$nId			= $aDbEntry['ID'];					// ID
@@ -219,11 +221,11 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 				if ($nZeile % 2 == 0)								// Wechselnder Hintergrund
 					$sStyleFirst = "background-color:Gainsboro;";	// Dunkler Balken
-				else 
+				else
 					$sStyleFirst = "background-color:#FFFFFF;";		// Weisser Balken
 
 				if ($aDbEntry['Storno'] != "")						// Storno
-					$sStyleSt = "background-color:#FFFF00;";		// Zeile in Gelb 
+					$sStyleSt = "background-color:#FFFF00;";		// Zeile in Gelb
 
 				$sFn != "" ? $sText = $aDbEntry[$sFn] : "";			// Feldnamen uebernehmen
 
@@ -252,7 +254,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 				$sStyle = $sStyleSt != "" ? $sStyleSt : $sStyleFirst;
 				$sStyle .= $sStyle2;								// Style
-				HtmlMakeLabel($sText, $sClass, $sStyle, 1, false, "nowrap ");
+				HtmlMakeLabel($sText, $sClass, $sStyle, 1, false);
 			} // foreach
 
 			HtmlTrClose();											// TR Schliessen
@@ -445,7 +447,7 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $sRoleId, $nReederID, $nClie
 {
 	$nAnzTabs = 8;
 
-	$aMrqAccounts = array();
+	$aMrqAccounts = [];
 	$aMrqAccounts[0]['ID'] = 0;
 	$aMrqAccounts[0]['Name'] = "MRQ Zwischenkonto";
 

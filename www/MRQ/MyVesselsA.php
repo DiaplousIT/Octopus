@@ -137,9 +137,9 @@ $nDsnr			= $_GET['key'];										// Datensatznummer
 $sLogTable		= "client_vessels";									// Logfile Tabelle
 $sJSFileName	= "MyVesselsA";										// JavaScript File
 $sTitle			= "My Ships";										// Tabellentitel
-$aColumnheader	= array("Ship",	"IMO",	"Flag",		"Type",		"Building Year",	"Length [m]",	"Breadth [m]",	"Speed [kn]",	"eMail Ship",	"Sat Phone Ship",	"P&I Club", "P&I from",	"active");
-$aDbFields		= array("name",	"IMO",	"flag",		"type",		"year_of_building",	"length",		"width",		"speed",		"eMail",		"SatPhone",			"PuIName",	"PuIFrom",	"deleted");
-$aMandatory		= array("name",	"IMO",	"fk_flag",	"fk_type",	"year_of_building",	"length",		"width",		"speed",		"",				"",					"",			"",			"");  // Pflichtfelder (alle)
+$aColumnheader	= ["Ship", "IMO", "Flag", "Type", "Building Year", "Length [m]", "Breadth [m]", "Speed [kn]", "eMail Ship", "Sat Phone Ship", "P&I Club", "P&I from", "active"];
+$aDbFields		= ["name", "IMO", "flag", "type", "year_of_building", "length", "width", "speed", "eMail", "SatPhone", "PuIName", "PuIFrom", "deleted"];
+$aMandatory		= ["name", "IMO", "fk_flag", "fk_type", "year_of_building", "length", "width", "speed", "", "", "", "", ""];  // Pflichtfelder (alle)
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -323,7 +323,7 @@ $sJs =  "
 if ($sMode == "insert")												// Neuen Satz einfuegen
 {
 	$nDsnr = 0;
-	$aDbData[1] = array(''); 										// alle Felder leer
+	$aDbData[1] = ['']; 										// alle Felder leer
 	$nAnzahl = 0;
 } 
 else 
@@ -346,7 +346,7 @@ else
 								, p.PuIName								AS	PuIName
 								, DATE_FORMAT(p.PuIFrom, '%d.%m.%Y')	AS	PuIFrom
 								, DATE_FORMAT(p.PuIUntil, '%d.%m.%Y')	AS	PuIUntil
-															
+
 					FROM		client_vessels							AS	cv
 					LEFT JOIN	lov_vessels								AS	lv	ON	lv.ID	= cv.fk_vessel 
 					LEFT JOIN	lov_clients								AS	lc	ON	lc.ID	= cv.fk_broker 
@@ -385,7 +385,7 @@ else
 }
 
 if ($bReederFix || $sMode == "insert" || $sMode == "edit")	
-	$sTitle = "Ships managed by " . htmlentities(ReadReeder($nReederID));
+	$sTitle = "Ships managed by " . htmlentities((string) ReadReeder($nReederID));
 
 
 //---
@@ -518,9 +518,9 @@ function DisplayFields($aBerechtigung, $nBerID, $nMenuID, $sMode, $sRoleID, $nDs
 	$nTabIndex  	= 0;	
 	$nZeile 		= 0;
 
-	$aColumnheaderAdd = array("Access for"	, "eMail alert copy to",	"Guardcon Address", "Name",			"c/o",		"Street",		"Zip code", "Town",		 "Country",		 "Invoice", "Company", "c/o", 		"Post Code",  "Town", "Street", "VAT ID", "Bank", "Bankname", "Bankaddress",	"Account",	"Bankcode",	"SWIFT", "IBAN");
-	$aDbFieldsAdd 	  = array("Access4"		, "eMailAlertCopy",			"GuardconAddress",  "GuardName",	"GuardCo",	"GuardStreet",	"GuardZip", "GuardTown", "GuardCountry", "Invoice", "Company", "CompanyCO", "ZipCode",	  "Town", "Street", "VatId",  "Bank", "Bankname", "Bankaddress",	"Account",	"Bankcode",	"SWIFT", "IBAN");
-	
+	$aColumnheaderAdd = ["Access for", "eMail alert copy to", "Guardcon Address", "Name", "c/o", "Street", "Zip code", "Town", "Country", "Invoice", "Company", "c/o", "Post Code", "Town", "Street", "VAT ID", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN"];
+	$aDbFieldsAdd 	  = ["Access4", "eMailAlertCopy", "GuardconAddress", "GuardName", "GuardCo", "GuardStreet", "GuardZip", "GuardTown", "GuardCountry", "Invoice", "Company", "CompanyCO", "ZipCode", "Town", "Street", "VatId", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN"];
+
 	foreach ($aColumnheaderAdd AS $aColumnheaderAddEntry)
 		$aColumnheader[] = $aColumnheaderAddEntry;
 
@@ -783,7 +783,7 @@ function DisplayFields($aBerechtigung, $nBerID, $nMenuID, $sMode, $sRoleID, $nDs
 
 							echo "</TD>\n";
 							break;
-	
+
 						default:
 							HtmlMakeInputField($sFn, $sType, "", htmlentities($sText, ENT_SUBSTITUTE), $nShowArt == 0, $sStyle, "tabindex='". ++$nTabIndex ."'".$sOption, $sJs, $nTabs, 'class=td_ohneRahmen');
 							break;
@@ -960,13 +960,13 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 							$sImg = "<img src=\"images/flags/medium/".$sText."\" title=\"".$sText."\" alt=\"".$sText."\" border=0>";
 							$sImg = htmlentities($sImg, ENT_QUOTES);
 							$sOnMouseOver = "";
-							$sText = htmlentities($sText, ENT_QUOTES);
-							$sTitle = htmlentities($aDbEntry['country'], ENT_QUOTES);
+							$sText = htmlentities((string) $sText, ENT_QUOTES);
+							$sTitle = htmlentities((string) $aDbEntry['country'], ENT_QUOTES);
 							echo "<img src=\"images/flags/tiny/".$sText."\" id='$sId' title=\"".$sTitle."\" alt=\"".$sTitle."\" $sOnMouseOver border=0>";
 							$sText = $aDbEntry['country'];
 							$sFn = 'country';
 							$sId = $nDsnr == $nId ? $sFn . '_ro' : $sFn . $nId;
-							echo "&nbsp;<span id='$sId'>", htmlentities($sText, ENT_QUOTES), '</span>';
+							echo "&nbsp;<span id='$sId'>", htmlentities((string) $sText, ENT_QUOTES), '</span>';
 							echo "</TD>\n";
 						} 
 						else 
@@ -1089,7 +1089,8 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 {
-	global $bSqlExecAUS;
+	$nId = null;
+    global $bSqlExecAUS;
 
 	if ($bSqlExecAUS) 
 	{
@@ -1106,7 +1107,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 	$nLength		= sqlPrepareNumber(SecureInput($aPostData['length']));
 	$nWidth			= sqlPrepareNumber(SecureInput($aPostData['width']));
 
-	$nSpeedPos = stripos($aPostData['speed'], ',');					// Speed mit Komma oder Punkt erfasst?
+	$nSpeedPos = stripos((string) $aPostData['speed'], ',');					// Speed mit Komma oder Punkt erfasst?
 	if ($nSpeedPos === false)
 	{
 		$nSpeed	= SecureInput($aPostData['speed']);					// Mit Punkt erfasst, einfach uebernehmen
@@ -1138,7 +1139,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 		$nVesselID	= $aOldVesselData[1]['ID'];
 		$bChanged 	= false;
 
-		$aNewVesselData = array();									// fuer den Vergleich bauen wir einen Array auf
+		$aNewVesselData = [];									// fuer den Vergleich bauen wir einen Array auf
 		$aNewVesselData['name'] 			= $sName;
 		$aNewVesselData['year_of_Building'] = $nYear;
 		$aNewVesselData['fk_type'] 			= $nType;
@@ -1153,7 +1154,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 		{
 			if ($sKey != $sValue) 									// evtl fk_flag & fk_type
 			{
-				if ($aOldVesselData[1][$sKey] != $sValue) 
+			    if ($aOldVesselData[1][$sKey] != $sValue)
 				{
 					$bChanged = true;
 					break;	
@@ -1331,7 +1332,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 			$aDbResult	= $db->execute($sSql);
 			$nId		= $db->insert_id();
 			unset($db);
-				
+
 			if ($aDbResult == false)
 				return 0;
 
@@ -1339,7 +1340,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $nClientID, $sLogTable, $sMode)
 		}
 		else
 			ProtocN("MyVesselA: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 		return $nId;
 	}
 
@@ -1535,21 +1536,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -1558,8 +1549,8 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	if ($sRoleID != CLIENT_MRQ)
 	{
 		$aPersContact = GetPersonalContact($sRoleID);
-		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>";
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
 	}
 
 	if (($sRoleID == CLIENT_MRQ) &&
@@ -1632,7 +1623,7 @@ function SelectReeder($nMenuID, $nReederID, $sOriginalFile, $sActive)
 		else 
 			$sSelect = "";
 
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";
@@ -1687,7 +1678,8 @@ function ReadReeder($nReederID)
 
 function MakeIMOSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = '', $bReadOnly = false)
 {
-	if ($sMode != "insert")
+	$aDatas = [];
+    if ($sMode != "insert")
 	{
 		$sSql	= 	"	SELECT		*
 						FROM		lov_vessels
@@ -1700,7 +1692,7 @@ function MakeIMOSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = '', $
 		//DebugArray($aDatas, "MyVesselsA - MakeIMOSelect - aDatas");	// Debug Ausgabe
 	}
 
-	$sValue = isset($aDatas[1]['IMO']) ? $aDatas[1]['IMO'] : '';
+	$sValue = $aDatas[1]['IMO'] ?? '';
 	echo "<TD colspan='". $nCol ."' class='td_ohneRahmen'>\n";
 	echo "<div class='inputdiv'>\n";
 
@@ -1734,7 +1726,8 @@ function MakeIMOSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = '', $
 
 function MakeVesselSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = '', $bReadOnly = false)
 {
-	if ($sMode != "insert")
+	$aDatas = [];
+    if ($sMode != "insert")
 	{
 		$sSql	= 	"	SELECT		lv.*
 						FROM		lov_vessels		AS	lv
@@ -1747,7 +1740,7 @@ function MakeVesselSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = ''
 		//DebugArray($aDatas, "MyVesselsA - MakeVesselSelect - aDatas");	// Debug Ausgabe
 	}
 
-	$sValue = isset($aDatas[1]['name']) ? $aDatas[1]['name'] : '';
+	$sValue = $aDatas[1]['name'] ?? '';
 
 	echo "<TD colspan='". $nCol ."' class='td_ohneRahmen' style='white-space:nowrap;'>\n";
 	echo "<div class='inputdiv'>\n";
@@ -1778,7 +1771,8 @@ function MakeVesselSelect($nKey, $sName, $sStyle, $sMode, $nCol, $sInputAdd = ''
 
 function SelectAccess4($nAccessId, $nReederID, $sStyle, $sInputAdd, $nCol, $bReadOnly = false)
 {
-	$sSql	= 	"	SELECT		ID
+	$sClass = null;
+    $sSql	= 	"	SELECT		ID
 								, Name
 					FROM		lov_clients
 					WHERE		deleted IS NULL
@@ -1925,7 +1919,7 @@ function OwnHtmlTabHeaderFoot($sMode, $nSeite, $nReceiveID)
 	echo "	</TABLE>\n";
 	echo "<input type='hidden' name='Seite' id='Seite' value=". $nSeite .">";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value=". $nReceiveID .">";
-	
+
 	if ($sMode == 'insert' || $sMode == 'edit')						// Hinweis auf mandatory fields 
 		echo "<span class='MandantoryField'>* = Mandatory fields</span>";
 } // OwnHtmlTabHeaderFoot
@@ -1978,7 +1972,7 @@ function SelectType($nType, $sStyle, $sInputAdd, $nCol, $bReadOnly = false)
 	{
 		if ($nType == $aType['ID']) 
 		{
-			$sValue = htmlentities($aType['ShipType']);
+			$sValue = htmlentities((string) $aType['ShipType']);
 			break;			
 		}
 	} // foreach
@@ -1991,7 +1985,7 @@ function SelectType($nType, $sStyle, $sInputAdd, $nCol, $bReadOnly = false)
 
 	if (!$bReadOnly)
 		echo "			<OPTION value=0>&nbsp;</OPTION>\n";		// Erstes Feld leer
- 
+
 	reset($aTypes);
 
 	foreach ($aTypes AS $nKey => $aType)
@@ -2046,7 +2040,7 @@ function SelectFlag($nCountry, $sStyle, $sInputAdd, $nCol, $sFlagSize = 'small',
 
 	$sDisabled = $bReadOnly ? 'disabled' : '';
 	$sClass = $bReadOnly ? 'background_inactive' : '';
-	 
+
 	echo "<TD colspan='". $nCol ."' class='td_ohneRahmen' $sStyle>\n";
 	$sValue = '';
 	reset($aCountries);
@@ -2054,7 +2048,7 @@ function SelectFlag($nCountry, $sStyle, $sInputAdd, $nCol, $sFlagSize = 'small',
 	foreach ($aCountries AS $nKey => $aCountry)	
 	{
 		if ($nCountry == $aCountry['ID']) {
-			$sValue = htmlentities($aCountry['country']);
+			$sValue = htmlentities((string) $aCountry['country']);
 			break;
 		}
 	} // foreach
@@ -2131,7 +2125,7 @@ function ShowFlag($sFlag, $sStyle, $nCol, $sFlagSize = 'small')
 
 function OwnFilter($sActiv, $sOriginalFile, $nMenuID)
 {
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 	echo "&nbsp;&nbsp;View: <SELECT name='active' id='active' onChange=\"javascript:FilterMe(this);\">\n";
 
 	foreach ($aActiv AS $nKey => $sEntry)

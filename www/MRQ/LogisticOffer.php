@@ -136,7 +136,7 @@ $sJs =  "
 				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."';
 				document.data.submit();
 			} // ShowOffer()
-			
+
 		";
 
 
@@ -154,7 +154,7 @@ LogisticOfferOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMo
 //- HTML Foot Bereich erzeugen
 //---
 HtmlBodyFoot($sName);												// HTML Bodyende (lib)
-HtmlFoot($sName);													// HTML Seitenende (lib)
+HtmlFoot($sName);			                                            // HTML Seitenende (lib)
 
 
 //---
@@ -189,8 +189,8 @@ function LogisticOfferOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	$sMode == "edit" ? $bReadOnly = false : $bReadOnly = true;		// Felder freigeben
 
-	$aColumnheader	= array("Offer / Service",	"$ price per unit",	"activ");
-	$aDbFields		= array("Artikel",	 		"Einzelpreis",		"Aktiv");
+	$aColumnheader	= ["Offer / Service", "$ price per unit", "activ"];
+	$aDbFields		= ["Artikel", "Einzelpreis", "Aktiv"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2);
 
 	if ($sMode == "new")											// Neuen Satz einfuegen
@@ -377,12 +377,12 @@ function FilterOut($sRoleID, $nClientId, $nPortId, $sActive)
 	} // foreach
 
 	echo "</SELECT>\n";
-	
+
 
 //---
 //- Aktiv Filter
 //---
-	$aActiv = array("active", "non active", "all");
+	$aActiv = ["active", "non active", "all"];
 
 	echo "&nbsp;&nbsp;view: <SELECT name='active' id='active'>\n";
 
@@ -399,7 +399,7 @@ function FilterOut($sRoleID, $nClientId, $nPortId, $sActive)
 //- View Button
 //---
 	HtmlMakeInputField("SetFilter", "button", "button_border", "Show", true, "", "", "onclick=\"javascript:ShowOffer();\"", 1, "NoTD");
-	
+
 	echo "</TD>\n";
 	HtmlTrClose();													// TR schliessen
 } // FilterOut()
@@ -418,7 +418,8 @@ function FilterOut($sRoleID, $nClientId, $nPortId, $sActive)
 
 function GetLogisticOffer($nClientId, $nPortId, $sActive)
 {
-	switch ($sActive) 
+	$sWhereAdd = null;
+ switch ($sActive) 
 	{
 		case 'active':
 			$sWhereAdd .= "AND Aktiv = 1 ";
@@ -477,7 +478,7 @@ function SaveLogisticOffer($aPostData, $nDsnr)
 	$sClientId		= SecureInput($aPostData['ClientID']);						// Client ID einlesen
 	$sPortId		= SecureInput($aPostData['PortID']);						// Port ID einlesen
 	$sEinzelpreis	= SecureInput(sqlPrepareNumber($aPostData['Einzelpreis']));	// Einzelpreis ID einlesen
-	
+
 	if ($bUpdate == false)
 		isset($aPostData['Aktiv']) ? $nAktiv = 1 : $nAktiv = 0;	// Aktiv ?
 	else

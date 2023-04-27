@@ -104,7 +104,7 @@ $sJs =  "
 			function OpenWindowShowFile(sPath, sFile)
 			{
 				//alert('sPath=('+sPath+'), sFile=('+sFile+')');
-		
+
 				if (sPath.lastIndexOf('/') == sPath.length - 1)
 					sOpenFile = sPath+sFile;
 				else
@@ -202,13 +202,13 @@ function WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	if ($sRoleID == CLIENT_MRQ)										// MRQ Header
 	{
-		$aColumnheader	= array("Contents", "Date", 		"uploaded", 	"by", 			"Keywords");
-		$aDbFields		= array("Contents", "ReportDate",	"UploadedDate", "UploadedBy",	"Keywords");
+		$aColumnheader	= ["Contents", "Date", "uploaded", "by", "Keywords"];
+		$aDbFields		= ["Contents", "ReportDate", "UploadedDate", "UploadedBy", "Keywords"];
 	}
 	else															// SO + PMSC Header
 	{
-		$aColumnheader	= array("Contents", "Date");
-		$aDbFields		= array("Contents", "ReportDate");
+		$aColumnheader	= ["Contents", "Date"];
+		$aDbFields		= ["Contents", "ReportDate"];
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);	// Tab Header erzeugen
@@ -297,7 +297,7 @@ function WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 				}
 			}
 
-			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[Path] ."', '". $aReportEntry[Filename]." ');\"", 1, "style='". $sStyle ."'");
+            HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry['Path'] ."', '". $aReportEntry['Filename']." ');\"", 1, "style='". $sStyle ."'");
 		}
 
 		HtmlTrClose();												// TR Schliessen
@@ -365,7 +365,7 @@ function DeleteWeeklyReport($aPostData, $nDsnr)
 
 function GetWeeklyReportData($sDateFrom, $sSearchFor)
 {
-	$aReports  = array();
+	$aReports  = [];
 	$sAddWhere = "";
 
 	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper($sSearchFor) ."%' " : "";
@@ -409,9 +409,9 @@ function SaveWeeklyReport($aPostData, $nDsnr)
 		DebugArray($aPostData, "WeeklyReports - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	}
 
-	$sContents	 = SecureInput($aPostData['Contents']);						// Content Text uebernehmen
-	$sKeywords 	 = strtoupper(SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
-	$sReportDate = SecureInput(sqlPrepareDate($aPostData['ReportDate']));	// Report Date uebernehmen
+	$sContents	 = $aPostData['Contents'];						// Content Text uebernehmen
+	$sKeywords 	 = strtoupper($aPostData['Keywords']);			// Keywords uebernehmen
+	$sReportDate = sqlPrepareDate($aPostData['ReportDate']);	// Report Date uebernehmen
 
 	$sSql = "	UPDATE 	WeeklyReports
  				SET 	  Contents 	 = '". $sContents ."'

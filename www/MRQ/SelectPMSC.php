@@ -49,8 +49,8 @@ $sMode 			= $_GET["mode"];									// Modus uebernehmen
 $nTransitID		= $_GET["key"];										// Datensatznummer
 $sTable			= "PMSC_points";									// DB Tabellenname
 $sTitle			= "Select PMSC";									// Tabellentitel
-$aColumnheader	= array("Region",	"Port/Point",	"PMSC",	"Minimum Teamsize on hand",	"ready to operate");
-$aDbFields		= array("region",	"port",			"PMSC",	"MinTeamSize",				"ready");
+$aColumnheader	= ["Region", "Port/Point", "PMSC", "Minimum Teamsize on hand", "ready to operate"];
+$aDbFields		= ["region", "port", "PMSC", "MinTeamSize", "ready"];
 $sDbOrder		= "ORDER BY ";
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -73,7 +73,7 @@ strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $ga
 //- HTML Ueberparameter auswerten
 //---
 $sOrder = isset($_GET['orderby']) && $_GET['orderby'] != "" ? $_GET['orderby'] : '';
-$sOrder = str_replace('ddate', 'date', $sOrder); // Datum richtig sortieren!
+$sOrder = str_replace('ddate', 'date', (string) $sOrder); // Datum richtig sortieren!
 isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $sOrder : $sDbOrder .= "port";
 
 if (isset($_GET['Seite']) && $_GET['Seite'] != "")
@@ -114,7 +114,7 @@ $sJs =  "
 					if (!confirm('You really want to delete this?') == true)
 						return;
 				}
-		
+
 				document.cc.action=\"". $sOriginalFile ."?B=". $nMenuID ."&u=". $nReederID ."&key=". $nTransitID ."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
 				document.cc.submit();
 			} // points_doit()
@@ -125,7 +125,7 @@ $sJs =  "
 	 			document.cc.action='". $sOriginalFile ."?B=". $nMenuID ."&u=". $nReederID ."&key=". $nTransitID ."&mode=order&orderby='+s_spalte+'&filter='+sFilter+'&m='+menu+'';
 	 			document.cc.submit();
 	 		}  // funOrder_Points()
-		
+
 		";
 
 
@@ -219,12 +219,12 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 	$nOffset 		= 0;
 
 	strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "GUEST" ? $bGast = true: $bGast = false;
-		
+
 	$aDbData = $aOrigDbData;	
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
-	
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$nId		= $aDbEntry['ID'];							// Bnr ID
@@ -235,15 +235,15 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$nShowArt	= 0;										// 0 = Anzeige, 1 = Inputfield
 			$sJS		= "";
 			$bDropdown	= false;
-	
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
 			$nShowArt = $bReadOnly ? 0 : 1;
-			
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ID":
@@ -339,7 +339,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 				} // switch $sFn
 			}
 		} // foreach
-	
+
 		if ($bReadOnly == true)
 		{
 			if ($aBerechtigung[$nBerID]['RW'] == 1 && $nDsnr == 0)
@@ -359,7 +359,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 	echo "<input type='hidden' name='Seite' id='Seite' value=". $nSeite .">";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value=". $nReceiveID .">";
 } // DisplayRows()
@@ -387,7 +387,7 @@ function RegionSelection($nRegionID, $sStyle, $sName)
 	$db  		= new db();
 	$aRegions	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	echo "<TD class='width_180px'>\n";
 	echo "<SELECT class='width_180px' name='". $sName ."' id='". $sName ."'>\n";
 	echo "<OPTION value=0> </OPTION>\n";							// Erstes Feld leer 
@@ -447,7 +447,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $bGast,
 		echo "<body style='background:linear-gradient(". $sBgColor .", ". $sBgColor2 .") no-repeat; background-size: 100% auto; min-height: 100%;'>\n";
 	else 
 		echo "<body style='background-color:". $sBgColor .";'>\n";
-	
+
 	echo "<form name='cc' method=post action=". $sOriginalFile .">\n";
 
 	echo "<TABLE class=ohne_rahmen>\n";
@@ -458,21 +458,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $bGast,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -528,7 +518,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sFilter = "", $bE
 	echo "<TABLE class='table' style='margin-top:10px' border=". $nBorder .">\n";
  	echo "	<thead ><TR>\n";
 
- 	
+
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
@@ -540,7 +530,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sFilter = "", $bE
  				$sFn = $aDbFields[$nKey];
  				break;
  		} // switch
- 		
+
 		echo "<TH class='tabheader' style='vertical-align:top;text-align:left;'>". $sHeader ."";
  		echo "<div  align='right' style='border-top-style:solid;border-top-width:1px;border-top-color:Gainsboro;'>".
 				 "<a href='javascript:funOrder_Points(\"". $sFn ."\", \"". $sFilter ."\", \"". $_GET['m'] ."\")'><img src='images/pfeil_oben.gif' border=0></a>".
@@ -549,7 +539,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sFilter = "", $bE
  		echo "</TH>\n";
  	} // foreach
 
- 	
+
 //---
 //- Tabellenverlaengerung fuer z.B. Buttons 
 //---
@@ -570,7 +560,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sFilter = "", $bE
 function DisplayRegion($nRegionID)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_Regions
 					WHERE		ID = ". $nRegionID ."

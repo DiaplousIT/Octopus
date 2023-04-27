@@ -96,7 +96,7 @@ StrImArray();
 
 function ArrayMultiUnique($aMultiArray, $sKey = '')
 {
-	$aUniqueArray = array();
+	$aUniqueArray = [];
 
 	foreach($aMultiArray as $aSubArray)										// alle Array-Elemente durchgehen
 	{
@@ -231,7 +231,7 @@ function DebugArray($aArray, $sInfoText = "", $sPrFile = "", $nProtUser = 0)
 
 function Double2SingleQuotation($sVar)
 {
-	return str_replace("''", "'", $sVar);
+	return str_replace("''", "'", (string) $sVar);
 } // Double2SingleQuotation()
 
 
@@ -249,24 +249,25 @@ function Double2SingleQuotation($sVar)
 
 function FormatCurrency($sAmount, $sHandle0 = "")
 {
-	if ($sAmount == "")
+	$sAmountum = null;
+ if ($sAmount == "")
 	{
 		if ($sHandle0 == "0")
 			return "0";
 	}
 
-	$sZeichen = substr($sAmount, -3, 1);
+	$sZeichen = substr((string) $sAmount, -3, 1);
 	if ($sZeichen == '.' || $sZeichen == ',')
 	{
-		$sLastTwo	= substr($sAmount, strlen($sAmountum) - 2, strlen($sAmount));
-		$sFirst 	= substr($sAmount, 0, strlen($sAmount) - 3);
+		$sLastTwo	= substr((string) $sAmount, strlen((string) $sAmountum) - 2, strlen((string) $sAmount));
+		$sFirst 	= substr((string) $sAmount, 0, strlen((string) $sAmount) - 3);
 		$sFirst		= str_replace('.', '', $sFirst);
 		$sFirst		= str_replace(',', '', $sFirst);
 		$sAmount = $sFirst . "." . $sLastTwo;
 	}
 	else
 	{
-		$sAmount = str_replace('.', '', $sAmount);
+		$sAmount = str_replace('.', '', (string) $sAmount);
 		$sAmount = str_replace(',', '', $sAmount);
 		$sAmount .= ".00";
 	}
@@ -299,14 +300,14 @@ function FormatMssqlDateTime($sDateTime)
 	$sMin  = "";
 	$sSek  = "";
 
-	list ($sJahr, $sMon, $sRest) = explode("-", $sDateTime);
-	list ($sTag, $sZeit) = explode(" ", $sRest);
-	list ($sStd, $sMin, $sSek) = explode(":", $sZeit);
+	[$sJahr, $sMon, $sRest] = explode("-", $sDateTime);
+	[$sTag, $sZeit] = explode(" ", $sRest);
+	[$sStd, $sMin, $sSek] = explode(":", $sZeit);
 	if (($sTag + $sMon + $sJahr) == 0)
 		return "";
 	else
 	{
-		setlocale(LC_TIME, array('de_DE', 'German_Germany'));
+		setlocale(LC_TIME, ['de_DE', 'German_Germany']);
 		return strftime("%c", mktime($sStd, $sMin, $sSek, $sMon, $sTag, $sJahr));
 	}
 } // FormatMssqlDateTime()
@@ -325,11 +326,11 @@ function FormatMssqlDateTime($sDateTime)
 
 function GetFirstWordFromString($sString, $nMaxLen)
 {
-	if (($nPos = strpos($sString, ' ')) != false)
+	if (($nPos = strpos((string) $sString, ' ')) != false)
 	{
 		if ($nPos > $nMaxLen)
 			$nPos = $nMaxLen;
-		$sWord = substr($sString, 0, $nPos);
+		$sWord = substr((string) $sString, 0, $nPos);
 		return $sWord;
 	}
 	return $sString;
@@ -451,7 +452,7 @@ function MSSqlRealEscapeString($sVar)
 
 function MyEscapeString($sVar)
 {
-	return str_replace("'", "\'", $sVar);
+	return str_replace("'", "\'", (string) $sVar);
 } // MyEscapeString()
 
 
@@ -603,7 +604,7 @@ function ProtocN($sText, $sWert, $bInt = false, $sFunction = "", $sLine = "", $s
 
 function RemoveInvalidChars($sInputString)
 {
-	return preg_replace("/[^0-9a-zA-Z \-\_\.]/", "_", $sInputString);
+	return preg_replace("/[^0-9a-zA-Z \-\_\.]/", "_", (string) $sInputString);
 } // RemoveInvalidChars()
 
 
@@ -620,7 +621,7 @@ function SaveGetValues($aGetData)
 {
 	$sGetStr	= "";
 	$bFirst 	= true;
-	$aCheckArr	= array();
+	$aCheckArr	= [];
 
 	foreach($aGetData as $nKey => $sValue)
 	{
@@ -732,7 +733,7 @@ function Str2Hex($sStr)
 	if (trim($sStr) != "")
 	{
 		$xHex = "";
-		$nLength = strlen($sStr);
+		$nLength = strlen((string) $sStr);
 
 		for ($i = 0; $i < $nLength; $i++)
 		{

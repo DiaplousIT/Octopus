@@ -3,12 +3,12 @@ require('../fpdf.php');
 
 class PDF extends FPDF
 {
-var $B;
-var $I;
-var $U;
-var $HREF;
+public $B;
+public $I;
+public $U;
+public $HREF;
 
-function PDF($orientation='P', $unit='mm', $size='A4')
+function __construct($orientation='P', $unit='mm', $size='A4')
 {
 	// Call parent constructor
 	$this->FPDF($orientation,$unit,$size);
@@ -22,7 +22,7 @@ function PDF($orientation='P', $unit='mm', $size='A4')
 function WriteHTML($html)
 {
 	// HTML parser
-	$html = str_replace("\n",' ',$html);
+	$html = str_replace("\n",' ',(string) $html);
 	$a = preg_split('/<(.*)>/U',$html,-1,PREG_SPLIT_DELIM_CAPTURE);
 	foreach($a as $i=>$e)
 	{
@@ -38,13 +38,13 @@ function WriteHTML($html)
 		{
 			// Tag
 			if($e[0]=='/')
-				$this->CloseTag(strtoupper(substr($e,1)));
+				$this->CloseTag(strtoupper(substr((string) $e,1)));
 			else
 			{
 				// Extract attributes
 				$a2 = explode(' ',$e);
 				$tag = strtoupper(array_shift($a2));
-				$attr = array();
+				$attr = [];
 				foreach($a2 as $v)
 				{
 					if(preg_match('/([^=]*)=["\']?([^"\']*)/',$v,$a3))
@@ -81,7 +81,7 @@ function SetStyle($tag, $enable)
 	// Modify style and select corresponding font
 	$this->$tag += ($enable ? 1 : -1);
 	$style = '';
-	foreach(array('B', 'I', 'U') as $s)
+	foreach(['B', 'I', 'U'] as $s)
 	{
 		if($this->$s>0)
 			$style .= $s;

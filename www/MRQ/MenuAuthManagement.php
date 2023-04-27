@@ -29,19 +29,19 @@
 //---
 //- In diesem Modul enthaltene Funktionen
 //---
-/*
-ShowMenu();
-GetMenuSpalten();
-SaveMenuAuthManagement();
-SelectAuthUser();
-GetAccessByMenuAndUser();
-GetAccessByUserId();
-*/
+    /*
+    ShowMenu();
+    GetMenuSpalten();
+    SaveMenuAuthManagement();
+    SelectAuthUser();
+    GetAccessByMenuAndUser();
+    GetAccessByUserId();
+    */
 
 
-require_once('lib/constant.php'); 									// Datenbankverbindung aufbauen
-require_once('lib/wuerth.php');										// Lib Funktionen
-require_once('lib/functions.php');									// Locale Lib Funktion
+    require_once('lib/constant.php');                                    // Datenbankverbindung aufbauen
+    require_once('lib/wuerth.php');                                        // Lib Funktionen
+    require_once('lib/functions.php');                                    // Locale Lib Funktion
 
 
 //ShowGET();
@@ -51,73 +51,77 @@ require_once('lib/functions.php');									// Locale Lib Funktion
 //---
 //- Vars belegen
 //---
-$nUID			= $_SESSION['UID'];									// User ID
-$aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
-$nBerID			= -1;												// BerechtigungsID
-$nMenuID		= $_GET['B'];										// MenuID
-$sName			= "MenuAuthManagement";								// Name HTML Funktion
-$sHelpFile		= "";												// Hilfedatei
-$sOriginalFile  = basename(__FILE__);								// Original Filename
-$sMode 			= $_GET['mode'];									// Modus uebernehmen
-$sKey			= $_GET['key'];										// Datensatznummer
-$sTable			= "Menu";											// DB Tabellenname
-$sTitle			= "Menu Access Management";							// Fenstertitel
-$sMsg			= "";												// Feld fuer Messages
-$bDeb			= false;
-$aMenu			= array();
-$aSpalte		= array();
+    $nUID = $_SESSION['UID'];                                    // User ID
+    $aBerechtigung = $_SESSION['Auth'];                                // Berechtigungsarray
+    $nBerID = -1;                                                // BerechtigungsID
+    $nMenuID = $_GET['B'];                                        // MenuID
+    $sName = "MenuAuthManagement";                                // Name HTML Funktion
+    $sHelpFile = "";                                                // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                                // Original Filename
+    $sMode = $_GET['mode'];                                    // Modus uebernehmen
+    $sKey = $_GET['key'];                                        // Datensatznummer
+    $sTable = "Menu";                                            // DB Tabellenname
+    $sTitle = "Menu Access Management";                            // Fenstertitel
+    $sMsg = "";                                                // Feld fuer Messages
+    $bDeb = false;
+    $aMenu = [];
+    $aSpalte = [];
 
 
 //---
 //- BerechtigungsID ermitteln
 //---
-if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
-	die("Not authorized to use!!");
+    if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1) {
+        die("Not authorized to use!!");
+    }
 
-if ($_SESSION['CsrfToken'] == '')
-	$_SESSION['CsrfToken'] = md5(uniqid(rand(), true));
+    if ($_SESSION['CsrfToken'] == '') {
+        $_SESSION['CsrfToken'] = md5(uniqid(random_int(0, mt_getrandmax()), true));
+    }
 
 
 //---
 // ein Client darf hier nur seine eigenen User sehen
 //---
-$aUserData1		= GetUserDetailsByUserId($nUID); 					// Daten des handelnden Users holen
+    $aUserData1 = GetUserDetailsByUserId($nUID);                    // Daten des handelnden Users holen
 
-$bAdmin  = strtoupper($aUserData1[1]['position']) == "ADMIN";
-$bIntern = strtoupper($aUserData1[1]['position']) == "EDIT_INTERN";
-$bExtern = strtoupper($aUserData1[1]['position']) == "EDIT_EXTERN";
+    $bAdmin = strtoupper($aUserData1[1]['position']) == "ADMIN";
+    $bIntern = strtoupper($aUserData1[1]['position']) == "EDIT_INTERN";
+    $bExtern = strtoupper($aUserData1[1]['position']) == "EDIT_EXTERN";
 
-if (!$bAdmin && !$bIntern)  
-{
-	if (isset($aUserData1[1]['fk_company']) && $aUserData1[1]['fk_company'] != '') 
-		$nClientId = $aUserData1[1]['fk_company'];
-	else
-		$nClientId = 0;												// das ist MRQ!
-}
+    $nClientId = 0;
+    if (!$bAdmin && !$bIntern) {
+        if (isset($aUserData1[1]['fk_company']) && $aUserData1[1]['fk_company'] != '') {
+            $nClientId = $aUserData1[1]['fk_company'];
+        } else {
+            $nClientId = 0;
+        }                                                // das ist MRQ!
+    }
 
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_GET['deb'])	? $bDeb 	= true : "";
-isset($_GET['u'])  && $_GET['u']  != ""  ? $nUserID  = $_GET['u'] 				: $nUserID = 0;			// User ID aus GET
-isset($_POST['u']) && $_POST['u'] != ""  ? $nUserID  = SecureInput($_POST['u']) : "";					// 		oder POST speichern
-isset($_GET['n'])  && $_GET['n']  == "1" ? $bNewUser = true						: $bNewUser = false;	// Neuer User mit Defaulteinstellungen
+    isset($_GET['deb']) ? $bDeb = true : "";
+    isset($_GET['u']) && $_GET['u'] != "" ? $nUserID = $_GET['u'] : $nUserID = 0;            // User ID aus GET
+    isset($_POST['u']) && $_POST['u'] != "" ? $nUserID = SecureInput(
+        $_POST['u']
+    ) : "";                    // 		oder POST speichern
+    isset($_GET['n']) && $_GET['n'] == "1" ? $bNewUser = true : $bNewUser = false;    // Neuer User mit Defaulteinstellungen
 
-$aUserData2		= GetUserDetailsByUserId($nUserID);					// Daten des gewaehlten(!) Users lesen
-$sRoleID 		= $aUserData2[1]['role'];
-$nParentId		= $aUserData2[1]['fk_parent'];
+    $aUserData2 = GetUserDetailsByUserId($nUserID);                    // Daten des gewaehlten(!) Users lesen
+    $sRoleID = $aUserData2[1]['role'];
+    $nParentId = $aUserData2[1]['fk_parent'];
 
-if ($sMode == "save") 
-{
-	$sMsg = SaveMenuAuthManagement($_POST, $nUserID, $sTable, $sRoleID);	// Neue Einstellungen speichern
-}
+    if ($sMode == "save") {
+        $sMsg = SaveMenuAuthManagement($_POST, $nUserID, $sTable, $sRoleID);    // Neue Einstellungen speichern
+    }
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 			function new_save_doit(mode, key, menu)
 			{
@@ -135,7 +139,7 @@ $sJs =  "
 					return;
 				}
 
-				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode='+mode+'&key='+key+'&m='+menu;
+				document.data.action='".$sOriginalFile."?B=".$nMenuID."&mode='+mode+'&key='+key+'&m='+menu;
 				document.data.submit();
 			} // new_save_doit()
 
@@ -151,7 +155,7 @@ $sJs =  "
 				{
 					o.innerHTML = '&nbsp;reading data ...';
 				}
-			 	self.location='". $sOriginalFile ."?B=". $nMenuID ."&u='+value; 
+			 	self.location='".$sOriginalFile."?B=".$nMenuID."&u='+value; 
 			} // UserChanged
 
 		";
@@ -160,40 +164,39 @@ $sJs =  "
 //---
 //- HTML Header Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);		// HTML Header aufbauen (lib)
-HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg);
-SelectAuthUser($nMenuID, $nUserID, $sOriginalFile, $sRoleID, $nClientId, $bAdmin, $bIntern, $bExtern);
+    HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);        // HTML Header aufbauen (lib)
+    HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg);
+    SelectAuthUser($nMenuID, $nUserID, $sOriginalFile, $sRoleID, $nClientId, $bAdmin, $bIntern, $bExtern);
 
 
 //---
 //- Menu Eigener Daten-/Tabellenbereich 
 //---
-if ($nUserID > 0)													// Accessverwaltung nur anzeigen, wenn Benutzer bekannt.
-{
-	if (($bAdmin == 0 && $bIntern == 0) && (strtoupper(GetPositionByUserId($nUserID)) != "EDIT_EXTERN"))
-		die("Not authorized to use!!");
-	
-	$aMenu  = GetMenuDataFromDb($sRoleID);							// Menuedaten aus DB holen
-	//DebugArray($aMenu, "DataFromDb - aMenu");						// Debugausgabe des Arrays
-	// ggf. das Menue reduzieren um diejenigen Menuepunkte, fuer die der Parent (Sub-Admin) keine Berechtigung hat
-	$aMenu	= CheckParentAccess($aMenu, $nParentId);	
-	//DebugArray($aMenu, "nach CheckParentAccess - aMenu");			// Debugausgabe des Arrays
-	ShowMenu($aMenu, $aBerechtigung, $nUserID, $nParentId);			// Menue anzeigen
-}
+    if ($nUserID > 0)                                                    // Accessverwaltung nur anzeigen, wenn Benutzer bekannt.
+    {
+        if (($bAdmin == 0 && $bIntern == 0) && (strtoupper(GetPositionByUserId($nUserID)) != "EDIT_EXTERN")) {
+            die("Not authorized to use!!");
+        }
+
+        $aMenu = GetMenuDataFromDb($sRoleID);                            // Menuedaten aus DB holen
+        //DebugArray($aMenu, "DataFromDb - aMenu");						// Debugausgabe des Arrays
+        // ggf. das Menue reduzieren um diejenigen Menuepunkte, fuer die der Parent (Sub-Admin) keine Berechtigung hat
+        $aMenu = CheckParentAccess($aMenu, $nParentId);
+        //DebugArray($aMenu, "nach CheckParentAccess - aMenu");			// Debugausgabe des Arrays
+        ShowMenu($aMenu, $aBerechtigung, $nUserID, $nParentId);            // Menue anzeigen
+    }
 
 
 //---
 //- HTML Foot Bereich erzeugen
 //---
-HtmlBodyFoot($sName);												// HTML Bodyende (lib)
-HtmlFoot($sName);													// HTML Seitenende (lib)
-
+    HtmlBodyFoot($sName);                                                // HTML Bodyende (lib)
+    HtmlFoot($sName);                                                    // HTML Seitenende (lib)
 
 
 //---
 //- Funktionen --------------------------------------------------------------
 //--- 
-
 
 
 //---------------------------------------------------------------------------
@@ -212,101 +215,184 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //-						- 2nd Headline mit Abstand "H" eingebunden			-
 //---------------------------------------------------------------------------
 
-function ShowMenu($aMenu, $aBerechtigung, $nUserID, $nParentId, $bNewUser = false)
-{
-	$nLine	= 1;
+    function ShowMenu($aMenu, $aBerechtigung, $nUserID, $nParentId, $bNewUser = false)
+    {
+        $nLine = 1;
 
-	HtmlSubTableStart();											// Neue Tabelle
-	HTMLSpaceline("ohne_rahmen", 8, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
-	echo "<TR>\n";
-	
-	for ($i = 1; $i <= MENU_SPALTEN; $i++)							// Ueber jede Spalte
-	{
-		$aSpalte = GetMenuSpalten($aMenu, $i);						// Spaltendaten ermitteln
-	
-		echo "	<TD class='ohne_rahmen' style='vertical-align:top;'>\n";			// Spalte anlegen	
-		echo "		<TABLE class='table' cellSpacing=1 cellPadding=1 style='border:solid 1px;'>\n";		// Eine eigene Tabelle je Spalte
-		echo "		<TR>\n";
-		echo "		<TD class='ohne_rahmen' rowspan=2>&nbsp;</TD>\n";
-		echo "		<TD class='ohne_rahmen' colspan=2 align=center> Access </TD>\n";
-		echo "		</TR>\n";
-		echo "		<TR>\n";
-		echo "		<TD class='ohne_rahmen norm_text' style='text-align:center;'> Show </TD>\n";
-		echo "		<TD class='ohne_rahmen norm_text' style='text-align:center;'> Write </TD>\n";
-		echo "		</TR>\n";
+        HtmlSubTableStart();                                            // Neue Tabelle
+        HTMLSpaceline("ohne_rahmen", 8, 1, 15);                            // Leerzeile ausgeben (Abstand)
 
-		if (empty($aSpalte))
-		{
-			echo "		<TR>\n";
-			HtmlMakeInputField("mm:0:leer:0", "button", "menu_headbutton", "-", true, "", "", "", 1, "class=ohne_rahmen");
-			echo "<TD class='ohne_rahmen norm_text'> &nbsp; </TD>\n";
-			echo "<TD class='ohne_rahmen norm_text'> &nbsp; </TD>\n";
-			echo "		</TR>\n";
-		}
-		
-		foreach($aSpalte AS $sKey => $sEntry)						// Spalteninhalt ausgeben
-		{
-			//protoc("Menu.php - ShowMenu: sEntry", print_r($sEntry, true), DEBUG_LOGFILE);
-			$sText = $sEntry['Text'];
-			
-			if ($sEntry['Abstand'] == -1)							// Deaktiviert ??
-				continue;
-				
-			if (($sEntry['Line'] != 0) && ($sEntry['Line'] > ($nLine + 1)))
-			{
-				$sEntry['Abstand'] == "H" ? $nAbstand = 40 : $nAbstand = $sEntry['Abstand'];
-				HTMLSpaceline("td_ohneRahmen", 0, 1, $nAbstand);
-			}
+        echo "<TR>\n";
 
-			$nLine 		 = $sEntry['Line'];
-			$aMenuAccess = GetAccessByMenuAndUser($sEntry['ID'], $nUserID);
-			//DebugArray($aMenuAccess);		// Debugausgabe des Arrays
+        for ($i = 1; $i <= MENU_SPALTEN; $i++)                            // Ueber jede Spalte
+        {
+            $aSpalte = GetMenuSpalten($aMenu, $i);                        // Spaltendaten ermitteln
 
-			if ($nParentId > 0)
-			{							
-				$aParentAccess = GetAccessByMenuAndUser($sEntry['ID'], $nParentId);
-				//DebugArray($aParentAccess);						// Debugausgabe des Arrays
-			} 
-			else
-				$aParentAccess = array();
-			
-			if (($sEntry['Line'] == 0) ||							// Ueberschrift ??
-				($sEntry['Abstand'] == "H"))						// Sub Ueberschrift ?
-			{
-				echo "<TR>\n";
-				HtmlMakeInputField("mm:".$sEntry['ID'].":".$aMenuAccess[1][ID],	 "button",   "menu_headbutton",  $sText, true, "", "", "", 1, "class=ohne_rahmen", "", false, 0, false);
-				$aMenuAccess[1][Activ] == 1 ? $sSelected = "checked" : $sSelected = "";
-				HtmlMakeInputField("mas:".$sEntry['ID'].":".$aMenuAccess[1][ID], "checkbox", "ohne_rahmen", 1, true, "", $sSelected, "", 1, "class=ohne_rahmen", "", false, 0, false);
-				echo "<TD class='ohne_rahmen' colspan=2> &nbsp; </TD>\n";
-				echo "</TR>\n";
-				HTMLSpaceline("ohne_rahmen", 0, "1", "6");
-			}
-			else
-			{ 
-				echo "<TR>\n";
-				HtmlMakeInputField("mm:".$sEntry['ID'].":".$aMenuAccess[1][ID],	 "button",	"menu_input", $sText, true, "", "", "", 1, "class=ohne_rahmen", "", false, 0, false);
-				$aMenuAccess[1][Activ] == 1 ? $sSelected = "checked" : $sSelected = "";
-				HtmlMakeInputField("mas:".$sEntry['ID'].":".$aMenuAccess[1][ID], "checkbox", "", 1, true, "", $sSelected, "", 1, "class=ohne_rahmen", "", false, 0, false);
-				if (empty($aParentAccess) || $aParentAccess[1]['RW'] == 1) {
-					$aMenuAccess[1][RW] == 1 ? $sSelected = "checked" : $sSelected = "";
-					HtmlMakeInputField("maw:".$sEntry['ID'].":".$aMenuAccess[1][ID], "checkbox", "", 1, true, "", $sSelected, "", 1, "class=ohne_rahmen", "", false, 0, false);
-				} else {
-					echo "<TD class='ohne_rahmen' colspan=2> &nbsp; </TD>\n";
-				}
-				echo "</TR>\n";
-			}
-		} // foreach
-		echo "		</TABLE>\n";									// Spaltentabelle Schliessen
-		echo "	</TD>\n";											// Spalte beenden
-	} // for
-	
-	HtmlMakeInputField("u", "hidden", "", $nUserID, true);
-	HtmlMakeInputField("CsrfT", "hidden", "", $_SESSION['CsrfToken'], true);
+            echo "	<TD class='ohne_rahmen' style='vertical-align:top;'>\n";            // Spalte anlegen
+            echo "		<TABLE class='table' cellSpacing=1 cellPadding=1 style='border:solid 1px;'>\n";        // Eine eigene Tabelle je Spalte
+            echo "		<TR>\n";
+            echo "		<TD class='ohne_rahmen' rowspan=2>&nbsp;</TD>\n";
+            echo "		<TD class='ohne_rahmen' colspan=2 align=center> Access </TD>\n";
+            echo "		</TR>\n";
+            echo "		<TR>\n";
+            echo "		<TD class='ohne_rahmen norm_text' style='text-align:center;'> Show </TD>\n";
+            echo "		<TD class='ohne_rahmen norm_text' style='text-align:center;'> Write </TD>\n";
+            echo "		</TR>\n";
 
-	echo "</TR>\n";													
-	HtmlSubTableEnd();												// Tabelle beenden
-} // ShowMenu()
+            if (empty($aSpalte)) {
+                echo "		<TR>\n";
+                HtmlMakeInputField(
+                    "mm:0:leer:0",
+                    "button",
+                    "menu_headbutton",
+                    "-",
+                    true,
+                    "",
+                    "",
+                    "",
+                    1,
+                    "class=ohne_rahmen"
+                );
+                echo "<TD class='ohne_rahmen norm_text'> &nbsp; </TD>\n";
+                echo "<TD class='ohne_rahmen norm_text'> &nbsp; </TD>\n";
+                echo "		</TR>\n";
+            }
+
+            foreach ($aSpalte AS $sKey => $sEntry)                        // Spalteninhalt ausgeben
+            {
+                //protoc("Menu.php - ShowMenu: sEntry", print_r($sEntry, true), DEBUG_LOGFILE);
+                $sText = $sEntry['Text'];
+
+                if ($sEntry['Abstand'] == -1)                            // Deaktiviert ??
+                {
+                    continue;
+                }
+
+                if (($sEntry['Line'] != 0) && ($sEntry['Line'] > ($nLine + 1))) {
+                    $sEntry['Abstand'] == "H" ? $nAbstand = 40 : $nAbstand = $sEntry['Abstand'];
+                    HTMLSpaceline("td_ohneRahmen", 0, 1, $nAbstand);
+                }
+
+                $nLine = $sEntry['Line'];
+                $aMenuAccess = GetAccessByMenuAndUser($sEntry['ID'], $nUserID);
+                //DebugArray($aMenuAccess);		// Debugausgabe des Arrays
+
+                if ($nParentId > 0) {
+                    $aParentAccess = GetAccessByMenuAndUser($sEntry['ID'], $nParentId);
+                    //DebugArray($aParentAccess);						// Debugausgabe des Arrays
+                } else {
+                    $aParentAccess = [];
+                }
+
+                if (($sEntry['Line'] == 0) ||                            // Ueberschrift ??
+                    ($sEntry['Abstand'] == "H"))                        // Sub Ueberschrift ?
+                {
+                    echo "<TR>\n";
+                    HtmlMakeInputField(
+                        "mm:".$sEntry['ID'].":".$aMenuAccess[1]['ID'],
+                        "button",
+                        "menu_headbutton",
+                        $sText,
+                        true,
+                        "",
+                        "",
+                        "",
+                        1,
+                        "class=ohne_rahmen",
+                        "",
+                        false,
+                        0,
+                        false
+                    );
+                    $aMenuAccess[1]['Activ'] == 1 ? $sSelected = "checked" : $sSelected = "";
+                    HtmlMakeInputField(
+                        "mas:".$sEntry['ID'].":".$aMenuAccess[1]['ID'],
+                        "checkbox",
+                        "ohne_rahmen",
+                        1,
+                        true,
+                        "",
+                        $sSelected,
+                        "",
+                        1,
+                        "class=ohne_rahmen",
+                        "",
+                        false,
+                        0,
+                        false
+                    );
+                    echo "<TD class='ohne_rahmen' colspan=2> &nbsp; </TD>\n";
+                    echo "</TR>\n";
+                    HTMLSpaceline("ohne_rahmen", 0, "1", "6");
+                } else {
+                    echo "<TR>\n";
+                    HtmlMakeInputField(
+                        "mm:".$sEntry['ID'].":".$aMenuAccess[1]['ID'],
+                        "button",
+                        "menu_input",
+                        $sText,
+                        true,
+                        "",
+                        "",
+                        "",
+                        1,
+                        "class=ohne_rahmen",
+                        "",
+                        false,
+                        0,
+                        false
+                    );
+                    $aMenuAccess[1]['Activ'] == 1 ? $sSelected = "checked" : $sSelected = "";
+                    HtmlMakeInputField(
+                        "mas:".$sEntry['ID'].":".$aMenuAccess[1]['ID'],
+                        "checkbox",
+                        "",
+                        1,
+                        true,
+                        "",
+                        $sSelected,
+                        "",
+                        1,
+                        "class=ohne_rahmen",
+                        "",
+                        false,
+                        0,
+                        false
+                    );
+                    if (empty($aParentAccess) || $aParentAccess[1]['RW'] == 1) {
+                        $aMenuAccess[1]['RW'] == 1 ? $sSelected = "checked" : $sSelected = "";
+                        HtmlMakeInputField(
+                            "maw:".$sEntry['ID'].":".$aMenuAccess[1]['ID'],
+                            "checkbox",
+                            "",
+                            1,
+                            true,
+                            "",
+                            $sSelected,
+                            "",
+                            1,
+                            "class=ohne_rahmen",
+                            "",
+                            false,
+                            0,
+                            false
+                        );
+                    } else {
+                        echo "<TD class='ohne_rahmen' colspan=2> &nbsp; </TD>\n";
+                    }
+                    echo "</TR>\n";
+                }
+            } // foreach
+            echo "		</TABLE>\n";                                    // Spaltentabelle Schliessen
+            echo "	</TD>\n";                                            // Spalte beenden
+        } // for
+
+        HtmlMakeInputField("u", "hidden", "", $nUserID, true);
+        HtmlMakeInputField("CsrfT", "hidden", "", $_SESSION['CsrfToken'], true);
+
+        echo "</TR>\n";
+        HtmlSubTableEnd();                                                // Tabelle beenden
+    } // ShowMenu()
 
 
 //---------------------------------------------------------------------------
@@ -322,22 +408,26 @@ function ShowMenu($aMenu, $aBerechtigung, $nUserID, $nParentId, $bNewUser = fals
 //-						- Ausnahme: Logout eingebunden						-
 //---------------------------------------------------------------------------
 
-function GetMenuSpalten($aMenu, $nSpalte)
-{
-	global $bDeb;
-	$aSpalte = array();
-	//protoc("MenuAuthManagement - GetMenuSpalten: nSpalte", $nSpalte, DEBUG_LOGFILE);
-	
-	foreach($aMenu AS $aMenuEntry)
-	{
-		$bDeb == true ? protoc("Menu.php - GetMenuSpalten: aMenuEntry", print_r($aMenuEntry, true), DEBUG_LOGFILE) : "";
-		if ($aMenuEntry['Spalte'] == $nSpalte)
-			$aSpalte[] = $aMenuEntry;
-	} // foreach
+    function GetMenuSpalten($aMenu, $nSpalte)
+    {
+        global $bDeb;
+        $aSpalte = [];
+        //protoc("MenuAuthManagement - GetMenuSpalten: nSpalte", $nSpalte, DEBUG_LOGFILE);
 
-	//protoc("MenuAuthManagement - GetMenuSpalten: aSpalte", print_r($aSpalte, true), DEBUG_LOGFILE);
-	return $aSpalte;
-} // GetMenuDataFromDb()
+        foreach ($aMenu AS $aMenuEntry) {
+            $bDeb == true ? protoc(
+                "Menu.php - GetMenuSpalten: aMenuEntry",
+                print_r($aMenuEntry, true),
+                DEBUG_LOGFILE
+            ) : "";
+            if ($aMenuEntry['Spalte'] == $nSpalte) {
+                $aSpalte[] = $aMenuEntry;
+            }
+        } // foreach
+
+        //protoc("MenuAuthManagement - GetMenuSpalten: aSpalte", print_r($aSpalte, true), DEBUG_LOGFILE);
+        return $aSpalte;
+    } // GetMenuDataFromDb()
 
 
 //---------------------------------------------------------------------------
@@ -353,22 +443,25 @@ function GetMenuSpalten($aMenu, $nSpalte)
 //-	change		:															-
 //---------------------------------------------------------------------------
 
-function CheckParentAccess($aMenu, $nParentId) 
-{
-	if (!($nParentId > 0))											// nothing to do
-		return $aMenu; 
+    function CheckParentAccess($aMenu, $nParentId)
+    {
+        if (!($nParentId > 0))                                            // nothing to do
+        {
+            return $aMenu;
+        }
 
-	$aMenu2 = array();
-	foreach($aMenu AS $aMenuEntry)
-	{
-		//ProtocN("LIB: aMenuEntry['ID']", $aMenuEntry['ID'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		$nAuth = GetMenuAccess($aMenuEntry['ID'], $nParentId);
+        $aMenu2 = [];
+        foreach ($aMenu AS $aMenuEntry) {
+            //ProtocN("LIB: aMenuEntry['ID']", $aMenuEntry['ID'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+            $nAuth = GetMenuAccess($aMenuEntry['ID'], $nParentId);
 
-		if ($nAuth == 1)
-			$aMenu2[] = $aMenuEntry;
-	} // foreach
-	return $aMenu2;
-} // CheckParentAccess
+            if ($nAuth == 1) {
+                $aMenu2[] = $aMenuEntry;
+            }
+        } // foreach
+
+        return $aMenu2;
+    } // CheckParentAccess
 
 
 //---------------------------------------------------------------------------
@@ -386,105 +479,104 @@ function CheckParentAccess($aMenu, $nParentId)
 //-						- split() gegen preg_split() ausgetauscht			-
 //---------------------------------------------------------------------------
 
-function SaveMenuAuthManagement($aPostData, $nUserID, $sTable, $sRoleID)
-{
-	$sMsg		 = "";												// Message String
-	$nMenuId 	 = GetMenuID("logout.php", $sRoleID);				// Menue ID ermitteln
-	$nUserMenuId = GetMenuID("UserVerwaltung.php", $sRoleID);		// Menue ID UserVerwaltung
-	$aOldAccess  = GetAccessByUserId($nUserID);						// Alle alten Eintraege aus DB lesen
-	//DebugArray($aOldAccess);										// Debugausgabe des Arrays
+    function SaveMenuAuthManagement($aPostData, $nUserID, $sTable, $sRoleID)
+    {
+        $sMsg = "";                                                // Message String
+        $nMenuId = GetMenuID("logout.php", $sRoleID);                // Menue ID ermitteln
+        $nUserMenuId = GetMenuID("UserVerwaltung.php", $sRoleID);        // Menue ID UserVerwaltung
+        $aOldAccess = GetAccessByUserId($nUserID);                        // Alle alten Eintraege aus DB lesen
+        //DebugArray($aOldAccess);										// Debugausgabe des Arrays
 
 
 //---
 //- CSRF Pruefung
 //---
-	$sCsrfT		= SecureInput($aPostData['CsrfT']);
+        $sCsrfT = SecureInput($aPostData['CsrfT']);
 
-	if ($sCsrfT != $_SESSION['CsrfToken'])
-	{
-		header("Location:Menu.php");
-		return "Not authorized to use!!";
-	}
+        if ($sCsrfT != $_SESSION['CsrfToken']) {
+            header("Location:Menu.php");
+
+            return "Not authorized to use!!";
+        }
 
 
 //---
 //- Werte aus POST Array zerlegen und in ein eigenes Array schreiben
 //---
-	foreach ($aPostData AS $nPostKey => $sPostVar)					// Variablen aus POST herausziehen
-	{
-		//printf("nPostKey=(%s), sPostVar=(%s)<br>\n", $nPostKey, $sPostVar);
-		if (strlen($nPostKey) >= 4) 
-		{
-			if (substr_compare($nPostKey, "mas:", 0, 4) === 0)		// Kennzeichen SHOW im POST Var enthalten ?
-			{
-				$aTmp = preg_split('/[\:]+/', $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
-				$sIdentifier = $aTmp[0];
-				$nMenuID	 = $aTmp[1];
-				$nDsNr		 = $aTmp[2];
-				//printf("sIdentifier=(%s), $nMenuID=(%s), nDsNr=(%s), sPostVar=(%s)<br>\n", $sIdentifier, $nMenuID, $nDsNr, print_r($sPostVar, true));
-				$aMenuAccess[$nDsNr] = $sPostVar;					// Schluesselwort + Wert ins Array schreiben 
-			}
-			elseif (substr_compare($nPostKey, "maw:", 0, 4) === 0)	// Kennzeichen RW im POST Var enthalten ?
-			{
-				$aTmp = preg_split('/[\:]+/', $nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
-				$sIdentifier = $aTmp[0];
-				$nMenuID	 = $aTmp[1];
-				$nDsNr		 = $aTmp[2];
-				//printf("sIdentifier=(%s), $nMenuID=(%s), nDsNr=(%s), sPostVar=(%s)<br>\n", $sIdentifier, $nMenuID, $nDsNr, print_r($sPostVar, true));
-				$aWriteAccess[$nDsNr] = $sPostVar;					// Schluesselwort + Wert ins Array schreiben 
-			}
-		}
-	} // foreach
+        foreach ($aPostData AS $nPostKey => $sPostVar)                    // Variablen aus POST herausziehen
+        {
+            //printf("nPostKey=(%s), sPostVar=(%s)<br>\n", $nPostKey, $sPostVar);
+            if (strlen((string)$nPostKey) >= 4) {
+                if (substr_compare($nPostKey, "mas:", 0, 4) === 0)        // Kennzeichen SHOW im POST Var enthalten ?
+                {
+                    $aTmp = preg_split('/[\:]+/', (string)$nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    $sIdentifier = $aTmp[0];
+                    $nMenuID = $aTmp[1];
+                    $nDsNr = $aTmp[2];
+                    //printf("sIdentifier=(%s), $nMenuID=(%s), nDsNr=(%s), sPostVar=(%s)<br>\n", $sIdentifier, $nMenuID, $nDsNr, print_r($sPostVar, true));
+                    $aMenuAccess[$nDsNr] = $sPostVar;                    // Schluesselwort + Wert ins Array schreiben
+                } elseif (substr_compare($nPostKey, "maw:", 0, 4) === 0)    // Kennzeichen RW im POST Var enthalten ?
+                {
+                    $aTmp = preg_split('/[\:]+/', (string)$nPostKey, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    $sIdentifier = $aTmp[0];
+                    $nMenuID = $aTmp[1];
+                    $nDsNr = $aTmp[2];
+                    //printf("sIdentifier=(%s), $nMenuID=(%s), nDsNr=(%s), sPostVar=(%s)<br>\n", $sIdentifier, $nMenuID, $nDsNr, print_r($sPostVar, true));
+                    $aWriteAccess[$nDsNr] = $sPostVar;                    // Schluesselwort + Wert ins Array schreiben
+                }
+            }
+        } // foreach
 
 
 //---
 //- Neue Berechtigungen in die Datenbank schreiben
 //---
-	foreach ($aOldAccess AS $nOldKey => $sOldVar)
-	{
-		$aMenuAccess[$sOldVar['ID']]  != "" 	?  $nMenuVal  = 1 	: 	$nMenuVal  = 0;
-		$aWriteAccess[$sOldVar['ID']] != "" 	?  $nWriteVal = 1 	: 	$nWriteVal = 0;
+        foreach ($aOldAccess AS $nOldKey => $sOldVar) {
+            $aMenuAccess[$sOldVar['ID']] != "" ? $nMenuVal = 1 : $nMenuVal = 0;
+            $aWriteAccess[$sOldVar['ID']] != "" ? $nWriteVal = 1 : $nWriteVal = 0;
 
 
 //---
 //- AUSNAHMEN......
 //- Zur Sicherheit, damit sich der Admin nicht selbst aussperrt, wird ihm immer Schreibrecht auf Benutzerverwaltung gegeben.
 //---
-		if ((strtoupper(GetGroupByUserId($nUserID)) == "ADMIN") && ($sOldVar['MenuID'] == $nUserMenuId))
-			$nWriteVal = 1;
+            if ((strtoupper(GetGroupByUserId($nUserID)) == "ADMIN") && ($sOldVar['MenuID'] == $nUserMenuId)) {
+                $nWriteVal = 1;
+            }
 
 
 //---
 //- Programmende wird immer zur Verfuegung gestellt.
 //---
-		if ($sOldVar['MenuID'] == $nMenuId)
-			$nMenuVal = 1;
-			
+            if ($sOldVar['MenuID'] == $nMenuId) {
+                $nMenuVal = 1;
+            }
+
 
 //---
 //- SQL Query erstellen
 //---
-		$sSql = "	UPDATE	Berechtigungen
-					SET 	Activ	= '". $nMenuVal ."',
-							RW		= '". $nWriteVal ."'
-					WHERE	ID = ". $sOldVar['ID'] ."
+            $sSql = "	UPDATE	Berechtigungen
+					SET 	Activ	= '".$nMenuVal."',
+							RW		= '".$nWriteVal."'
+					WHERE	ID = ".$sOldVar['ID']."
 				;";
-		//ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		$db = new db();
-		$aDbResult	= $db->execute($sSql);							// Query ausfuehren
-		unset($db);
+            //ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+            $db = new db();
+            $aDbResult = $db->execute($sSql);                            // Query ausfuehren
+            unset($db);
 
 
-		if ($aDbResult == false)
-		{
-			protoc("LandingStore: Problems occurred when saving sSqlUnion", $sSqlUnion, "Err.log");
-			$sMsg .= "LandingStore: Problems occurred when saving sSqlUnion<br>";
-		}
-		
-	} // foreach
-	$sMsg = $sMsg == "" ? "Save complete" : "";
-	return $sMsg;
-} // SaveMenuAuthManagement()
+            if ($aDbResult == false) {
+                protoc("LandingStore: Problems occurred when saving sSqlUnion", $sSqlUnion, "Err.log");
+                $sMsg .= "LandingStore: Problems occurred when saving sSqlUnion<br>";
+            }
+
+        } // foreach
+        $sMsg = $sMsg == "" ? "Save complete" : "";
+
+        return $sMsg;
+    } // SaveMenuAuthManagement()
 
 
 //---------------------------------------------------------------------------
@@ -506,54 +598,54 @@ function SaveMenuAuthManagement($aPostData, $nUserID, $sTable, $sRoleID)
 //-						- $bIntern, $bExtern zugefuegt						-
 //---------------------------------------------------------------------------
 
-function SelectAuthUser($nMenuID, $nUserID, $sOriginalFile, $sRoleID, $nClientId, $bAdmin, $bIntern, $bExtern)
-{
-	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	$aUserIdListe = array();
+    function SelectAuthUser($nMenuID, $nUserID, $sOriginalFile, $sRoleID, $nClientId, $bAdmin, $bIntern, $bExtern)
+    {
+        $sWhereAdd = null;
+        HTMLSpaceline("ohne_rahmen", 1, 1, 15);                            // Leerzeile ausgeben (Abstand)
+        $aUserIdListe = [];
 
-	if ((string)$nClientId != '') 
-	{
-		if ($nClientId == 0) 
-			$sWhereAdd = " WHERE (fk_company IS NULL OR fk_company = 0)";
-		else
-			$sWhereAdd = " WHERE fk_company = ". $nClientId ."";
-	}
+        if ((string)$nClientId != '') {
+            if ($nClientId == 0) {
+                $sWhereAdd = " WHERE (fk_company IS NULL OR fk_company = 0)";
+            } else {
+                $sWhereAdd = " WHERE fk_company = ".$nClientId."";
+            }
+        }
 
-	if (!$bAdmin)
-	{
-		if ($sWhereAdd != "") 
-			$sWhereAdd .= " AND position != 'admin'";
-		else 
-			$sWhereAdd = " WHERE position != 'admin'";
-	}
+        if (!$bAdmin) {
+            if ($sWhereAdd != "") {
+                $sWhereAdd .= " AND position != 'admin'";
+            } else {
+                $sWhereAdd = " WHERE position != 'admin'";
+            }
+        }
 
-	$sSql	= 	"	SELECT		User_ID			AS	UserID
+        $sSql = "	SELECT		User_ID			AS	UserID
 								, LoginName		AS	Name
 					FROM		lov_user
-					". $sWhereAdd ."
+					".$sWhereAdd."
 					ORDER BY name
-				;";	
-	//ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+				;";
+        //ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	$db 	= new db();
-	$aUsers = $db->GetDBAssoc($sSql);
-	unset($db);
-	
-	echo "<TD class='norm_text ohne_rahmen'> Select User:\n";
-	echo "<SELECT class=width_180px name='user' id='user' onChange=\"UserChanged(this);\">\n";
-	echo "<OPTION value=''> </OPTION>\n";
+        $db = new db();
+        $aUsers = $db->GetDBAssoc($sSql);
+        unset($db);
 
-	foreach ($aUsers AS $aUser)
-	{
-		$nUserID == $aUser['UserID'] ? $sSelect = " selected" : $sSelect = "";
-		echo "<OPTION value='". $aUser['UserID'] ."' ". $sSelect ."> ". $aUser['Name'] ."</OPTION>\n";
-	} // foreach
+        echo "<TD class='norm_text ohne_rahmen'> Select User:\n";
+        echo "<SELECT class=width_180px name='user' id='user' onChange=\"UserChanged(this);\">\n";
+        echo "<OPTION value=''> </OPTION>\n";
 
-	echo "</select>\n";
-	$sText = $nUserID != 0 ? RoleId2Text($sRoleID) : '';
-	echo "<span id='role' class='info'>&nbsp;".$sText."</span>";
-	echo "</TD>\n";
-} // SelectAuthUser()
+        foreach ($aUsers AS $aUser) {
+            $nUserID == $aUser['UserID'] ? $sSelect = " selected" : $sSelect = "";
+            echo "<OPTION value='".$aUser['UserID']."' ".$sSelect."> ".$aUser['Name']."</OPTION>\n";
+        } // foreach
+
+        echo "</select>\n";
+        $sText = $nUserID != 0 ? RoleId2Text($sRoleID) : '';
+        echo "<span id='role' class='info'>&nbsp;".$sText."</span>";
+        echo "</TD>\n";
+    } // SelectAuthUser()
 
 
 //---------------------------------------------------------------------------
@@ -566,22 +658,22 @@ function SelectAuthUser($nMenuID, $nUserID, $sOriginalFile, $sRoleID, $nClientId
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function GetAccessByMenuAndUser($nMenuID, $nUserID)
-{
-	$sSql = "	SELECT	ID, UserID, Activ, RW 
+    function GetAccessByMenuAndUser($nMenuID, $nUserID)
+    {
+        $sSql = "	SELECT	ID, UserID, Activ, RW 
 				FROM	Berechtigungen 
-				WHERE	MenuID='". $nMenuID ."' 
-						AND UserID='". $nUserID ."'
+				WHERE	MenuID='".$nMenuID."' 
+						AND UserID='".$nUserID."'
 			;";
-	
-	//ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
-	$db 	= new db();
-	$aAccess = $db->GetDBAssoc($sSql);
-	unset($db);
-	
-	return $aAccess;
-} // GetAccessByMenuAndUser()
+
+        //ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
+        $db = new db();
+        $aAccess = $db->GetDBAssoc($sSql);
+        unset($db);
+
+        return $aAccess;
+    } // GetAccessByMenuAndUser()
 
 
 //---------------------------------------------------------------------------
@@ -593,21 +685,21 @@ function GetAccessByMenuAndUser($nMenuID, $nUserID)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function GetAccessByUserId($nUserID)
-{
-	$sSql = "	SELECT	ID, UserID, MenuID, Activ, RW 
+    function GetAccessByUserId($nUserID)
+    {
+        $sSql = "	SELECT	ID, UserID, MenuID, Activ, RW 
 				FROM	Berechtigungen 
-				WHERE	UserID='". $nUserID ."'
+				WHERE	UserID='".$nUserID."'
 			;";
-	
-	//ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
-	$db 	= new db();
-	$aAccess = $db->GetDBAssoc($sSql);
-	unset($db);
 
-	return $aAccess;
-} // GetAccessByUserId()
+        //ProtocN("MenuAuthManagement: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
+        $db = new db();
+        $aAccess = $db->GetDBAssoc($sSql);
+        unset($db);
+
+        return $aAccess;
+    } // GetAccessByUserId()
 
 
 ?>

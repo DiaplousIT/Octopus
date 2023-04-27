@@ -544,6 +544,8 @@ HtmlFoot($sName);                                                   // HTML Seit
 
 function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $bWithRegion, $nListe, $nDsnr, $nPcaspId, $sFilename, $nPmscId, $nSmId, $nTypId, $sTmp)
 {
+    $sAllowedExt = null;
+    $nRegionId = null;
     $sFileAccept = "";
 
     $aAllowedFiles = GetAllowedFiles($sFileKat);                    // Erlaubte Extension ermitteln
@@ -642,7 +644,7 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
             HtmlMakeLabel('Comment:', 'ohne_rahmen text_norm');
             HtmlMakeInputField('comment', 'text', '', '', false, "text-align:left;width:300px;", '', '', 2, 'class=td_ohneRahmen');
             if ($bWithRegion == true)
-                SelectRegion($sOriginalFile, $nMenuID, $nClientID, $sFileKat, $nRegionId);
+                SelectRegion($sOriginalFile, $nMenuID, $nClientID);
             HtmlTrClose();                                          // TR Tag schliessen
             break;
     } // switch
@@ -760,123 +762,29 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
 
 function GetAllowedFiles($sFileKat)
 {
-    switch ($sFileKat)
-    {
-        case "AdmHelpFiles":
-        case "AdmSetHelpFiles":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "AdmLoginImage":
-            $aAllowedFiles = array('JPG', 'PNG');
-            break;
-
-        case "AMENDED_GUARDCON":                                    //                      - Amended Guardcon
-        case "AMENDED_RUF":                                         //                      - Amended RUF
-        case "AMENDED_SOP":                                         //                      - Amended SOP
-        case "AMENDED_ANY":                                         //                      - Amended Any
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "BIANNUAL_REPORT":
-        case "WEEKLY_REPORT":
-        case "CORONA_NEWS":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "BlankForm":
-            $aAllowedFiles = array('DOC', 'DOCX', 'PDF', 'XLS', 'XLSX');
-            break;
-
-        case "CompanyLogo":
-            $aAllowedFiles = array('JPG');
-            break;
-
-        case "MissionEmbark":
-            $aAllowedFiles = array('DOC', 'PDF');
-            break;
-
-        case "FSR":
-            $aAllowedFiles = array('PDF', 'TXT');
-            break;
-
-        case "GTM":
-            $aAllowedFiles = array('DOC', 'JPG', 'JPEG', 'PDF', 'XLS');
-            break;
-
-        case "FSREG":
-        case "MissionFolderPcasp":
-        case "MissionFolderWeapon":
-        case "MissionWaiver":
-        case "PirPmsc":                                             // Post Incident Report Pmsc (MF)
-        case "PmrPmsc":                                             // Post Mission Report Pmsc (MF)
-        case "PirReeder":                                           // Post Incident Report Reeder (MF)
-        case "PmrReeder":                                           // Post Mission Report Reeder (MF)
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "PCASP_PIC":
-            $aAllowedFiles = array('GIF', 'JPG', 'JPEG');
-            break;
-
-        case "PCASP_PASS":
-        case "PCASP_PASS2":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "PCASP_VAC":
-        case "PCASP_VAC1":
-        case "PCASP_VAC2":
-        case "PCASP_VISA":
-        case "PCASP_SMB":
-        case "PCASP_SMCARD":
-        case "PCASP_QUALI":
-        case "PCASP_DEFQUALI":
-        case "PCASP_QUALIFLAG":
-        case "PCASP_CV":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "PROPOSE_ADD":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "PuI":
-            $aAllowedFiles = array('DOC', 'GIF', 'JPG', 'JPEG', 'PDF');
-            break;
-
-        case "TERMS":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        case "TIMESHEET":
-            $aAllowedFiles = array('DOC', 'JPG', 'JPEG', 'PDF', 'TXT', 'XLS');
-            break;
-
-        case "TransitFolderFile":
-            $aAllowedFiles = array('DOC', 'PDF');
-            break;
-
-//- Weapons
-        case "PurchaseDocument":
-        case "ExportCertificate":
-        case "EUC":
-        case "OGCTL":
-        case "DecommissionCertificate":
-        case "SoldDestroyDoc":
-            $aAllowedFiles = array('DOC', 'PDF');
-            break;
-
-        case "VettingReportFile":
-        case "VettingCertificateFile":
-        case "VettingIsoFile":
-            $aAllowedFiles = array('PDF');
-            break;
-
-        default:
-            $aAllowedFiles = array();
-            break;
-    } // switch
+    $aAllowedFiles = match ($sFileKat) {
+        "AdmHelpFiles", "AdmSetHelpFiles" => ['PDF'],
+        "AdmLoginImage" => ['JPG', 'PNG'],
+        "AMENDED_GUARDCON", "AMENDED_RUF", "AMENDED_SOP", "AMENDED_ANY" => ['PDF'],
+        "BIANNUAL_REPORT", "WEEKLY_REPORT", "CORONA_NEWS" => ['PDF'],
+        "BlankForm" => ['DOC', 'DOCX', 'PDF', 'XLS', 'XLSX'],
+        "CompanyLogo" => ['JPG'],
+        "MissionEmbark" => ['DOC', 'PDF'],
+        "FSR" => ['PDF', 'TXT'],
+        "GTM" => ['DOC', 'JPG', 'JPEG', 'PDF', 'XLS'],
+        "FSREG", "MissionFolderPcasp", "MissionFolderWeapon", "MissionWaiver", "PirPmsc", "PmrPmsc", "PirReeder", "PmrReeder" => ['PDF'],
+        "PCASP_PIC" => ['GIF', 'JPG', 'JPEG'],
+        "PCASP_PASS", "PCASP_PASS2" => ['PDF'],
+        "PCASP_VAC", "PCASP_VAC1", "PCASP_VAC2", "PCASP_VISA", "PCASP_SMB", "PCASP_SMCARD", "PCASP_QUALI", "PCASP_DEFQUALI", "PCASP_QUALIFLAG", "PCASP_CV" => ['PDF'],
+        "PROPOSE_ADD" => ['PDF'],
+        "PuI" => ['DOC', 'GIF', 'JPG', 'JPEG', 'PDF'],
+        "TERMS" => ['PDF'],
+        "TIMESHEET" => ['DOC', 'JPG', 'JPEG', 'PDF', 'TXT', 'XLS'],
+        "TransitFolderFile" => ['DOC', 'PDF'],
+        "PurchaseDocument", "ExportCertificate", "EUC", "OGCTL", "DecommissionCertificate", "SoldDestroyDoc" => ['DOC', 'PDF'],
+        "VettingReportFile", "VettingCertificateFile", "VettingIsoFile" => ['PDF'],
+        default => [],
+    }; // switch
 
     return $aAllowedFiles;
 } // GetAllowedFiles()
@@ -899,11 +807,11 @@ function GetAllowedFiles($sFileKat)
 
 function MakeRandFilename($sFileName, &$sRandNo)
 {
-    if (($nPos = strrpos($sFileName, '.')) != false)
+    if (($nPos = strrpos((string) $sFileName, '.')) != false)
     {
-        $sFname = substr($sFileName, 0, $nPos);
-        $sFext = substr($sFileName, $nPos);
-        $sRandNo = mt_rand(10000, 99999);
+        $sFname = substr((string) $sFileName, 0, $nPos);
+        $sFext = substr((string) $sFileName, $nPos);
+        $sRandNo = random_int(10000, 99999);
 
         $sFileName = $sFname . '_' . $sRandNo . $sFext;
         return $sFileName;
@@ -1024,6 +932,33 @@ function MakeRandFilename($sFileName, &$sRandNo)
 
 function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion, $nDsnr, $nPcaspId, $sRoleID, $nPmscId, $nSmId, $nTypId)
 {
+    $sTable = null;
+    $sDbFile = null;
+    $sLfdWhere = null;
+    $sDbClient = null;
+    $sDbCategory = null;
+    $sDbRegion = null;
+    $sDbPath = null;
+    $sDbComment = null;
+    $sDbValid = null;
+    $sDbUploaded = null;
+    $sDbUplBy = null;
+    $nClient = null;
+    $sKat = null;
+    $sRegion = null;
+    $sDbKey = null;
+    $sWhereID = null;
+    $sDbTyp = null;
+    $sFileTyp = null;
+    $sDbApproved = null;
+    $sDBPcaspID = null;
+    $sDbAccess = null;
+    $nFileOwner = null;
+    $nAccess = null;
+    $sBy = null;
+    $sByVal = null;
+    $sOldFile = null;
+    $sFileName = null;
     global $bSqlExecAUS;
     global $bSaveFileAUS;
 
@@ -1438,7 +1373,7 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
     } // switch
 
     $aAllowedFiles  = GetAllowedFiles($sFileKat);                   // Erlaubte Extension ermitteln
-    $sSrcFN         = basename( $_FILES['uploadedfile']['name']);   // Sourcefile ermitteln
+    $sSrcFN         = basename( (string) $_FILES['uploadedfile']['name']);   // Sourcefile ermitteln
 
 
 //---
@@ -1547,7 +1482,7 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
                 case "WEEKLY_REPORT":
                 case "CORONA_NEWS":
                     $sContents  = SecureInput($aPostData['comment']);
-                    $sValidDate = SecureInput(sqlPrepareDate($aPostData['ValidDate']));
+                    $sValidDate = sqlPrepareDate($aPostData['ValidDate']);
 
                     $sSql = "   INSERT INTO ". $sTable ."
                                             (

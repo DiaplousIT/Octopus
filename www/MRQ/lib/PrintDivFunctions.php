@@ -67,7 +67,7 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 
 	$pdf->SetAutoPageBreak(true, 20);								// Page Break setzen
 	$pdf->AddPage('L');												// Blank Page erzeugen
-	
+
 
 //---
 //- Timesheet Daten aus DB holen
@@ -145,7 +145,7 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 		$pdf->Line($nBoxBreak7,  $nLine, $nBoxBreak7,	 ($nLine + $nBoxHeight));				// Linie Mitte von oben nach unten
 		$pdf->Line($nBoxStart,   ($nLine + $nBoxHeight), $nBlockREndX, ($nLine + $nBoxHeight));	// Linie Unten
 		$pdf->SetY($pdf->GetY() + $nZeile);
-		
+
 
 //---
 //- Until / to Zeile
@@ -220,9 +220,9 @@ function PrintTimeSheet($pdf, $aArg)
 //- Timesheet Daten aus DB holen
 //---
 	$aTsData = GetTimeSheetData($nContractRefId);					// Time Sheet Daten aus DB holen
-	
 
-	if (count($aTsData) > 0)
+
+	if ((is_countable($aTsData) ? count($aTsData) : 0) > 0)
 	{
 		$bFirst = true;
 //---
@@ -354,7 +354,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 	{
 		$sPath = "Documents/ContractDetails/";						// PDF Pfad
 		$sFileName = GetUniqueFile($sPath, "CDM.PDF");				// Eindeutigen PDF Filenamen erzeugen
-		$sFile = substr($sFileName, (strrpos($sFileName, '/') + 1));
+		$sFile = substr((string) $sFileName, (strrpos((string) $sFileName, '/') + 1));
 		$pdf->Output($sFileName, 'F');								// PDF speichern
 
 
@@ -373,7 +373,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 	    	}
 	    	usleep(100); 											//100 Mikrosekunden warten
 		} // while
-  
+
 
 //---
 //- PDF File als Anhang mit Mail versenden
@@ -381,7 +381,7 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 		ProtocN("PrintDivFunctions - CDM: sMailEmpfaenger", $sMailEmpfaenger, false, __FUNCTION__, __LINE__, "test.log");
 		$sMailText = "Please do NOT respond to this message. Thank you.\n\n";
 		$sMailText .= "Please see the Attached File!";
-		$aAddArgs = array();										// Argumentenarray anlegen
+		$aAddArgs = [];										// Argumentenarray anlegen
 		$aAddArgs['Path'] 		= $sPath;							// Pfad -> array
 		$aAddArgs['FileName']	= $sFile;							// Invoice -> array
 		$sMsg = PostMail($sMailEmpfaenger, "", "", "Contract Details Information", $sMailText, $nCoId, "CDM", $aAddArgs);

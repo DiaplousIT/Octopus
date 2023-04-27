@@ -17,7 +17,7 @@
 //  limitations under the License.
 //
 
-require_once('lib/fpdi/pdf_parser.php');
+require_once('pdf_parser.php');
 
 /**
  * Class fpdi_pdf_parser
@@ -352,4 +352,3 @@ class fpdi_pdf_parser extends pdf_parser
     	}
     }
 }
-?>

@@ -112,4 +112,3 @@ class FilterASCII85
         throw new LogicException("ASCII85 encoding not implemented.");
     }
 }
-?>

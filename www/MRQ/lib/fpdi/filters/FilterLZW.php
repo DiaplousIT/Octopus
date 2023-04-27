@@ -171,4 +171,3 @@ class FilterLZW
         throw new LogicException("LZW encoding not implemented.");
     }
 }
-?>

@@ -44,8 +44,8 @@ $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $sKey			= $_GET['key'];										// Datensatznummer
 $sLogTable		= "User Message";									// Logfile Tabelle
 $sTitle			= "User Message";									// Fenstertitel
-$aDbFields 		= array("MsgID",      "Message", "ErfasstTag",  "GelesenTag", "Status");
-$aColumnheader	= array("Message ID", "Message", "Erfasst am",  "Gelesen am", "Status");
+$aDbFields 		= ["MsgID", "Message", "ErfasstTag", "GelesenTag", "Status"];
+$aColumnheader	= ["Message ID", "Message", "Erfasst am", "Gelesen am", "Status"];
 $sMsg			= "";												// Feld fuer Messages
 $sDbOrder		= "";												// DB Order (Sort)
 $nFilter		= 0;												// Filterwert
@@ -98,7 +98,7 @@ $sJs =  "
 					if (confirm(s) == false)
 					return;
 				}
-				
+
 				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode='+mode+'&key='+key+'&m='+menu+'&u='+uid;
 				document.data.submit();
 			} // new_save_doit()
@@ -185,7 +185,7 @@ function UserMsgOut($aDbData, $aDbFields, $aBerechtigung, $nBerID, $nMenuID, $nD
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<tr>\n";
-	
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$nId				= $aDbEntry['MsgID'];				// DB ID
@@ -195,14 +195,14 @@ function UserMsgOut($aDbData, $aDbFields, $aBerechtigung, $nBerID, $nMenuID, $nD
 			$sOption 			= "";								// Option
 			$bCheckBox			= false;							// Checkbox Status
 			$bNoEdit			= true;								// Nicht editieren
-			
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ErfasstTag":
@@ -256,7 +256,7 @@ function UserMsgOut($aDbData, $aDbFields, $aBerechtigung, $nBerID, $nMenuID, $nD
 				}
 			}
 		} // foreach
-		
+
 		if ($bEditMode == false)
 		{
 			if ($aBerechtigung[$nBerID]['RW'] == 1)
@@ -296,7 +296,7 @@ function UserMsgSave($aPostData, $nDsnr, $nUsrId, $sLogTable)
 
 	isset($_POST['Status']) && $_POST['Status'] != "" ? $nStatus = 1 : $nStatus = 0;
 
-	if ($nDsnr > 0)
+	if (is_int($nDsnr) > 0)
 	{
 		$sUid = $_GET['m'];
 		$sSql = "	UPDATE 	UserMsg 
@@ -314,7 +314,7 @@ function UserMsgSave($aPostData, $nDsnr, $nUsrId, $sLogTable)
 	else
 	{
 		$sUid	= stripslashes($aPostData['m']);
-		
+
 		$sSql = "	INSERT INTO	UserMsg 
 								(	
 									UserID

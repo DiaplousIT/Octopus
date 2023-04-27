@@ -164,26 +164,26 @@ if (($sRoleID == CLIENT_REEDER) ||
     ($sRoleID == CLIENT_BROKER))
 {
 // Achtung: die folgenden Bezeichner gibt es so oder aehnlich auch in SaveMe(...)
-    $aColumnheader  = array("No",       "Company Name", "Zip Code", "Zip Code / Town",      "Street / Number",  "No.",      "Country",  "Contact Person",   "Phone",    "Mobile",   "eMail",    "Westafrica", "Indian Ocean",   "Operations",   "Send invoices to", "Company Logo", "Without PMSC", "activated", "Bank", "Bankname", "Bankaddress", "Account",  "Bankcode", "SWIFT", "IBAN", "MrqBankDaten", "MRQ Bankname", "MRQ Bankaddress", "MRQ Account",  "MRQ Bankcode", "MRQ SWIFT", "MRQ IBAN", "VAT");
+    $aColumnheader  = ["No", "Company Name", "Zip Code", "Zip Code / Town", "Street / Number", "No.", "Country", "Contact Person", "Phone", "Mobile", "eMail", "Westafrica", "Indian Ocean", "Operations", "Send invoices to", "Company Logo", "Without PMSC", "activated", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "MrqBankDaten", "MRQ Bankname", "MRQ Bankaddress", "MRQ Account", "MRQ Bankcode", "MRQ SWIFT", "MRQ IBAN", "VAT"];
 // Beachte die besondere Behandlung von TelNr und TelNr2 in DisplayFields(...) und SaveMe(...)
-    $aDbFields      = array("LfdNr",    "Name",         "ZipCode",  "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNr",    "TelNr2",   "Email",    "Westafrica", "IndianOcean",    "Operations",   "InvoiceTo",        "ImageFile",    "WithoutPmsc",  "activated", "Bank", "Bankname", "Bankaddress", "Account",  "Bankcode", "SWIFT", "IBAN", "MrqBankDaten", "MrqBankname",  "MrqBankaddress",  "MrqAccount",   "MrqBankcode",  "MrqSWIFT",  "MrqIBAN",  "VAT");
-    $aMandatory     = array(            "Name",         "ZipCode",  "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNrNo",              "Email",                                    "Operations",   "InvoiceTo",                                                     "Bank",                                                                     "MrqBankDaten", "MrqBankname",  "MrqBankaddress",  "MrqAccount",   "MrqBankcode",  "MrqSWIFT",  "MrqIBAN");
+    $aDbFields      = ["LfdNr", "Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNr", "TelNr2", "Email", "Westafrica", "IndianOcean", "Operations", "InvoiceTo", "ImageFile", "WithoutPmsc", "activated", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "MrqBankDaten", "MrqBankname", "MrqBankaddress", "MrqAccount", "MrqBankcode", "MrqSWIFT", "MrqIBAN", "VAT"];
+    $aMandatory     = ["Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNrNo", "Email", "Operations", "InvoiceTo", "Bank", "MrqBankDaten", "MrqBankname", "MrqBankaddress", "MrqAccount", "MrqBankcode", "MrqSWIFT", "MrqIBAN"];
 }
 elseif ($sRoleID == CLIENT_LOGISTIC)
 {
 // Achtung: die folgenden Bezeichner gibt es so oder aehnlich auch in SaveMe(...)
-    $aColumnheader  = array("No",       "Company Name", "Zip Code", "Zip Code / Town",      "Street / Number",  "No.",      "Country",  "Contact Person",   "Phone",    "Mobile",   "eMail",    "Westafrica", "Indian Ocean",   "Operations",   "Send invoice to",  "Company Logo", "activated", "Bank", "Bankname", "Bankaddress", "Account",  "Bankcode", "SWIFT", "IBAN", "VAT");
+    $aColumnheader  = ["No", "Company Name", "Zip Code", "Zip Code / Town", "Street / Number", "No.", "Country", "Contact Person", "Phone", "Mobile", "eMail", "Westafrica", "Indian Ocean", "Operations", "Send invoice to", "Company Logo", "activated", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "VAT"];
 // Beachte die besondere Behandlung von TelNr und TelNr2 in DisplayFields(...) und SaveMe(...)
-    $aDbFields      = array("LfdNr",    "Name",         "ZipCode",  "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNr",    "TelNr2",   "Email",    "Westafrica", "IndianOcean",    "Operations",   "InvoiceTo",        "ImageFile",    "activated", "Bank", "Bankname", "Bankaddress", "Account",  "Bankcode", "SWIFT", "IBAN", "VAT");
-    $aMandatory     = array(            "Name",         "ZipCode",  "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNrNo",              "Email",                                    "Operations",   "InvoiceTo",                                     "Bank");
+    $aDbFields      = ["LfdNr", "Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNr", "TelNr2", "Email", "Westafrica", "IndianOcean", "Operations", "InvoiceTo", "ImageFile", "activated", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "VAT"];
+    $aMandatory     = ["Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNrNo", "Email", "Operations", "InvoiceTo", "Bank"];
 }
 else
 {
 // Achtung: die folgenden Bezeichner gibt es so oder aehnlich auch in SaveMe(...)
-    $aColumnheader  = array("No",       "Company Name",  "Zip Code",    "Zip Code / Town",      "Street / Number",  "No.",      "Country",  "Contact Person",   "Phone",    'Mobile',   "eMail",    "Westafrica", "Indian Ocean",   "Operations",   "Send invoice to",  "Company Logo", "activated", "Recipient",   "PCASP Depot for",  "Bank", "Bankname", "Bankaddress",  "Account",  "Bankcode", "SWIFT", "IBAN", "VAT");
+    $aColumnheader  = ["No", "Company Name", "Zip Code", "Zip Code / Town", "Street / Number", "No.", "Country", "Contact Person", "Phone", 'Mobile', "eMail", "Westafrica", "Indian Ocean", "Operations", "Send invoice to", "Company Logo", "activated", "Recipient", "PCASP Depot for", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "VAT"];
 // Beachte die besondere Behandlung von TelNr und TelNr2 in DisplayFields(...) und SaveMe(...)
-    $aDbFields      = array("LfdNr",    "Name",          "ZipCode",     "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNr",    'TelNr2',   "Email",    "Westafrica", "IndianOcean",    "Operations",   "InvoiceTo",        "ImageFile",    "activated", "Recipient",   "PcaspDepot",       "Bank", "Bankname", "Bankaddress",  "Account",  "Bankcode", "SWIFT", "IBAN", "VAT");
-    $aMandatory     = array(            "Name",          "ZipCode",     "Town",                 "Street",           "HouseNo",  "Country",  "Contact",          "TelNrNo",              "Email",                                    "Operations",   "InvoiceTo",                                                                        "Bank");
+    $aDbFields      = ["LfdNr", "Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNr", 'TelNr2', "Email", "Westafrica", "IndianOcean", "Operations", "InvoiceTo", "ImageFile", "activated", "Recipient", "PcaspDepot", "Bank", "Bankname", "Bankaddress", "Account", "Bankcode", "SWIFT", "IBAN", "VAT"];
+    $aMandatory     = ["Name", "ZipCode", "Town", "Street", "HouseNo", "Country", "Contact", "TelNrNo", "Email", "Operations", "InvoiceTo", "Bank"];
 }
 
 
@@ -277,7 +277,7 @@ $sJs =  "
                         break;
 
                     case 'save':
-                        SaveClientDetails('". $sRoleID ."', '". $nDsnr ."', '".json_encode($aMandatory)."');
+                        SaveClientDetails('". $sRoleID ."', '". $nDsnr ."', '".json_encode($aMandatory, JSON_THROW_ON_ERROR)."');
                         break;
 
                     case 'edit':
@@ -339,7 +339,7 @@ if ($nDsnr > 0)
 else                                                                // leere Felder bei Neuanlage
 {
     //$aDbData[$nDefIdx] = array('', '', '', '', '', '', '', '', '');
-    $aDbData[$nDefIdx] = array();
+    $aDbData[$nDefIdx] = [];
 
     if (($sRoleID == CLIENT_REEDER) &&
         ($sMode == "edit"))
@@ -500,7 +500,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                     $bMandatory = true;
 
                 case "Bankname":
-                    $sText      = htmlentities($sText);
+                    $sText      = htmlentities((string) $sText);
                     $sInputAdd  = "size='90' maxlength='80'";
                     $bMandatory = false;
                     break;
@@ -592,7 +592,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                             echo "<INPUT type='checkbox' name='". $sFn ."' id='". $sFn ."' value='". $sText ."' ". $sChk .">\n";
                         }
 
-                        $sTmp = isset($aDbEntry['activator']) ? $aDbEntry['activator'] : '';
+                        $sTmp = $aDbEntry['activator'] ?? '';
 
                         if ($sTmp != '')
                             echo "&nbsp;&nbsp;". $sText ." by ". $sTmp ."";
@@ -680,7 +680,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                     case "TelNr":                   // 3 Felder country code + city code + number
                                                     // die 3 Bestandteile einer TelNr sind in einem einzigen Feld enthalten, getrennt durch '/'
                                                     // wir stellen hier zunaechst sicher, dass die erwarteten Trennzeichen in ausreichender Anzahl vorhanden sind
-                        $nlim = substr_count($sText, '/');
+                        $nlim = substr_count((string) $sText, '/');
 
                         for ($i = $nlim; $i < 2; $i++)  // wenn weniger als 2 delimiter '/' vorhanden sind, werden die fehlenden vorangestellt
                         {
@@ -688,7 +688,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                         } // for
 
 
-                        $aTel = preg_split('/[\/]+/', $sText, -1, PREG_SPLIT_DELIM_CAPTURE);
+                        $aTel = preg_split('/[\/]+/', (string) $sText, -1, PREG_SPLIT_DELIM_CAPTURE);
                         echo "<TD colspan='". $nTabs ."' class='td_ohneRahmen'>\n";
                         $bReadOnly ? $sReadOnly     = "readonly='readonly'"     : $sReadOnly = "";
                         $bReadOnly ? $sValueClass   .= " background_inactive"   : "";
@@ -753,7 +753,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                             $aPmscDepot = GetDepotPmscName($aDbEntry['ID']);
                             //DebugArray($aPmscDepot, "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aPmscDepot", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-                            if (count($aPmscDepot) > 0)             // PMSC Depot vorhanden ?
+                            if ((is_countable($aPmscDepot) ? count($aPmscDepot) : 0) > 0)             // PMSC Depot vorhanden ?
                             {
                                 foreach ($aPmscDepot AS $aPmscDepotEntry)
                                 {
@@ -777,24 +777,24 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
 
         // created, created by, changed, changed by anzeigen
         $sText = '';
-        $sTmp = isset($aDbEntry['created']) ? $aDbEntry['created'] : '';
+        $sTmp = $aDbEntry['created'] ?? '';
 
         if ($sTmp != '')
         {
-            if (substr_count($sTmp, ':') > 2)                       // Sekunden + Millisekunden weg
-                $sTmp = substr($sTmp, 0, strlen($sTmp)-7);
+            if (substr_count((string) $sTmp, ':') > 2)                       // Sekunden + Millisekunden weg
+                $sTmp = substr((string) $sTmp, 0, strlen((string) $sTmp)-7);
 
             $sText .= 'Created ' .$sTmp;
             $sText .= ' by ' .$aDbEntry['creator'];
             $sText .= '.&nbsp;&nbsp;';                              // bisschen Abstand zu evtl naechsten Eintrag
         }
 
-        $sTmp = isset($aDbEntry['changed']) ? $aDbEntry['changed'] : '';
+        $sTmp = $aDbEntry['changed'] ?? '';
 
         if ($sTmp != '')
         {
-            if (substr_count($sTmp, ':') > 2)                       // Sekunden + Millisekunden weg
-                $sTmp = substr($sTmp, 0, strlen($sTmp)-7);
+            if (substr_count((string) $sTmp, ':') > 2)                       // Sekunden + Millisekunden weg
+                $sTmp = substr((string) $sTmp, 0, strlen((string) $sTmp)-7);
 
             $sText .= 'Last change ' .$sTmp;
             $sText .= ' by ' .$aDbEntry['changer'];
@@ -908,9 +908,12 @@ function DisplayShareOfCommissions($nPmscId, $sRoleID, $nMenuID, $bReadOnly, $nD
 
 function xDisplayShareOfCommissions($nPmscId, $sRoleID, $bReadOnly, $nDefCommission)
 {
+    $nSoID = null;
+    $aJsSoName = [];
+    $aJsSoId = [];
     global $nPostCurrency;
     $nMaxCol        = 4;
-    $aUseShCommIds  = array();
+    $aUseShCommIds  = [];
 
     $aShComm = GetShareOfCommissions($nPmscId);
     //DebugArray($aShComm, "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aShComm", DEBUG_LOGFILE); // Debugausgabe des Arrays
@@ -928,14 +931,14 @@ function xDisplayShareOfCommissions($nPmscId, $sRoleID, $bReadOnly, $nDefCommiss
     } // foreach
 
     //DebugArray($aSo, "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aSo", DEBUG_LOGFILE); // Debugausgabe des Arrays
-    echo "<script type='text/javascript'> var aSoName = ". json_encode($aJsSoName) ."; </script>";
-    echo "<script type='text/javascript'> var aSoId = ". json_encode($aJsSoId) ."; </script>";
+    echo "<script type='text/javascript'> var aSoName = ". json_encode($aJsSoName, JSON_THROW_ON_ERROR) ."; </script>";
+    echo "<script type='text/javascript'> var aSoId = ". json_encode($aJsSoId, JSON_THROW_ON_ERROR) ."; </script>";
 
     HtmlSubTableStart($nMaxCol, "table_ohneRahmen", "border:dotted black 1px;", "", "CommissionTab");
     HtmlEmptyTabColums($nMaxCol, "table_ohneRahmen");               // Spalten formatieren
 
     HtmlTrOpen();                                                   // TR oeffnen
-    HtmlMakeLabel(Commission, "ohne_rahmen text_bold", "", $nMaxCol);
+    HtmlMakeLabel(\COMMISSION, "ohne_rahmen text_bold", "", $nMaxCol);
     HtmlTrClose();                                                  // TR schliessen
 
 
@@ -947,7 +950,7 @@ function xDisplayShareOfCommissions($nPmscId, $sRoleID, $bReadOnly, $nDefCommiss
     HtmlMakeInputField("ShareOfCommission", "text", "width_40px", myNumberFormat($nDefCommission, $nPostCurrency), $bReadOnly, "text-align:right;",  "", "", 1, "class='ohne_rahmen'", " %");
 
     if ($bReadOnly == false)
-        HtmlMakeInputField("AddCommissionButton", "button", "width_40px button_border", "add", true, "", "", "onclick=\"javascript:AddCommission(this, '". (count($aShComm) + 2) ."');\"", 1, "class='ohne_rahmen'");
+        HtmlMakeInputField("AddCommissionButton", "button", "width_40px button_border", "add", true, "", "", "onclick=\"javascript:AddCommission(this, '". ((is_countable($aShComm) ? count($aShComm) : 0) + 2) ."');\"", 1, "class='ohne_rahmen'");
     else
         HtmlLeerTd(($nMaxCol - 2), "ohne_rahmen");                  // Leere Tabs
     HtmlTrClose();                                                  // TR schliessen
@@ -986,7 +989,7 @@ function GetDepotPmscName($nPmscId)
 {
     $sSql = "   SELECT      pd.LendPmscID
                             , lc.Name
-                FROM        MRQ.PmscDeposit             AS  pd
+                FROM        PmscDeposit             AS  pd
                 LEFT JOIN   lov_clients                 AS  lc  ON  lc.ID   = pd.LendPmscID
                 WHERE       pd.StammPmscID = ". $nPmscId ."
             ;";
@@ -1099,6 +1102,8 @@ function GetShipOwner($nSoID)
 
 function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
 {
+    $sShareOfCommission = null;
+    $sOfPreInvoice = null;
     global $bSqlExecAUS;
     if ($bSqlExecAUS == true)
     {
@@ -1316,7 +1321,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
                 ";
 
 // neue Daten merken fuer spaeteren Vergleich
-        $aDataNew = array();
+        $aDataNew = [];
         $aDataNew['Name']           = $sName;
 //      $aDataNew['ShortCode']      = $sSC;
         $aDataNew['Town']           = $sTown;
@@ -1354,7 +1359,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
         //DebugArray($aDataNew);
 
 // dies sind die Labels fuer die Felder
-        $aLabels = array();
+        $aLabels = [];
         $aLabels['Name']            = 'Company Name';
         //$aLabels['ShortCode']     = $sSC;
         $aLabels['Town']            = 'Town';
@@ -1413,7 +1418,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
                 if (trim($aDataNew[$sKey]) != trim($aDataOld[$sKey]))
                 {
                     $sText = 'Client No ' . $aDataOld['role'] . $aDataOld['LfdNr'] . ' ' . $aDataOld['Name'] . ': ';
-                    $sText .= isset($aLabels[$sKey]) ? $aLabels[$sKey] : $sKey;
+                    $sText .= $aLabels[$sKey] ?? $sKey;
                     $sText .= ' changed from "' . $aDataOld[$sKey] . '" to "' . $aDataNew[$sKey] . '"';
                     WriteStProt($sText);
                 }
@@ -1450,7 +1455,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
 //---
     if ($sRoleID == CLIENT_PMSC)
     {
-        $aUsedIds = array();
+        $aUsedIds = [];
 
         if (isset($aPostData['So']))
         {
@@ -1557,7 +1562,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
     //ProtocN("ClientDetails: count aPostData['LendPmscID']", count($aPostData['LendPmscID']), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
     //DebugArray($aPostData['DepotPmscID'], "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData['DepotPmscID']", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-    if (count($aPostData['DepotPmscID']) > 0)                       // Depot Daten vorhanden ?
+    if ((is_countable($aPostData['DepotPmscID']) ? count($aPostData['DepotPmscID']) : 0) > 0)                       // Depot Daten vorhanden ?
     {
         $sSql = "DELETE FROM PmscDeposit WHERE StammPmscID = ". $nDsnr .";";
         //ProtocN("ClientDetails: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);

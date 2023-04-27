@@ -259,7 +259,7 @@ class PHPMailer {
    * If SingleTo is true, this provides the array to hold the email addresses
    * @var bool
    */
-  public $SingleToArray = array();
+  public $SingleToArray = [];
 
  /**
    * Provides the ability to change the line ending
@@ -330,16 +330,16 @@ class PHPMailer {
   /////////////////////////////////////////////////
 
   protected   $smtp           = NULL;
-  protected   $to             = array();
-  protected   $cc             = array();
-  protected   $bcc            = array();
-  protected   $ReplyTo        = array();
-  protected   $all_recipients = array();
-  protected   $attachment     = array();
-  protected   $CustomHeader   = array();
-  protected   $message_type   = '';
-  protected   $boundary       = array();
-  protected   $language       = array();
+  protected   $to             = [];
+  protected   $cc             = [];
+  protected   $bcc            = [];
+  protected   $ReplyTo        = [];
+  protected   $all_recipients = [];
+  protected   $attachment     = [];
+  protected   $CustomHeader   = [];
+  protected   $message_type   = [];
+  protected   $boundary       = [];
+  protected   $language       = [];
   protected   $error_count    = 0;
   protected   $sign_cert_file = '';
   protected   $sign_key_file  = '';
@@ -350,9 +350,9 @@ class PHPMailer {
   // CONSTANTS
   /////////////////////////////////////////////////
 
-  const STOP_MESSAGE  = 0; // message only, continue processing
-  const STOP_CONTINUE = 1; // message?, likely ok to continue processing
-  const STOP_CRITICAL = 2; // message, plus full stop, critical error reached
+  final public const STOP_MESSAGE  = 0; // message only, continue processing
+  final public const STOP_CONTINUE = 1; // message?, likely ok to continue processing
+  final public const STOP_CRITICAL = 2; // message, plus full stop, critical error reached
 
   /////////////////////////////////////////////////
   // METHODS, VARIABLES
@@ -506,13 +506,13 @@ class PHPMailer {
 
     if ($kind != 'ReplyTo') {
       if (!isset($this->all_recipients[strtolower($address)])) {
-        array_push($this->$kind, array($address, $name));
+        array_push($this->$kind, [$address, $name]);
         $this->all_recipients[strtolower($address)] = true;
         return true;
       }
     } else {
       if (!array_key_exists(strtolower($address), $this->ReplyTo)) {
-        $this->ReplyTo[strtolower($address)] = array($address, $name);
+        $this->ReplyTo[strtolower($address)] = [$address, $name];
       return true;
     }
   }
@@ -643,7 +643,7 @@ public function Send()
       // digitally sign with DKIM if enabled
       if ($this->DKIM_domain && $this->DKIM_private) {
         $header_dkim = $this->DKIM_Add($this->MIMEHeader, $this->EncodeHeader($this->SecureHeader($this->Subject)), $this->MIMEBody);
-        $this->MIMEHeader = str_replace("\r\n", "\n", $header_dkim) . $this->MIMEHeader;
+        $this->MIMEHeader = str_replace("\r\n", "\n", (string) $header_dkim) . $this->MIMEHeader;
       }
 
       return true;
@@ -658,15 +658,11 @@ public function Send()
 
   protected function PostSend() {
     try {
-      // Choose the mailer and send through it
-      switch($this->Mailer) {
-        case 'sendmail':
-          return $this->SendmailSend($this->MIMEHeader, $this->MIMEBody);
-        case 'smtp':
-          return $this->SmtpSend($this->MIMEHeader, $this->MIMEBody);
-        default:
-          return $this->MailSend($this->MIMEHeader, $this->MIMEBody);
-      }
+      return match ($this->Mailer) {
+          'sendmail' => $this->SendmailSend($this->MIMEHeader, $this->MIMEBody),
+          'smtp' => $this->SmtpSend($this->MIMEHeader, $this->MIMEBody),
+          default => $this->MailSend($this->MIMEHeader, $this->MIMEBody),
+      };
 
     } catch (phpmailerException $e) {
       $this->SetError($e->getMessage());
@@ -732,7 +728,7 @@ public function Send()
    * @return bool
    */
   protected function MailSend($header, $body) {
-    $toArr = array();
+    $toArr = [];
     foreach($this->to as $t) {
       $toArr[] = $this->AddrFormat($t);
     }
@@ -794,7 +790,7 @@ public function Send()
    */
   protected function SmtpSend($header, $body) {
     require_once $this->PluginDir . 'class.smtp.php';
-    $bad_rcpt = array();
+    $bad_rcpt = [];
 
     if(!$this->SmtpConnect()) {
       throw new phpmailerException($this->Lang('smtp_connect_failed'), self::STOP_CRITICAL);
@@ -876,7 +872,7 @@ public function Send()
     // Retry while there is no connection
     try {
       while($index < count($hosts) && !$connection) {
-        $hostinfo = array();
+        $hostinfo = [];
         if (preg_match('/^(.+):([0-9]+)$/', $hosts[$index], $hostinfo)) {
           $host = $hostinfo[1];
           $port = $hostinfo[2];
@@ -943,25 +939,7 @@ public function Send()
   */
   function SetLanguage($langcode = 'en', $lang_path = 'language/') {
     //Define full set of translatable strings
-    $PHPMAILER_LANG = array(
-      'provide_address' => 'You must provide at least one recipient email address.',
-      'mailer_not_supported' => ' mailer is not supported.',
-      'execute' => 'Could not execute: ',
-      'instantiate' => 'Could not instantiate mail function.',
-      'authenticate' => 'SMTP Error: Could not authenticate.',
-      'from_failed' => 'The following From address failed: ',
-      'recipients_failed' => 'SMTP Error: The following recipients failed: ',
-      'data_not_accepted' => 'SMTP Error: Data not accepted.',
-      'connect_host' => 'SMTP Error: Could not connect to SMTP host.',
-      'file_access' => 'Could not access file: ',
-      'file_open' => 'File Error: Could not open file: ',
-      'encoding' => 'Unknown encoding: ',
-      'signing' => 'Signing Error: ',
-      'smtp_error' => 'SMTP server error: ',
-      'empty_message' => 'Message body empty',
-      'invalid_address' => '',
-      'variable_set' => 'Cannot set or reset variable: '
-    );
+    $PHPMAILER_LANG = ['provide_address' => 'You must provide at least one recipient email address.', 'mailer_not_supported' => ' mailer is not supported.', 'execute' => 'Could not execute: ', 'instantiate' => 'Could not instantiate mail function.', 'authenticate' => 'SMTP Error: Could not authenticate.', 'from_failed' => 'The following From address failed: ', 'recipients_failed' => 'SMTP Error: The following recipients failed: ', 'data_not_accepted' => 'SMTP Error: Data not accepted.', 'connect_host' => 'SMTP Error: Could not connect to SMTP host.', 'file_access' => 'Could not access file: ', 'file_open' => 'File Error: Could not open file: ', 'encoding' => 'Unknown encoding: ', 'signing' => 'Signing Error: ', 'smtp_error' => 'SMTP server error: ', 'empty_message' => 'Message body empty', 'invalid_address' => '', 'variable_set' => 'Cannot set or reset variable: '];
     //  'invalid_address' => 'Invalid address',
     //Overwrite language-specific strings. This way we'll never have missing translations - no more "language string failed to load"!
     $l = true;
@@ -991,7 +969,7 @@ public function Send()
    */
   public function AddrAppend($type, $addr) {
     $addr_str = $type . ': ';
-    $addresses = array();
+    $addresses = [];
     foreach ($addr as $a) {
       $addresses[] = $this->AddrFormat($a);
     }
@@ -1037,7 +1015,7 @@ public function Send()
 
     $line = explode($this->LE, $message);
     $message = '';
-    for ($i = 0 ;$i < count($line); $i++) {
+    for ($i = 0 ;$i < (is_countable($line) ? count($line) : 0); $i++) {
       $line_part = explode(' ', $line[$i]);
       $buf = '';
       for ($e = 0; $e<count($line_part); $e++) {
@@ -1198,7 +1176,7 @@ public function Send()
       }
     }
 
-    $from = array();
+    $from = [];
     $from[0][0] = trim($this->From);
     $from[0][1] = $this->FromName;
     $result .= $this->AddrAppend('From', $from);
@@ -1398,7 +1376,7 @@ public function Send()
         $file = tempnam('', 'mail');
         file_put_contents($file, $body); //TODO check this worked
         $signed = tempnam("", "signed");
-        if (@openssl_pkcs7_sign($file, $signed, "file://".$this->sign_cert_file, array("file://".$this->sign_key_file, $this->sign_key_pass), NULL)) {
+        if (@openssl_pkcs7_sign($file, $signed, "file://".$this->sign_cert_file, ["file://".$this->sign_key_file, $this->sign_key_pass], NULL)) {
           @unlink($file);
           @unlink($signed);
           $body = file_get_contents($signed);
@@ -1458,7 +1436,7 @@ public function Send()
    * @return void
    */
   protected function SetMessageType() {
-    $this->message_type = array();
+    $this->message_type = [];
     if($this->AlternativeExists()) $this->message_type[] = "alt";
     if($this->InlineImageExists()) $this->message_type[] = "inline";
     if($this->AttachmentExists()) $this->message_type[] = "attach";
@@ -1515,16 +1493,17 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
 			$name = $filename;
 		}
   
-		$this->attachment[] = array(
-				0 => $path,
-				1 => $filename,
-				2 => $name,
-				3 => $encoding,
-				4 => $type,
-				5 => false,  // isStringAttachment
-				6 => 'attachment',
-				7 => 0
-			);
+		$this->attachment[] = [
+      0 => $path,
+      1 => $filename,
+      2 => $name,
+      3 => $encoding,
+      4 => $type,
+      5 => false,
+      // isStringAttachment
+      6 => 'attachment',
+      7 => 0,
+  ];
 	}
 	catch (phpmailerException $e)
 	{
@@ -1597,9 +1576,9 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    */
   protected function AttachAll($disposition_type, $boundary) {
     // Return text of body
-    $mime = array();
-    $cidUniq = array();
-    $incl = array();
+    $mime = [];
+    $cidUniq = [];
+    $incl = [];
 
     // Add all attachments
     foreach ($this->attachment as $attachment) {
@@ -1676,15 +1655,8 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
           return false;
         }
       }
-      if (version_compare(PHP_VERSION, '5.3.0', '<')) {
-        $magic_quotes = get_magic_quotes_runtime();
-        set_magic_quotes_runtime(0);
-      }
       $file_buffer  = file_get_contents($path);
       $file_buffer  = $this->EncodeString($file_buffer, $encoding);
-      if (version_compare(PHP_VERSION, '5.3.0', '<')) {
-        set_magic_quotes_runtime($magic_quotes);
-      }
       return $file_buffer;
     } catch (Exception $e) {
       $this->SetError($e->getMessage());
@@ -1710,7 +1682,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
       case '8bit':
         $encoded = $this->FixEOL($str);
         //Make sure it ends with a line break
-        if (substr($encoded, -(strlen($this->LE))) != $this->LE)
+        if (!str_ends_with($encoded, $this->LE))
           $encoded .= $this->LE;
         break;
       case 'binary':
@@ -1736,23 +1708,23 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
 
     switch (strtolower($position)) {
       case 'phrase':
-        if (!preg_match('/[\200-\377]/', $str)) {
+        if (!preg_match('/[\200-\377]/', (string) $str)) {
           // Can't use addslashes as we don't know what value has magic_quotes_sybase
           $encoded = addcslashes($str, "\0..\37\177\\\"");
-          if (($str == $encoded) && !preg_match('/[^A-Za-z0-9!#$%&\'*+\/=?^_`{|}~ -]/', $str)) {
+          if (($str == $encoded) && !preg_match('/[^A-Za-z0-9!#$%&\'*+\/=?^_`{|}~ -]/', (string) $str)) {
             return ($encoded);
           } else {
             return ("\"$encoded\"");
           }
         }
-        $x = preg_match_all('/[^\040\041\043-\133\135-\176]/', $str, $matches);
+        $x = preg_match_all('/[^\040\041\043-\133\135-\176]/', (string) $str, $matches);
         break;
       case 'comment':
-        $x = preg_match_all('/[()"]/', $str, $matches);
+        $x = preg_match_all('/[()"]/', (string) $str, $matches);
         // Fall-through
       case 'text':
       default:
-        $x += preg_match_all('/[\000-\010\013\014\016-\037\177-\377]/', $str, $matches);
+        $x += preg_match_all('/[\000-\010\013\014\016-\037\177-\377]/', (string) $str, $matches);
         break;
     }
 
@@ -1762,7 +1734,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
 
     $maxlen = 75 - 7 - strlen($this->CharSet);
     // Try to select the encoding which should produce the shortest output
-    if (strlen($str)/3 < $x) {
+    if (strlen((string) $str)/3 < $x) {
       $encoding = 'B';
       if (function_exists('mb_strlen') && $this->HasMultiBytes($str)) {
         // Use a custom function which correctly encodes and wraps long
@@ -1849,42 +1821,43 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
   * @return string
   */
   public function EncodeQPphp( $input = '', $line_max = 76, $space_conv = false) {
-    $hex = array('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F');
-    $lines = preg_split('/(?:\r\n|\r|\n)/', $input);
+    $hex = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
+    $lines = preg_split('/(?:\r\n|\r|\n)/', (string) $input);
     $eol = "\r\n";
     $escape = '=';
     $output = '';
-    while( list(, $line) = each($lines) ) {
-      $linlen = strlen($line);
-      $newline = '';
-      for($i = 0; $i < $linlen; $i++) {
-        $c = substr( $line, $i, 1 );
-        $dec = ord( $c );
-        if ( ( $i == 0 ) && ( $dec == 46 ) ) { // convert first point in the line into =2E
-          $c = '=2E';
-        }
-        if ( $dec == 32 ) {
-          if ( $i == ( $linlen - 1 ) ) { // convert space at eol only
-            $c = '=20';
-          } else if ( $space_conv ) {
-            $c = '=20';
-          }
-        } elseif ( ($dec == 61) || ($dec < 32 ) || ($dec > 126) ) { // always encode "\t", which is *not* required
-          $h2 = floor($dec/16);
-          $h1 = floor($dec%16);
-          $c = $escape.$hex[$h2].$hex[$h1];
-        }
-        if ( (strlen($newline) + strlen($c)) >= $line_max ) { // CRLF is not counted
-          $output .= $newline.$escape.$eol; //  soft line break; " =\r\n" is okay
-          $newline = '';
-          // check if newline first character will be point or not
-          if ( $dec == 46 ) {
+    foreach ($lines as $line) {
+        $linlen = strlen((string) $line);
+        $newline = '';
+        for($i = 0; $i < $linlen; $i++) {
+          $c = substr( (string) $line, $i, 1 );
+          $dec = ord( $c );
+          if ( ( $i == 0 ) && ( $dec == 46 ) ) { // convert first point in the line into =2E
             $c = '=2E';
           }
+          if ( $dec == 32 ) {
+            if ( $i == ( $linlen - 1 ) ) { // convert space at eol only
+              $c = '=20';
+            } else if ( $space_conv ) {
+              $c = '=20';
+            }
+          } elseif ( ($dec == 61) || ($dec < 32 ) || ($dec > 126) ) { // always encode "\t", which is *not* required
+            $h2 = floor($dec/16);
+            $h1 = floor($dec%16);
+            $c = $escape.$hex[$h2].$hex[$h1];
+          }
+          if ( (strlen($newline) + strlen($c)) >= $line_max ) { // CRLF is not counted
+            $output .= $newline.$escape.$eol; //  soft line break; " =\r\n" is okay
+            $newline = '';
+            // check if newline first character will be point or not
+            if ( $dec == 46 ) {
+              $c = '=2E';
+            }
+          }
+          $newline .= $c;
         }
-        $newline .= $c;
-      } // end of for
-      $output .= $newline.$eol;
+        // end of for
+        $output .= $newline.$eol;
     } // end of while
     return $output;
   }
@@ -1911,7 +1884,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
     }
     $fp = fopen('php://temp/', 'r+');
     $string = preg_replace('/\r\n?/', $this->LE, $string); //Normalise line breaks
-    $params = array('line-length' => $line_max, 'line-break-chars' => $this->LE);
+    $params = ['line-length' => $line_max, 'line-break-chars' => $this->LE];
     $s = stream_filter_append($fp, 'convert.quoted-printable-encode', STREAM_FILTER_READ, $params);
     fputs($fp, $string);
     rewind($fp);
@@ -1936,16 +1909,16 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
 
     switch (strtolower($position)) {
       case 'phrase':
-        $encoded = preg_replace("/([^A-Za-z0-9!*+\/ -])/e", "'='.sprintf('%02X', ord('\\1'))", $encoded);
+        $encoded = preg_replace_callback('/([^A-Za-z0-9!*+\/ -])/', fn($matches) => '=' . sprintf('%02X', ord($matches[1])), $encoded);
         break;
       case 'comment':
-        $encoded = preg_replace("/([\(\)\"])/e", "'='.sprintf('%02X', ord('\\1'))", $encoded);
+        $encoded = preg_replace_callback('/([\(\)"])/', fn($matches) => '=' . sprintf('%02X', ord($matches[1])), $encoded);
       case 'text':
       default:
         // Replace every high ascii, control =, ? and _ characters
         //TODO using /e (equivalent to eval()) is probably not a good idea
-        $encoded = preg_replace('/([\000-\011\013\014\016-\037\075\077\137\177-\377])/e',
-                                "'='.sprintf('%02X', ord(stripslashes('\\1')))", $encoded);
+        $encoded = preg_replace_callback('/([\000-\011\013\014\016-\037\075\077\137\177-\377])/',
+                                fn($matches) => '=' . sprintf('%02X', ord(stripslashes($matches[1]))), $encoded);
         break;
     }
 
@@ -1967,16 +1940,17 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    */
   public function AddStringAttachment($string, $filename, $encoding = 'base64', $type = 'application/octet-stream') {
     // Append to $attachment array
-    $this->attachment[] = array(
-      0 => $string,
-      1 => $filename,
-      2 => basename($filename),
-      3 => $encoding,
-      4 => $type,
-      5 => true,  // isStringAttachment
-      6 => 'attachment',
-      7 => 0
-    );
+    $this->attachment[] = [
+        0 => $string,
+        1 => $filename,
+        2 => basename($filename),
+        3 => $encoding,
+        4 => $type,
+        5 => true,
+        // isStringAttachment
+        6 => 'attachment',
+        7 => 0,
+    ];
   }
 
   /**
@@ -2005,32 +1979,34 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
     }
 
     // Append to $attachment array
-    $this->attachment[] = array(
-      0 => $path,
-      1 => $filename,
-      2 => $name,
-      3 => $encoding,
-      4 => $type,
-      5 => false,  // isStringAttachment
-      6 => 'inline',
-      7 => $cid
-    );
+    $this->attachment[] = [
+        0 => $path,
+        1 => $filename,
+        2 => $name,
+        3 => $encoding,
+        4 => $type,
+        5 => false,
+        // isStringAttachment
+        6 => 'inline',
+        7 => $cid,
+    ];
 
     return true;
   }
 
   public function AddStringEmbeddedImage($string, $cid, $filename = '', $encoding = 'base64', $type = 'application/octet-stream') {
     // Append to $attachment array
-    $this->attachment[] = array(
-      0 => $string,
-      1 => $filename,
-      2 => basename($filename),
-      3 => $encoding,
-      4 => $type,
-      5 => true,  // isStringAttachment
-      6 => 'inline',
-      7 => $cid
-    );
+    $this->attachment[] = [
+        0 => $string,
+        1 => $filename,
+        2 => basename((string) $filename),
+        3 => $encoding,
+        4 => $type,
+        5 => true,
+        // isStringAttachment
+        6 => 'inline',
+        7 => $cid,
+    ];
   }
 
   /**
@@ -2072,7 +2048,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
     foreach($this->to as $to) {
       unset($this->all_recipients[strtolower($to[0])]);
     }
-    $this->to = array();
+    $this->to = [];
   }
 
   /**
@@ -2083,7 +2059,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
     foreach($this->cc as $cc) {
       unset($this->all_recipients[strtolower($cc[0])]);
     }
-    $this->cc = array();
+    $this->cc = [];
   }
 
   /**
@@ -2094,7 +2070,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
     foreach($this->bcc as $bcc) {
       unset($this->all_recipients[strtolower($bcc[0])]);
     }
-    $this->bcc = array();
+    $this->bcc = [];
   }
 
   /**
@@ -2102,7 +2078,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    * @return void
    */
   public function ClearReplyTos() {
-    $this->ReplyTo = array();
+    $this->ReplyTo = [];
   }
 
   /**
@@ -2111,10 +2087,10 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    * @return void
    */
   public function ClearAllRecipients() {
-    $this->to = array();
-    $this->cc = array();
-    $this->bcc = array();
-    $this->all_recipients = array();
+    $this->to = [];
+    $this->cc = [];
+    $this->bcc = [];
+    $this->all_recipients = [];
   }
 
   /**
@@ -2123,7 +2099,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    * @return void
    */
   public function ClearAttachments() {
-    $this->attachment = array();
+    $this->attachment = [];
   }
 
   /**
@@ -2131,7 +2107,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    * @return void
    */
   public function ClearCustomHeaders() {
-    $this->CustomHeader = array();
+    $this->CustomHeader = [];
   }
 
   /////////////////////////////////////////////////
@@ -2224,7 +2200,7 @@ protected function Lang($key)
    * @return string
    */
   public function FixEOL($str) {
-    $str = str_replace("\r\n", "\n", $str);
+    $str = str_replace("\r\n", "\n", (string) $str);
     $str = str_replace("\r", "\n", $str);
     $str = str_replace("\n", $this->LE, $str);
     return $str;
@@ -2245,28 +2221,28 @@ protected function Lang($key)
    * @return $message
    */
   public function MsgHTML($message, $basedir = '') {
-    preg_match_all("/(src|background)=\"(.*)\"/Ui", $message, $images);
+    preg_match_all("/(src|background)=\"(.*)\"/Ui", (string) $message, $images);
     if(isset($images[2])) {
       foreach($images[2] as $i => $url) {
         // do not change urls for absolute images (thanks to corvuscorax)
-        if (!preg_match('#^[A-z]+://#', $url)) {
-          $filename = basename($url);
-          $directory = dirname($url);
+        if (!preg_match('#^[A-z]+://#', (string) $url)) {
+          $filename = basename((string) $url);
+          $directory = dirname((string) $url);
           ($directory == '.') ? $directory='': '';
           $cid = 'cid:' . md5($filename);
           $ext = pathinfo($filename, PATHINFO_EXTENSION);
           $mimeType  = self::_mime_types($ext);
-          if ( strlen($basedir) > 1 && substr($basedir, -1) != '/') { $basedir .= '/'; }
-          if ( strlen($directory) > 1 && substr($directory, -1) != '/') { $directory .= '/'; }
+          if ( strlen((string) $basedir) > 1 && !str_ends_with($basedir, '/')) { $basedir .= '/'; }
+          if ( strlen($directory) > 1 && !str_ends_with($directory, '/')) { $directory .= '/'; }
           if ( $this->AddEmbeddedImage($basedir.$directory.$filename, md5($filename), $filename, 'base64', $mimeType) ) {
-            $message = preg_replace("/".$images[1][$i]."=\"".preg_quote($url, '/')."\"/Ui", $images[1][$i]."=\"".$cid."\"", $message);
+            $message = preg_replace("/".$images[1][$i]."=\"".preg_quote((string) $url, '/')."\"/Ui", $images[1][$i]."=\"".$cid."\"", (string) $message);
           }
         }
       }
     }
     $this->IsHTML(true);
     $this->Body = $message;
-    $textMsg = trim(strip_tags(preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/s', '', $message)));
+    $textMsg = trim(strip_tags(preg_replace('/<(head|title|style|script)[^>]*>.*?<\/\\1>/s', '', (string) $message)));
     if (!empty($textMsg) && empty($this->AltBody)) {
       $this->AltBody = html_entity_decode($textMsg);
     }
@@ -2283,95 +2259,7 @@ protected function Lang($key)
    * @static
    */
   public static function _mime_types($ext = '') {
-    $mimes = array(
-      'hqx'   =>  'application/mac-binhex40',
-      'cpt'   =>  'application/mac-compactpro',
-      'doc'   =>  'application/msword',
-      'bin'   =>  'application/macbinary',
-      'dms'   =>  'application/octet-stream',
-      'lha'   =>  'application/octet-stream',
-      'lzh'   =>  'application/octet-stream',
-      'exe'   =>  'application/octet-stream',
-      'class' =>  'application/octet-stream',
-      'psd'   =>  'application/octet-stream',
-      'so'    =>  'application/octet-stream',
-      'sea'   =>  'application/octet-stream',
-      'dll'   =>  'application/octet-stream',
-      'oda'   =>  'application/oda',
-      'pdf'   =>  'application/pdf',
-      'ai'    =>  'application/postscript',
-      'eps'   =>  'application/postscript',
-      'ps'    =>  'application/postscript',
-      'smi'   =>  'application/smil',
-      'smil'  =>  'application/smil',
-      'mif'   =>  'application/vnd.mif',
-      'xls'   =>  'application/vnd.ms-excel',
-      'ppt'   =>  'application/vnd.ms-powerpoint',
-      'wbxml' =>  'application/vnd.wap.wbxml',
-      'wmlc'  =>  'application/vnd.wap.wmlc',
-      'dcr'   =>  'application/x-director',
-      'dir'   =>  'application/x-director',
-      'dxr'   =>  'application/x-director',
-      'dvi'   =>  'application/x-dvi',
-      'gtar'  =>  'application/x-gtar',
-      'php'   =>  'application/x-httpd-php',
-      'php4'  =>  'application/x-httpd-php',
-      'php3'  =>  'application/x-httpd-php',
-      'phtml' =>  'application/x-httpd-php',
-      'phps'  =>  'application/x-httpd-php-source',
-      'js'    =>  'application/x-javascript',
-      'swf'   =>  'application/x-shockwave-flash',
-      'sit'   =>  'application/x-stuffit',
-      'tar'   =>  'application/x-tar',
-      'tgz'   =>  'application/x-tar',
-      'xhtml' =>  'application/xhtml+xml',
-      'xht'   =>  'application/xhtml+xml',
-      'zip'   =>  'application/zip',
-      'mid'   =>  'audio/midi',
-      'midi'  =>  'audio/midi',
-      'mpga'  =>  'audio/mpeg',
-      'mp2'   =>  'audio/mpeg',
-      'mp3'   =>  'audio/mpeg',
-      'aif'   =>  'audio/x-aiff',
-      'aiff'  =>  'audio/x-aiff',
-      'aifc'  =>  'audio/x-aiff',
-      'ram'   =>  'audio/x-pn-realaudio',
-      'rm'    =>  'audio/x-pn-realaudio',
-      'rpm'   =>  'audio/x-pn-realaudio-plugin',
-      'ra'    =>  'audio/x-realaudio',
-      'rv'    =>  'video/vnd.rn-realvideo',
-      'wav'   =>  'audio/x-wav',
-      'bmp'   =>  'image/bmp',
-      'gif'   =>  'image/gif',
-      'jpeg'  =>  'image/jpeg',
-      'jpg'   =>  'image/jpeg',
-      'jpe'   =>  'image/jpeg',
-      'png'   =>  'image/png',
-      'tiff'  =>  'image/tiff',
-      'tif'   =>  'image/tiff',
-      'css'   =>  'text/css',
-      'html'  =>  'text/html',
-      'htm'   =>  'text/html',
-      'shtml' =>  'text/html',
-      'txt'   =>  'text/plain',
-      'text'  =>  'text/plain',
-      'log'   =>  'text/plain',
-      'rtx'   =>  'text/richtext',
-      'rtf'   =>  'text/rtf',
-      'xml'   =>  'text/xml',
-      'xsl'   =>  'text/xml',
-      'mpeg'  =>  'video/mpeg',
-      'mpg'   =>  'video/mpeg',
-      'mpe'   =>  'video/mpeg',
-      'qt'    =>  'video/quicktime',
-      'mov'   =>  'video/quicktime',
-      'avi'   =>  'video/x-msvideo',
-      'movie' =>  'video/x-sgi-movie',
-      'doc'   =>  'application/msword',
-      'word'  =>  'application/msword',
-      'xl'    =>  'application/excel',
-      'eml'   =>  'message/rfc822'
-    );
+    $mimes = ['hqx'   =>  'application/mac-binhex40', 'cpt'   =>  'application/mac-compactpro', 'doc'   =>  'application/msword', 'bin'   =>  'application/macbinary', 'dms'   =>  'application/octet-stream', 'lha'   =>  'application/octet-stream', 'lzh'   =>  'application/octet-stream', 'exe'   =>  'application/octet-stream', 'class' =>  'application/octet-stream', 'psd'   =>  'application/octet-stream', 'so'    =>  'application/octet-stream', 'sea'   =>  'application/octet-stream', 'dll'   =>  'application/octet-stream', 'oda'   =>  'application/oda', 'pdf'   =>  'application/pdf', 'ai'    =>  'application/postscript', 'eps'   =>  'application/postscript', 'ps'    =>  'application/postscript', 'smi'   =>  'application/smil', 'smil'  =>  'application/smil', 'mif'   =>  'application/vnd.mif', 'xls'   =>  'application/vnd.ms-excel', 'ppt'   =>  'application/vnd.ms-powerpoint', 'wbxml' =>  'application/vnd.wap.wbxml', 'wmlc'  =>  'application/vnd.wap.wmlc', 'dcr'   =>  'application/x-director', 'dir'   =>  'application/x-director', 'dxr'   =>  'application/x-director', 'dvi'   =>  'application/x-dvi', 'gtar'  =>  'application/x-gtar', 'php'   =>  'application/x-httpd-php', 'php4'  =>  'application/x-httpd-php', 'php3'  =>  'application/x-httpd-php', 'phtml' =>  'application/x-httpd-php', 'phps'  =>  'application/x-httpd-php-source', 'js'    =>  'application/x-javascript', 'swf'   =>  'application/x-shockwave-flash', 'sit'   =>  'application/x-stuffit', 'tar'   =>  'application/x-tar', 'tgz'   =>  'application/x-tar', 'xhtml' =>  'application/xhtml+xml', 'xht'   =>  'application/xhtml+xml', 'zip'   =>  'application/zip', 'mid'   =>  'audio/midi', 'midi'  =>  'audio/midi', 'mpga'  =>  'audio/mpeg', 'mp2'   =>  'audio/mpeg', 'mp3'   =>  'audio/mpeg', 'aif'   =>  'audio/x-aiff', 'aiff'  =>  'audio/x-aiff', 'aifc'  =>  'audio/x-aiff', 'ram'   =>  'audio/x-pn-realaudio', 'rm'    =>  'audio/x-pn-realaudio', 'rpm'   =>  'audio/x-pn-realaudio-plugin', 'ra'    =>  'audio/x-realaudio', 'rv'    =>  'video/vnd.rn-realvideo', 'wav'   =>  'audio/x-wav', 'bmp'   =>  'image/bmp', 'gif'   =>  'image/gif', 'jpeg'  =>  'image/jpeg', 'jpg'   =>  'image/jpeg', 'jpe'   =>  'image/jpeg', 'png'   =>  'image/png', 'tiff'  =>  'image/tiff', 'tif'   =>  'image/tiff', 'css'   =>  'text/css', 'html'  =>  'text/html', 'htm'   =>  'text/html', 'shtml' =>  'text/html', 'txt'   =>  'text/plain', 'text'  =>  'text/plain', 'log'   =>  'text/plain', 'rtx'   =>  'text/richtext', 'rtf'   =>  'text/rtf', 'xml'   =>  'text/xml', 'xsl'   =>  'text/xml', 'mpeg'  =>  'video/mpeg', 'mpg'   =>  'video/mpeg', 'mpe'   =>  'video/mpeg', 'qt'    =>  'video/quicktime', 'mov'   =>  'video/quicktime', 'avi'   =>  'video/x-msvideo', 'movie' =>  'video/x-sgi-movie', 'doc'   =>  'application/msword', 'word'  =>  'application/msword', 'xl'    =>  'application/excel', 'eml'   =>  'message/rfc822'];
     return (!isset($mimes[strtolower($ext)])) ? 'application/octet-stream' : $mimes[strtolower($ext)];
   }
 
@@ -2387,7 +2275,7 @@ protected function Lang($key)
   * NOTE: will not work with arrays, there are no arrays to set/reset
   * @todo Should this not be using __set() magic function?
   */
-  public function set($name, $value = '') {
+  public function set($name, mixed $value = '') {
     try {
       if (isset($this->$name) ) {
         $this->$name = $value;
@@ -2438,7 +2326,7 @@ protected function Lang($key)
   public function DKIM_QP($txt) {
     $tmp = '';
     $line = '';
-    for ($i = 0; $i < strlen($txt); $i++) {
+    for ($i = 0; $i < strlen((string) $txt); $i++) {
       $ord = ord($txt[$i]);
       if ( ((0x21 <= $ord) && ($ord <= 0x3A)) || $ord == 0x3C || ((0x3E <= $ord) && ($ord <= 0x7E)) ) {
         $line .= $txt[$i];
@@ -2477,7 +2365,7 @@ protected function Lang($key)
     $s = preg_replace("/\r\n\s+/", " ", $s);
     $lines = explode("\r\n", $s);
     foreach ($lines as $key => $line) {
-      list($heading, $value) = explode(":", $line, 2);
+      [$heading, $value] = explode(":", $line, 2);
       $heading = strtolower($heading);
       $value = preg_replace("/\s+/", " ", $value) ; // Compress useless spaces
       $lines[$key] = $heading.":".trim($value) ; // Don't forget to remove WSP around the value
@@ -2513,6 +2401,8 @@ protected function Lang($key)
    * @param string $body Body
    */
   public function DKIM_Add($headers_line, $subject, $body) {
+    $from_header = null;
+    $to_header = null;
     $DKIMsignatureType    = 'rsa-sha1'; // Signature & hash algorithms
     $DKIMcanonicalization = 'relaxed/simple'; // Canonicalization of header/body
     $DKIMquery            = 'dns/txt'; // Query method
@@ -2520,17 +2410,17 @@ protected function Lang($key)
     $subject_header       = "Subject: $subject";
     $headers              = explode($this->LE, $headers_line);
     foreach($headers as $header) {
-      if (strpos($header, 'From:') === 0) {
+      if (str_starts_with($header, 'From:')) {
         $from_header = $header;
-      } elseif (strpos($header, 'To:') === 0) {
+      } elseif (str_starts_with($header, 'To:')) {
         $to_header = $header;
       }
     }
-    $from     = str_replace('|', '=7C', $this->DKIM_QP($from_header));
-    $to       = str_replace('|', '=7C', $this->DKIM_QP($to_header));
-    $subject  = str_replace('|', '=7C', $this->DKIM_QP($subject_header)) ; // Copied header fields (dkim-quoted-printable
+    $from     = str_replace('|', '=7C', (string) $this->DKIM_QP($from_header));
+    $to       = str_replace('|', '=7C', (string) $this->DKIM_QP($to_header));
+    $subject  = str_replace('|', '=7C', (string) $this->DKIM_QP($subject_header)) ; // Copied header fields (dkim-quoted-printable
     $body     = $this->DKIM_BodyC($body);
-    $DKIMlen  = strlen($body) ; // Length of body
+    $DKIMlen  = strlen((string) $body) ; // Length of body
     $DKIMb64  = base64_encode(pack("H*", sha1($body))) ; // Base64 of packed binary SHA-1 hash of body
     $ident    = ($this->DKIM_identity == '')? '' : " i=" . $this->DKIM_identity . ";";
     $dkimhdrs = "DKIM-Signature: v=1; a=" . $DKIMsignatureType . "; q=" . $DKIMquery . "; l=" . $DKIMlen . "; s=" . $this->DKIM_selector . ";\r\n".
@@ -2549,7 +2439,7 @@ protected function Lang($key)
 
   protected function doCallback($isSent, $to, $cc, $bcc, $subject, $body) {
     if (!empty($this->action_function) && function_exists($this->action_function)) {
-      $params = array($isSent, $to, $cc, $bcc, $subject, $body);
+      $params = [$isSent, $to, $cc, $bcc, $subject, $body];
       call_user_func_array($this->action_function, $params);
     }
   }

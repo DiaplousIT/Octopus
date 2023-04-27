@@ -109,7 +109,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
     die("Not authorized to use!!");
 
 if ($_SESSION['CsrfToken'] == '')
-    $_SESSION['CsrfToken'] = md5(uniqid(rand(), true));
+    $_SESSION['CsrfToken'] = md5(uniqid(random_int(0, mt_getrandmax()), true));
 
 $aUserData      = GetUserDetailsByUserId($nUID);                    // ein Client darf hier nur seine eigenen User sehen
 
@@ -142,13 +142,13 @@ if ($sMode == "insert")
 
 if ($sViewPw == "without password")
 {
-    $aColumnheader  = array("Login",     "Name",     "Group",       "Company",  "Company's<br>Role",    "Manage<br>Account", "eMail", "Phone", "PW Change", "Export<br>Button", "Adm Help<br>Button",   "System Start<br>Button",   "active", "Last Login");
-    $aDbFields      = array("LoginName", "UserName", "position",    "company",  "role",                 "ManageAccount",     "eMail", "Phone", "PwChange",  "ExportButton",     "AdmHelpButton",        "SysStartButton",           "Status", "LastLogin");
+    $aColumnheader  = ["Login", "Name", "Group", "Company", "Company's<br>Role", "Manage<br>Account", "eMail", "Phone", "PW Change", "Export<br>Button", "Adm Help<br>Button", "System Start<br>Button", "active", "Last Login"];
+    $aDbFields      = ["LoginName", "UserName", "position", "company", "role", "ManageAccount", "eMail", "Phone", "PwChange", "ExportButton", "AdmHelpButton", "SysStartButton", "Status", "LastLogin"];
 }
 else
 {
-    $aColumnheader  = array("Login",     "Password", "Name",     "Group",       "Company",  "Company's<br>Role",    "Manage<br>Account", "eMail", "Phone", "PW Change", "Export<br>Button", "Adm Help<br>Button",   "System Start<br>Button",   "active", "Last Login");
-    $aDbFields      = array("LoginName", "password", "UserName", "position",    "company",  "role",                 "ManageAccount",     "eMail", "Phone", "PwChange",  "ExportButton",     "AdmHelpButton",        "SysStartButton",           "Status", "LastLogin");
+    $aColumnheader  = ["Login", "Password", "Name", "Group", "Company", "Company's<br>Role", "Manage<br>Account", "eMail", "Phone", "PW Change", "Export<br>Button", "Adm Help<br>Button", "System Start<br>Button", "active", "Last Login"];
+    $aDbFields      = ["LoginName", "password", "UserName", "position", "company", "role", "ManageAccount", "eMail", "Phone", "PwChange", "ExportButton", "AdmHelpButton", "SysStartButton", "Status", "LastLogin"];
 }
 
 
@@ -202,27 +202,12 @@ $sJs =  "
 
 
 
-//---
-//- Auswerten des Filters fuer die Anzeige der entsprechenden User
-//---
-switch ($sActiv)
-{
-    case "all":
-        $sWhereAdd = "";
-        break;
-
-    case "active":
-        $sWhereAdd = " WHERE Status = 1";
-        break;
-
-    case "non active":
-        $sWhereAdd = " WHERE Status = 0";
-        break;
-
-    default:
-        $sWhereAdd = " WHERE Status = 1";
-        break;
-} // switch
+$sWhereAdd = match ($sActiv) {
+    "all" => "",
+    "active" => " WHERE Status = 1",
+    "non active" => " WHERE Status = 0",
+    default => " WHERE Status = 1",
+}; // switch
 
 if ((string)$nClientId != '')
 {
@@ -689,7 +674,7 @@ function MyRoleId2Text($sRole, $bInclMrq = true)
 
 function OwnFilter($sActiv, $sViewPw, $nCompanyId, $sOriginalFile, $nMenuID)
 {
-    $aActiv = array("active", "non active", "all");
+    $aActiv = ["active", "non active", "all"];
     echo "<TD class='ohne_rahmen norm_text'>\n";
     echo "View: <SELECT name='usractiv' id='usractiv' onChange=\"self.location='". $sOriginalFile ."?B=". $nMenuID ."&amp;p=". $sViewPw ."&amp;a=' + this.options[this.selectedIndex].value; return true;\">\n";
 
@@ -705,7 +690,7 @@ function OwnFilter($sActiv, $sViewPw, $nCompanyId, $sOriginalFile, $nMenuID)
 //---
 //- Show PW
 //---
-    $aViewPw = array("without password", "with password");
+    $aViewPw = ["without password", "with password"];
     echo "<SELECT name='usrpw' id='usrpw' onChange=\"self.location='". $sOriginalFile ."?B=". $nMenuID ."&amp;a=". $sActiv ."&amp;p=' + this.options[this.selectedIndex].value; return true;\">\n";
 
     foreach ($aViewPw AS $nKey => $sEntry)
@@ -760,13 +745,13 @@ function OwnFilter($sActiv, $sViewPw, $nCompanyId, $sOriginalFile, $nMenuID)
 function SelectGroup($sGruppe, $bAdmin, $nClientId)
 {
     if ($bAdmin)                                                    // nur ein Admin darf auch die Gruppe admin vergeben
-        $aGroup = array("", "admin", "edit_extern", "edit_intern");
+        $aGroup = ["", "admin", "edit_extern", "edit_intern"];
     else
     {
         if ($nClientId == 0)                                        // MRQ ist entweder extern oder intern
-            $aGroup = array("", "edit_extern", "edit_intern");
+            $aGroup = ["", "edit_extern", "edit_intern"];
         else                                                        // alle anderen sind nur extern
-            $aGroup = array("edit_extern");
+            $aGroup = ["edit_extern"];
     }
 
     echo "<TD>\n";
@@ -834,7 +819,7 @@ function SelectCompany($sCompany)
 
 function SelectManageAccount($sManAcc)
 {
-    $aAccounts = array("0", "A", "B", "C");
+    $aAccounts = ["0", "A", "B", "C"];
 
     echo "<TD class='width_180px'>\n";
     echo "<SELECT class='width_180px' name='ManAcc' id='ManAcc'>\n"; // onChange='AdjustRole(this);'>\n";
@@ -915,6 +900,7 @@ function SetDefaultAccess4Group($sGroup, &$nActiv, &$nRW)
 
 function SaveMe($aPostData, $nDsnr, &$nInsId, $sLogTable, $bAdmin, $nClientId, $nUID, $sViewPw)
 {
+    $sSaltPW = null;
     global $bSqlExecAUS;                                            // Globaler Schalter fuer Speichern
 
     $bPwChange  = true;
@@ -986,7 +972,7 @@ function SaveMe($aPostData, $nDsnr, &$nInsId, $sLogTable, $bAdmin, $nClientId, $
             $aDbData = $db->GetSqlValue($sOpSql, $sOldPw);
             unset($db);
 
-            if ((strlen($sOldPw) < 20) ||
+            if ((strlen((string) $sOldPw) < 20) ||
                 ($sOldPw != $sPW))
             {
                 $nSalt = SALTPW;

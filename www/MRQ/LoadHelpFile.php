@@ -36,32 +36,11 @@ $sOriginalFile  = basename(__FILE__);								// Original Filename
 $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $nDsnr			= $_GET['key'];										// Datensatznummer
 $sTitle			= "LoadHelpFile";									// Fenstertitel
-$sMsg			= "";												// Fehlernachrichten
-
-
-//---
-//- BerechtigungsID ermitteln
-//---
-
-
-//---
-//- HTML Ueberparameter auswerten
-//---
-switch ($sRoleID)
-{
-	case CLIENT_REEDER:
-	case CLIENT_BROKER:
-		$sHelpFile = "S_SoBrHelp";									// Hilfedatei SHIP_OWNER / BROKER
-		break;
-
-	case CLIENT_PMSC:
-		$sHelpFile = "P_PmscHelp";									// Hilfedatei PMSC
-		break;
-
-	default:
-		$sHelpFile = "M_MrqHelp";									// Hilfedatei MRQ
-		break;
-} // switch
+$sMsg			= "";												$sHelpFile = match ($sRoleID) {
+    CLIENT_REEDER, CLIENT_BROKER => "S_SoBrHelp",
+    CLIENT_PMSC => "P_PmscHelp",
+    default => "M_MrqHelp",
+}; // switch
 
 //ProtocN("LoadHelpFile: sHelpFile", $sHelpFile, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -148,10 +127,10 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOrigi
 			$sTempFunction = "<body style='background:linear-gradient(". $sBgColor .", ". $sBgColor2 .") no-repeat; background-size: 100% auto; min-height: 100%;'  ". $sBodyFunction .">\n";
 		else
 			$sTempFunction = "<body style='background-color:". $sBgColor .";' ". $sBodyFunction .">\n";
-		
+
 		echo $sTempFunction;
 	}
-	
+
 	echo "		<form id='data' name='data' method=post action=". $sOriginalFile .">\n";
 
 	switch ($sName)
@@ -163,7 +142,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOrigi
 
 	echo "	<tr>\n";
 	echo "		<td class=ohne_rahmen>&nbsp;\n";
-	
+
 	switch ($sName)
 	{
 		default:
@@ -173,21 +152,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOrigi
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "&nbsp;<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -213,7 +182,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sOrigi
 		echo "		</td>\n";
 		echo "	</tr>\n";
 	}
-	
+
 	echo "	<TR>\n";
 	echo "		<TD>\n";
 } // OwnHtmlBody()

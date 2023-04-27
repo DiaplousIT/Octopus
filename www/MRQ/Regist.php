@@ -137,7 +137,7 @@ function RegistOut($sSeitenbreite, $sMsg, $aPostData)
 //- Erfassungsfelder
 //---
 	$sRegistHeader = "Personal Information:";
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel($sRegistHeader, "ohne_rahmen text_titel", "text-decoration:underline;", 2);	// Label anzeigen
 	HtmlTrClose();													// TR Schliessen
@@ -210,7 +210,7 @@ function RegistOut($sSeitenbreite, $sMsg, $aPostData)
 	$sText6 = "<LI>You acknowledge that MRQ Octopus UG owns all associated intellectual property rights relating to the software.</LI>";
 	$sText7 = "<LI>In no event will the authors, partners or contributors be held liable for any damages, claims or other liabilities direct or indirect, arising from the use of this software.</LI></UL>";
 	$sText8 = "This software licence is governed by and construed in accordance with the laws of Germany and you agree to submit to the exclusive jurisdiction of the courts in Bremen, Germany.";
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel($sTermHeader, "ohne_rahmen text_titel", "text-decoration:underline;", 2);	// Label anzeigen
 	HtmlTrClose();													// TR Schliessen
@@ -295,7 +295,7 @@ function RegistOut($sSeitenbreite, $sMsg, $aPostData)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = array())
+function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = [])
 {
 	global $bMrqHelp;
 	global $bPmscHelp;
@@ -305,8 +305,8 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	$aConf = GetConfig();
 	$sBgColor  = $aConf['BgColor'];
 	$sBgColor2 = $aConf['BgColor2'];
-	
-	if (strlen($sBgColor) < 7)
+
+	if (strlen((string) $sBgColor) < 7)
 		$sBgColor = "#FFFFFF";
 
 	if ($sBgColor2 != "")

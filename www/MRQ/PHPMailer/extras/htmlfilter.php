@@ -48,10 +48,10 @@ function tln_tagprint($tagname, $attary, $tagtype){
 	} else {
 		$fulltag = '<' . $tagname;
 		if (is_array($attary) && sizeof($attary)){
-			$atts = Array();
-			while (list($attname, $attvalue) = each($attary)){
-				array_push($atts, "$attname=$attvalue");
-			}
+			$atts = [];
+			foreach ($attary as $attname => $attvalue) {
+       array_push($atts, "$attname=$attvalue");
+   }
 			$fulltag .= ' ' . join(' ', $atts);
 		}
 		if ($tagtype == 3){
@@ -85,7 +85,7 @@ function tln_casenormalize(&$val){
  */
 function tln_skipspace($body, $offset){
 	$me = 'tln_skipspace';
-	preg_match('/^(\s*)/s', substr($body, $offset), $matches);
+	preg_match('/^(\s*)/s', substr((string) $body, $offset), $matches);
 	if (sizeof($matches[1])){
 		$count = strlen($matches[1]);
 		$offset += $count;
@@ -106,9 +106,9 @@ function tln_skipspace($body, $offset){
  */
 function tln_findnxstr($body, $offset, $needle){
 	$me = 'tln_findnxstr';
-	$pos = strpos($body, $needle, $offset);
+	$pos = strpos((string) $body, (string) $needle, $offset);
 	if ($pos === FALSE){
-		$pos = strlen($body);
+		$pos = strlen((string) $body);
 	}
 	return $pos;
 }
@@ -128,10 +128,10 @@ function tln_findnxstr($body, $offset, $needle){
  */
 function tln_findnxreg($body, $offset, $reg){
 	$me = 'tln_findnxreg';
-	$matches = Array();
-	$retarr = Array();
+	$matches = [];
+	$retarr = [];
 	$preg_rule = '%^(.*?)(' . $reg . ')%s';
-	preg_match($preg_rule, substr($body, $offset), $matches);
+	preg_match($preg_rule, substr((string) $body, $offset), $matches);
 	if (!isset($matches[0])){
 		$retarr = false;
 	} else {
@@ -158,11 +158,11 @@ function tln_findnxreg($body, $offset, $reg){
  */
 function tln_getnxtag($body, $offset){
 	$me = 'tln_getnxtag';
-	if ($offset > strlen($body)){
+	if ($offset > strlen((string) $body)){
 		return false;
 	}
 	$lt = tln_findnxstr($body, $offset, '<');
-	if ($lt == strlen($body)){
+	if ($lt == strlen((string) $body)){
 		return false;
 	}
 	/**
@@ -171,8 +171,8 @@ function tln_getnxtag($body, $offset){
 	 * \---------^
 	 */
 	$pos = tln_skipspace($body, $lt + 1);
-	if ($pos >= strlen($body)){
-		return Array(false, false, false, $lt, strlen($body));
+	if ($pos >= strlen((string) $body)){
+		return [false, false, false, $lt, strlen((string) $body)];
 	}
 	/**
 	 * There are 3 kinds of tags:
@@ -184,7 +184,7 @@ function tln_getnxtag($body, $offset){
 	 *	  <img src="blah"/>
 	 */
 	$tagtype = false;
-	switch (substr($body, $pos, 1)){
+	switch (substr((string) $body, $pos, 1)){
 	case '/':
 		$tagtype = 2;
 		$pos++;
@@ -193,17 +193,17 @@ function tln_getnxtag($body, $offset){
 		/**
 		 * A comment or an SGML declaration.
 		 */
-		if (substr($body, $pos+1, 2) == '--'){
-			$gt = strpos($body, '-->', $pos);
+		if (substr((string) $body, $pos+1, 2) == '--'){
+			$gt = strpos((string) $body, '-->', $pos);
 			if ($gt === false){
-				$gt = strlen($body);
+				$gt = strlen((string) $body);
 			} else {
 				$gt += 2;
 			}
-			return Array(false, false, false, $lt, $gt);
+			return [false, false, false, $lt, $gt];
 		} else {
 			$gt = tln_findnxstr($body, $pos, '>');
-			return Array(false, false, false, $lt, $gt);
+			return [false, false, false, $lt, $gt];
 		}
 		break;
 	default:
@@ -222,9 +222,9 @@ function tln_getnxtag($body, $offset){
 	 */
 	$regary = tln_findnxreg($body, $pos, '[^\w\-_]');
 	if ($regary == false){
-		return Array(false, false, false, $lt, strlen($body));
+		return [false, false, false, $lt, strlen((string) $body)];
 	}
-	list($pos, $tagname, $match) = $regary;
+	[$pos, $tagname, $match] = $regary;
 	$tagname = strtolower($tagname);
 	
 	/**
@@ -242,28 +242,28 @@ function tln_getnxtag($body, $offset){
 		 * end, like so: <img src="blah"/>. Check if it's followed
 		 * by the closing bracket. If not, then this tag is invalid
 		 */
-		if (substr($body, $pos, 2) == '/>'){
+		if (substr((string) $body, $pos, 2) == '/>'){
 			$pos++;
 			$tagtype = 3;
 		} else {
 			$gt = tln_findnxstr($body, $pos, '>');
-			$retary = Array(false, false, false, $lt, $gt);
+			$retary = [false, false, false, $lt, $gt];
 			return $retary;
 		}
 	case '>':
-		return Array($tagname, false, $tagtype, $lt, $pos);
+		return [$tagname, false, $tagtype, $lt, $pos];
 		break;
 	default:
 		/**
 		 * Check if it's whitespace
 		 */
-		if (preg_match('/\s/', $match)){
+		if (preg_match('/\s/', (string) $match)){
 		} else {
 			/**
 			 * This is an invalid tag! Look for the next closing ">".
 			 */
 			$gt = tln_findnxstr($body, $lt, '>');
-			return Array(false, false, false, $lt, $gt);
+			return [false, false, false, $lt, $gt];
 		}
 	}
 	
@@ -276,22 +276,22 @@ function tln_getnxtag($body, $offset){
 	 */
 	$attname = '';
 	$atttype = false;
-	$attary = Array();
+	$attary = [];
 	
-	while ($pos <= strlen($body)){
+	while ($pos <= strlen((string) $body)){
 		$pos = tln_skipspace($body, $pos);
-		if ($pos == strlen($body)){
+		if ($pos == strlen((string) $body)){
 			/**
 			 * Non-closed tag.
 			 */
-			return Array(false, false, false, $lt, $pos);
+			return [false, false, false, $lt, $pos];
 		}
 		/**
 		 * See if we arrived at a ">" or "/>", which means that we reached
 		 * the end of the tag.
 		 */
-		$matches = Array();
-		preg_match('%^(\s*)(>|/>)%s', substr($body, $pos), $matches);
+		$matches = [];
+		preg_match('%^(\s*)(>|/>)%s', substr((string) $body, $pos), $matches);
 		if (isset($matches[0]) && $matches[0]){
 			/**
 			 * Yep. So we did.
@@ -301,7 +301,7 @@ function tln_getnxtag($body, $offset){
 				$tagtype = 3;
 				$pos++;
 			}
-			return Array($tagname, $attary, $tagtype, $lt, $pos);
+			return [$tagname, $attary, $tagtype, $lt, $pos];
 		}
 		
 		/**
@@ -326,9 +326,9 @@ function tln_getnxtag($body, $offset){
 			/**
 			 * Looks like body ended before the end of tag.
 			 */
-			return Array(false, false, false, $lt, strlen($body));
+			return [false, false, false, $lt, strlen((string) $body)];
 		}
-		list($pos, $attname, $match) = $regary;
+		[$pos, $attname, $match] = $regary;
 		$attname = strtolower($attname);
 		/**
 		 * We arrived at the end of attribute name. Several things possible
@@ -345,24 +345,24 @@ function tln_getnxtag($body, $offset){
 			 * end, like so: <img src="blah"/>. Check if it's followed
 			 * by the closing bracket. If not, then this tag is invalid
 			 */
-			if (substr($body, $pos, 2) == '/>'){
+			if (substr((string) $body, $pos, 2) == '/>'){
 				$pos++;
 				$tagtype = 3;
 			} else {
 				$gt = tln_findnxstr($body, $pos, '>');
-				$retary = Array(false, false, false, $lt, $gt);
+				$retary = [false, false, false, $lt, $gt];
 				return $retary;
 			}
 		case '>':
-			$attary{$attname} = '"yes"';
-			return Array($tagname, $attary, $tagtype, $lt, $pos);
+			$attary[$attname] = '"yes"';
+			return [$tagname, $attary, $tagtype, $lt, $pos];
 			break;
 		default:
 			/**
 			 * Skip whitespace and see what we arrive at.
 			 */
 			$pos = tln_skipspace($body, $pos);
-			$char = substr($body, $pos, 1);
+			$char = substr((string) $body, $pos, 1);
 			/**
 			 * Two things are valid here:
 			 * '=' means this is attribute type 1 2 or 3.
@@ -380,49 +380,49 @@ function tln_getnxtag($body, $offset){
 				 * '"'	attribute type 2
 				 * everything else is the content of tag type 3
 				 */
-				$quot = substr($body, $pos, 1);
+				$quot = substr((string) $body, $pos, 1);
 				if ($quot == '\''){
 					$regary = tln_findnxreg($body, $pos+1, '\'');
 					if ($regary == false){
-						return Array(false, false, false, $lt, strlen($body));
+						return [false, false, false, $lt, strlen((string) $body)];
 					}
-					list($pos, $attval, $match) = $regary;
+					[$pos, $attval, $match] = $regary;
 					$pos++;
-					$attary{$attname} = '\'' . $attval . '\'';
+					$attary[$attname] = '\'' . $attval . '\'';
 				} else if ($quot == '"'){
 					$regary = tln_findnxreg($body, $pos+1, '\"');
 					if ($regary == false){
-						return Array(false, false, false, $lt, strlen($body));
+						return [false, false, false, $lt, strlen((string) $body)];
 					}
-					list($pos, $attval, $match) = $regary;
+					[$pos, $attval, $match] = $regary;
 					$pos++;
-					$attary{$attname} = '"' . $attval . '"';
+					$attary[$attname] = '"' . $attval . '"';
 				} else {
 					/**
 					 * These are hateful. Look for \s, or >.
 					 */
 					$regary = tln_findnxreg($body, $pos, '[\s>]');
 					if ($regary == false){
-						return Array(false, false, false, $lt, strlen($body));
+						return [false, false, false, $lt, strlen((string) $body)];
 					}
-					list($pos, $attval, $match) = $regary;
+					[$pos, $attval, $match] = $regary;
 					/**
 					 * If it's ">" it will be caught at the top.
 					 */
-					$attval = preg_replace('/\"/s', '&quot;', $attval);
-					$attary{$attname} = '"' . $attval . '"';
+					$attval = preg_replace('/\"/s', '&quot;', (string) $attval);
+					$attary[$attname] = '"' . $attval . '"';
 				}
 			} else if (preg_match('|[\w/>]|', $char)) {
 				/**
 				 * That was attribute type 4.
 				 */
-				$attary{$attname} = '"yes"';
+				$attary[$attname] = '"yes"';
 			} else {
 				/**
 				 * An illegal character. Find next '>' and return.
 				 */
 				$gt = tln_findnxstr($body, $pos, '>');
-				return Array(false, false, false, $lt, $gt);
+				return [false, false, false, $lt, $gt];
 			}
 		}
 	}
@@ -430,7 +430,7 @@ function tln_getnxtag($body, $offset){
 	 * The fact that we got here indicates that the tag end was never
 	 * found. Return invalid tag indication so it gets stripped.
 	 */
-	return Array(false, false, false, $lt, strlen($body));
+	return [false, false, false, $lt, strlen((string) $body)];
 }
 
 /**
@@ -444,15 +444,15 @@ function tln_getnxtag($body, $offset){
 function tln_deent(&$attvalue, $regex, $hex=false){
 	$me = 'tln_deent';
 	$ret_match = false;
-	preg_match_all($regex, $attvalue, $matches);
+	preg_match_all($regex, (string) $attvalue, $matches);
 	if (is_array($matches) && sizeof($matches[0]) > 0){
-		$repl = Array();
+		$repl = [];
 		for ($i = 0; $i < sizeof($matches[0]); $i++){
 			$numval = $matches[1][$i];
 			if ($hex){
 				$numval = hexdec($numval);
 			}
-			$repl{$matches[0][$i]} = chr($numval);
+			$repl[$matches[0][$i]] = chr($numval);
 		}
 		$attvalue = strtr($attvalue, $repl);
 		return true;
@@ -474,8 +474,8 @@ function tln_defang(&$attvalue){
 	/**
 	 * Skip this if there aren't ampersands or backslashes.
 	 */
-	if (strpos($attvalue, '&') === false
-		&& strpos($attvalue, '\\') === false){
+	if (!str_contains($attvalue, '&')
+		&& !str_contains($attvalue, '\\')){
 		return;
 	}
 	$m = false;
@@ -498,9 +498,9 @@ function tln_defang(&$attvalue){
  */
 function tln_unspace(&$attvalue){
 	$me = 'tln_unspace';
-	if (strcspn($attvalue, "\t\r\n\0 ") != strlen($attvalue)){
-		$attvalue = str_replace(Array("\t", "\r", "\n", "\0", " "), 
-								Array('',	'',	  '',	'',	  ''), $attvalue);
+	if (strcspn($attvalue, "\t\r\n\0 ") != strlen((string) $attvalue)){
+		$attvalue = str_replace(["\t", "\r", "\n", "\0", " "], 
+								['', '', '', '', ''], (string) $attvalue);
 	}
 }
 
@@ -521,56 +521,55 @@ function tln_fixatts($tagname,
 				 $add_attr_to_tag
 				 ){
 	$me = 'tln_fixatts';
-	while (list($attname, $attvalue) = each($attary)){
-		/**
-		 * See if this attribute should be removed.
-		 */
-		foreach ($rm_attnames as $matchtag=>$matchattrs){
-			if (preg_match($matchtag, $tagname)){
-				foreach ($matchattrs as $matchattr){
-					if (preg_match($matchattr, $attname)){
-						unset($attary{$attname});
-						continue;
-					}
-				}
-			}
-		}
-		/**
-		 * Remove any backslashes, entities, or extraneous whitespace.
-		 */
-		tln_defang($attvalue);
-		tln_unspace($attvalue);
-		
-		/**
-		 * Now let's run checks on the attvalues.
-		 * I don't expect anyone to comprehend this. If you do,
-		 * get in touch with me so I can drive to where you live and
-		 * shake your hand personally. :)
-		 */
-		foreach ($bad_attvals as $matchtag=>$matchattrs){
-			if (preg_match($matchtag, $tagname)){
-				foreach ($matchattrs as $matchattr=>$valary){
-					if (preg_match($matchattr, $attname)){
-						/**
-						 * There are two arrays in valary.
-						 * First is matches.
-						 * Second one is replacements
-						 */
-						list($valmatch, $valrepl) = $valary;
-						$newvalue = preg_replace($valmatch,$valrepl,$attvalue);
-						if ($newvalue != $attvalue){
-							$attary{$attname} = $newvalue;
-						}
-					}
-				}
-			}
-		}
-	}
+	foreach ($attary as $attname => $attvalue) {
+     /**
+      * See if this attribute should be removed.
+      */
+     foreach ($rm_attnames as $matchtag=>$matchattrs){
+   			if (preg_match($matchtag, (string) $tagname)){
+   				foreach ($matchattrs as $matchattr){
+   					if (preg_match($matchattr, (string) $attname)){
+   						unset($attary[$attname]);
+   						continue;
+   					}
+   				}
+   			}
+   		}
+     /**
+      * Remove any backslashes, entities, or extraneous whitespace.
+      */
+     tln_defang($attvalue);
+     tln_unspace($attvalue);
+     /**
+      * Now let's run checks on the attvalues.
+      * I don't expect anyone to comprehend this. If you do,
+      * get in touch with me so I can drive to where you live and
+      * shake your hand personally. :)
+      */
+     foreach ($bad_attvals as $matchtag=>$matchattrs){
+   			if (preg_match($matchtag, (string) $tagname)){
+   				foreach ($matchattrs as $matchattr=>$valary){
+   					if (preg_match($matchattr, (string) $attname)){
+   						/**
+   						 * There are two arrays in valary.
+   						 * First is matches.
+   						 * Second one is replacements
+   						 */
+   						[$valmatch, $valrepl] = $valary;
+   						$newvalue = preg_replace($valmatch,$valrepl,(string) $attvalue);
+   						if ($newvalue != $attvalue){
+   							$attary[$attname] = $newvalue;
+   						}
+   					}
+   				}
+   			}
+   		}
+ }
 	/**
 	 * See if we need to append any attributes to this tag.
 	 */
 	foreach ($add_attr_to_tag as $matchtag=>$addattary){
-		if (preg_match($matchtag, $tagname)){
+		if (preg_match($matchtag, (string) $tagname)){
 			$attary = array_merge($attary, $addattary);
 		}
 	}
@@ -613,16 +612,16 @@ function tln_sanitize($body,
 	 * true	  means allow these tags
 	 */
 	$curpos = 0;
-	$open_tags = Array();
+	$open_tags = [];
 	$trusted = "<!-- begin tln_sanitized html -->\n";
 	$skip_content = false;
 	/**
 	 * Take care of netscape's stupid javascript entities like
 	 * &{alert('boo')};
 	 */
-	$body = preg_replace('/&(\{.*?\};)/si', '&amp;\\1', $body);
+	$body = preg_replace('/&(\{.*?\};)/si', '&amp;\\1', (string) $body);
 	while (($curtag = tln_getnxtag($body, $curpos)) != FALSE){
-		list($tagname, $attary, $tagtype, $lt, $gt) = $curtag;
+		[$tagname, $attary, $tagtype, $lt, $gt] = $curtag;
 		$free_content = substr($body, $curpos, $lt - $curpos);
 		if ($skip_content == false){
 			$trusted .= $free_content;
@@ -638,9 +637,9 @@ function tln_sanitize($body,
 					$skip_content = false;
 				} else {
 					if ($skip_content == false){
-						if (isset($open_tags{$tagname}) && 
-							$open_tags{$tagname} > 0){
-							$open_tags{$tagname}--;
+						if (isset($open_tags[$tagname]) && 
+							$open_tags[$tagname] > 0){
+							$open_tags[$tagname]--;
 						} else {
 							$tagname = false;
 						}
@@ -675,10 +674,10 @@ function tln_sanitize($body,
 							$tagname = false;
 						} else {
 							if ($tagtype == 1){
-								if (isset($open_tags{$tagname})){
-									$open_tags{$tagname}++;
+								if (isset($open_tags[$tagname])){
+									$open_tags[$tagname]++;
 								} else {
-									$open_tags{$tagname} = 1;
+									$open_tags[$tagname] = 1;
 								}
 							}
 							/**
@@ -724,127 +723,42 @@ function tln_sanitize($body,
 
 function HTMLFilter($body, $trans_image_path, $block_external_images = false) {
 
-	$tag_list = Array(
-		false,
-		"object",
-		"meta",
-		"html",
-		"head",
-		"base",
-		"link",
-		"frame",
-		"iframe",
-		"plaintext",
-		"marquee"
-	);
+	$tag_list = [false, "object", "meta", "html", "head", "base", "link", "frame", "iframe", "plaintext", "marquee"];
 
-	$rm_tags_with_content = Array(
-		"script",
-		"applet",
-		"embed",
-		"title",
-		"frameset",
-		"xmp",
-		"xml"
-	);
+	$rm_tags_with_content = ["script", "applet", "embed", "title", "frameset", "xmp", "xml"];
 
-	$self_closing_tags =  Array(
-		"img",
-		"br",
-		"hr",
-		"input",
-		"outbind"
-	);
+	$self_closing_tags =  ["img", "br", "hr", "input", "outbind"];
 
 	$force_tag_closing = true;
 
-	$rm_attnames = Array(
-		"/.*/" =>
-			Array(
-				// "/target/i",
-				"/^on.*/i",
-				"/^dynsrc/i",
-				"/^data.*/i",
-				"/^lowsrc.*/i"
-			)
-	);
+	$rm_attnames = ["/.*/" =>
+			[
+      // "/target/i",
+      "/^on.*/i",
+      "/^dynsrc/i",
+      "/^data.*/i",
+      "/^lowsrc.*/i",
+  ]];
 
-	$bad_attvals = Array(
-		"/.*/" =>
-		Array(
-			"/^src|background/i" =>
-			Array(
-				Array(
-					"/^([\'\"])\s*\S+script\s*:.*([\'\"])/si",
-					"/^([\'\"])\s*mocha\s*:*.*([\'\"])/si",
-					"/^([\'\"])\s*about\s*:.*([\'\"])/si"
-				),
-				Array(
-					"\\1$trans_image_path\\2",
-					"\\1$trans_image_path\\2",
-					"\\1$trans_image_path\\2",
-					"\\1$trans_image_path\\2"
-				)
-			),
-			"/^href|action/i" =>
-			Array(
-				Array(
-					"/^([\'\"])\s*\S+script\s*:.*([\'\"])/si",
-					"/^([\'\"])\s*mocha\s*:*.*([\'\"])/si",
-					"/^([\'\"])\s*about\s*:.*([\'\"])/si"
-				),
-				Array(
-					"\\1#\\1",
-					"\\1#\\1",
-					"\\1#\\1",
-					"\\1#\\1"
-				)
-			),
-			"/^style/i" =>
-			Array(
-				Array(
-					"/expression/i",
-					"/binding/i",
-					"/behaviou*r/i",
-					"/include-source/i",
-					"/position\s*:\s*absolute/i",
-					"/url\s*\(\s*([\'\"])\s*\S+script\s*:.*([\'\"])\s*\)/si",
-					"/url\s*\(\s*([\'\"])\s*mocha\s*:.*([\'\"])\s*\)/si",
-					"/url\s*\(\s*([\'\"])\s*about\s*:.*([\'\"])\s*\)/si",
-					"/(.*)\s*:\s*url\s*\(\s*([\'\"]*)\s*\S+script\s*:.*([\'\"]*)\s*\)/si"
-				),
-				Array(
-					"idiocy",
-					"idiocy",
-					"idiocy",
-					"idiocy",
-					"",
-					"url(\\1#\\1)",
-					"url(\\1#\\1)",
-					"url(\\1#\\1)",
-					"url(\\1#\\1)",
-					"url(\\1#\\1)",
-					"\\1:url(\\2#\\3)"
-				)
-			)
-		)
-	);
+	$bad_attvals = ["/.*/" =>
+		["/^src|background/i" =>
+			[["/^([\'\"])\s*\S+script\s*:.*([\'\"])/si", "/^([\'\"])\s*mocha\s*:*.*([\'\"])/si", "/^([\'\"])\s*about\s*:.*([\'\"])/si"], ["\\1$trans_image_path\\2", "\\1$trans_image_path\\2", "\\1$trans_image_path\\2", "\\1$trans_image_path\\2"]], "/^href|action/i" =>
+			[["/^([\'\"])\s*\S+script\s*:.*([\'\"])/si", "/^([\'\"])\s*mocha\s*:*.*([\'\"])/si", "/^([\'\"])\s*about\s*:.*([\'\"])/si"], ["\\1#\\1", "\\1#\\1", "\\1#\\1", "\\1#\\1"]], "/^style/i" =>
+			[["/expression/i", "/binding/i", "/behaviou*r/i", "/include-source/i", "/position\s*:\s*absolute/i", "/url\s*\(\s*([\'\"])\s*\S+script\s*:.*([\'\"])\s*\)/si", "/url\s*\(\s*([\'\"])\s*mocha\s*:.*([\'\"])\s*\)/si", "/url\s*\(\s*([\'\"])\s*about\s*:.*([\'\"])\s*\)/si", "/(.*)\s*:\s*url\s*\(\s*([\'\"]*)\s*\S+script\s*:.*([\'\"]*)\s*\)/si"], ["idiocy", "idiocy", "idiocy", "idiocy", "", "url(\\1#\\1)", "url(\\1#\\1)", "url(\\1#\\1)", "url(\\1#\\1)", "url(\\1#\\1)", "\\1:url(\\2#\\3)"]]]];
 
 	if ($block_external_images){
-		array_push($bad_attvals{'/.*/'}{'/^src|background/i'}[0],
+		array_push($bad_attvals['/.*/']['/^src|background/i'][0],
 				'/^([\'\"])\s*https*:.*([\'\"])/si');
-		array_push($bad_attvals{'/.*/'}{'/^src|background/i'}[1],
+		array_push($bad_attvals['/.*/']['/^src|background/i'][1],
 				"\\1$trans_image_path\\1");
-		array_push($bad_attvals{'/.*/'}{'/^style/i'}[0],
+		array_push($bad_attvals['/.*/']['/^style/i'][0],
 				'/url\(([\'\"])\s*https*:.*([\'\"])\)/si');
-		array_push($bad_attvals{'/.*/'}{'/^style/i'}[1],
+		array_push($bad_attvals['/.*/']['/^style/i'][1],
 				"url(\\1$trans_image_path\\1)");
 	}
 
-	$add_attr_to_tag = Array(
-		"/^a$/i" =>
-			Array('target'=>'"_blank"')
-	);
+	$add_attr_to_tag = ["/^a$/i" =>
+			['target'=>'"_blank"']];
 
 	$trusted = tln_sanitize($body, 
 			$tag_list, 

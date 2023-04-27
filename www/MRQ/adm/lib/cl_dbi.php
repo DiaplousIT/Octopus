@@ -40,11 +40,11 @@ class dbpw extends db_mysqli
 {
 	PROTECTED $db_server = DBHOST;
 	PROTECTED $db_port = DBPORT;
-	PROTECTED $db_user ='MrQpW';
-	PROTECTED $db_pass ='Yg.I#LZKM3iK';
+	PROTECTED $db_user ='root';
+	PROTECTED $db_pass ='';
 // 	PROTECTED $db_user ='gwc';
 // 	PROTECTED $db_pass ='Yf.H#KYJN2hJ';
-	
+
 	PUBLIC function __construct($datenbank = 'MRQPW')
 	{
 		if ((file_exists("mrq_demo.par")) ||

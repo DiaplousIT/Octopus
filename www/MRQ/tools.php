@@ -50,14 +50,14 @@ function DatumVonTimestamp($d)
 function FromLocaleDateToTimestamp($d)								// macht aus einer lokalen Datumsangabe einen Timestamp
 {
 	$x = date_parse($d);
- 	return mktime(0, 0, 0, $x[month], $x[day], $x[year]);
+ 	return mktime(0, 0, 0, $x[\MONTH], $x[\DAY], $x[\YEAR]);
 } // FromLocaleDateToTimestamp()
 
 
 function LocaleDateToGermanDate($d)
 {
 	$x = date_parse($d);											// erst das timestamp ermitteln
-	$x = mktime(0, 0, 0, $x[month], $x[day], $x[year]);
+	$x = mktime(0, 0, 0, $x[\MONTH], $x[\DAY], $x[\YEAR]);
 
 	$sRet = strftime("%d.%m.%Y",$x);								// und jetzt auf deutsch...
 	return $sRet;
@@ -116,7 +116,7 @@ function sqlPrepareNumber($number, $handle0 = "NULL")
 //---
 //- tausenderpunkte rausmachen, oder was das immer ist...
 //---
-	$number = str_replace(".", "", $number);
+	$number = str_replace(".", "", (string) $number);
 
 
 //---
@@ -153,13 +153,13 @@ function date_mssql_show($datum)									// zeigt gegenwaertig auf deutsch forma
 
 function date_mssql2german($datum)									// zeigt ein 'auf deutsch' formatiertes Daten aus dem SQL-Server auf Deutsch an...
 {
-	list($tag, $monat, $jahr) = explode(".", $datum);
+	[$tag, $monat, $jahr] = explode(".", $datum);
 
 	if (($tag + $monat + $jahr) == 0)
 		return "";
 	else
 	{
-		setlocale(LC_TIME, array('de_DE','German_Germany'));        // Deutsche Gebietseinstellung waehlen ...
+		setlocale(LC_TIME, ['de_DE', 'German_Germany']);        // Deutsche Gebietseinstellung waehlen ...
 		return strftime("%x", mktime(0, 0, 0, $monat, $tag, $jahr));
 	}
 } // date_mssql2german()
@@ -214,13 +214,13 @@ function myNumberFormat($sum, $numberOfCommatas, $handle0 = "")
 
 function endsWith($str, $sub)
 {
-	return (substr($str, strlen($str) - strlen($sub)) == $sub);
+	return (substr((string) $str, strlen((string) $str) - strlen((string) $sub)) == $sub);
 } // endsWith()
 
 
 function startsWith($str, $sub)
 {
-	return (substr($str, 0, strlen($sub)) == $sub);
+	return (str_starts_with($str, $sub));
 } // startsWith
 
 

@@ -139,7 +139,7 @@ $sJs =  "
 				var height	= 890;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('FinalInvoiceAdd.php?B='+nMenuId+'&key='+nContractRefId+'&li='+nList+'&nai='+nMenuId+'', 'FinalInvoiceAdd', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenTimeSheet()
 
@@ -151,7 +151,7 @@ $sJs =  "
 				var height	= 890;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('ContractPricing.php?B='+nMenuId+'&key='+nContractRefId+'&pi='+nPricingId+'', 'Proposal', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenTimeSheet()
 
@@ -219,11 +219,13 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function NotApprovedInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $sRoleID, $sDsId)
 {
+	$sRoleId = null;
 	global $nPostCurrency;											// Nachkommastellen
 	$nDefIdx = 0;													// Default Index
+    $nZeile = 0;
 
-	$aColumnheader	= array("Contract ID",		"Vessel",		"IMO",	"Ship Manager",	"PMSC",		"Inv. Amount",	"Lock Date", "");
-	$aDbFields		= array("ContractRefID",	"VesselName",	"IMO",	"SoName",		"PmscName", "GrandTotal",	"IssueDate", "View");
+	$aColumnheader	= ["Contract ID", "Vessel", "IMO", "Ship Manager", "PMSC", "Inv. Amount", "Lock Date", ""];
+	$aDbFields		= ["ContractRefID", "VesselName", "IMO", "SoName", "PmscName", "GrandTotal", "IssueDate", "View"];
 
 	$aInvoices = GetInvoicesData($sRoleId);							// Contracte mit Invoices aus DB holen
 	//DebugArray($aInvoices, "NotApprovedInvoices - ". __FUNCTION__ ." - ". __LINE__ ." - aInvoices", DEBUG_LOGFILE);	// Debugausgabe des Arrays
@@ -392,7 +394,7 @@ function ApproveInvoice($nContractRefId, $sDsId)
 function GetInvoicesData($sRoleId)
 {
 	$sAddWhere 		= "";
-	$aOpenInvoices	= array();
+	$aOpenInvoices	= [];
 
 	$sSql = "	SELECT 		fi.*
 							, c.VesselName
@@ -400,7 +402,7 @@ function GetInvoicesData($sRoleId)
 							, lc.Name							AS	SoName 
 							, lc2.Name							AS	PmscName
 							, DATE_FORMAT(Issued, '%d.%m.%Y')	AS	IssueDate
-			
+
 				FROM 		InvoiceFinal						AS	fi
 				LEFT JOIN	Contracts							AS 	c	ON	c.ID 	= fi.ContractRefID
 				LEFT JOIN	lov_clients							AS	lc	ON	lc.ID	= c.CompanyID 
@@ -519,29 +521,29 @@ function SendInvoice($nContractRefId, $sDsId)
  	$sPath			= "Documents/Contracts/".$nContractRefId;		// Pfad erzeugen
  	$sFilename		= GetInvoiceFilename($nContractRefId, $sDsId);	// Dateiname aus DB lesen
  	$sMsg			= "";											// Fehlerstring
-	
+
 	if (($sDsId == 0) ||											// Wenn keine ID
 		($nContractRefId == 0))										// keine Contract ID
 		return "Error - No ID";										// sofort zurueck
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
 	}
-	
+
 	$sSql = "	UPDATE 	InvoiceFinal
 				SET		Send = 1
 				WHERE	ID	= ". $sDsId ."
 						AND ContractRefId = ". $nContractRefId ."
 			;";
 	//ProtocN("NotApprovedInvocies: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();										// Neues DB Objekt
 		$aDbResult	= $db->execute($sSql);							// DB Query
 		unset($db);													// DB Objekt zerstoeren
-	
+
 		if ($aDbResult == false)									// Fehler beim Speichern
 		{
 			ProtocN("NotApprovedInvoices: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -549,8 +551,8 @@ function SendInvoice($nContractRefId, $sDsId)
 		}
 		else 														// Datensatz geschrieben
 		{
-			$aAddArgs 					= array();					// Argumentenarray anlegen
-			$aAddArgs['Attachment']		= array();					// Attachment Array in Argumentenarray anlegen
+			$aAddArgs 					= [];					// Argumentenarray anlegen
+			$aAddArgs['Attachment']		= [];					// Attachment Array in Argumentenarray anlegen
 			$aAddArgs['InvoiceId']		= $sDsId;					// Invoice Id -> array
 			$aAddArgs['Attachment'][]	= $sPath.'/'.$sFilename;	// Reminder -> Attachment
 			$sMsg = SendEmailAlert(9, $nContractRefId, "", CLIENT_PMSC, __FUNCTION__, __LINE__, $aAddArgs); // 9 = NewFinalInvoice Alert
@@ -558,7 +560,7 @@ function SendInvoice($nContractRefId, $sDsId)
 	}
 	else
 		ProtocN("NotApprovedInvoices: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	return $sMsg;
 } // SendInvoice()
 
@@ -629,11 +631,11 @@ function UnlockInvoice($nContractRefId, $sDsId)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sMsg 				= "";										// Fehlerstring
-	
+
 	if (($sDsId == 0) ||											// Wenn keine ID
 		($nContractRefId == 0))										// keine Contract ID
 		return "Error - No ID";										// sofort zurueck
-	
+
 	if ($bSqlExecAUS == true)
 	{
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -646,13 +648,13 @@ function UnlockInvoice($nContractRefId, $sDsId)
 						AND ContractRefId = ". $nContractRefId ."
 			;";
 	//ProtocN("NotApprovedInvocies: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();										// Neues DB Objekt
 		$aDbResult	= $db->execute($sSql);							// DB Query
 		unset($db);													// DB Objekt zerstoeren
-	
+
 		if ($aDbResult == false)									// Fehler beim Speichern
 		{
 			ProtocN("NotApprovedInvoices: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -661,7 +663,7 @@ function UnlockInvoice($nContractRefId, $sDsId)
 	}
 	else
 		ProtocN("NotApprovedInvoices: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	return $sMsg;
 } // UnlockInvoice()
 

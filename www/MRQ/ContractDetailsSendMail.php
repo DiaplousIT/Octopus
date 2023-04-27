@@ -138,7 +138,7 @@ function ContractDetailsSendMailOut($nCoId)
 function GetShipEmailAdr($nCoId)
 {
 	$sShipEmailAdr = "";
-	
+
 	$sSql =	"	SELECT		lv.eMail				AS eMail
 				FROM		Contracts				AS c 
 				LEFT JOIN	lov_vessels				AS lv	ON	lv.IMO = c.IMO 
@@ -151,6 +151,6 @@ function GetShipEmailAdr($nCoId)
 
 	return $sShipEmailAdr;
 } // GetShipEmailAdr()
-				
+
 
 ?>

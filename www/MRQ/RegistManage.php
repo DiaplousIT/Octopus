@@ -153,7 +153,7 @@ switch ($sMode)														// Modus auswerten
 	case "ar":
 		$sMsg = RegistAcquire($nDsnr);
 		break;
-	
+
 	case "r":
 		$sMsg = RegistReject($nDsnr);
 		break;
@@ -214,10 +214,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function RegistrationOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $nFilter)
 {
-	$aRegist = array();
+	$aRegist = [];
 	$nZeile 		= 0;
-	$aColumnheader	= array("Company Name",	"Zip Code",	"Town", "Country",	"Contact Person",	"Phone",	"Mobile", "eMail",	"Date");
-	$aDbFields		= array("CompanyName",	"ZipCode", 	"Town",	"Country",	"ContactPerson", 	"Phone",	"Mobile", "eMail",	"Datum");
+	$aColumnheader	= ["Company Name", "Zip Code", "Town", "Country", "Contact Person", "Phone", "Mobile", "eMail", "Date"];
+	$aDbFields		= ["CompanyName", "ZipCode", "Town", "Country", "ContactPerson", "Phone", "Mobile", "eMail", "Datum"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);
 
 	$aDbData = GetRegistrations($nFilter, 0);
@@ -226,30 +226,30 @@ function RegistrationOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 	{
 		HtmlTrOpen();												// TR Oeffnen
 		$nId = $aDbEntry['ID'];										// Bnr ID
-	
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sText		= "";										// Ausgabetext
 			$sStyle2 	= "";										// Style
 			$sOption 	= "";										// Option
 			$nShowArt	= 0;										// 0 = Anzeige, 1 = Inputfield
-	
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else
 				$sStyleFirst = "'background-color:Gainsboro;";
-	
+
 			$sText = $aDbEntry[$sFn];
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				default:
 					$sStyle2 	= "width:100px;white-space:nowrap;";
 					break;
 			} // switch
-	
+
 			$sStyle = "style=". $sStyleFirst . $sStyle2 ."'";
-	
+
 			switch ($sFn)
 			{
 				default:
@@ -257,10 +257,10 @@ function RegistrationOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 					break;
 			} // switch $sFn
 		} // foreach
-	
+
 		$sStyle = "style=". $sStyleFirst . "'";
-	
-	
+
+
 //---
 //-	Buttons
 //---
@@ -312,7 +312,8 @@ function RegistrationOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFi
 
 function GetRegistrations($nFilter, $nDsnr = 0)
 {
-	if ($nDsnr > 0)
+	$sWhere = null;
+ if ($nDsnr > 0)
 		$sWhere = "WHERE ID = ". $nDsnr ." ";						// Datensatz mit ID lesen
 	else
 	{
@@ -321,15 +322,15 @@ function GetRegistrations($nFilter, $nDsnr = 0)
 			case 1:													// current
 				$sWhere = "WHERE Aktiv = 1";
 				break;
-	
+
 			case 2:													// acquired
 				$sWhere = "WHERE Uebernommen = 1";
 				break;
-	
+
 			case 3:													// rejected
 				$sWhere = "WHERE Aktiv = 0 AND Uebernommen = 0";
 				break;
-	
+
 			default:												// all
 				break;
 		} // switch
@@ -341,11 +342,11 @@ function GetRegistrations($nFilter, $nDsnr = 0)
  				". $sWhere ."
  			;";
 	//ProtocN("RegistManage: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	$db  	 = new db();
 	$aRegist = $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aRegist;												// Array zurueck
 } // GetRegistrations()
 
@@ -363,22 +364,22 @@ function RegistAcquire($nDsnr)
 {
 	global $bSqlExecAUS;
 	$sMsg = "";
-	
+
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DIE DB GESCHRIEBEN! </h1><br>\n");
-	
+
 	$sSql = "	UPDATE 		Regist 
 					SET 	Uebernommen = 1
 							, Aktiv		= 0
 					WHERE 	ID = ". $nDsnr ."
 			;";
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("RegistManage: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -405,21 +406,21 @@ function RegistReject($nDsnr)
 {
 	global $bSqlExecAUS;
 	$sMsg = "";
-	
+
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DIE DB GESCHRIEBEN! </h1><br>\n");
-	
+
 	$sSql = "	UPDATE 		Regist 
 					SET 	Aktiv = 0
 					WHERE 	ID = ". $nDsnr ."
 			;";
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("RegistManage: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -448,7 +449,7 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
 
-	$aFilter = array('all', 'current', 'acquired', 'rejected');		// Filterarray
+	$aFilter = ['all', 'current', 'acquired', 'rejected'];		// Filterarray
 
 	HtmlTrOpen();													// TR oeffnen
 	echo "<TD class='norm_text ohne_rahmen'> Select:\n";
@@ -479,7 +480,8 @@ function SelectFilter($nMenuID, $nFilterID, $sOriginalFile)
 
 function ShowDetails($nDsnr, $nFilter)
 {
-	$nDefIdx = 1;
+	$sValueClass = null;
+ $nDefIdx = 1;
 	$bReadOnly = true;
 
 	$bReadOnly == true ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
@@ -488,12 +490,12 @@ function ShowDetails($nDsnr, $nFilter)
 	$aRegist = GetRegistrations($nFilter, $nDsnr);
 
 	HtmlSubTableStart(2, "width_100pr", "border:dotted black 1px;", "", "RegistDetails");	// Subtable oeffnen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Company Name:", "ohne_rahmen text_norm" , "width:15%", 1);	// Label anzeigen
 	HtmlMakeInputField("CompanyName", "text", "text_norm width_400px", $aRegist[$nDefIdx]['CompanyName'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Zip Code / Town:", "ohne_rahmen text_norm", "", 1);	// Label anzeigen
 	echo "<TD class='ohne_rahmen text_norm'>\n";
@@ -501,7 +503,7 @@ function ShowDetails($nDsnr, $nFilter)
 	echo "<INPUT ". $sReadOnly ." class='text_norm width_370px ". $sValueClass ."' style='' name='Town' id='Town' title='Town' type='text' value='". $aRegist[$nDefIdx]['Town'] ."'>\n";
 	echo "</TD>\n";
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Street / Number:", "ohne_rahmen text_norm", "", 1);	// Label anzeigen
 	echo "<TD class='ohne_rahmen text_norm'>\n";
@@ -509,32 +511,32 @@ function ShowDetails($nDsnr, $nFilter)
 	echo "<INPUT ". $sReadOnly ." class='text_norm width_30px ". $sValueClass ."' style='' name='Number' id='Number' title='Number' type='text' value='". $aRegist[$nDefIdx]['Number'] ."'>\n";
 	echo "</TD>\n";
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Country:", "ohne_rahmen text_norm", "", 1);		// Label anzeigen
 	HtmlMakeInputField("Country", "text", "text_norm width_150px", $aRegist[$nDefIdx]['Country'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Contact Person:", "ohne_rahmen text_norm", "", 1);	// Label anzeigen
 	HtmlMakeInputField("ContactPerson", "text", "text_norm width_300px", $aRegist[$nDefIdx]['ContactPerson'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Phone:", "ohne_rahmen text_norm", "", 1);		// Label anzeigen
 	HtmlMakeInputField("Phone", "text", "text_norm width_150px", $aRegist[$nDefIdx]['Phone'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Mobile:", "ohne_rahmen text_norm", "", 1);		// Label anzeigen
 	HtmlMakeInputField("Mobile", "text", "text_norm width_150px", $aRegist[$nDefIdx]['Mobile'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("eMail:", "ohne_rahmen text_norm", "", 1);		// Label anzeigen
 	HtmlMakeInputField("eMail", "text", "text_norm width_200px", $aRegist[$nDefIdx]['eMail'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");
 	HtmlTrClose();													// TR Schliessen
-	
+
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Operations:", "ohne_rahmen text_norm", "", 1);	// Label anzeigen
 	HtmlMakeInputField("Operations", "text", "text_norm width_300px", $aRegist[$nDefIdx]['Operations'], $bReadOnly, "", "", "", 1, "class=ohne_rahmen");

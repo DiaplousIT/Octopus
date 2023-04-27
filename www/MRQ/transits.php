@@ -56,8 +56,8 @@ $sMode 			= $_GET["mode"];									// Modus uebernehmen
 $nDsnr			= $_GET["key"];										// Datensatznummer
 $sLogTable		= "Transits";										// Logfile Tabelle
 $sTitle			= "Transits";										// Tabellentitel
-$aColumnheader	= array("Region",	"Vessel",	"Date",		"Start", 	"Destination", "Days",	"Distance",	"Avg. Speed",	"finished");
-$aDbFields		= array("region",	"vessel",	"ddate",	"start", 	"destination",	"days",	"distance",	"speed",		"finished");
+$aColumnheader	= ["Region", "Vessel", "Date", "Start", "Destination", "Days", "Distance", "Avg. Speed", "finished"];
+$aDbFields		= ["region", "vessel", "ddate", "start", "destination", "days", "distance", "speed", "finished"];
 $sDbOrder		= "ORDER BY ";										// DB Sortierfolge
 $bReadOnly		= true;												// Default nur Tabelle anzeigen
 $nSeite			= 0;												// Seitenzahl
@@ -74,7 +74,7 @@ $bReederFix		= false;											// Reeder ist hier fest vorgegeben true/false
 
 if (isset($aUserData[1]['role']) && $aUserData[1]['role'] != CLIENT_REEDER)		// nur MRQ und Reeder duerfen hier rein
 	die("Not authorized to use!!");
- 
+
 
 if (isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_company'] != '')	// ein Reeder darf hier nur seine eigenen Daten sehen 
 {
@@ -95,7 +95,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 //- HTML Ueberparameter auswerten
 //---
 $sOrder = isset($_GET['orderby']) && $_GET['orderby'] != "" ? $_GET['orderby'] : '';
-$sOrder = str_replace('ddate', 'date', $sOrder); // Datum richtig sortieren!
+$sOrder = str_replace('ddate', 'date', (string) $sOrder); // Datum richtig sortieren!
 isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $sOrder : $sDbOrder = "";
 
 if (isset($_GET['Seite']) && $_GET['Seite'] != "")
@@ -119,7 +119,7 @@ if ($sMode == "save")												// Save Modus?
 	$nReceiveID = SaveMe($_POST, $nReederID, $nDsnr, $aDbFields, $sLogTable);	// Aenderungen speichern
 	$nDsnr = 0;
 }
- 
+
 if ($sMode == "PMSC")												// Rechungsprotokoll-Details anzeigen
 {
 	if ($sBgColor2 != "")
@@ -128,7 +128,7 @@ if ($sMode == "PMSC")												// Rechungsprotokoll-Details anzeigen
 		$sBodyFunction =  "<BODY style='background-color:". $sBgColor .";' onload=\"window.open('SelectPMSC.php?B=". $nMenuID ."&amp;u=".$nReederID."&key=".$nDsnr."')\">\n";
 	$nDsnr = 0;
 }
-	
+
 if ($sMode == "delete") 
 {
 	$sMsg = DeleteMe($nDsnr);
@@ -156,7 +156,7 @@ $sJs =  "
 					if (!confirm('You really want to delete this?') == true)
 						return;
 				}
-			
+
 				document.cc.action=\"". $sOriginalFile ."?B=". $nMenuID ."&u=".$nReederID."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
 				document.cc.submit();
 			} // transits_doit()
@@ -167,7 +167,7 @@ $sJs =  "
 	 			document.cc.action='". $sOriginalFile ."?B=". $nMenuID ."&u=".$nReederID."&mo&amp;e=order&orderby='+s_spalte+'&filter='+sFilter+'&m='+menu+'';
 	 			document.cc.submit();
 	 		} // funOrder_Transits()
-		
+
 		";
 
 
@@ -194,7 +194,7 @@ $nAnzahl 	= sizeof($aDbData);
 //---
 //- HTML Start Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);	// HTML Header aufbauen (lib)
+HtmlHeader($sName, $sOriginalFile, $sTitle);	// HTML Header aufbauen (lib)
 OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nDsnr, $_GET['m'], $nReceiveID, $nReederID, $sBodyFunction);	// HTML Body mit Buttons erzeugen (lib)
 
 if ($nReederID == 0 || $nReederID == '') 
@@ -205,15 +205,15 @@ if ($nReederID == 0 || $nReederID == '')
 } 
 else 
 {
-		
+
 	if ($bReederFix || $sMode == "insert" || $sMode == "edit")	
 		DisplayReeder($nReederID);
 	else
 		SelectReeder($nMenuID, $nReederID, $sOriginalFile);
-	
+
 	echo "<tr><td>\n";
 	OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly);
-		
+
 	if ($sMode == "insert")											// Neuen Satz einfuegen
 	{
 		RegionSelection(0, '', 'fk_region');
@@ -243,8 +243,8 @@ else
 //- HTML End Bereich erzeugen
 //---
 HtmlTabHeaderFoot();
-HtmlBodyFoot($sName);												// Body Ende
-HtmlFoot($sName);													// HTML Seitenende (lib)
+HtmlBodyFoot();												// Body Ende
+HtmlFoot();													// HTML Seitenende (lib)
 
 
 //---
@@ -285,7 +285,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
-	
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$nId		= $aDbEntry['ID'];							// Bnr ID
@@ -296,14 +296,14 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$nShowArt	= 0;										// 0 = Anzeige, 1 = Inputfield
 			$sJS		= "";
 			$bDropdown	= false;
-	
+
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
-	
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ID":
@@ -395,9 +395,9 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 						break;
 				} // switch $sFn
 			}
-			
+
 		} // foreach
-	
+
 		if ($bReadOnly == true)
 		{
 			if ($aBerechtigung[$nBerID]['RW'] == 1 && $nDsnr == 0)
@@ -424,7 +424,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		echo "	</TR>\n";
 		$nZeile++;
 	} // foreach
-	
+
 	echo "<input type='hidden' name='Seite' id='Seite' value=". $nSeite .">";
 	echo "<input type='hidden' name='receiveid' id='receiveid' value=". $nReceiveID .">";
 } // DisplayRows()
@@ -452,7 +452,7 @@ function RegionSelection($nRegionID, $sStyle, $sName)
 	$db  		= new db();
 	$aRegions	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	echo "<TD class='width_180px'>\n";
 	echo "<SELECT class='width_180px' name='". $sName ."' id='". $sName ."'>\n";
 	echo "<OPTION value=0>&nbsp;</OPTION>\n";						// Erstes Feld leer 
@@ -490,7 +490,7 @@ function VesselSelection($nVesselID, $sStyle, $sName)
 	$db  		= new db();
 	$aVessels	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	echo "<TD class='width_180px'>\n";
 	echo "<SELECT class='width_180px' name='". $sName ."' id='". $sName ."'>\n";
 	echo "<OPTION value=0>&nbsp;</OPTION>\n";						// Erstes Feld leer 
@@ -520,14 +520,15 @@ function VesselSelection($nVesselID, $sStyle, $sName)
 
 function SaveMe($aPostData, $nReederID, $nDsnr, $aDbFields, $sLogTable)
 {
-	global $bSqlExecAUS;
+	$nId = null;
+ global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
-	
+
 	$nRegion			= sqlPrepareNumber(SecureInput($aPostData['fk_region']));
 	$nVessel			= sqlPrepareNumber(SecureInput($aPostData['fk_vessel']));
 	$nFinished			= isset($aPostData['finished']) ? 1 : 0;
-	
+
 	if ($nDsnr <= 0)
 	{
 		$sDatum 			= sqlPrepareDate(SecureInput($aPostData['dateNew']));
@@ -536,7 +537,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $aDbFields, $sLogTable)
 		$sDays 				= sqlPrepareNumber(SecureInput($aPostData['daysNew']));
 		$sDistance 			= sqlPrepareNumber(SecureInput($aPostData['distanceNew']));
 		$sSpeed 			= sqlPrepareNumber(SecureInput($aPostData['speedNew']));
-		
+
 		$sSql = "INSERT INTO transits 
 							(	
 								fk_reeder
@@ -571,7 +572,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $aDbFields, $sLogTable)
 			$aDbResult	= $db->execute($sSql);
 			$nId		= $db->insert_id();
 			unset($db);
-				
+
 			if ($aDbResult == false)
 				return 0;
 		}
@@ -587,7 +588,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $aDbFields, $sLogTable)
 		$sDays 				= sqlPrepareNumber(SecureInput($aPostData['days']));
 		$sDistance 			= sqlPrepareNumber(SecureInput($aPostData['distance']));
 		$sSpeed 			= sqlPrepareNumber(SecureInput($aPostData['speed']));
-		
+
 		$sSql = "UPDATE 	transits  
 					SET 	date 			= ". $sDatum ."
 							, fk_region 	= ". $nRegion ."
@@ -601,7 +602,7 @@ function SaveMe($aPostData, $nReederID, $nDsnr, $aDbFields, $sLogTable)
 					WHERE 	ID = ". $nDsnr ."
 				;";
 		//ProtocN("transits: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 		if ($bSqlExecAUS == false)
 		{
 			$db 		= new db();
@@ -632,9 +633,9 @@ function DeleteMe($nDsnr)
 	global $bSqlExecAUS;
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT AUS DB GELOESCHT </h1><br>\n");
-	
+
 	$sRetValue = "";
-	$aSum = array(); 
+	$aSum = []; 
 
 	if (empty($aSum))
 	{
@@ -683,7 +684,9 @@ function DeleteMe($nDsnr)
 
 function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sWert = "", $sMenu = "", $nReceiveID, $nReederID, $sBodyFunction = "")
 {
-	global $sBgColor;
+	$sBgColor2 = null;
+ $nPMSCID = null;
+ global $sBgColor;
 	global $bMrqHelp;
 	global $bPmscHelp;
 	global $bSmHelp;
@@ -717,26 +720,16 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
 	}
-	
+
 	echo "		</TD>\n";
 	echo "	</TR>\n";
 
@@ -786,7 +779,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
 	echo "<table class='table' style='margin-top:10px' border=". $nBorder .">\n";
  	echo "	<thead ><TR>\n";
 
- 	
+
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
@@ -798,7 +791,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
  				$sFn = $aDbFields[$nKey];
  				break;
  		} // switch
- 		
+
 		echo "<TH class='tabheader' style='vertical-align:top;text-align:left;'>". $sHeader ."";
 		if ($sMode != 'insert' && $sMode != 'edit') 
 		{
@@ -810,14 +803,14 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
  		echo "</TH>\n";
  	} // foreach
 
- 	
+
 //---
 //- Tabellenverlaengerung fuer z.B. Buttons 
 //---
 	echo "	<TH class='tabheader' style='vertical-align: top;'>&nbsp;</TH>\n";
 	echo "	<TH class='tabheader' style='vertical-align: top;'>&nbsp;</TH>\n";
 	echo "	<TH class='tabheader' style='vertical-align: top;'>&nbsp;</TH>\n";
-	
+
 	echo "	</TR></thead>\n";
 } // OwnHtmlTabHeader()
 
@@ -836,7 +829,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly
 function SelectReeder($nMenuID, $nReederID, $sOriginalFile)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
 					WHERE		role = '" . CLIENT_REEDER . "'
@@ -871,7 +864,7 @@ function SelectReeder($nMenuID, $nReederID, $sOriginalFile)
 function DisplayReeder($nReederID)
 {
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
-	
+
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
 					WHERE		role = '" . CLIENT_REEDER . "' 
@@ -887,7 +880,7 @@ function DisplayReeder($nReederID)
 	echo $aData[1]['Name'];
 	echo "</TD>";
 	echo "</tr>\n";
-	
+
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
 } // DisplayReeder()
 

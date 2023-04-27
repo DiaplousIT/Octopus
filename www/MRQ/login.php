@@ -414,4 +414,4 @@ if ($bHtmlAusgabe)
 </div>
 </body>
 </html>
-<? }?>
+<?php }?>

@@ -182,7 +182,7 @@ function HtmlMakeLabel($sLabel, $sLabelClass = "", $sStyle = "", $nColspan = 1, 
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function HtmlTabHeader($aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = array())
+function HtmlTabHeader($aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = [])
 {
 	$bExport == true ? $nBorder = 1  : $nBorder = 0;
 	$bExport == true ? $nAnzLeer = 0 : "";

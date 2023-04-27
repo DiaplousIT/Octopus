@@ -302,7 +302,7 @@ $sJs =  "
 				var height	= 950;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('Contracts.php?B='+nMenuID+'&li='+nList+'&p=1&cl=0&CRep=1&CoId='+nContractId+'&SCNo=0', 'Contract', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'); 
 			} // OpenContract()
 
@@ -313,7 +313,7 @@ $sJs =  "
 				var height	= 890;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('ContractPricing.php?B='+nMenuID+'&key='+nContractRefId+'&pi='+nPricingId+'&li='+nList+'', 'ContractPricing', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenPricing()
 
@@ -321,7 +321,7 @@ $sJs =  "
 			function OpenWindowShowFile(sInvoiceFileName, nContractRefId, nKey, nFix)
 			{
 				var nFix = (nFix == null) ? 0 : nFix;		// es gibt in JS kein default, deshalb hier setzen, wenn nicht uebergeben
-			
+
 				//alert('OpenWindowShowFile - sInvoiceFileName=('+sInvoiceFileName+'), nContractRefId=('+nContractRefId+'), nKey=('+nKey+'), nFix=('+nFix+')');
 				window.open('ShowPdfFile.php?B=". $nMenuID ."&f='+sInvoiceFileName+'&key='+nContractRefId+'&i='+nKey+'&Fix='+nFix+'', 'ShowFile','left=80,width=1240,height=890,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenWindowShowFile()
@@ -342,7 +342,7 @@ $sJs =  "
 				var height	= 440;
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
-			
+
 				window.open('Reminder.php?B=". $nMenuID ."&key='+nId+'&cid='+nContractRefId+'&r='+nRoleId+'', 'Reminder', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'); 
 			} // ReminderList()
 
@@ -516,15 +516,15 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 	$nDefIdx = 1;													// Default Index
 
 	$sJsCancel 		= "onclick=\"javascript:CancelInvoice();\"";
-	$aColumnheader	= array("Invoice No",	"Ship Manager",	"Vessel",		"IMO",	"PMSC",		"Issue Date",	"Int. Reference No", "Inv. Amount",	"Paid", "Date Paid",	"");
-	$aDbFields		= array("ContractID",	"CompanyName",	"VesselName",	"IMO",	"PmscName", "IssueDate",	"IntRefNo",			 "Amount", 		"Paid",	"DatePaid",		"View");
+	$aColumnheader	= ["Invoice No", "Ship Manager", "Vessel", "IMO", "PMSC", "Issue Date", "Int. Reference No", "Inv. Amount", "Paid", "Date Paid", ""];
+	$aDbFields		= ["ContractID", "CompanyName", "VesselName", "IMO", "PmscName", "IssueDate", "IntRefNo", "Amount", "Paid", "DatePaid", "View"];
 	$aOpenInvoices = GetInvoicesData($sRoleId, $nCompanyId, $sDateFrom, $sDateTo, $sSearchFor, $nSo, $nPmsc, $nInvStatus);	// Contracte mit Invoices aus DB holen
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
 	foreach($aOpenInvoices AS $nInvoiceKey => $aInvoices)
 	{
-		if (count($aInvoices) == 0)
+		if ((is_countable($aInvoices) ? count($aInvoices) : 0) == 0)
 			continue;
 
 		foreach($aInvoices AS $aDbEntry)
@@ -686,7 +686,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 											$sRemButtonColor = "style='background-color:#FA463C;'";			// Button = rot
 											$aReminder = GetReminderDues($nContractRefId, $nId);			// Reminder Daten einlesen
 
-											if (count($aReminder) > 0)										// Reminder vorhanden
+											if ((is_countable($aReminder) ? count($aReminder) : 0) > 0)										// Reminder vorhanden
 											{
 												$sRemButtonColor = "style='background-color:#00FF00;'";		// Button = gruen
 
@@ -728,8 +728,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 						($bEditField == true))
 					{
 						(($sFn == "DatePaid") && ($sText == "")) ? $sText = date('d.m.Y') : "";
-						$sFn == Paid ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountSo'] ."');\"" : $sJS = "";
-						(($sFn == Paid) && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountSo'], $nPostCurrency) : "";
+						$sFn == "Paid" ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountSo'] ."');\"" : $sJS = "";
+						(($sFn == "Paid") && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountSo'], $nPostCurrency) : "";
 
 						HtmlMakeInputField($sFn, "text", "", $sText, false, "", "", $sJS, 1);
 						HtmlMakeInputField("InvAmount",		"hidden", "", $aDbEntry['InvoiceAmountSo'], true, "", "", "", 1);
@@ -851,14 +851,14 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 								$sText = "";
 								$sViewButtonText = "View";
 								$sFileNamePmsc = $nContractRefId."/".$aDbEntry['InvoiceFileNamePmsc'];
-								
+
 								if ($aDbEntry['InvoiceFileNamePmsc'] != "")
 								{
 									if ($aDbEntry['InvTyp'] == 'P')
 										$sJsView = "onclick=\"javascript:OpenWindowShowInvoiceOnly('". $nContractRefId ."', '". $aDbEntry['InvoiceFileNamePmsc'] ."', '". $nId ."', '". $nFix ."');\"";
 									else
 										$sJsView = "onclick=\"javascript:OpenWindowShowFile('". $aDbEntry['InvoiceFileNamePmsc'] ."', '". $nContractRefId ."', '". $nId ."', '". $nFix ."');\"";
-									
+
 									$sText .=  "<input type='button' value='". $sViewButtonText ."' class='button_small' ". $sJsView .">\n";
 									$sText .= "<input type='button' value='Proposal' class='button_small' onclick=\"javascript:OpenPricing('". $nMenuID ."', '". $nContractRefId ."', '". $nPricingId ."', '". CONCLUDED_CONTRACTS ."');\">\n";
 
@@ -915,8 +915,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 							($bEditField == true))
 						{
 							(($sFn == "DatePaid") && ($sText == "")) ? $sText = date('d.m.Y') : "";
-							$sFn == Paid ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountPmsc'] ."');\"" : $sJS = ""; 
-							(($sFn == Paid) && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountPmsc'], $nPostCurrency) : "";
+							$sFn == 'Paid' ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountPmsc'] ."');\"" : $sJS = "";
+							(($sFn == 'Paid') && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountPmsc'], $nPostCurrency) : "";
 
 							HtmlMakeInputField($sFn, "text", "", $sText, false, "", "", $sJS, 1);
 							HtmlMakeInputField("InvAmount",		"hidden", "", $aDbEntry['InvoiceAmountPmsc'], true, "", "", "", 1);
@@ -1098,8 +1098,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 							($bEditField == true))
 						{
 							(($sFn == "DatePaid") && ($sText == "")) ? $sText = date('d.m.Y') : "";
-							$sFn == Paid ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountMrq'] ."');\"" : $sJS = ""; 
-							(($sFn == Paid) && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountMrq'], $nPostCurrency) : "";
+							$sFn == 'Paid' ? $sJS = "onchange=\"javascript:CheckPaid(this, '". $aDbEntry['InvoiceAmountMrq'] ."');\"" : $sJS = "";
+							(($sFn == 'Paid') && ($sText == "")) ? $sText = myNumberFormat($aDbEntry['InvoiceAmountMrq'], $nPostCurrency) : "";
 
 							HtmlMakeInputField($sFn, "text", "", $sText, false, "", "", $sJS, 1);
 							HtmlMakeInputField("InvAmount",		"hidden", "", $aDbEntry['InvoiceAmountMrq'], true, "", "", "", 1);
@@ -1179,13 +1179,13 @@ function CompleteContract($nSetComplId)
 					WHERE	ID	= ". $nSetComplId ."
 				;";
 	//ProtocN("UnpaidInvoices: sSqlCompl", $sSqlCompl, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	if ($bSqlExecAUS == false)
 	{
  		$db 		= new db();										// Neues DB Objekt
  		$aDbResult	= $db->execute($sSqlCompl);						// DB Query
  		unset($db);													// DB Objekt zerstoeren
-	
+
 		if ($aDbResult == false)									// Fehler beim Speichern
 		{
 			ProtocN("UnpaidInvoices: Problems occurred when saving", $sSqlCompl, false, __FUNCTION__, __LINE__, "Err.log");
@@ -1219,7 +1219,7 @@ function CompleteContract($nSetComplId)
 function CopyStornoEntry($sDsId, $sRoleTyp, $sStornoKz)
 {
 	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
-	$aMsg 		= array();											// Message Array
+	$aMsg 		= [];											// Message Array
 	$nLocked	= 0;												// Locked
 	$nDefIdx	= 1;												// Default Index
 
@@ -1439,13 +1439,13 @@ function CopyStornoEntry($sDsId, $sRoleTyp, $sStornoKz)
 					WHERE	ID = ". $aMsg['NewId'] ."
 			;";
 		//ProtocN("UnpaidInvoices: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 		if ($bSqlExecAUS == false)
 		{
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-		
+
 			if ($aDbResult == false)
 			{
 				ProtocN("UnpaidInvoices: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -1471,7 +1471,8 @@ function CopyStornoEntry($sDsId, $sRoleTyp, $sStornoKz)
 
 function CreateSortOptions($sDbOrder)
 {
-	switch ($sDbOrder)
+	$aSortOptions = [];
+ switch ($sDbOrder)
 	{
 		case "UnpaidInvoices":
 			$aSortOptions[0]['name'] = 'IssuedSearch';							// Sortieren nach
@@ -1501,7 +1502,10 @@ function CreateSortOptions($sDbOrder)
 
 function CreateStorno($nInvoiceId, $nContractRefId, $sType, $aPostData)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sFileDbKey = null;
+ $sDateDbKey = null;
+ $sRole = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 	$sDefaultFileName	= '.pdf';									// PDF Extension
 
 	$sPath				= "Documents/Contracts/".$nContractRefId;	// Path
@@ -1555,7 +1559,7 @@ function CreateStorno($nInvoiceId, $nContractRefId, $sType, $aPostData)
 		}
 		else
 		{
-			$aAddArgs = array();									// Argumentenarray anlegen
+			$aAddArgs = [];									// Argumentenarray anlegen
 			$aAddArgs['Path'] 		= $sPath;						// Pfad -> array
 			$aAddArgs['FileName']	= $sFilename;					// Invoice -> array
 			$aAddArgs['InvoiceId']	= $nInvoiceId;					// Invoice Id -> array
@@ -1606,7 +1610,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 	global $nReminderDays;
 
 	$sAddWhere 		= "";
-	$aOpenInvoices	= array();
+	$aOpenInvoices	= [];
 
 	switch ($sRoleId)
 	{
@@ -1622,7 +1626,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 			break;
 
 		case CLIENT_REEDER:
-		case ClIENT_BROKER:
+		case \CLIENT_BROKER:
 			$sAddWhere = " AND c.CompanyID = ". $nCompanyID ." ";
 			break;
 	} // switch
@@ -1631,7 +1635,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 	{
 		$sDateFrom = Date2SearchDate($sDateFrom);
 		$sAddWhere .= " AND DATE_FORMAT(i.Issued, '%Y%m%d')	>= ". $sDateFrom ."";
-		
+
 	}
 
 	if ($sDateTo != "")
@@ -1654,8 +1658,8 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 	elseif ($nInvStatus != 0)										// Paid / Unpaid ohne Storno
 		$sAddWhere .= " AND Storno = 0";
 
-	
-	$aTables = array('InvoiceProvisional', 'InvoiceFinal');
+
+	$aTables = ['InvoiceProvisional', 'InvoiceFinal'];
 
 	foreach ($aTables AS $sTable)
 	{
@@ -1670,7 +1674,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 		{
 			$sAddFinalLocked = ", 0 AS FinalLocked";
 		}
- 
+
 		$sSql	= "	SELECT		c.* 
 								, lv.IMO										AS	IMO 
 								, lc.Name										AS	CompanyName 
@@ -1734,7 +1738,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 		$aInvoices	= $db->GetDBAssoc($sSql);
 		unset($db);
 
- 		if (count($aInvoices) > 0)
+ 		if ((is_countable($aInvoices) ? count($aInvoices) : 0) > 0)
  		{
 			$aOpenInvoices[] = $aInvoices;
  		}
@@ -1795,7 +1799,7 @@ function GetReminderDues($nContractRefId, $nInvoiceId)
 
 function GetSoInvData($nDsId)
 {
-	$aSoInvData = array();
+	$aSoInvData = [];
 
 	$sSql 		= "	SELECT	FileNameSo
 							, InvoiceDateSo
@@ -1831,9 +1835,12 @@ function GetSoInvData($nDsId)
 
 function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$aInvoiceAmount = [];
+ $sMsg = null;
+ $sRole = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 
-	$aInvoice = array();
+	$aInvoice = [];
 	$nDefIdx = 1;													// Default Index
 	$sDefaultFileName	= '.pdf';									// PDF Extension
 
@@ -1856,13 +1863,13 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
 
  	if ($sRoleTyp == "M")											// MRQ Invoice
  	{
- 		$aInvoiceAmount = array();
+ 		$aInvoiceAmount = [];
  		$aInvoiceAmount['InvoiceReceived']	= $aInvoice[$nDefIdx]['PaidSo'];
  		$aInvoiceAmount['DiffProz']			= $aInvoice[$nDefIdx]['DiffProz'];
  		$aInvoiceAmount['InvoiceAmountMrq']	= $aInvoice[$nDefIdx]['InvoiceAmountMrq'];
  		$aInvoiceAmount['InvoiceAmountSo']	= $aInvoice[$nDefIdx]['InvoiceAmountSo'];
  		$aInvoiceAmount['InvoiceAmountPmsc']= $aInvoice[$nDefIdx]['InvoiceAmountPmsc'];
- 
+
  		if ($bNewInvoice == true)									// Neues Invoice Verfahren
  		{
  			CreatePdfInvoiceMrqFinal($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], true, false, true);	// Invoicd -> MRQ PMSC
@@ -1877,7 +1884,7 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
 	 		else														// Final Invoice
 	 			$sDefaultFileName = "MFInv_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
  		}
- 
+
 		$sInvoiceDateDbField = "InvoiceDateMrq";
 		$sFileNameDbField = "FilenameMrq";
  	}
@@ -1885,19 +1892,19 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
  	{
  		if ($bNewInvoice == true)									// Neues Invoice Verfahren
  		{
- 			$aInvoiceAmount = CreatePdfInvoiceSoFinal($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], true, false, true);	// Invoice -> SM
+ 			$aInvoiceAmount = CreatePdfInvoiceSoFinal($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], true, false);	// Invoice -> SM
 	 		$sDefaultFileName = "INV_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
  		}
  		else														// Altes Invoice Verfahren
  		{
 		 	if ($bFinal == 0)										// Preliminary Invoice
 		 	{
-	 			CreateInvoiceSoPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
+				$aInvoiceAmount = CreateInvoiceSoPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
 	 			$sDefaultFileName = "PInv_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
 		 	}
 		 	else													// Final Invoice
 		 	{
-	 			CreateInvoiceSoFinalPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
+				$aInvoiceAmount = CreateInvoiceSoFinalPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
 	 			$sDefaultFileName = "FInv_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
 		 	}
  		}
@@ -1914,14 +1921,14 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
  		}
  		else														// Altes Invoice Verfahren
  		{
-	 		CreateInvoicePmscPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
+			$aInvoiceAmount = CreateInvoicePmscPdf($pdf, $aInvoice[$nDefIdx]['ID'], $aInvoice[$nDefIdx]['ContractRefID'], $bFinal, false, true);
 
 			if ($bFinal == 0)											// Preliminary Invoice
 				$sDefaultFileName = "PInv_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
 			else
 				$sDefaultFileName = "FInv_".$aInvoice[$nDefIdx]['ID'].$sDefaultFileName;	// Default Filenamen anlegen
  		}
- 
+
 	 	$sInvoiceDateDbField = "InvoiceDatePmsc";
 	 	$sFileNameDbField = "FilenamePmsc";
  	}
@@ -1929,7 +1936,7 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
 	$sFilename		  = GetRandFilename($sDefaultFileName);			// Filenamen erzeugen
  	$sPath			  = "Documents/Contracts/".$aInvoice[$nDefIdx]['ContractRefID'];
  	$sDestFile		  = $sPath.'/'.$sFilename;						// Zielverzeichnis
- 	
+
  	if (!is_dir($sPath))											// Wenn Verzeichnis noch noch nicht vorhanden
  		@mkdir($sPath, 0777);										// Anlegen
 
@@ -1951,7 +1958,7 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
  		$db 		= new db();
  		$aDbResult	= $db->execute($sSqlInvoice);
  		unset($db);
- 	
+
  		if ($aDbResult == false)
  		{
  			ProtocN("UnpaidInvoices: Problems occurred when saving", $sSqlInvoice, false, __FUNCTION__, __LINE__, "Err.log");
@@ -1974,7 +1981,7 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
  					break;
  			} // switch
 
-			$aAddArgs = array();									// Argumentenarray anlegen
+			$aAddArgs = [];									// Argumentenarray anlegen
 			$aAddArgs['Path'] 		= $sPath;						// Pfad -> array
 			$aAddArgs['FileName']	= $sFilename;					// Invoice -> array
 			$aAddArgs['InvoiceId']	= $aInvoice[$nDefIdx]['ID'];	// Invoice Id -> array
@@ -2072,7 +2079,7 @@ function InvoiceSave($aPostData, $sRoleTyp, $sInvoiceTyp, $sDsId)
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSqlInvoice);
 			unset($db);
-	
+
 			if ($aDbResult == false)
 			{
 				ProtocN("UnpaidInvoices: Problems occurred when saving", $sSqlInvoice, false, __FUNCTION__, __LINE__, "Err.log");
@@ -2196,7 +2203,7 @@ function ShowFilter($nMenuID, $sRoleID, $sDateFrom, $sDateTo, $nInvStatus, $sSea
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr");
 	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
-	
+
 	HtmlTrOpen();
 
 
@@ -2226,7 +2233,7 @@ function ShowFilter($nMenuID, $sRoleID, $sDateFrom, $sDateTo, $nInvStatus, $sSea
 //---
 //- Status (Select)
 //---
-	$aInvStatus = array("all", "unpaid", "paid", "Correction entry");
+	$aInvStatus = ["all", "unpaid", "paid", "Correction entry"];
 	HtmlMakeLabel("Status", "ohne_rahmen text_norm", "text-align:right;", 1);
 	echo "<TD class='ohne_rahmen text_norm'><SELECT name='InvStatus' id='InvStatus'>\n"; // onchange=\"SelReeder(this, '". $nMenuID ."', '". $nList ."', '". $sCancelFilter ."');\">\n";
 

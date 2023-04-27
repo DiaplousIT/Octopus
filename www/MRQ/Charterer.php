@@ -157,14 +157,16 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $sRoleID, $sDsId, $nReederID, $nAktivFilter)
 {
-	$aColumnheader	= array("Name",				"Town",		"ZipCode",	"Street",	"Country",	"Contact",	"Phone",	"Email",	"Active");
-	$aDbFields		= array("ChartererName",	"Town",		"ZipCode",	"Street",	"Country",	"Contact",	"TelNr",	"Email",	"Aktiv");
+    $nZeile = 0;
+	$sStyle = null;
+    $aColumnheader	= ["Name", "Town", "ZipCode", "Street", "Country", "Contact", "Phone", "Email", "Active"];
+	$aDbFields		= ["ChartererName", "Town", "ZipCode", "Street", "Country", "Contact", "TelNr", "Email", "Aktiv"];
 	$bEditMode 		= $sMode == "edit" ? true : false;				// Edit Modus
 
 	$aCharterer = GetCharterer($nReederID, $nAktivFilter);			// Charterer Daten einlesen
 	//DebugArray($aCharterer, "Charterer - ". __FUNCTION__ ." - ". __LINE__ ." - aCharterer", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((count($aCharterer) > 0) ||									// Daten vorhanden ?
+	if (((is_countable($aCharterer) ? count($aCharterer) : 0) > 0) ||									// Daten vorhanden ?
 		($sMode == "new"))											//  oder Neu
 	{
 		HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 2);	// Tabelle mit Ueberschrift erzeugen (lib)
@@ -255,7 +257,7 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 			}
 			else
 				HtmlLeerTd(2, "ohne_rahmen", $sStyle);				// Leeres Feld
-					
+
 			HtmlMakeInputField("reeder", "hidden", "", $nReederID, true, "", "", "", 1);	// Reeder ID merken
 
 			$nZeile++;												// Zeilenzaehler erhoehen
@@ -281,7 +283,8 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 
 function ChartererSave($aPostData, $nDsId)
 {
-	global $bSqlExecAUS;
+	$sMsg = null;
+    global $bSqlExecAUS;
 	$sMg = "";
 
 	if ($bSqlExecAUS == true)
@@ -404,7 +407,7 @@ function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile)
 	foreach ($aDatas AS $aData)
 	{
 		$sSelect = ($nReederID == $aData['ID']) ? " selected" : "";
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 	echo "</select>\n";
 

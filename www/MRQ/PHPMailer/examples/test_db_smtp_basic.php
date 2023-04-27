@@ -17,7 +17,7 @@ require_once('../class.phpmailer.php');
 $mail                = new PHPMailer();
 
 $body                = file_get_contents('contents.html');
-$body                = eregi_replace("[\]",'',$body);
+$body                = preg_replace('#[\\\]#mi','',$body);
 
 $mail->IsSMTP(); // telling the class to use SMTP
 $mail->Host          = "smtp1.site.com;smtp2.site.com";
@@ -44,9 +44,9 @@ while ($row = mysql_fetch_array ($result)) {
   $mail->AddStringAttachment($row["photo"], "YourPhoto.jpg");
 
   if(!$mail->Send()) {
-    echo "Mailer Error (" . str_replace("@", "&#64;", $row["email"]) . ') ' . $mail->ErrorInfo . '<br />';
+    echo "Mailer Error (" . str_replace("@", "&#64;", (string) $row["email"]) . ') ' . $mail->ErrorInfo . '<br />';
   } else {
-    echo "Message sent to :" . $row["full_name"] . ' (' . str_replace("@", "&#64;", $row["email"]) . ')<br />';
+    echo "Message sent to :" . $row["full_name"] . ' (' . str_replace("@", "&#64;", (string) $row["email"]) . ')<br />';
   }
   // Clear all addresses and attachments for next loop
   $mail->ClearAddresses();

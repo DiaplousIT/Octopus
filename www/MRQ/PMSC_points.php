@@ -85,9 +85,9 @@ $nId2				= $_GET["k2"];									// Datensatznummer
 $sTable				= "PMSC_points";								// DB Tabellenname
 $sLogTable			= "PMSC_points";								// Logfile Tabelle
 $sTitle				= "Boarding Points";							// Tabellentitel
-$aColumnheader		= array("Region",	"PMSC",			"Boarding Point",	"Drop off Point",	"Audited Transits",	"Audited Transits offered", "active");
-$aDbFields			= array("region",	"PMSC",			"port",				"dropoff",			"AuditRate",		"AuditedTransits",			"activ");
-$aMandatory			= array("region",	"PMSC",			"port",				'dropoff');
+$aColumnheader		= ["Region", "PMSC", "Boarding Point", "Drop off Point", "Audited Transits", "Audited Transits offered", "active"];
+$aDbFields			= ["region", "PMSC", "port", "dropoff", "AuditRate", "AuditedTransits", "activ"];
+$aMandatory			= ["region", "PMSC", "port", 'dropoff'];
 
 $sDbOrder			= "ORDER BY ";
 $bReadOnly			= true;											// Default nur Tabelle anzeigen
@@ -105,7 +105,7 @@ $bGruppieren	= true;
 
 if (isset($aUserData[1]['role']) && $aUserData[1]['role'] != CLIENT_PMSC)	// nur MRQ und PMSC duerfen hier rein
 	die("Not authorized to use!!");
- 
+
 
 if (isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_company'] != '') 	// ein PMSC darf hier nur seine eigenen Daten sehen
 {
@@ -125,7 +125,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 //- HTML Ueberparameter auswerten
 //---
 isset($_GET['nDelete']) && $_GET['nDelete'] != "" ? $nDelete = SecureInput($_GET['nDelete'])	: $nDelete = 0;
-	
+
 $sOrder = isset($_GET['orderby']) && $_GET['orderby'] != "" ? $_GET['orderby'] : 'Region, PMSC, Port, Dropoff';
 $sOrder != "" ? $sDbOrder .= $sOrder : $sDbOrder = "";
 
@@ -152,7 +152,7 @@ if ($sMode == "save")												// Save Modus?
 
 if ($sMode == "delete") 
 {
-	$sMsg = DeleteMe($nId1, $nId2, $nUID, $nDelete);
+	$sMsg = DeleteMe($nId1);
 	$nId1 = $nId2 = 0;
 }
 
@@ -296,13 +296,13 @@ $sSql	= " 	SELECT		pp.ID
 							, do.MinTeamSize 
 							, do.Remarks				AS	Remarks
 							, do.deleted				AS	activ
-				
+
 				FROM		PMSC_points					AS	pp
 				LEFT JOIN	lov_clients					AS	lc	ON lc.role			= 'C' AND lc.ID = pp.fk_pmsc 
 				LEFT JOIN	lov_areas					AS	la	ON la.ID			= pp.fk_region 
 				LEFT JOIN	dropoffs					AS	do	ON do.fk_boarding	= pp.ID 
 			";
-							
+
 if ($sDbFilter != '') 
 {
 	$sSql .= ' WHERE ' . $sDbFilter;
@@ -319,8 +319,8 @@ $nAnzahl = sizeof($aDbData);
 //- HTML Start Bereich erzeugen
 //---
 $sTitle .= ": ".ReadPMSC($nPmscID);
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs, "PMSC_points");	// HTML Header aufbauen (lib)
-OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nId1, isset($_GET['m']) ? $_GET['m'] : '0', $sBodyJSFileName, $nReceiveID, $nPmscID);	// HTML Body mit Buttons erzeugen (lib)
+HtmlHeader($sName, $sOriginalFile, $sTitle);	// HTML Header aufbauen (lib)
+OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nId1, $_GET['m'] ?? '0', $sBodyJSFileName, $nReceiveID, $nPmscID);	// HTML Body mit Buttons erzeugen (lib)
 
 // Filter
 echo "<TR><TD class='ohne_rahmen'><TABLE class='filter'><TR>\n";
@@ -332,18 +332,18 @@ if ($sMode == "insert" || $sMode == "edit")
 } 
 else 
 {
-	SelectRegion($nMenuID, $nRegionID, $nPmscID,$sOriginalFile);
+	SelectRegion($nMenuID, $nRegionID, $nPmscID);
 	if ($bPmscFix) 
 		DisplayPMSC($nPmscID);
 	else 
-		SelectPMSC($nMenuID, $nPmscID, $nRegionID, $sOriginalFile);
+		SelectPMSC($nMenuID, $nPmscID, $nRegionID);
 	echo "<TD id='reading' class='ohne_rahmen info'>&nbsp;</TD>\n";
 }
 
 echo "</TABLE></TD></TR></TABLE>\n";
-	
+
 OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $aMandatory, $sMode, $bReadOnly);
-	
+
 if ($sMode == "insert")												// Neuen Satz einfuegen
 {
 	if ($nRegionID > 0) 
@@ -381,7 +381,7 @@ if ($sMode == "insert")												// Neuen Satz einfuegen
 //---
 //- Transits Eigener Daten-/Tabellenbereich
 //---
-DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nPmscID, $nRegionID, $nId1, $nId2, $position, $nSeite, $nAnzahl, $nMaxRows, $nReceiveID, $bGruppieren);
+DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nPmscID, $nRegionID, $nId1, $nId2, $position, $nSeite, $nAnzahl);
 
 
 //---
@@ -389,7 +389,7 @@ DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aDbData, $aDbFields, $aColumnhea
 //---
 OwnHtmlTabHeaderFoot($sMode, $nSeite, $nReceiveID);
 OwnHtmlBodyFoot($sName);											// Body Ende
-HtmlFoot($sName);													// HTML Seitenende (lib)
+HtmlFoot();													// HTML Seitenende (lib)
 
 
 //---
@@ -443,14 +443,14 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 	$bDropoffOnly = $_GET['mode'] == 'plus';	
 	$aDbData = $aOrigDbData;
-	
+
 	foreach($aDbData as $nDbKey => $aDbEntry)
 	{
 		echo "	<TR>\n";
 		$nId1		= $aDbEntry['ID'];								// Bnr ID
 		$nId2 		= isset($aDbEntry['dropoff_ID']) && is_numeric($aDbEntry['dropoff_ID']) ? $aDbEntry['dropoff_ID'] : 0;
 		$bGroupHead = false;
-		
+
 		if ($bGruppieren)											// Gruppen zaehlen 
 		{
 			if ($aDbEntry['ID'] != $nBoardingID) 
@@ -464,7 +464,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 		{ 
 			$bGroupHead = true; 									// nur der erste Eintrag eines Boarding Points soll angezeigt werden
 		}
-		
+
 		foreach ($aDbFields as $nKey => $sFn)
 		{
 			$sType 		= "text";									// default Textfeld
@@ -473,15 +473,15 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 			$sOption 	= "";										// Option
 			$nShowArt	= 0;										// 0 = Anzeige, 1 = Inputfield
 			$sJS		= "";
-	
+
 			if ($nGroup % 2 == 0)
 				$sStyleFirst = "'";
 			else 
 				$sStyleFirst = "'background-color:Gainsboro;";
-			
+
 			$sText = $aDbEntry[$sFn];		
 			$nShowArt = $bReadOnly ? 0 : 1;
-			
+
 			switch ($sFn)											// Auswerten den Feldnamens
 			{
 				case "ID":
@@ -504,7 +504,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 						$nShowArt = 0;
 
 					break;
-					
+
 				case "port":
 				case "dropoff":
 				case "cost":
@@ -549,7 +549,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 
 					break;
 			} // switch $sFn
-				
+
 			if ($nShowArt != 0 && $nDsnr1 == $nId1 && $nDsnr2 == $nId2)	
 			{
 				switch ($sFn) 
@@ -602,7 +602,7 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 						}
 						break;
 				} // switch $sFn
-				
+
 				switch ($sFn) 
 				{
 					case "ready":
@@ -634,10 +634,10 @@ function DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aOrigDbData, $aDbFields
 				} // switch $sFn
 			}
 		} // foreach
-	
+
 		$sStyle = "style=". $sStyleFirst . "'";
 		$sM = isset($_GET['m']) && $_GET['m'] != '' ? $_GET['m'] : '0';
-		
+
 		if ($bReadOnly == true)
 		{
 			if ($aBerechtigung[$nBerID]['RW'] == 1 && ($nDsnr1 + $nDsnr2) == 0)
@@ -836,13 +836,13 @@ function SaveMe($aPostData, $nRegionID, $nPmscID, $nDsnr, $aDbFields, $sLogTable
 											, '". $sPort ."'
 								)
 					;";
-			
+
 			//ProtocN("PMSC_points: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 			if ($bSqlExecAUS == false)
 			{
 				$aDbResult	= $db->execute($sSql);
-				
+
 				if ($aDbResult == false)
 				{
 					unset($db);
@@ -852,7 +852,7 @@ function SaveMe($aPostData, $nRegionID, $nPmscID, $nDsnr, $aDbFields, $sLogTable
 			}
 			else
 				ProtocN("PMSC_points: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 			$nId = $db->insert_id();
 			$nDsnr = $nId;
 		}
@@ -888,7 +888,7 @@ function SaveMe($aPostData, $nRegionID, $nPmscID, $nDsnr, $aDbFields, $sLogTable
 //- jetzt den Dropoff-Point
 //---
 	$sLogTable = 'dropoffs';
-	
+
 	$nDropoffId				= isset($aPostData['dropoff_ID']) && is_numeric($aPostData['dropoff_ID']) ? SecureInput($aPostData['dropoff_ID']) : 0;
 	$sDropoff				= SecureInput($aPostData['dropoff']);
 	$sDropoff				= trim($sDropoff);
@@ -970,7 +970,7 @@ function SaveMe($aPostData, $nRegionID, $nPmscID, $nDsnr, $aDbFields, $sLogTable
 			$sSql = "DELETE FROM dropoffs WHERE ID = ". $nDropoffId .";";	
 		}
 		//ProtocN("PMSC_points: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-		
+
 		if ($bSqlExecAUS == false)
 		{
 			$aDbResult	= $db->execute($sSql);
@@ -1003,7 +1003,8 @@ function SaveMe($aPostData, $nRegionID, $nPmscID, $nDsnr, $aDbFields, $sLogTable
 
 function CopyMe($nId1)
 {
-	global $bSqlExecAUS;
+	$nId = null;
+ global $bSqlExecAUS;
 
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -1053,7 +1054,7 @@ function DeleteMe($nId1, $nId2, $nUID, $nDelete)
 
 	if ($bSqlExecAUS == true)
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT AUS DB GELOESCHT </h1><br>\n");
-	
+
 	$sRetValue = "";
 
 	if ($nId2 > 0) 
@@ -1088,7 +1089,7 @@ function DeleteMe($nId1, $nId2, $nUID, $nDelete)
 		if (isset($aDbData['anzahl']) && $aDbData['anzahl'] == 0)	// nein gibt es nicht
 			$nId2 = 0; // also boarding point ebenfalls loeschen
 	}
-	
+
 	return $sRetValue;
 } // DeleteMe()
 
@@ -1159,7 +1160,8 @@ function ClearDropoffs($nId1, $nId2)
 
 function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sWert = "", $sMenu = "", $sBodyJSFileName = "", $nReceiveID, $nPmscID)
 {
-	//echo "	<body>\n";
+	$nPMSCID = null;
+ //echo "	<body>\n";
 	global $sBgColor;
 	global $sBgColor2;
 	global $bMrqHelp;
@@ -1177,7 +1179,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sBodyJSFileName != "")
 		echo "	<script type=text/javascript src=jscript/". $sBodyJSFileName .".js></script>\n";
-	
+
 	echo "		<form name='cc' method=post action=". $sOriginalFile .">\n";
 
 	echo "<TABLE class=ohne_rahmen>\n";
@@ -1193,21 +1195,11 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		//ProtocN("PMSC_points: sHelpFileName", $sHelpFileName, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -1219,8 +1211,8 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode,
 	{
 		$aPersContact = GetPersonalContact($sRoleID);
 
-		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>";
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
 	}
 
 	if (($sRoleID == CLIENT_MRQ) &&
@@ -1300,7 +1292,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $aMandatory, $sMod
 	echo "<TABLE class='table' style='margin-top:10px' border=". $nBorder .">\n";
  	echo "	<thead ><TR>\n";
 
- 	
+
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
@@ -1312,7 +1304,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $aMandatory, $sMod
  				$sFn = $aDbFields[$nKey];
  				break;
  		} // switch
- 		
+
 		echo "<TH class='tabheader' style='vertical-align:top;text-align:left;'>". $sHeader ."";
 
 		if ($sMode == 'edit' || $sMode == 'insert') 
@@ -1324,7 +1316,7 @@ function OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $aMandatory, $sMod
  		echo "</TH>\n";
  	} // foreach
 
- 	
+
 //---
 //- Tabellenverlaengerung fuer z.B. Buttons 
 //---
@@ -1350,7 +1342,7 @@ function OwnHtmlTabHeaderFoot($sMode, $nSeite, $nReceiveID)
 
 	if ($sMode == 'insert' || $sMode == 'edit')						// Hinweis auf mandatory fields
 		echo "<span class='MandantoryField'>* = Mandatory fields</span>";
-	
+
 } // OwnHtmlTabHeaderFoot
 
 
@@ -1499,7 +1491,7 @@ function DisplayRegion($nRegionID)
 
 	if ($nRegionID > 0)
 		$sText = ReadRegion($nRegionID);
-	
+
 	echo "<TD class='text_bold ohne_rahmen'>Region:\n";
 	echo $sText;
 	echo "</TD>\n";
