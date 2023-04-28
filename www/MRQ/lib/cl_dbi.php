@@ -6,8 +6,8 @@ class db extends db_mysqli
 {
 	PROTECTED $db_server = DBHOST;
 	PROTECTED $db_port = DBPORT;
-	PROTECTED $db_user ='root';
- 	PROTECTED $db_pass ='';
+	PROTECTED $db_user ='gwc';
+	PROTECTED $db_pass ='Yf.H#KYJN2hJ';
 
 	PUBLIC function __construct($datenbank = 'MRQ')
 	{
@@ -20,7 +20,7 @@ class db extends db_mysqli
 		elseif (file_exists("local_test.par"))
 			$datenbank = 'MRQ_Test';
 		else
-			$datenbank = 'test';
+			$datenbank = 'MRQ';
 
 		parent::__construct($datenbank);
 	}
