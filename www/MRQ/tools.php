@@ -46,24 +46,6 @@ function DatumVonTimestamp($d)
 } // DatumVonTimestamp()
 
 
-
-function FromLocaleDateToTimestamp($d)								// macht aus einer lokalen Datumsangabe einen Timestamp
-{
-	$x = date_parse($d);
- 	return mktime(0, 0, 0, $x[\MONTH], $x[\DAY], $x[\YEAR]);
-} // FromLocaleDateToTimestamp()
-
-
-function LocaleDateToGermanDate($d)
-{
-	$x = date_parse($d);											// erst das timestamp ermitteln
-	$x = mktime(0, 0, 0, $x[\MONTH], $x[\DAY], $x[\YEAR]);
-
-	$sRet = strftime("%d.%m.%Y",$x);								// und jetzt auf deutsch...
-	return $sRet;
-} // LocaleDateToGermanDate()
-
-
 /*
  * Wandelt den uebergebenen String so um, dass der (hoffentlich) per SQL in die DB geschrieben werden kann.
  * Aktuell vorgenommene Modifikation: Jedes Hochkomma wird gemaess Spezifikation maskiert (verdoppelt).

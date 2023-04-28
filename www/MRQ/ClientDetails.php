@@ -938,7 +938,7 @@ function xDisplayShareOfCommissions($nPmscId, $sRoleID, $bReadOnly, $nDefCommiss
     HtmlEmptyTabColums($nMaxCol, "table_ohneRahmen");               // Spalten formatieren
 
     HtmlTrOpen();                                                   // TR oeffnen
-    HtmlMakeLabel(\COMMISSION, "ohne_rahmen text_bold", "", $nMaxCol);
+    HtmlMakeLabel('Commission', "ohne_rahmen text_bold", "", $nMaxCol);
     HtmlTrClose();                                                  // TR schliessen
 
 

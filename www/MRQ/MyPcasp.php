@@ -731,7 +731,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 						if ($nPmscId == $aDbEntry['PcaspStammID'])		// Depot Daten nicht loeschen
 						{
-							if ($aDbEntry[\PCASPAKTIV] == 1)
+							if ($aDbEntry['PcaspAktiv'] == 1)
 							{
 								$sJs2 = "onclick=\"javascript:funPcasp('delete', '". $nId ."', '0');\"";
 								$sText .= "<input type='button' value='delete' class='button_small' ". $sJs2 .">\n";
@@ -3112,14 +3112,14 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 					continue;
 
 				if ($aInputStructEntry['Type'] == "Date")			// Typ Datum
-					$sInputValue = sqlPrepareDate(SecureInput($aPostData[$aInputStructEntry[\DBNAME]]));
+					$sInputValue = sqlPrepareDate(SecureInput($aPostData[$aInputStructEntry['DbName']]));
 				else
 				{
 					if (($aInputStructEntry['Type'] == "Number") ||	// Typ Numeric
 						($aInputStructEntry['Type'] == "DropDown"))
-						$sInputValue = SecureInput(sqlPrepareNumber($aPostData[$aInputStructEntry[\DBNAME]], "0"));
+						$sInputValue = SecureInput(sqlPrepareNumber($aPostData[$aInputStructEntry['DbName']], "0"));
 					elseif ($aInputStructEntry['Type'] == "Text")	// Typ Text
-						$sInputValue = "'". trim(MSSqlRealEscapeString(SecureInput($aPostData[$aInputStructEntry[\DBNAME]]))) ."'";
+						$sInputValue = "'". trim(MSSqlRealEscapeString(SecureInput($aPostData[$aInputStructEntry['DbName']]))) ."'";
 					else											// Typ gibt es nicht
 						$sInputValue = "err";						// Fehler
 				}

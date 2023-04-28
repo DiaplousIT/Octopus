@@ -71,7 +71,7 @@ class db_mysqli
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBAssoc													-
 //- Descript:	Erzeugen eines Assoziativen Arrays aus dem DB Result von 	-
-//-					query.													-
+//-					query.													-		
 //- Args:		(string) $sSql			- Sql query String					-
 //- Ret-Values:	(array)  $array			- Assoziative Array					-
 //- created:	30.05.2007 - B. Fischer										-
@@ -118,7 +118,7 @@ class db_mysqli
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBArray													-
 //- Descript:	Erzeugen eines Arrays mit den kompletten Daten aus dem 		-
-//-					DB Result von query.									-
+//-					DB Result von query.									-		
 //- Args:		(string) $sSql			- Sql query String					-
 //- Ret-Values:	(array) $array			- Array	mit kompl. Dateninhalt		-
 //- created:	30.05.2007 - B. Fischer										-
@@ -207,7 +207,7 @@ class db_mysqli
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBRow													-
 //- Descript:	Erzeugen eines Arrays mit nur einem Eintrag	aus dem			-
-//-					DB Result von query.									-
+//-					DB Result von query.									-		
 //- Args:		(string) $sSql			- Sql query String					-
 //- Ret-Values:	(array) $array			- Array	mit kompl. Dateninhalt		-
 //- created:	30.05.2007 - B. Fischer										-
@@ -265,9 +265,7 @@ class db_mysqli
 		$this->affected_rows = mysqli_affected_rows(self::$con);
 		$this->num_rows = $erg->num_rows;
 		$aDbData = @mysqli_fetch_array($erg);
-        if ($aDbData) {
-            $sRetValue = $aDbData[0];
-        }
+		$sRetValue = $aDbData[0];
 		return true;
 	} // GetSqlValue()
 

@@ -133,7 +133,7 @@
     }                                                // Felder freigeben
 
     if ($sMode == "delete") {
-        $sMsg = DeleteMe($nDsnr);
+        $sMsg = DeleteMe($nDsnr, $nUID);
     }
 
     if ($sMode != 'edit') {

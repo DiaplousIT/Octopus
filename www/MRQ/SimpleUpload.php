@@ -644,7 +644,7 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
             HtmlMakeLabel('Comment:', 'ohne_rahmen text_norm');
             HtmlMakeInputField('comment', 'text', '', '', false, "text-align:left;width:300px;", '', '', 2, 'class=td_ohneRahmen');
             if ($bWithRegion == true)
-                SelectRegion($sOriginalFile, $nMenuID, $nClientID);
+                SelectRegion($sOriginalFile, $nMenuID, $nClientID, $sFileKat, $nRegionId);
             HtmlTrClose();                                          // TR Tag schliessen
             break;
     } // switch
@@ -1482,7 +1482,7 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
                 case "WEEKLY_REPORT":
                 case "CORONA_NEWS":
                     $sContents  = SecureInput($aPostData['comment']);
-                    $sValidDate = sqlPrepareDate($aPostData['ValidDate']);
+                    $sValidDate = SecureInput(sqlPrepareDate($aPostData['ValidDate']));
 
                     $sSql = "   INSERT INTO ". $sTable ."
                                             (

@@ -637,7 +637,7 @@ if ($sMode == "con")
 {
 	SecureInput($_POST['ConcludeSoChange'] == "1") 	 ? InsertContractLastAction($nConId, "Contract Concluded by Ship Manager") : "";
 	SecureInput($_POST['ConcludePmscChange'] == "1") ? InsertContractLastAction($nConId, "Contract Concluded by PMSC") 	  	 : "";
-	$nPricingId = $_POST[\CONCLUDEWITHPROPOSAL] == "" && $_POST[\CONCLUDEWITHPRICINGID] != "" ? SecureInput($_POST[\CONCLUDEWITHPRICINGID]) : SecureInput($_POST[\CONCLUDEWITHPROPOSAL]);
+	$nPricingId = $_POST['ConcludeWithProposal'] == "" && $_POST['ConcludeWithPriceingId'] != "" ? SecureInput($_POST['ConcludeWithPriceingId']) : SecureInput($_POST['ConcludeWithProposal']);
 	$sMsg = ConcludeContract($nConId, $sWho, $nPricingId, $sCoId, $sRoleID, $nList);
 }
 
@@ -4628,7 +4628,7 @@ function GetContractData($sRoleID, $nCompanyID, $sCoId, $nCDBID, $sMode, $sStep,
 			break;
 
 		case CLIENT_REEDER:
-		case \CLIENT_BROKER:
+		case CLIENT_BROKER:
 			$sWhere = "WHERE CompanyID = ". $nCompanyID ." ";
 			break;
 

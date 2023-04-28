@@ -194,7 +194,7 @@ $nAnzahl 	= sizeof($aDbData);
 //---
 //- HTML Start Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle);	// HTML Header aufbauen (lib)
+HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);	// HTML Header aufbauen (lib)
 OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nDsnr, $_GET['m'], $nReceiveID, $nReederID, $sBodyFunction);	// HTML Body mit Buttons erzeugen (lib)
 
 if ($nReederID == 0 || $nReederID == '') 

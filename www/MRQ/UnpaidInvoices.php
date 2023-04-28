@@ -1626,7 +1626,7 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 			break;
 
 		case CLIENT_REEDER:
-		case \CLIENT_BROKER:
+		case CLIENT_BROKER:
 			$sAddWhere = " AND c.CompanyID = ". $nCompanyID ." ";
 			break;
 	} // switch

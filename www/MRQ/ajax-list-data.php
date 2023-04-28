@@ -118,7 +118,7 @@ switch ($sFn)
 		
 		foreach ($aDbData AS $aDbEntry)
 		{
-			$data .= $aDbEntry['Name']. '###' . mb_convert_encoding($aDbEntry[\NAME], 'UTF-8', 'ISO-8859-1') . '|';
+			$data .= $aDbEntry['Name']. '###' . mb_convert_encoding($aDbEntry['Name'], 'UTF-8', 'ISO-8859-1') . '|';
 		} // foreach
 
 		break;

@@ -519,7 +519,7 @@
                 if ($sRoleID == $aWerbeEntry['Role']) {
                     //ProtocN("Menu: aWerbeEntry['LinkAdr']", $aWerbeEntry['LinkAdr'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
                     //ProtocN("Menu: aWerbeEntry['FileName']", $aWerbeEntry['FileName'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-                    echo "<TR><TD class='ohne_rahmen' align='center'><a href='".$aWerbeEntry[\LINKADR]."'	target='blank'> <img src='images/".$aWerbeEntry[\FILENAME]."'width='".$aWerbeEntry[\WIDTHSCAR]."%' border='0'></a></TD></TR>\n";
+                    echo "<TR><TD class='ohne_rahmen' align='center'><a href='".$aWerbeEntry['LinkAdr']."'	target='blank'> <img src='images/".$aWerbeEntry['FileName']."'width='".$aWerbeEntry['WidthScar']."%' border='0'></a></TD></TR>\n";
                 }
             } // foreach
 

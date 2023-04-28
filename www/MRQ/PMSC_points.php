@@ -152,7 +152,7 @@ if ($sMode == "save")												// Save Modus?
 
 if ($sMode == "delete") 
 {
-	$sMsg = DeleteMe($nId1);
+	$sMsg = DeleteMe($nId1, $nId2, $nUID, $nDelete);
 	$nId1 = $nId2 = 0;
 }
 
@@ -319,7 +319,7 @@ $nAnzahl = sizeof($aDbData);
 //- HTML Start Bereich erzeugen
 //---
 $sTitle .= ": ".ReadPMSC($nPmscID);
-HtmlHeader($sName, $sOriginalFile, $sTitle);	// HTML Header aufbauen (lib)
+HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs, "PMSC_points");	// HTML Header aufbauen (lib)
 OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nId1, $_GET['m'] ?? '0', $sBodyJSFileName, $nReceiveID, $nPmscID);	// HTML Body mit Buttons erzeugen (lib)
 
 // Filter
@@ -381,7 +381,7 @@ if ($sMode == "insert")												// Neuen Satz einfuegen
 //---
 //- Transits Eigener Daten-/Tabellenbereich
 //---
-DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nPmscID, $nRegionID, $nId1, $nId2, $position, $nSeite, $nAnzahl);
+DisplayRows($aBerechtigung, $nBerID, $nMenuID, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nPmscID, $nRegionID, $nId1, $nId2, $position, $nSeite, $nAnzahl, $nMaxRows, $nReceiveID, $bGruppieren);
 
 
 //---

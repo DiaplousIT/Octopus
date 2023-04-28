@@ -398,28 +398,6 @@ function MakeTimestamp($sDate)
 
 
 //---------------------------------------------------------------------------
-//- Name		: 	LocaleDateToGermanDate									-
-//- Descript	:	Local Date in German Date umwandeln				 		-
-//-																			-
-//-  Beispiel	:   $sDate = LocaleDateToGermanDate($sDatum)				-
-//-																			-
-//- Args		:	(string) $sDate		- Local Datum String				-
-//- Ret-Values	:	(String) Datumsstring im deutschen Format				-
-//- created		:	 10.06.2013 - B. Fischer								-
-//- change		:															-
-//---------------------------------------------------------------------------
-
-function LocaleDateToGermanDate($sDate)
-{
-	// erst das timestamp ermitteln
-	$x = date_parse($sDate);
-	$x = mktime(0, 0, 0, $x[month], $x[day], $x[year]);
-	// und jetzt auf deutsch...
-	return strftime("%d.%m.%Y", $x);
-} // LocaleDateToGermanDate()
-
-
-//---------------------------------------------------------------------------
 //- Name		: 	String auf Max Laenge einkuerzen						-
 //- Descript	:	Damit ein String noch Sinn ergibt, wird ein durch Kommas-
 //-						separierter String zunaechst auf die Max laenge	und -
@@ -956,51 +934,5 @@ function SqlPrepareNumber($number, $handle0 = "NULL")
 
 	return $number;
 } // SqlPrepareNumber()
-
-
-// //---------------------------------------------------------------------------
-// //- Name		:	SqlPrepareDate											-
-// //- Descript	:	Datum im SQL Format konvertieren						-
-// //- Args		:	(string)    $sDate		- Datumsstring					-
-// //-					(string)	$sCode		- SQL Format Code				-
-// //-					(string)	$sAddTime	- Add Time						-
-// //- Ret-Values	:	Sql formatierter String									-
-// //- created		:	10.06.2013 - B. Fischer									-
-// //- changes		:															-
-// //---------------------------------------------------------------------------
-
-// function SqlPrepareDate($sDate, $sCode = "", $sAddTime = "") 
-// {
-// 	$sCode == "" ? $sCode = ", 104" : $sCode = ", ".$sCode;
-// 	if ($sDate == "")
-// 		return "NULL";
-// 	else
-// 		return "convert(Datetime, '". LocaleDateToGermanDate($sDate)."". $sAddTime ."' $sCode)";
-// } // SqlPrepareDate()
-
-// function sqlPrepareDate($sDate, $sAddTime = "")
-// {
-// 	//ProtocN("LIB: sDate", $sDate, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-// 	//ProtocN("LIB: sAddTime", $sAddTime, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-//
-// 	if (trim($sDate) == "")
-// 		$sRet = "NULL";
-// 	else
-// 	{
-// 		list ($nTag, $nMonat, $nJahr) = split('[/.-]', $sDate);
-// 		//printf("nTag=(%d), nMonat=(%d), nJahr=(%d)<br>\n", $nTag, $nMonat, $nJahr);
-//
-// 		list ($nStd, $nMin, $nSek) = split('[:/.-]', $sAddTime);
-// 		//printf("nStd=(%d), nMin=(%d), nSek=(%d)<br>\n", $nStd, $nMin, $nSek);
-//
-//
-// 		$sRet = sprintf("'%04d-%02d-%02d %02d:%02d:%02d'", $nJahr, $nMonat, $nTag, $nStd, $nMin, $nSek);
-// 		// --- Als String speichern in MySql, String in die einzelnen INSERT/UPDATE Funktionen gelegt.
-//
-// 		//$sRet = sprintf("%04d-%02d-%02d %02d:%02d:%02d", $nJahr, $nMonat, $nTag, $nStd, $nMin, $nSek);
-// 	}
-// 	return $sRet;
-// } // sqlPrepareDate()
-
 
 ?>

@@ -6661,7 +6661,7 @@ function IsFinalInvoiceApproved($nInvoiceId)
 	$aDbData = $db->GetSqlValue($sSql, $sFiAppr);
 	unset($db);
 
-	return 0 == 1 ? true : false;
+	return $sFiAppr == 1 ? true : false;
 } // IsFinalInvoiceApproved()
 
 

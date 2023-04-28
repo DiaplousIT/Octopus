@@ -1597,7 +1597,7 @@ function SoStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginal
 		$sButtonColorGruen = "background-color:#DCDCDC;color:#000000;";	// Button Farbe Grau
 	}
 
-	$aContractData = GetContractData($sRoleID, $nCompanyId, $aAccess4);		// Contract Daten aus DB lesen
+	$aContractData = GetContractData($sRoleID, $nCompanyId, $aAccess4, "", $sFilterVessel);		// Contract Daten aus DB lesen
 
 
 //---

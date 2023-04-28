@@ -411,9 +411,9 @@ function SaveCoronaNews($aPostData, $nDsnr)
 		DebugArray($aPostData, "CoronaNews - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 	}
 
-	$sContents	 = $aPostData['Contents'];						// Content Text uebernehmen
-	$sKeywords 	 = strtoupper($aPostData['Keywords']);			// Keywords uebernehmen
-	$sReportDate = sqlPrepareDate($aPostData['ReportDate']);	// Report Date uebernehmen
+	$sContents	 = SecureInput($aPostData['Contents']);						// Content Text uebernehmen
+	$sKeywords 	 = strtoupper(SecureInput($aPostData['Keywords']));			// Keywords uebernehmen
+	$sReportDate = SecureInput(sqlPrepareDate($aPostData['ReportDate']));	// Report Date uebernehmen
 
 	$sSql = "	UPDATE 	CoronaNews
 				SET 	  Contents 	 = '". $sContents ."'
