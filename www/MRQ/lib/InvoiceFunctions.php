@@ -577,7 +577,7 @@ function CreatePdfInvoiceMrqFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
     $nTotalNetto            = $bTaxExemption == false           ? $nGrandTotal - $nTaxDutySum : $nGrandTotal;
 
-    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
+    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -1116,7 +1116,7 @@ function CreatePdfInvoicePmscFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, 
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
     $nTotalNetto            = $bTaxExemption == false           ? $nGrandTotal - $nTaxDutySum : $nGrandTotal;
 
-    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
+    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -1745,7 +1745,7 @@ function CreatePdfInvoiceSoFinal($pdf, $nInvoiceId, $nContractRefId, $bFinal, $b
     $sTeamDaysText          = (abs($nSectTeamDays) > 1)         ? "days" : "day";   // Day Text
     $sTeamStandbyDaysText   = (abs($nSecTeamStandbyDays) > 1)   ? "days" : "day";   // Day Text
 
-    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) > 0)                             // Kommissionen vorhanden
+    if (count($aShareOfCommission) > 0)                             // Kommissionen vorhanden
     {
         $nCommissionSecTeam  = $aShareOfCommission[$nDefIdx]['CommissionTeam'];         // Komm. Sec Team
         $nCommissionMobili   = $aShareOfCommission[$nDefIdx]['CommissionMobili'];       // Komm. Mobili
@@ -6896,7 +6896,7 @@ function GetShareOfCommissions($nPmscId, $nSoId, $nContractRefId, $nLine)
     $aShareOfCommission = $db->GetDBAssoc($sSql);
     unset($db);
 
-    if ((is_countable($aShareOfCommission) ? count($aShareOfCommission) : 0) == 0)
+    if (count($aShareOfCommission) == 0)
     {
         $sSql = "   SELECT      ShareOfCommission
                                 , CommissionTeam

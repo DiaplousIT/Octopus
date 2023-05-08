@@ -152,7 +152,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -219,7 +219,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 
 		HtmlTrOpen();												// TR Oeffnen
 
-		if ($aDbEntry['ID'] != $nBoardingID) 
+		if ($aDbEntry['ID'] != $nBoardingID)
 		{
 			$nBoardingID = $aDbEntry['ID'];							// Boarding ID speichern
 			$nGroup++;												// Group erhoehen
@@ -231,14 +231,14 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 		foreach ($aDbFields AS $sFn)								// Alle Felder auswerten
 		{
 			$nId			= $aDbEntry['ID'];						// Cert ID
-			$bCheckBox		= false;								// Checkbox true = Checkbox anzeigen 
+			$bCheckBox		= false;								// Checkbox true = Checkbox anzeigen
 			$bTextRed		= false;								// Textfarbe rot
 			$sJS			= "";									// JavaScript String
 			$sStyle2		= "";
 
 			if ($nGroup % 2 == 0)
 				$sStyleFirst = "background-color:Gainsboro;";
-			else 
+			else
 				$sStyleFirst = "background-color: #FFFFFF; ";
 
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
@@ -300,63 +300,63 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 					$bCheckBox = true;
 
 // Alle Terms vorhanden
-					if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&					// SO Terms vorhanden
-						((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&					// UND PMSC Terms vorhanden
-						((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))						// UND MRQ Terms vorhanden
+					if ((count($aTermsSo) > 0) &&					// SO Terms vorhanden
+						(count($aTermsPmsc) > 0) &&					// UND PMSC Terms vorhanden
+						(count($aTermMrq) > 0))						// UND MRQ Terms vorhanden
 					{
 						$aUseContr1 = $aUseContract;				// Array komplett uebernehmen
 						echo "<script type='text/javascript'> var aUseContr1 = ". json_encode($aUseContr1, JSON_THROW_ON_ERROR) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr1, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur SO Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&				// SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&			// ABER keine PMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))				// UND keine MRQ Terms vorhanden				
+					elseif ((count($aTermsSo) > 0) &&				// SO Terms vorhanden
+							(count($aTermsPmsc) == 0) &&			// ABER keine PMSC Terms vorhanden
+							(count($aTermMrq) == 0))				// UND keine MRQ Terms vorhanden
 					{
 						$aUseContr2 = ['', 'X', 'Ship Manager', 'X'];
 						echo "<script type='text/javascript'> var aUseContr2 = ". json_encode($aUseContr2) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr2, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur PMSC Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&				// Keine SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&				// ABER PMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))				// UND keine MRQ Terms vorhanden
+					elseif ((count($aTermsSo) == 0) &&				// Keine SO Terms vorhanden
+							(count($aTermsPmsc) > 0) &&				// ABER PMSC Terms vorhanden
+							(count($aTermMrq) == 0))				// UND keine MRQ Terms vorhanden
 					{
 						$aUseContr3 = ['', 'X', 'X', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr3 = ". json_encode($aUseContr3) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr3, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur MRQ Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&				// Keine SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&			// UND keine PMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))					// ABER MRQ Terms vorhanden
+					elseif ((count($aTermsSo) == 0) &&				// Keine SO Terms vorhanden
+							(count($aTermsPmsc) == 0) &&			// UND keine PMSC Terms vorhanden
+							(count($aTermMrq) > 0))					// ABER MRQ Terms vorhanden
 					{
 						$aUseContr4 = ['', 'MRQ', 'X', 'X'];
 						echo "<script type='text/javascript'> var aUseContr4 = ". json_encode($aUseContr4) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr4, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur SO + PMSC Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&				// SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&				// UND PMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))				// ABER keine MRQ Terms vorhanden
+					elseif ((count($aTermsSo) > 0) &&				// SO Terms vorhanden
+							(count($aTermsPmsc) > 0) &&				// UND PMSC Terms vorhanden
+							(count($aTermMrq) == 0))				// ABER keine MRQ Terms vorhanden
 					{
 						$aUseContr5 = ['', 'X', 'Ship Manager', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr5 = ". json_encode($aUseContr5) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr5, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur SO + MRQ Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&				// SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&			// ABER keine PMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))					// ABER MRQ Terms vorhanden
+					elseif ((count($aTermsSo) > 0) &&				// SO Terms vorhanden
+							(count($aTermsPmsc) == 0) &&			// ABER keine PMSC Terms vorhanden
+							(count($aTermMrq) > 0))					// ABER MRQ Terms vorhanden
 					{
 						$aUseContr6 = ['', 'MRQ', 'Ship Manager', 'X'];
 						echo "<script type='text/javascript'> var aUseContr6 = ". json_encode($aUseContr6) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr6, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur PMSC + MRQ Terms vorhanden
-					elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&				// Keine SO Terms vorhanden
-							((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&				// ABER kPMSC Terms vorhanden
-							((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))					// UND MRQ Terms vorhanden
+					elseif ((count($aTermsSo) == 0) &&				// Keine SO Terms vorhanden
+							(count($aTermsPmsc) > 0) &&				// ABER kPMSC Terms vorhanden
+							(count($aTermMrq) > 0))					// UND MRQ Terms vorhanden
 					{
 						$aUseContr7 = ['', 'MRQ', 'X', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr7 = ". json_encode($aUseContr7) ."; </script>";
@@ -379,7 +379,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 			}
 			else
 			{
-				$sClass = $bTextRed == true ? "text_norm_rot" : "text_norm"; 
+				$sClass = $bTextRed == true ? "text_norm_rot" : "text_norm";
 				HtmlMakeLabel($sText, $sClass, $sStyle);
 			}
 		} // foreach
@@ -406,18 +406,18 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 
 function GetPmsc($nRegion, $nReederID)
 {
-	$sSqlPmsc = "	SELECT		DISTINCT 
+	$sSqlPmsc = "	SELECT		DISTINCT
 								p.fk_pmsc				AS	PmscID
 								, lc.Name				AS	PmscName
-					FROM		PMSC_points				AS	p 
-					LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc 
-					LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID 
+					FROM		PMSC_points				AS	p
+					LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc
+					LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID
 					LEFT JOIN	ReederPmsc				AS	rp	ON rp.PmscID = p.fk_pmsc
-					WHERE		p.deleted IS NULL 
-								AND do.deleted IS NULL 
+					WHERE		p.deleted IS NULL
+								AND do.deleted IS NULL
 								AND p.fk_region = ". $nRegion ."
 								AND p.ready = 1
-								AND rp.Aktiv = 1 
+								AND rp.Aktiv = 1
 								AND rp.ReederID = ". $nReederID ."
 								AND lc.activated IS NOT NULL
 					ORDER BY	PmscName
@@ -459,26 +459,26 @@ function GetPmscDaten($nRegion, $nReederID, $nPmscId, $sOrderBy)
 			break;
 	} // switch
 
-	$sSql = "	SELECT		p.* 
-							, lc.Name				AS	PMSC 
-							, do.ID					AS	dropoff_ID 
+	$sSql = "	SELECT		p.*
+							, lc.Name				AS	PMSC
+							, do.ID					AS	dropoff_ID
 							, do.Name				AS	dropoff
 							, do.AuditRate
-							, do.AuditedTransits 
+							, do.AuditedTransits
 							, do.cost				AS	cost
 							, do.MinTeamSize
 							, do.Remarks 			AS	Remark
-							, (SELECT DATE_FORMAT(RegUntil, '%d.%m.%Y') FROM FlagStateReg WHERE ClientID = p.fk_pmsc ORDER BY RegUntil DESC LIMIT 1) AS	RegUntil 
+							, (SELECT DATE_FORMAT(RegUntil, '%d.%m.%Y') FROM FlagStateReg WHERE ClientID = p.fk_pmsc ORDER BY RegUntil DESC LIMIT 1) AS	RegUntil
 
-				FROM		PMSC_points				AS	p 
-				LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc 
-				LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID 
+				FROM		PMSC_points				AS	p
+				LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc
+				LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID
 				LEFT JOIN	ReederPmsc				AS	rp	ON rp.PmscID = p.fk_pmsc
-				WHERE		p.deleted IS NULL 
-							AND do.deleted IS NULL 
+				WHERE		p.deleted IS NULL
+							AND do.deleted IS NULL
 							AND p.fk_region = ". $nRegion ."
 							AND p.ready = 1
-							AND rp.Aktiv = 1 
+							AND rp.Aktiv = 1
 							AND rp.ReederID = ". $nReederID ."
 							AND lc.activated IS NOT NULL
 							AND	p.fk_pmsc = ". $nPmscId ."
@@ -509,11 +509,11 @@ function GetPmscIdWithFlagstateReg($nFlagId)
 	$sAktDate  = date('Ymd');										// Aktuelles Datum
 	$aPmscWithFlagstate = [];
 
-	$sSql = "	SELECT		DISTINCT 
-							fsr.ClientID 
-				FROM		FlagStateReg		AS	fsr 
+	$sSql = "	SELECT		DISTINCT
+							fsr.ClientID
+				FROM		FlagStateReg		AS	fsr
 				WHERE		FlagStateID = ". $nFlagId ."
-							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ." 
+							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."
 				ORDER BY	fsr.ClientID
 			;";
 	//ProtocN("SelectPmsc4Contract: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -524,7 +524,7 @@ function GetPmscIdWithFlagstateReg($nFlagId)
 	foreach ($aDbData AS $nKey => $aDbEntry)						// Assoziatives Array in einfaches Array
 		$aPmscWithFlagstate[] = $aDbEntry['ClientID'];				// umwandeln
 
-	return $aPmscWithFlagstate; 
+	return $aPmscWithFlagstate;
 } // GetPmscIdWithFlagstateReg()
 
 
@@ -544,13 +544,13 @@ function PmscHasFlagStateReg($nPmscId, $nFlagId)
 	$sId = "";
 
 	$sSql = "	SELECT		fsr.ID
-				FROM		FlagStateReg AS fsr 
-				LEFT JOIN	lov_countries AS lc ON lc.ID = fsr.FlagStateID 
-				WHERE		ClientID = ". $nPmscId ." 
+				FROM		FlagStateReg AS fsr
+				LEFT JOIN	lov_countries AS lc ON lc.ID = fsr.FlagStateID
+				WHERE		ClientID = ". $nPmscId ."
 							AND fsr.FlagStateID = ". $nFlagId ."
-							AND lc.active = 1 
-							AND lc.OwnFlagstateRegulations = 1 
-							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."  
+							AND lc.active = 1
+							AND lc.OwnFlagstateRegulations = 1
+							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."
 			;";
 	//ProtocN("SelectPmsc4Contract: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -605,15 +605,15 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 	HtmlSubTableStart($nCols, "width_100pr ohne_rahmen");			// Subtable start
 	HtmlTrOpen();													// TR oeffnen
 
-	if ((is_countable($aPmsc) ? count($aPmsc) : 0) > 0)											// PMSC vorhanden ?
+	if (count($aPmsc) > 0)											// PMSC vorhanden ?
 	{
 		foreach ($aPmsc AS $nPmscKey => $aPmscValue)
 		{
 			$aTermsPmsc = GetTermsByCompanyId($aPmscValue['PmscID'], 0);	// PMSC Terms aus DB lesen
 
-			if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&
-				((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0) &&
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0))
+			if ((count($aTermsSo) == 0) &&
+				(count($aTermMrq) == 0) &&
+				(count($aTermsPmsc) == 0))
 				continue;
 
 			HtmlTrOpen();											// TR oeffnen
@@ -621,7 +621,7 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 
 			if (in_array($aPmscValue['PmscID'], $aPmscWithFlagstate) == false)	// PMSC hat Flagstate
 				$bTextRed = true;
-			$sClass = $bTextRed == true ? "ohne_rahmen text_bold_rot" : "ohne_rahmen text_bold"; 
+			$sClass = $bTextRed == true ? "ohne_rahmen text_bold_rot" : "ohne_rahmen text_bold";
 
 			if ($_SESSION['SelectPmsc4Contract'][$aPmscValue['PmscID']]['OnOff'] == 1)
 			{
@@ -651,7 +651,7 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 	else															// Kein PMSC vorhanden
 	{
 		HtmlTrOpen();												// TR oeffnen
-		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";	
+		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";
 		HtmlTrClose();												// TR oeffnen
 	}
 
@@ -705,7 +705,7 @@ function xSelectMyPmsc($nMenuId, $nPmscId, $nRegion, $nReederID, $nFlagId)
 
 	HtmlTrOpen();													// TR oeffnen
 
-	if ((is_countable($aPmsc) ? count($aPmsc) : 0) > 0)
+	if (count($aPmsc) > 0)
 	{
 		echo "<TD colspan='4' class='ohne_rahmen text_norm'>Select PMSC: \n";
 		echo "<SELECT name='Pmsc' id='Pmsc' onchange=\"javascript:SelPmsc(this, '". $nMenuId ."', '". $nRegion ."', '". $nFlagId ."'); return true;\">\n";
@@ -721,7 +721,7 @@ function xSelectMyPmsc($nMenuId, $nPmscId, $nRegion, $nReederID, $nFlagId)
 		echo "</TD>\n";
 	}
 	else
-		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";	
+		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";
 
 	HtmlTrClose();													// TR oeffnen
 } // xSelectMyPmsc()

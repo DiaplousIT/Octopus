@@ -179,7 +179,7 @@ function PmscVettingOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", $sTabHeaderSortAdd, false, false, false, array(), 100, 1, $aColumnSort);
 
-	if ((is_countable($aVettings) ? count($aVettings) : 0) > 0)										// Vetting Daten vorhanden ?
+	if (count($aVettings) > 0)										// Vetting Daten vorhanden ?
 	{
 		foreach($aVettings  AS $aDbEntry)							// Daten durchlaufen
 		{
@@ -400,7 +400,7 @@ function PmscVettingSave($aPostData, $nDsnr, $nClientId)
 			$sMsg .= "PmscVetting: Problems occurred when saving <br>";
 		}
 	}
-	else 
+	else
 		ProtocN("PmscVetting: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	return $sMsg;

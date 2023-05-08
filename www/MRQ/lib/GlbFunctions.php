@@ -59,7 +59,7 @@ function MakeAssocArrayToArray($aMultiArray)
 {
 	$aNewArray = [];
 
-	if ((is_countable($aMultiArray) ? count($aMultiArray) : 0) == 1)
+	if (count($aMultiArray) == 1)
 	{
 		foreach ($aMultiArray AS $aMultiArrayEntry)
 		{
@@ -90,7 +90,7 @@ function MakeAssocArrayToArray($aMultiArray)
 //-					21.11.2014 - B. Fischer									-
 //-						- $bBackInArray zugefuegt.  						-
 //-							Rueckgabe in Array Element 0 - gekuerzt String	-
-//-										 Array Element 1 - Rest String		- 
+//-										 Array Element 1 - Rest String		-
 //---------------------------------------------------------------------------
 
 
@@ -209,12 +209,12 @@ function SlKeyArray2String($aSlKeys)
 //-					$aMuster[2]['Alter'] = '55';							-
 //-																			-
 //-					$aSortOptions[0]['name'] = 'Name'; 						-
-//-					$aSortOptions[0]['sort'] = "ASC";						- 
-//-					$aSortOptions[0]['case'] = "TRUE";						- 
+//-					$aSortOptions[0]['sort'] = "ASC";						-
+//-					$aSortOptions[0]['case'] = "TRUE";						-
 //-																			-
 //-					$aSortOptions[1]['name'] = 'Alter'; 					-
-//-					$aSortOptions[1]['sort'] = "DESC";						- 
-//-					$aSortOptions[1]['case'] = "FALSE";						- 
+//-					$aSortOptions[1]['sort'] = "DESC";						-
+//-					$aSortOptions[1]['case'] = "FALSE";						-
 //-																			-
 //-					SortAssocArrayByMultipleKeys($aMuster, $aSortOptions);	-
 //-																			-
@@ -227,22 +227,22 @@ function SlKeyArray2String($aSlKeys)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = []) 
+function SortAssocArrayByMultipleKeys(&$aArray, $aSortOptions = [])
 {
 	$sFunction = '';									// String nimmt den kompl. Funktionsinhalt auf
 
 	foreach (array_keys($aSortOptions) as $key) {
-     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE))
    			$sFunction .= 'if (strtolower($a["' . $aSortOptions[$key]['name'] . '"])<>strtolower($b["' . $aSortOptions[$key]['name'] . '"])) { return (strtolower($a["' . $aSortOptions[$key]['name'] . '"]) ';
-   		else 
+   		else
    			$sFunction .= 'if ($a["' . $aSortOptions[$key]['name'] . '"]<>$b["' . $aSortOptions[$key]['name'] . '"]) { return ($a["' . $aSortOptions[$key]['name'] . '"] ';
-     if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC")) 
+     if (isset($aSortOptions[$key]['sort']) && ($aSortOptions[$key]['sort'] == "DESC"))
    			$sFunction .= '<';
-   		else 
+   		else
    			$sFunction .= '>';
-     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE)) 
+     if (isset($aSortOptions[$key]['case']) && ($aSortOptions[$key]['case'] == TRUE))
    			$sFunction .= ' strtolower($b["' . $aSortOptions[$key]['name'] . '"])) ? 1 : -1; } else';
-   		else 
+   		else
    			$sFunction .= ' $b["' . $aSortOptions[$key]['name'] . '"]) ? 1 : -1; } else';
  }
 	$sFunction .= ' { return 0; }';

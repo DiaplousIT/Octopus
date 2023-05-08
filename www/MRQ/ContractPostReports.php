@@ -193,7 +193,7 @@ HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalF
 
 
 //---
-//- Eigener Daten-/Tabellenbereich 
+//- Eigener Daten-/Tabellenbereich
 //---
 PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRefId, $nList, $sRoleID, $sOriginalFile);		// Mission Folder anzeigen
 
@@ -208,7 +208,7 @@ HtmlFoot($sName);
 
 //---
 //- Funktionen --------------------------------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -263,7 +263,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Incident Report PMSC", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_PMSC) &&							// PMSC darf uploaden
-			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
+			(count($aPrData) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPirPmsc",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PirPmsc', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -295,7 +295,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Transit Report PMSC", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_PMSC) &&							// PMSC darf uploaden
-			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
+			(count($aPrData) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPmrPmsc",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PmrPmsc', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -337,7 +337,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Incident Report Captain", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_REEDER)	&&						// Reeder darf uploaden
-			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
+			(count($aPrData) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPirReeder",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PirReeder', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -369,7 +369,7 @@ function PostReportsOut($aBerechtigung, $nBerID, $nMenuID, $sMode, $nContractRef
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Post Transit Report Captain", "ohne_rahmen text_norm", "", 3);
 		if ((($sRoleID == CLIENT_REEDER)	&&						// Reeder darf uploaden
-			((is_countable($aPrData) ? count($aPrData) : 0) < $nMaxUpload)) &&
+			(count($aPrData) < $nMaxUpload)) &&
 			($aBerechtigung[$nBerID]['RW'] == 1))
 			HtmlMakeInputField("UploadPmrReeder",	"button", "button_border", "Upload", true, "", "", "onclick=\"javascript:CprUpload('". $nMenuID ."', '". $nList ."', 'PmrReeder', '0', '". $nContractRefId ."', '". $sOriginalFile ."');\"", 1, "class='ohne_rahmen'");
 		else
@@ -818,7 +818,7 @@ function GetPostReportDaten($nContractRefId, $sType)
 	$aMfData	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aMfData;	
+	return $aMfData;
 } // GetPostReportDaten()
 
 
@@ -845,7 +845,7 @@ function GetPostReportAssessmentDaten($nContractRefId)
 	$aMfData	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aMfData;	
+	return $aMfData;
 } // GetPostReportAssessmentDaten()
 
 
@@ -1043,26 +1043,26 @@ function SaveAssessment($aPostData, $nContractRefId, $sRoleID)
 		{
 			$sSqlPr = "	UPDATE 	ContractPostReports
 						SET				VesselPrepExcellent			= ". $sVesselPrepExcellent ."
-										, VesselPrepGood			= ". $sVesselPrepGood ."    
-										, VesselPrepAcceptable		= ". $sVesselPrepAcceptable ."    
+										, VesselPrepGood			= ". $sVesselPrepGood ."
+										, VesselPrepAcceptable		= ". $sVesselPrepAcceptable ."
 										, VesselPrepPoor			= ". $sVesselPrepPoor ."
 										, CitadelPlanExcellent		= ". $sCitadelPlanExcellent ."
-										, CitadelPlanGood			= ". $sCitadelPlanGood ."    
-										, CitadelPlanAcceptable		= ". $sCitadelPlanAcceptable ."    
+										, CitadelPlanGood			= ". $sCitadelPlanGood ."
+										, CitadelPlanAcceptable		= ". $sCitadelPlanAcceptable ."
 										, CitadelPlanPoor			= ". $sCitadelPlanPoor ."
-										, WatchRoutineExcellent		= ". $sWatchRoutineExcellent ."  
-										, WatchRoutineGood			= ". $sWatchRoutineGood ."      
-										, WatchRoutineAcceptable	= ". $sWatchRoutineAcceptable ."      
-										, WatchRoutinePoor			= ". $sWatchRoutinePoor ."  
-										, TrainingExcellent			= ". $sTrainingExcellent ."        
-										, TrainingGood				= ". $sTrainingGood ."            
-										, TrainingAcceptable		= ". $sTrainingAcceptable ."            
-										, TrainingPoor				= ". $sTrainingPoor ."        
-										, SecServiceExcellent		= ". $sSecServiceExcellent ."        
-										, SecServiceGood			= ". $sSecServiceGood ."            
-										, SecServiceAcceptable		= ". $sSecServiceAcceptable ."            
-										, SecServicePoor			= ". $sSecServicePoor ."        
-										, SoAssessmentRemarks		= '". $sSoAssessmentRemarks ."' 
+										, WatchRoutineExcellent		= ". $sWatchRoutineExcellent ."
+										, WatchRoutineGood			= ". $sWatchRoutineGood ."
+										, WatchRoutineAcceptable	= ". $sWatchRoutineAcceptable ."
+										, WatchRoutinePoor			= ". $sWatchRoutinePoor ."
+										, TrainingExcellent			= ". $sTrainingExcellent ."
+										, TrainingGood				= ". $sTrainingGood ."
+										, TrainingAcceptable		= ". $sTrainingAcceptable ."
+										, TrainingPoor				= ". $sTrainingPoor ."
+										, SecServiceExcellent		= ". $sSecServiceExcellent ."
+										, SecServiceGood			= ". $sSecServiceGood ."
+										, SecServiceAcceptable		= ". $sSecServiceAcceptable ."
+										, SecServicePoor			= ". $sSecServicePoor ."
+										, SoAssessmentRemarks		= '". $sSoAssessmentRemarks ."'
 					WHERE	ID = ". $sId ."
 				;";
 		}
@@ -1070,22 +1070,22 @@ function SaveAssessment($aPostData, $nContractRefId, $sRoleID)
 		{
 			$sSqlPr = "	UPDATE 	ContractPostReports
 						SET				CooperationExcellent		= ". $sCooperationExcellent ."
-										, CooperationGood			= ". $sCooperationGood ."    
-										, CooperationAcceptable		= ". $sCooperationAcceptable ."    
+										, CooperationGood			= ". $sCooperationGood ."
+										, CooperationAcceptable		= ". $sCooperationAcceptable ."
 										, CooperationPoor			= ". $sCooperationPoor ."
 										, ImplementationExcellent	= ". $sImplementationExcellent ."
-										, ImplementationGood		= ". $sImplementationGood ."    
-										, ImplementationAcceptable	= ". $sImplementationAcceptable ."    
+										, ImplementationGood		= ". $sImplementationGood ."
+										, ImplementationAcceptable	= ". $sImplementationAcceptable ."
 										, ImplementationPoor		= ". $sImplementationPoor ."
-										, AccomodationExcellent		= ". $sAccomodationExcellent ."  
-										, AccomodationGood			= ". $sAccomodationGood ."      
-										, AccomodationAcceptable	= ". $sAccomodationAcceptable ."      
-										, AccomodationPoor			= ". $sAccomodationPoor ."  
-										, CommunicationExcellent	= ". $sCommunicationExcellent ."        
-										, CommunicationGood			= ". $sCommunicationGood ."            
-										, CommunicationAcceptable	= ". $sCommunicationAcceptable ."            
-										, CommunicationPoor			= ". $sCommunicationPoor ."        
-										, PmscAssessmentRemarks		= '". $sPmscAssessmentRemarks ."' 
+										, AccomodationExcellent		= ". $sAccomodationExcellent ."
+										, AccomodationGood			= ". $sAccomodationGood ."
+										, AccomodationAcceptable	= ". $sAccomodationAcceptable ."
+										, AccomodationPoor			= ". $sAccomodationPoor ."
+										, CommunicationExcellent	= ". $sCommunicationExcellent ."
+										, CommunicationGood			= ". $sCommunicationGood ."
+										, CommunicationAcceptable	= ". $sCommunicationAcceptable ."
+										, CommunicationPoor			= ". $sCommunicationPoor ."
+										, PmscAssessmentRemarks		= '". $sPmscAssessmentRemarks ."'
 					WHERE	ID = ". $sId ."
 				;";
 		}

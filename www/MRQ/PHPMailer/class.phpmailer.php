@@ -427,7 +427,7 @@ class PHPMailer {
    * @param string $name
    * @return boolean true on success, false if address already used
    */
-	public function AddAddress($address, $name = '') 
+	public function AddAddress($address, $name = '')
 	{
 		//echo '1';
 		return $this->AddAnAddress('to', $address, $name);
@@ -440,7 +440,7 @@ class PHPMailer {
    * @param string $name
    * @return boolean true on success, false if address already used
    */
-	public function AddCC($address, $name = '') 
+	public function AddCC($address, $name = '')
 	{
 		//echo '2';
 		return $this->AddAnAddress('cc', $address, $name);
@@ -453,7 +453,7 @@ class PHPMailer {
    * @param string $name
    * @return boolean true on success, false if address already used
    */
-	public function AddBCC($address, $name = '') 
+	public function AddBCC($address, $name = '')
 	{
 		//echo '3';
 		return $this->AddAnAddress('bcc', $address, $name);
@@ -465,7 +465,7 @@ class PHPMailer {
    * @param string $name
    * @return boolean
    */
-	public function AddReplyTo($address, $name = '') 
+	public function AddReplyTo($address, $name = '')
 	{
 		//echo '4';
 		return $this->AddAnAddress('ReplyTo', $address, $name);
@@ -492,11 +492,11 @@ class PHPMailer {
     $address = trim($address);
     $name = trim(preg_replace('/[\r\n]+/', '', $name)); //Strip breaks and trim
 
-	if (!self::ValidateAddress($address)) 
+	if (!self::ValidateAddress($address))
     {
 		$this->SetError($this->Lang('invalid_address').': '. $address);
 
-		if ($this->exceptions) 
+		if ($this->exceptions)
 		{
 			throw new phpmailerException($this->Lang('invalid_address').': '.$address);
 		}
@@ -560,22 +560,22 @@ class PHPMailer {
    * @static
    * @access public
    */
-	public static function ValidateAddress($address) 
+	public static function ValidateAddress($address)
 	{
 		if (function_exists('filter_var'))	 						//Introduced in PHP 5.2
 		{
-			if (filter_var($address, FILTER_VALIDATE_EMAIL) === FALSE) 
+			if (filter_var($address, FILTER_VALIDATE_EMAIL) === FALSE)
 			{
 				//echo 'hier'.$address;
 				return false;
-			} 
-			else 
+			}
+			else
 			{
 				//echo 'da-'.$address;
         		return true;
 			}
-		} 
-		else 
+		}
+		else
 		{
 //			return preg_match('/^(?:[\w\!\#\$\%\&\'\*\+\-\/\=\?\^\`\{\|\}\~]+\.)*[\w\!\#\$\%\&\'\*\+\-\/\=\?\^\`\{\|\}\~]+@(?:(?:(?:[a-zA-Z0-9_](?:[a-zA-Z0-9_\-](?!\.)){0,61}[a-zA-Z0-9_-]?\.)+[a-zA-Z0-9_](?:[a-zA-Z0-9_\-](?!$)){0,61}[a-zA-Z0-9_]?)|(?:\[(?:(?:[01]?\d{1,2}|2[0-4]\d|25[0-5])\.){3}(?:[01]?\d{1,2}|2[0-4]\d|25[0-5])\]))$/', $address);
 			$sRet = preg_match('/^(?:[\w\!\#\$\%\&\'\*\+\-\/\=\?\^\`\{\|\}\~]+\.)*[\w\!\#\$\%\&\'\*\+\-\/\=\?\^\`\{\|\}\~]+@(?:(?:(?:[a-zA-Z0-9_](?:[a-zA-Z0-9_\-](?!\.)){0,61}[a-zA-Z0-9_-]?\.)+[a-zA-Z0-9_](?:[a-zA-Z0-9_\-](?!$)){0,61}[a-zA-Z0-9_]?)|(?:\[(?:(?:[01]?\d{1,2}|2[0-4]\d|25[0-5])\.){3}(?:[01]?\d{1,2}|2[0-4]\d|25[0-5])\]))$/', $address);
@@ -596,20 +596,20 @@ class PHPMailer {
 * @return bool
 */
 
-public function Send() 
+public function Send()
 {
-	try 
+	try
 	{
-		if (!$this->PreSend()) 
+		if (!$this->PreSend())
 			return false;
 
 		return $this->PostSend();
-	} 
-	catch (phpmailerException $e) 
+	}
+	catch (phpmailerException $e)
 	{
 		$this->SetError($e->getMessage());
 
-		if ($this->exceptions) 
+		if ($this->exceptions)
 		{
         	throw $e;
 		}
@@ -1015,7 +1015,7 @@ public function Send()
 
     $line = explode($this->LE, $message);
     $message = '';
-    for ($i = 0 ;$i < (is_countable($line) ? count($line) : 0); $i++) {
+    for ($i = 0 ;$i < count($line); $i++) {
       $line_part = explode(' ', $line[$i]);
       $buf = '';
       for ($e = 0; $e<count($line_part); $e++) {
@@ -1492,7 +1492,7 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
 		{
 			$name = $filename;
 		}
-  
+
 		$this->attachment[] = [
       0 => $path,
       1 => $filename,
@@ -2168,18 +2168,18 @@ public function AddAttachment($path, $name = '', $encoding = 'base64', $type = '
    * @access protected
    * @return string
    */
-protected function Lang($key) 
+protected function Lang($key)
 {
-    if (count($this->language) < 1) 
+    if (count($this->language) < 1)
     {
 		$this->SetLanguage('en'); // set the default language
     }
 
-    if (isset($this->language[$key])) 
+    if (isset($this->language[$key]))
     {
 		return $this->language[$key];
-	} 
-	else 
+	}
+	else
 	{
 		return 'Language string failed to load: ' . $key;
 	}
@@ -2445,9 +2445,9 @@ protected function Lang($key)
   }
 }
 
-class phpmailerException extends Exception 
+class phpmailerException extends Exception
 {
-	public function errorMessage() 
+	public function errorMessage()
 	{
 		$errorMsg = '<strong>' . $this->getMessage() . "</strong><br />\n";
     	return $errorMsg;

@@ -15,7 +15,7 @@
 //-					- AdmGuardconP1ChangeOut()				geaendert		-
 //-					- SaveAdmGuardconP1Change()				geaendert		-
 //-				20.03.2019 - B. Fischer										-
-//-					- AdmGuardconP1ChangeOut()				geaendert		-	
+//-					- AdmGuardconP1ChangeOut()				geaendert		-
 //---------------------------------------------------------------------------
 
 //---
@@ -110,7 +110,7 @@ $sJs =  "
 			{
 				//alert('sOriginalFile=('+sOriginalFile+'), nMenuId=('+nMenuId+'), sMode=('+sMode+'), nKey=('+nKey+')');
 
-				switch (sMode) 
+				switch (sMode)
 				{
 					case 'Back':
 					case 'Cancel':
@@ -432,10 +432,10 @@ function SaveAdmGuardconP1Change($aPostData)
 	$sBox4OfficeLine2 	= MSSqlRealEscapeString(SecureInput($aPostData['B4OfficeL2']));
 	$sBox4OfficeLine3 	= MSSqlRealEscapeString(SecureInput($aPostData['B4OfficeL3']));
 	$sBox5BIClub		= MSSqlRealEscapeString(SecureInput($aPostData['B5BIClub']));
-	$sBox8ViaPort1		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort1']));	
-	$sBox8ViaPort2		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort2']));	
-	$sBox8ViaPort3		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort3']));	
-	$sBox9EmbDate		= sqlPrepareDate(SecureInput($aPostData['B9EmbDate']), "12:00:00");			
+	$sBox8ViaPort1		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort1']));
+	$sBox8ViaPort2		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort2']));
+	$sBox8ViaPort3		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort3']));
+	$sBox9EmbDate		= sqlPrepareDate(SecureInput($aPostData['B9EmbDate']), "12:00:00");
 	$sBox10EmbLine1	 	= MSSqlRealEscapeString(SecureInput($aPostData['B10EmbL1']));
 	$sBox10DisembLine1	= MSSqlRealEscapeString(SecureInput($aPostData['B10DisembL1']));
 	$sBox20Line1	 	= MSSqlRealEscapeString(SecureInput($aPostData['B20AdrL1']));
@@ -448,7 +448,7 @@ function SaveAdmGuardconP1Change($aPostData)
 	$aGuardconData 		= GetGuardconSpecialData($nContractRefId);	// DB Datensatz vorhanden
 	//DebugArray($aGuardconData, "AdmGuardconP1Change - ". __FUNCTION__ ." - ". __LINE__ ." - aGuardconData", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((is_countable($aGuardconData) ? count($aGuardconData) : 0) > 0)									// Update
+	if (count($aGuardconData) > 0)									// Update
 	{
 		$sSql = 	"	UPDATE 	GuardconSpecial
 						SET		Box3NameLine1 	 	= '". $sBox3NameLine1 ."'

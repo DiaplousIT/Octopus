@@ -56,7 +56,7 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$sRoleID			= $_SESSION['Role'];							// Role ID 
+$sRoleID			= $_SESSION['Role'];							// Role ID
 $aValidFilter 		= ['all', 'valid', 'elapsed'];				// Valid Filter Array
 
 
@@ -88,9 +88,9 @@ if ($sMode == "save")
 //---
 $sJs =  "
 
-			function funClientFlagstateDetails(mode, nKey)	
+			function funClientFlagstateDetails(mode, nKey)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'cancel':									// Cancel Edits
 						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&lst=". $sListe ."&r=". $sRoleID ."&cl=". $nClientId ."';
@@ -159,7 +159,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -226,7 +226,7 @@ function ClientFlagstateRegOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrig
 		HtmlMakeLabel($sCountry, "ohne_rahmen text_bold", "", 2);	// Country anzeigen
 		HtmlMakeLabel($sFlag, "ohne_rahmen text_norm", "", 1);		// Flagge anzeigen
 
-		if (($sMode != "edit") && 
+		if (($sMode != "edit") &&
 			($sMode != "new") &&
 			($nValidfilter != "2") &&
 			($bNoButtons == false))
@@ -280,7 +280,7 @@ function ClientFlagstateRegOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrig
 //---
 		HtmlTrOpen();												// TR Oeffnen
 
-		if (($sMode != "edit") && 
+		if (($sMode != "edit") &&
 			($sMode != "new") &&
 			($nValidfilter != "2") &&
 			($bNoButtons == false))
@@ -352,17 +352,17 @@ function GetMyFlagstateRegulations($nClientId, $nValidfilter)
 	} // switch
 
 	$sSql = "	SELECT		fsr.ID
-							, fsr.ClientID 
-							, fsr.FlagStateID 
+							, fsr.ClientID
+							, fsr.FlagStateID
 							, DATE_FORMAT(fsr.RegFrom, '%d.%m.%Y')		AS	RegFrom
 							, DATE_FORMAT(fsr.RegUntil, '%d.%m.%Y')		AS	RegUntil
-							, DATE_FORMAT(fsr.RegUntil, '%Y%m%d')		AS	RegUntilSort 
-							, fsr.RegFilename							AS	RegFilename 
+							, DATE_FORMAT(fsr.RegUntil, '%Y%m%d')		AS	RegUntilSort
+							, fsr.RegFilename							AS	RegFilename
 							, lc.country								AS	Country
 							, lc.flag									AS	Flag
-				FROM		FlagStateReg								AS	fsr 
+				FROM		FlagStateReg								AS	fsr
 				LEFT JOIN	lov_countries								AS	lc	ON	lc.ID = fsr.FlagStateID
-				WHERE		ClientID = ". $nClientId ." 
+				WHERE		ClientID = ". $nClientId ."
 							AND lc.active = 1
 							AND lc.OwnFlagstateRegulations = 1
 							". $sWhereAdd ."
@@ -481,7 +481,7 @@ function SelectCountry($aUsedFlagstateIds)
 
 	$sSql = "	SELECT		lc.ID
 							, lc.country
-				FROM		lov_countries		AS	lc	
+				FROM		lov_countries		AS	lc
 				WHERE		lc.active = 1
 							AND lc.OwnFlagstateRegulations = 1
 							". $sWhereADd ."
@@ -494,7 +494,7 @@ function SelectCountry($aUsedFlagstateIds)
 
 	echo "<TD class='ohne_rahmen text_norm' colspan='4'> Validfilter: \n";
 
-	if ((is_countable($aFlagstates) ? count($aFlagstates) : 0) > 0)									// Wenn Flagstates vorhanden
+	if (count($aFlagstates) > 0)									// Wenn Flagstates vorhanden
 	{
 		echo "<SELECT name='SelFlagstate' id='SelFlagstate'>\n";
 

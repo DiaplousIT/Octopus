@@ -1586,7 +1586,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 
 	if (($sReadOnly == true) || ($sMode == "edit"))
 	{
-		if ((is_countable($aContractData) ? count($aContractData) : 0) > 0)
+		if (count($aContractData) > 0)
 		{
 			$aPmscPortData = GetPmscPortDataByContractId($aContractData[$nDefIdx]['ID']);
 			//DebugArray($aPmscPortData, "aPmscPortData");
@@ -1860,7 +1860,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 			$aPricings = GetAnzPricingDetails($nCDBID);
 			//DebugArray($aPricings, "aPricings");
 
-			$nAnzPricingDetails = is_countable($aPricings) ? count($aPricings) : 0;
+			$nAnzPricingDetails = count($aPricings);
 			HtmlTrOpen();
 			HtmlMakeLabel("Pricing Details", "ohne_rahmen text_bold", "text-align:left;", 3);	// Label Pricing Details
 
@@ -1924,7 +1924,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 				$aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];	// Meine Terms aus DB lesen
 //			}
 
-			if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)									// Button anzeigen, wenn Term vorhanden
+			if (count($aTerms) > 0)									// Button anzeigen, wenn Term vorhanden
 			{
 				$sTermText = $aTerms[$nDefIdx]['ButtonText'];
 				HtmlMakeInputField("MRQTerms".$nTermNr, "button", "button_border", $aTerms[$nDefIdx]['ButtonText'], true, "", "", "onmouseover=\"Tip('". ConvertCR2JsCR(ConvertCR2HtmlCR($sTermText)) ."');\" onmouseout='UnTip();' onclick=\"javascript:ViewTerms('". $aTerms[$nDefIdx]['path'] ."', '". $aTerms[$nDefIdx]['filename'] ."');\"", 2, "class='ohne_rahmen'");
@@ -1955,7 +1955,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $sRoleID, 
 			//protoc("nAnzOpenTerms", $nAnzOpenTerms);
 			HtmlMakeInputField("AnzOpenTerms", "hidden", "", $nAnzOpenTerms, true);		// Sperren wenn nicht alle Terms concluded
 
-			if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)
+			if (count($aContractTerms) > 0)
 			{
 				$sRemarkText = "There are Specific Modifications";
 				$sRemarkStyle = "background-color:#00FF00";
@@ -2482,7 +2482,7 @@ if ($bUseStatements == true)
 						$bShowAddButton = true;
 					}
 
-					if ((is_countable($aStatements) ? count($aStatements) : 0) == 0)
+					if (count($aStatements) == 0)
 					{
 						HtmlTrOpen();
 						$nTabIndex++;
@@ -2565,7 +2565,7 @@ if ($bUseStatements == true)
 //							HtmlMakeInputField("StatePmscOnBoardHours[". $aStatementsEntry['ID'] ."]",	"text", "width_40px", 	$aStatementsEntry['PmscOnBoardHours'], 	$bPmscReadOnly, "", "", "onChange=\"javascript:ChkLastAction('StatementChange');\"", 1, "class='ohne_rahmen'");
 
 							if (($i == 1) && ($bShowAddButton == true))
-								HtmlMakeInputField("StateButton", "button", "button_border", "add", true, "", "", "onclick=\"javascript:AddStateField('". ((is_countable($aStatements) ? count($aStatements) : 0) + 4) ."', '". $sEditNewFields ."');\"", 1, "class='ohne_rahmen'");
+								HtmlMakeInputField("StateButton", "button", "button_border", "add", true, "", "", "onclick=\"javascript:AddStateField('". (count($aStatements) + 4) ."', '". $sEditNewFields ."');\"", 1, "class='ohne_rahmen'");
 							else
 								HtmlLeerTd(1, "ohne_rahmen");
 							$i++;
@@ -2674,7 +2674,7 @@ if ($bUseStatements == true)
 		{
 			$aNoticeHistory = GetNoticeHistory($nCDBID, "DESC");	// Notice History Text aus DB lesen
 
-			if ((is_countable($aNoticeHistory) ? count($aNoticeHistory) : 0) > 0)							// Nur wenn History gefunden
+			if (count($aNoticeHistory) > 0)							// Nur wenn History gefunden
 			{
 				foreach ($aNoticeHistory AS $aNoticeHistorEntry)
 				{
@@ -3649,7 +3649,7 @@ else
 			$aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr);	// Terms ermitteln
 			//DebugArray($aTerms, "aTerms 2");						// Debug Ausgabe
 
-			if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)									// Button anzeigen, wenn Term vorhanden
+			if (count($aTerms) > 0)									// Button anzeigen, wenn Term vorhanden
 			{
 				if ($aTerms[$nDefIdx]['ButtonText'] != "")			// Nur wenn Button Text vorhanden
 				{
@@ -4884,7 +4884,7 @@ function GetLfdContractNoByCompanyId($nCompanyId)
 		$aContractId = preg_split('[/]', (string) $sContractId, 4, PREG_SPLIT_NO_EMPTY);
 		//DebugArray($aContractId, "Contracts - GetLfdContractNoByCompanyId: aContractId");
 
-		if ((is_countable($aContractId) ? count($aContractId) : 0) < 4)								// Contract ID unvollstaendig
+		if (count($aContractId) < 4)								// Contract ID unvollstaendig
 			$nLfdNr = -1;											// Fehler
 		else
 			$nLfdNr = $aContractId[3];								// Lfd Nr uebernehmen
@@ -5401,7 +5401,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 //---
 //- Daten anzeigen
 //---
-	if ((is_countable($aListContracts) ? count($aListContracts) : 0) > 0)
+	if (count($aListContracts) > 0)
 	{
 		foreach($aListContracts AS $aDbEntry)
 		{
@@ -5830,7 +5830,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
 		//DebugArray($aPersContact);
 		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
 //		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."');\">\n";
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."');\">\n";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."');\">\n";
 	}
 
 	if (($sRoleID == CLIENT_MRQ) &&
@@ -6269,45 +6269,45 @@ function SelectUseCondition($aUseContract, $nCondition, $nMyId, $nReederID, $nPm
 //		$aUseContr = array('', 'MRQ', 'X', 'X');
 
 // Alle Terms
-	if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&									// SO Terms vorhanden
-		((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&									// UND PMSC Terms vorhanden
-		((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))										// UND MRQ Terms vorhanden
+	if ((count($aTermsSo) > 0) &&									// SO Terms vorhanden
+		(count($aTermsPmsc) > 0) &&									// UND PMSC Terms vorhanden
+		(count($aTermMrq) > 0))										// UND MRQ Terms vorhanden
 	{
 		$aUseContr = $aUseContract;									// Array komplett uebernehem
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// ABER keine PMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// UND keine MRQ Terms vorhanden
+	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
+			(count($aTermsPmsc) == 0) &&							// ABER keine PMSC Terms vorhanden
+			(count($aTermMrq) == 0))								// UND keine MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'X', 'Ship Manager', 'X'];			// Nur SO Terms
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// ABER PMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// UND keine MRQ Terms vorhanden
+	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
+			(count($aTermsPmsc) > 0) &&								// ABER PMSC Terms vorhanden
+			(count($aTermMrq) == 0))								// UND keine MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'X', 'X', 'PMSC'];					// Nur PMSC Terms
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// UND keine PMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// ABER MRQ Terms vorhanden
+	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
+			(count($aTermsPmsc) == 0) &&							// UND keine PMSC Terms vorhanden
+			(count($aTermMrq) > 0))									// ABER MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'MRQ', 'X', 'X'];					// Nur MRQ Terms
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// UND PMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))								// ABER keine MRQ Terms vorhanden
+	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
+			(count($aTermsPmsc) > 0) &&								// UND PMSC Terms vorhanden
+			(count($aTermMrq) == 0))								// ABER keine MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'X', 'Ship Manager', 'PMSC'];		// Nur SO + PMSC Terms
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&							// ABER keine PMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// ABER MRQ Terms vorhanden
+	elseif ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
+			(count($aTermsPmsc) == 0) &&							// ABER keine PMSC Terms vorhanden
+			(count($aTermMrq) > 0))									// ABER MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'MRQ', 'Ship Manager', 'X'];			// Nur SO + MRQ Terms
 	}
-	elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&								// Keine SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// ABER kPMSC Terms vorhanden
-			((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))									// UND MRQ Terms vorhanden
+	elseif ((count($aTermsSo) == 0) &&								// Keine SO Terms vorhanden
+			(count($aTermsPmsc) > 0) &&								// ABER kPMSC Terms vorhanden
+			(count($aTermMrq) > 0))									// UND MRQ Terms vorhanden
 	{
 		$aUseContr = ['', 'MRQ', 'X', 'PMSC'];					// Nur PMSC + MRQ Terms
 	}

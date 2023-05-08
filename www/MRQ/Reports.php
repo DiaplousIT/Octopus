@@ -77,7 +77,7 @@ $aPar['SetExpired']		= false;									// Set Expired in DB
 //---
 if (defined('CONSOLANWENDUNG'))
 {
-	foreach ($argv AS $nKey => $arg) 
+	foreach ($argv AS $nKey => $arg)
 	{
 		if (strtolower($arg) == '-d')								// Debugmodus gewuenscht
 		{
@@ -136,7 +136,7 @@ if (defined('CONSOLANWENDUNG'))
 			$aPar['FlagstateReq'] = false;							// FlagstateReq von Pruefung auschliessen
 		}
 
-		if (strtolower($arg) == '-help')							// Hilfe angefordert 
+		if (strtolower($arg) == '-help')							// Hilfe angefordert
 		{
 			ShowHelp($sVersion);									// Hilfe mit Version anzeigen
 			exit();
@@ -152,7 +152,7 @@ ReportsOut($aPar);
 
 //---
 //- Funktionen --------------------------------------------------------------
-//--- 
+//---
 
 
 
@@ -248,7 +248,7 @@ function AnalyzeResult($aPar, $aCheckArray)
 			$aAddArgs['Attachment'][] = $sDestFile;						// File -> Array
 		}
 	}
-	else																// Fuer jeden PMSC eine Datei 
+	else																// Fuer jeden PMSC eine Datei
 	{
 		foreach ($aCheckArray AS $nCheckKey => $aCheckArrayEntry)
 		{
@@ -279,7 +279,7 @@ function AnalyzeResult($aPar, $aCheckArray)
 
 	if ($aPar['Mail'] == true)											// Mail Versand der Report Files ?
 	{
-		SendEmailAlert(14, 0, "", "", __FUNCTION__, __LINE__, $aAddArgs); // 14 = Report 
+		SendEmailAlert(14, 0, "", "", __FUNCTION__, __LINE__, $aAddArgs); // 14 = Report
 	}
 } // AnalyzeResult()
 
@@ -364,7 +364,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 				if ($aPar['Smb'] == true)							// Check mit Seamans Book
 				{
-					if ((is_countable($aPcaspSmb) ? count($aPcaspSmb) : 0) > 0)
+					if (count($aPcaspSmb) > 0)
 					{
 						$aCheckArray[$aPcaspStammdatenEntry['PcaspID']]['SmbUntil'] = NOT_EXPIRED;
 						$aCheckArray[$aPcaspStammdatenEntry['PcaspID']]['SmCardUntil'] = NOT_EXPIRED;
@@ -420,7 +420,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 				{
 					$aDefQualiDetails = GetPcaspFlagQualification($aPmscEntry['PmscID'], $aPcaspStammdatenEntry['PcaspID'], 1, 0);
 
-					if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
+					if (count($aDefQualiDetails) > 0)
 					{
 						foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 						{
@@ -455,7 +455,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 					$aDefQualiDetails = GetPcaspQualificationDetails($aPcaspStammdatenEntry['PcaspID'], 0);
 
-					if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
+					if (count($aDefQualiDetails) > 0)
 					{
 						foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 						{
@@ -490,7 +490,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 					{
 						$aDefQualiDetails = GetPcaspFlagQualification($aPmscEntry['PmscID'], $aPcaspStammdatenEntry['PcaspID'], $aFlagReqEntry['ID']);
 
-						if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)
+						if (count($aDefQualiDetails) > 0)
 						{
 							foreach ($aDefQualiDetails AS $nDefQualiDetailsKey => $aDefQualiDetailsEntry)
 							{
@@ -527,7 +527,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 	if ($aPar['Vaccination'] == true)								// Check mit Vaccination
 	{
-		if ((is_countable($aPcaspVaccination) ? count($aPcaspVaccination) : 0) > 0)
+		if (count($aPcaspVaccination) > 0)
 		{
 			foreach ($aPcaspVaccination AS $nPcaspVaccinationKey => $aPcaspVaccinationEntry)
 			{
@@ -553,7 +553,7 @@ function CheckExpirationDate($aPar, $aPmsc, $aPcaspStammdaten, $aPcaspSmb, $aPca
 //---
 	if ($aPar['Visa'] == true)										// Check mit Visa
 	{
-		if ((is_countable($aPcaspVisa) ? count($aPcaspVisa) : 0) > 0)
+		if (count($aPcaspVisa) > 0)
 		{
 			foreach ($aPcaspVisa AS $nPcaspVisaKey => $aPcaspVisaEntry)
 			{
@@ -594,7 +594,7 @@ function GetMyPmsc()
 
 	$sSql = "	SELECT 	ID			AS	PmscID
 						, Name
-				FROM 	lov_clients 
+				FROM 	lov_clients
 				WHERE 	role = 'C'
 						AND deleted IS NULL
 						AND activated IS NOT NULL
@@ -785,8 +785,8 @@ function ShowHelp($sVersion)
 	printf("  -tg <n> 	\t\t Days in advance n=days (default 0 = today)\n");	// Tage in Zukunft pruefen
 	printf("  -se 	 	\t\t Set Expired\n");							// Eintrag in DB auf Expired setzen
 	printf("  -Old		\t\t incl. Old Valid Entries (defaut = Entries from today)\n");		// Alte Valid Eintraege pruefen
-	printf("  -OneFile	\t\t Report in One File (default = separated Files each PMSC)\n");	// Report pro PMSC in eine Datei	
-	printf("  -mail		\t\t Mail delivery of report files\n");			// Mail Versand der Report Dateien	
+	printf("  -OneFile	\t\t Report in One File (default = separated Files each PMSC)\n");	// Report pro PMSC in eine Datei
+	printf("  -mail		\t\t Mail delivery of report files\n");			// Mail Versand der Report Dateien
 	printf("  -FlagstateReq \t\t Without Visa Check\n");				// Check ohne Flagstate Requirements
 	printf("  -smb    	\t\t Without Seamansbook Check\n");				// Check ohne Seamansbook
 	printf("  -Vaccination  \t\t Without Visa Check\n");				// Check ohne Vaccination
@@ -803,8 +803,8 @@ function t($aCheckArray)
 	foreach ($aCheckArray AS $nKey => $aCheckArrayEntry)
 	{
 		if ($aCheckArrayEntry['Vaccination'] == 1)
-		{ 
-			if ((is_countable($aCheckArrayEntry['Vac']) ? count($aCheckArrayEntry['Vac']) : 0) > 0)
+		{
+			if (count($aCheckArrayEntry['Vac']) > 0)
 			{
 				DebugArray($aCheckArrayEntry['Vac'], "Reports - ". __FUNCTION__ ." - ". __LINE__ ." - aCheckArrayEntry['Vac']", DEBUG_LOGFILE);
 			}

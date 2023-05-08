@@ -93,9 +93,9 @@ clearstatcache();													// Cache loeschen
 //---
 $sJs =  "
 
-			function perform(key, nReederId, mode)	
+			function perform(key, nReederId, mode)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'save':
 					case 'edit':
@@ -166,7 +166,7 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 	$aCharterer = GetCharterer($nReederID, $nAktivFilter);			// Charterer Daten einlesen
 	//DebugArray($aCharterer, "Charterer - ". __FUNCTION__ ." - ". __LINE__ ." - aCharterer", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (((is_countable($aCharterer) ? count($aCharterer) : 0) > 0) ||									// Daten vorhanden ?
+	if ((count($aCharterer) > 0) ||									// Daten vorhanden ?
 		($sMode == "new"))											//  oder Neu
 	{
 		HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 2);	// Tabelle mit Ueberschrift erzeugen (lib)
@@ -238,7 +238,7 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 						HtmlMakeInputField($sFn, $sType, "", $sText, false, "", $sChk, "", 1, "class='ohne_rahmen' style='". $sStyle ."'");
 					}
 					else
-					{ 
+					{
 						if ($bCheckBox == true)						// Checkbox ?
 							$sText == "1" ? $sText = "<img src='images/checkbox_checked.jpg' border=0>" : $sText = "<img src='images/checkbox_unchecked.jpg' border=0>";
 
@@ -324,7 +324,7 @@ function ChartererSave($aPostData, $nDsId)
 	else															// Neu Anlegen - Insert
 	{
 		$sSql = "INSERT INTO Charterer
-							(	
+							(
 								  ClientID
 								, ChartererName
 								, Town
@@ -336,7 +336,7 @@ function ChartererSave($aPostData, $nDsId)
 								, Email
 								, Aktiv
 							)
-					VALUES 	(	
+					VALUES 	(
 								  ". $nReederId ."
 								, '". $sChartererName ."'
 								, '". $sTown ."'

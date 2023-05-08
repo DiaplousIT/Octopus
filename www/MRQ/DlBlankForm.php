@@ -113,7 +113,7 @@
 				 if (o)
 				 	o.innerHTML = 'reading data ...';
 
-				 self.location='".$sOriginalFile."?B=".$nMenuID."&filter=' + selected; 
+				 self.location='".$sOriginalFile."?B=".$nMenuID."&filter=' + selected;
 			} // funFilter()
 
 
@@ -160,7 +160,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -199,9 +199,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
         $aBlFiles = GetBlankFormFiles($nFilter);                        // Blank Form files aus DB lesen
         //DebugArray($aBlFiles, "DlBlankForm - DlBlankFormOut - aBlFiles");
 
-        if ((is_countable($aBlFiles) ? count(
-                $aBlFiles
-            ) : 0) > 0)                                        // Datensaetze vorhanden ?
+        if (count($aBlFiles) > 0)                                        // Datensaetze vorhanden ?
         {
             $aColumnheader = ["Filecomment", "File", "Uploaded"];        // Tabellen Spaltenname
             $aDbFields = ["FormFileComment", "FormFileName", "FormUplDate"];        // Tabellen DB Name

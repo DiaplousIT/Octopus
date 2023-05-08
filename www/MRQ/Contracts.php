@@ -1954,7 +1954,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
     }
     else                                                            // Daten aus DB
     {
-        if ((is_countable($aContractData) ? count($aContractData) : 0) > 0)
+        if (count($aContractData) > 0)
         {
             $sPortOrigin        = $aContractData[$nDefIdx]['PortOrigin'] != "" ? $aContractData[$nDefIdx]['PortOrigin'] : "";
             $sPortDestination   = $aContractData[$nDefIdx]['PortDestination'] != "" ? $aContractData[$nDefIdx]['PortDestination'] : "";
@@ -2267,7 +2267,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
             HtmlLeerTd(($nAnzTabs - 8), "ohne_rahmen");             // Leere Tabfelder
             HtmlTrClose();                                          // TR schliessen
 
-            if (((is_countable($aContractData) ? count($aContractData) : 0) > 0) &&
+            if ((count($aContractData) > 0) &&
                 ($nList != TMP_CONTRACTS))
             {
                 $aPmscPortData = GetPmscPortDataByContractId($aContractData[$nDefIdx]['ID']);
@@ -2334,7 +2334,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
             HtmlLeerTd(($nAnzTabs - 6), "ohne_rahmen");             // Leere Tabfelder
             HtmlTrClose();                                          // TR schliessen
 
-            if (((is_countable($aContractData) ? count($aContractData) : 0) > 0) &&
+            if ((count($aContractData) > 0) &&
                 ($nList != TMP_CONTRACTS))
             {
                 $aPmscPortData = GetPmscPortDataByContractId($aContractData[$nDefIdx]['ID']);
@@ -2523,7 +2523,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         //DebugArray($aPmsc, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPmsc", DEBUG_LOGFILE); // Debugausgabe des Arrays
         //DebugArray($aPmscTmp, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPmscTmp", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-        if ((is_countable($aPmsc) ? count($aPmsc) : 0) > 0)
+        if (count($aPmsc) > 0)
         {
             $nPmscCount = 0;
             $aPmscKeys = [];
@@ -2540,7 +2540,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                 //DebugArray($aCheckTerms, "Contracts - ContractsOut - ". __FUNCTION__ ." - ". __LINE__ ." - aCheckTerms", DEBUG_LOGFILE);  // Debugausgabe des Arrays
                 //ProtocN("Contracts: count(aCheckTerms)", count($aCheckTerms), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-                if ((is_countable($aCheckTerms) ? count($aCheckTerms) : 0) < $nMinAnzTerms)            // Je nach Region muessen min Anz Terms sein
+                if (count($aCheckTerms) < $nMinAnzTerms)            // Je nach Region muessen min Anz Terms sein
                     continue;                                       // sonst uebergehen, womit auch gleich Depot PMSC rausfallen
 
                 //ProtocN("Contracts: nPmscKey", $nPmscKey, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -2555,7 +2555,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                 }
 
                 $sChk = "";
-                if ((is_countable($aPmscTmp) ? count($aPmscTmp) : 0) > 0)                           // nur wenn Temp Array vorhanden
+                if (count($aPmscTmp) > 0)                           // nur wenn Temp Array vorhanden
                 {
                     foreach ($aPmscTmp AS $nPmscTmpKey => $aPmscTmpEntry)
                     {
@@ -2694,7 +2694,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         if ((($sReadOnly == false) &&                               // ReadOnly aus
             ($sMode != "edit")) ||                                  // Mode nicht edit
             (($nList == TMP_CONTRACTS) &&
-            ((is_countable($aViaPorts) ? count($aViaPorts) : 0) == 0)))
+            (count($aViaPorts) == 0)))
         {
             if (($sMode == "save") && ($sMsg != ""))
             {
@@ -2727,7 +2727,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
             //DebugArray($aViaPorts, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aViaPorts");
 
-            if ((is_countable($aViaPorts) ? count($aViaPorts) : 0) > 0)                              // Via Ports vorhanden ?
+            if (count($aViaPorts) > 0)                              // Via Ports vorhanden ?
             {
                 foreach ($aViaPorts AS $aViaPortEntry)                  // Alle Via Ports durchlaufen
                 {
@@ -2786,7 +2786,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     $aPricings = GetAnzPricingDetails($nCDBID);
                     //DebugArray($aPricings, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPricings", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-                    $nAnzPricingDetails = is_countable($aPricings) ? count($aPricings) : 0;
+                    $nAnzPricingDetails = count($aPricings);
                     HtmlTrOpen();
                     HtmlMakeLabel("Pricing Details", "ohne_rahmen text_bold", "text-align:left;", 6);   // Label Pricing Details
 
@@ -2848,7 +2848,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                         $aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];    // Meine Terms aus DB lesen
                         //DebugArray($aTerms, "Contracts - ContractTermsOut - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);    // Debugausgabe des Arrays
 
-                        if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                     // Button anzeigen, wenn Term vorhanden
+                        if (count($aTerms) > 0)                     // Button anzeigen, wenn Term vorhanden
                         {
                             $sTermText = $aTerms[$nDefIdx]['ButtonText'];   // Button Text ermitteln
 
@@ -2876,7 +2876,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     $aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];    // Meine Terms aus DB lesen
                     //DebugArray($aTerms, "Contracts - ContractTermsOut - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);    // Debugausgabe des Arrays
 
-                    if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                         // Button anzeigen, wenn Term vorhanden
+                    if (count($aTerms) > 0)                         // Button anzeigen, wenn Term vorhanden
                     {
                         HtmlMakeInputField("PmscTerms", "button", "button_border", $aTerms[$nDefIdx]['ButtonText'], true, "", "", "onmouseover=\"Tip('". ConvertCR2JsCR(ConvertCR2HtmlCR($sTermText)) ."');\" onmouseout='UnTip();' onclick=\"javascript:ViewTerms('". $aTerms[$nDefIdx]['path'] ."', '". $aTerms[$nDefIdx]['filename'] ."');\"", 4, "class='ohne_rahmen'");
                         HtmlMakeInputField("PmscTerms", "hidden", "", $aTerms[$nDefIdx]['ID'], $sReadOnly, "", "", "", 2);
@@ -2903,7 +2903,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     //ProtocN("Contracts: nAnzOpenTerms", $nAnzOpenTerms, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
                     HtmlMakeInputField("AnzOpenTerms", "hidden", "", $nAnzOpenTerms, true);     // Sperren wenn nicht alle Terms concluded
 
-                    if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)
+                    if (count($aContractTerms) > 0)
                     {
                         $sRemarkText = "There are Specific Modifications";
                         $sRemarkStyle = "background-color:#00FF00";
@@ -3166,7 +3166,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                         if (($nList == CONCLUDED_CONTRACTS) ||
                             ($aContractData[$nDefIdx]['ConcludedBySo'] != ""))
                         {
-                            if ((is_countable($aPricings) ? count($aPricings) : 0) > 0)              // Wenn Pricing vorhanden
+                            if (count($aPricings) > 0)              // Wenn Pricing vorhanden
                             {
                                 foreach ($aPricings AS $nKey => $aPricingEntry)
                                 {
@@ -3234,7 +3234,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
                         if ((($sHinweisSo != "") || ($sHinweisPmsc != "")) && ($sReButton != ""))
                         {
-                            if ((is_countable(ExistFinalInvoice($nCDBID)) ? count(ExistFinalInvoice($nCDBID)) : 0) == 0) // Kein Reopen, wenn Final Invoice existiert
+                            if (count(ExistFinalInvoice($nCDBID)) == 0) // Kein Reopen, wenn Final Invoice existiert
                             {
                                 if ($aBerechtigung[$nBerID]['RW'] == 1)
                                     HtmlMakeInputField("ReOpen", "button", "button_border width_80px", "reopen", true, "", "", "onclick=\"javascript:ContractReOpen('". $nMenuID ."', '". $nCDBID ."', '". $nList ."', '". $sReButton ."');\"", 1, "class='ohne_rahmen width_100px'");
@@ -3276,10 +3276,10 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
                         $aFInvExist = ExistFinalInvoice($nCDBID);   // Final Invoice IDs aus DB lesen
 
-                        $sTsButtonColor = (is_countable($aFInvExist) ? count($aFInvExist) : 0) == 0 ? "background-color:#FFFF00;" : "background-color:#00FF00;"; // nicht vorhanden = gelb / Vorhanden = gruen
+                        $sTsButtonColor = count($aFInvExist) == 0 ? "background-color:#FFFF00;" : "background-color:#00FF00;"; // nicht vorhanden = gelb / Vorhanden = gruen
                         HtmlMakeLabel("Invoice:", "ohne_rahmen text_norm", "", 1);  // Label Invoice
 
-                        if ((is_countable($aFInvExist) ? count($aFInvExist) : 0) > 0)
+                        if (count($aFInvExist) > 0)
                         {
                             foreach ($aFInvExist AS $aFInvExistEntry)
                             {
@@ -3296,7 +3296,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                             $nInvTab += 2;
                         }
 
-                        if ((is_countable($aFInvExist) ? count($aFInvExist) : 0) > 0)
+                        if (count($aFInvExist) > 0)
                         {
                             HtmlMakeInputField("AddInvoice", "button", "button_border width_80px", "Add Invoice", true, "", "", "onclick=\"javascript:OpenInvoice('". $nMenuID ."', '". $nCDBID ."', '". $nList ."', '". $aTmpArg['Back2Report'] ."', '0', 'add');\"", 1, "class='ohne_rahmen width_100px'");
                             $nInvTab++;
@@ -3327,7 +3327,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         {
             $aNoticeHistory = GetNoticeHistory($nCDBID, "DESC");    // Notice History Text aus DB lesen
 
-            if ((is_countable($aNoticeHistory) ? count($aNoticeHistory) : 0) > 0)                         // Nur wenn History gefunden
+            if (count($aNoticeHistory) > 0)                         // Nur wenn History gefunden
             {
                 foreach ($aNoticeHistory AS $aNoticeHistorEntry)
                 {
@@ -4377,7 +4377,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
                 $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
                 //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-                if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                             // Button anzeigen, wenn Term vorhanden
+                if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
                 {
                     if ($aTerms[$nDefIdx]['ButtonText'] != "")      // Nur wenn Button Text vorhanden
                     {
@@ -4398,7 +4398,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
             $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-            if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                             // Button anzeigen, wenn Term vorhanden
+            if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
             {
                 if ($aTerms[$nDefIdx]['ButtonText'] != "")      // Nur wenn Button Text vorhanden
                 {
@@ -4613,7 +4613,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
                 //DebugArray($aPostData['ViaPort'], "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData['ViaPort']");  // Debugausgabe des Arrays
                 //ProtocN("Contracts: count(aPostData['ViaPort'])", count($aPostData['ViaPort']), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-                if ((is_countable($aPostData['ViaPort']) ? count($aPostData['ViaPort']) : 0) > 0)
+                if (count($aPostData['ViaPort']) > 0)
                 {
                     foreach ($aPostData['ViaPort'] AS $nViaKey => $aViaEntry)
                     {
@@ -5057,7 +5057,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
     $nDeb           = false;                                        // Debug
     $nDefIdx        = 1;                                            // default Index
     $sMsg           = "";                                           // Messagestring
-    
+
     if ($bSqlExecAUS == true)
     {
         printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
@@ -5284,7 +5284,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
 //---
         if ($sMsg == "")                                            // Wenn kein Fehler vorliegt
         {
-            if ((is_countable($aPostData['PmscId']) ? count($aPostData['PmscId']) : 0) > 0)                    // Nur wenn PMSCs selektiert wurden
+            if (count($aPostData['PmscId']) > 0)                    // Nur wenn PMSCs selektiert wurden
             {
                 foreach ($aPostData['PmscId'] AS $nPdKey => $aPmscEntry)
                 {
@@ -5306,7 +5306,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                             $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
                             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-                            if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                 // Button anzeigen, wenn Term vorhanden
+                            if (count($aTerms) > 0)                 // Button anzeigen, wenn Term vorhanden
                             {
                                 if ($aTerms[$nDefIdx]['ButtonText'] != "")  // Nur wenn Button Text vorhanden
                                 {
@@ -5327,7 +5327,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                         $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
                         //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-                        if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                     // Button anzeigen, wenn Term vorhanden
+                        if (count($aTerms) > 0)                     // Button anzeigen, wenn Term vorhanden
                         {
                             if ($aTerms[$nDefIdx]['ButtonText'] != "")  // Nur wenn Button Text vorhanden
                             {
@@ -5510,7 +5510,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
             if ($bSqlExecAUS == false)
                 $aDbResult  = $db->execute($sSqlDelTmpPmsc);
 
-            if ((is_countable($aPostData['PmscId']) ? count($aPostData['PmscId']) : 0) > 0)                    // Nur wenn PMSCs selektiert wurden
+            if (count($aPostData['PmscId']) > 0)                    // Nur wenn PMSCs selektiert wurden
             {
                 foreach ($aPostData['PmscId'] AS $nPdKey => $aPmscEntry)
                 {
@@ -5532,7 +5532,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                             $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
                             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-                            if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                         // Button anzeigen, wenn Term vorhanden
+                            if (count($aTerms) > 0)                         // Button anzeigen, wenn Term vorhanden
                             {
                                 if ($aTerms[$nDefIdx]['ButtonText'] != "")  // Nur wenn Button Text vorhanden
                                 {
@@ -5552,7 +5552,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                     {
                         $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
 
-                        if ((is_countable($aTerms) ? count($aTerms) : 0) > 0)                             // Button anzeigen, wenn Term vorhanden
+                        if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
                         {
                             if ($aTerms[$nDefIdx]['ButtonText'] != "")      // Nur wenn Button Text vorhanden
                             {
@@ -5614,7 +5614,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
             if ($bSqlExecAUS == false)
                 $aDbResult  = $db->execute($sSqlDelTmpVia);
 
-            if ((is_countable($aPostData['ViaPort']) ? count($aPostData['ViaPort']) : 0) > 0)                   // Nur wenn Via Port vorhanden
+            if (count($aPostData['ViaPort']) > 0)                   // Nur wenn Via Port vorhanden
             {
                 foreach ($aPostData['ViaPort'] AS $nViaKey => $aViaEntry)
                 {
@@ -5996,7 +5996,7 @@ function GetContractData($sRoleID, $nCompanyID, $aAccess4, $sCoId, $nCDBID, $sMo
 
         case CLIENT_REEDER:
         case CLIENT_BROKER:
-            if ((is_countable($aAccess4) ? count($aAccess4) : 0) > 0)
+            if (count($aAccess4) > 0)
             {
                 $sCompanies = $nCompanyID.",";
 
@@ -6285,7 +6285,7 @@ function GetLfdContractNoByCompanyId($nCompanyId)
         $aContractId = preg_split('[/]', $sContractId, 4, PREG_SPLIT_NO_EMPTY);
         //DebugArray($aContractId, "Contracts - GetLfdContractNoByCompanyId: aContractId");
 
-        if ((is_countable($aContractId) ? count($aContractId) : 0) < 4)                                // Contract ID unvollstaendig
+        if (count($aContractId) < 4)                                // Contract ID unvollstaendig
             $nLfdNr = -1;                                           // Fehler
         else
             $nLfdNr = $aContractId[3];                              // Lfd Nr uebernehmen
@@ -6373,7 +6373,7 @@ function GetListContracts($nList, $sRoleID, $nCompanyID, $aAccess4, $nReederID, 
 
         case CLIENT_REEDER:
         case CLIENT_BROKER:
-            if ((is_countable($aAccess4) ? count($aAccess4) : 0) > 0)
+            if (count($aAccess4) > 0)
             {
                 $sCompanies = $nCompanyID.",";
 
@@ -7291,7 +7291,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 //---
 //- Daten anzeigen
 //---
-    if ((is_countable($aListContracts) ? count($aListContracts) : 0) > 0)
+    if (count($aListContracts) > 0)
     {
         foreach($aListContracts AS $aDbEntry)
         {
@@ -7380,22 +7380,22 @@ if ($bBetaRelease == true)
                         break;
 
                     case "Price":
-                        $sText = (is_countable($aPricings) ? count($aPricings) : 0) > 0 ? myNumberFormat(GetBestPrice(0, $nContrRefId), $nPostCurrency) : "";
+                        $sText = count($aPricings) > 0 ? myNumberFormat(GetBestPrice(0, $nContrRefId), $nPostCurrency) : "";
                         $sStyle2 = "text-align:right;";
                         break;
 
                     case "Proposals":
-                        if ((is_countable($aPricings) ? count($aPricings) : 0) == 0)
+                        if (count($aPricings) == 0)
                             $sText = "";
-                        elseif ((is_countable($aPricings) ? count($aPricings) : 0) == 1)
-                            $sText = is_countable($aPricings) ? count($aPricings) : 0;
+                        elseif (count($aPricings) == 1)
+                            $sText = count($aPricings);
                         else
                         {
                             $aPricingSum[$nContrRefId] = GetAllPricingsByContractRefId($nContrRefId);
                             //DebugArray($aPricingSum[$nContrRefId], "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPricingSum", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
                             echo "<script type='text/javascript'> var aPricingSum = ". json_encode($aPricingSum, JSON_THROW_ON_ERROR) ."; </script>";
-                            $sText = "<input type='button' value='". (is_countable($aPricings) ? count($aPricings) : 0) ."' class='button_small' style='width:30px' onclick=\"javascript:ListPricings(aPricingSum, '". (is_countable($aPricingSum[$nContrRefId]) ? count($aPricingSum[$nContrRefId]) : 0) ."', '". $nContrRefId ."');\">\n";
+                            $sText = "<input type='button' value='". count($aPricings) ? count($aPricings) : 0 ."' class='button_small' style='width:30px' onclick=\"javascript:ListPricings(aPricingSum, '". count($aPricingSum[$nContrRefId]) ."', '". $nContrRefId ."');\">\n";
                         }
 
                         $sStyle2 = "text-align:center;";
@@ -7997,7 +7997,7 @@ function OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sRoleID, $sName, $sTitl
         $aPersContact = GetPersonalContact($sRoleID);
         //DebugArray($aPersContact);
         echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>";
-        echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+        echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $_SERVER['REQUEST_URI'] ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
     }
 
     if (($sRoleID == CLIENT_MRQ) &&
@@ -8543,45 +8543,45 @@ function SelectUseCondition($aUseContract, $nCondition, $nMyId, $nReederID, $nPm
     //DebugArray($aTermMrq, "aTermMrq");                            // Debug Anzeige
 
 // Alle Terms
-    if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&                                   // SO Terms vorhanden
-        ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&                                 // UND PMSC Terms vorhanden
-        ((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))                                     // UND MRQ Terms vorhanden
+    if ((count($aTermsSo) > 0) &&                                   // SO Terms vorhanden
+        (count($aTermsPmsc) > 0) &&                                 // UND PMSC Terms vorhanden
+        (count($aTermMrq) > 0))                                     // UND MRQ Terms vorhanden
     {
         $aUseContr = $aUseContract;                                 // Array komplett uebernehem
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&                               // SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&                            // ABER keine PMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))                                // UND keine MRQ Terms vorhanden
+    elseif ((count($aTermsSo) > 0) &&                               // SO Terms vorhanden
+            (count($aTermsPmsc) == 0) &&                            // ABER keine PMSC Terms vorhanden
+            (count($aTermMrq) == 0))                                // UND keine MRQ Terms vorhanden
     {
         $aUseContr = ['', 'X', 'Ship Manager', 'X'];           // Nur SO Terms
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&                              // Keine SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&                             // ABER PMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))                                // UND keine MRQ Terms vorhanden
+    elseif ((count($aTermsSo) == 0) &&                              // Keine SO Terms vorhanden
+            (count($aTermsPmsc) > 0) &&                             // ABER PMSC Terms vorhanden
+            (count($aTermMrq) == 0))                                // UND keine MRQ Terms vorhanden
     {
         $aUseContr = ['', 'X', 'X', 'PMSC'];                   // Nur PMSC Terms
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&                              // Keine SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&                            // UND keine PMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))                                 // ABER MRQ Terms vorhanden
+    elseif ((count($aTermsSo) == 0) &&                              // Keine SO Terms vorhanden
+            (count($aTermsPmsc) == 0) &&                            // UND keine PMSC Terms vorhanden
+            (count($aTermMrq) > 0))                                 // ABER MRQ Terms vorhanden
     {
         $aUseContr = ['', 'MRQ', 'X', 'X'];                    // Nur MRQ Terms
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&                               // SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&                             // UND PMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) == 0))                                // ABER keine MRQ Terms vorhanden
+    elseif ((count($aTermsSo) > 0) &&                               // SO Terms vorhanden
+            (count($aTermsPmsc) > 0) &&                             // UND PMSC Terms vorhanden
+            (count($aTermMrq) == 0))                                // ABER keine MRQ Terms vorhanden
     {
         $aUseContr = ['', 'X', 'Ship Manager', 'PMSC'];        // Nur SO + PMSC Terms
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&                               // SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&                            // ABER keine PMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))                                 // ABER MRQ Terms vorhanden
+    elseif ((count($aTermsSo) > 0) &&                               // SO Terms vorhanden
+            (count($aTermsPmsc) == 0) &&                            // ABER keine PMSC Terms vorhanden
+            (count($aTermMrq) > 0))                                 // ABER MRQ Terms vorhanden
     {
         $aUseContr = ['', 'MRQ', 'Ship Manager', 'X'];         // Nur SO + MRQ Terms
     }
-    elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&                              // Keine SO Terms vorhanden
-            ((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&                             // ABER kPMSC Terms vorhanden
-            ((is_countable($aTermMrq) ? count($aTermMrq) : 0) > 0))                                 // UND MRQ Terms vorhanden
+    elseif ((count($aTermsSo) == 0) &&                              // Keine SO Terms vorhanden
+            (count($aTermsPmsc) > 0) &&                             // ABER kPMSC Terms vorhanden
+            (count($aTermMrq) > 0))                                 // UND MRQ Terms vorhanden
     {
         $aUseContr = ['', 'MRQ', 'X', 'PMSC'];                 // Nur PMSC + MRQ Terms
     }
@@ -8683,7 +8683,7 @@ function ShowListSameContractNoList($nMenuID, $nList, $sRoleID, $nCompanyID, $aA
 //---
 //- Daten anzeigen
 //---
-    if ((is_countable($aSameContracts) ? count($aSameContracts) : 0) > 0)                                 // Contracte vorhanden?
+    if (count($aSameContracts) > 0)                                 // Contracte vorhanden?
     {
         foreach($aSameContracts AS $aDbEntry)                       // Contracte durchlaufen
         {
@@ -8902,7 +8902,7 @@ function SetzeContractsMitSameContrIdWithdrawn($nCwdId, $sWho = "", $nAuchDiesen
 //---
 //- Daten anzeigen
 //---
-    if ((is_countable($aTmpContracts) ? count($aTmpContracts) : 0) > 0)
+    if (count($aTmpContracts) > 0)
     {
         foreach($aTmpContracts AS $aDbEntry)
         {

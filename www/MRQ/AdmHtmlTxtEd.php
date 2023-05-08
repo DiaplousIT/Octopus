@@ -88,7 +88,7 @@ switch ($sMode)														// Mode auswerten
 	case 'Save':													// Mode Save
 		SaveAdmHtmlText($nKatId, $nDsnr, $_POST);					// Erfassten Text speichern
 		$nDsnr = 0;													// ID zuruecksetzen
-		break;	
+		break;
 } // switch
 
 
@@ -124,7 +124,7 @@ if ($nKatId > 0)													// Kategorie vorhanden ?
 	if (($nDsnr > 0) ||												// Datensatz ID vorhanden ?
 		($sMode == "New"))											//  oder neuer Eintrag
 		AdmHtmlTextOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMode, $nKatId, $aHtmlKategorien, $nDsnr);	// Edit
-	else 
+	else
 		ListAdmHtmlText($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMode, $nKatId, $aHtmlKategorien);		// Liste zur Auwahl
 }
 
@@ -182,10 +182,10 @@ function AdmHtmlTextOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMod
 		$aHtmlTextData[$nDefIdx]['ShowSm']   == 1	? $sSmChk	= " checked " : $sSmChk = "";		// ShipManager Check
 		$aHtmlTextData[$nDefIdx]['ShowPmsc'] == 1	? $sPmChk	= " checked " : $sPmChk = "";		// PMSC Check
 
-		HtmlMakeLabel("Ship Manager:", "text_norm", "", 1);			// Feld Label		
+		HtmlMakeLabel("Ship Manager:", "text_norm", "", 1);			// Feld Label
 		HtmlMakeInputField("SM", "checkbox", "or", $aHtmlTextData[$nDefIdx]['ShowSm'], $bReadOnly, "text-align:left;", $sSmChk." tabindex='". ++$nTabIndex ."'", "", 1, "style='text-align:left;'");
 
-		HtmlMakeLabel("PMSC:", "text_norm", "", 1);					// Feld Label		
+		HtmlMakeLabel("PMSC:", "text_norm", "", 1);					// Feld Label
 		HtmlMakeInputField("PMSC", "checkbox", "or", $aHtmlTextData[$nDefIdx]['ShowPmsc'], $bReadOnly, "text-align:left;", $sPmChk." tabindex='". ++$nTabIndex ."'", "", 1, "style='text-align:left;'");
 
 		HtmlMakeLabel("Valid from:", "text_norm", "", 1);			// Feld Label
@@ -302,7 +302,7 @@ function ListAdmHtmlText($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMo
 		$aColumsize		= ["60%", "2%", "2%", "8%", "8%", "10%", "10%"];			// Tabellen Spaltenbreite
 		//$aColumnSort	= array(true,		false,			false,		true,			true,		true,			 true);				// Tabellen Sort
 	}
-	else 
+	else
 	{
 		$aColumnheader	= ["Text", "Date Captured", "Captured by"];	// Tabellen Ueberschrift
 		$aDbFields		= ["HtmlText", "DateCaptured", "CapturedBy"];		// Tabellen DB Felder
@@ -312,7 +312,7 @@ function ListAdmHtmlText($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $sMo
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", "", false, false, false, $aColumsize, 100, 1, $aColumnSort);
 
-	if ((is_countable($aTexte) ? count($aTexte) : 0) > 0)											// Text vorhanden ?
+	if (count($aTexte) > 0)											// Text vorhanden ?
 	{
 		foreach($aTexte AS $aDbEntry)								// Ueber alle Texte
 		{

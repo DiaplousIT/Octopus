@@ -108,7 +108,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 	foreach ($aCheckArray AS $nCheckKey => $aCheckArrayEntry)
 	{
-		if ((is_countable($aCheckArrayEntry) ? count($aCheckArrayEntry) : 0) == 0)							// Leere Eintraege
+		if (count($aCheckArrayEntry) == 0)							// Leere Eintraege
 			continue;												//	uebergehen
 
 		if (($nPmscId > 0) &&										// Pmsc ID vorgegeben ?
@@ -208,7 +208,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 			if ($aCheckArrayEntry['Visa'] == 1)							// Visa abgelaufen?
 			{
-				if ((is_countable($aCheckArrayEntry['Vis']) ? count($aCheckArrayEntry['Vis']) : 0) > 0)				// Vis Eintraege vorhanden
+				if (count($aCheckArrayEntry['Vis']) > 0)				// Vis Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Vis'] AS $aVisEntry)	// Vis Array durchlaufen
 					{
@@ -227,9 +227,9 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 //- Vaccination
 //---
-			if ($aCheckArrayEntry['Vaccination'] == 1)					// Vaccination abgelaufen?			
+			if ($aCheckArrayEntry['Vaccination'] == 1)					// Vaccination abgelaufen?
 			{
-				if ((is_countable($aCheckArrayEntry['Vac']) ? count($aCheckArrayEntry['Vac']) : 0) > 0)				// Vaccination Eintraege vorhanden
+				if (count($aCheckArrayEntry['Vac']) > 0)				// Vaccination Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Vac'] AS $aVacEntry)	// Vac Array durchlaufen
 					{
@@ -250,7 +250,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 //---
 			if ($aCheckArrayEntry['Qualification'] == 1)				// Qualification abgelaufen?
 			{
-				if ((is_countable($aCheckArrayEntry['Qua']) ? count($aCheckArrayEntry['Qua']) : 0) > 0)				// Qua Eintraege vorhanden
+				if (count($aCheckArrayEntry['Qua']) > 0)				// Qua Eintraege vorhanden
 				{
 					foreach ($aCheckArrayEntry['Qua'] AS $aQuaEntry)	// Qua Array durchlaufen
 					{

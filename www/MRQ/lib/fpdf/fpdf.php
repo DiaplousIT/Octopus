@@ -471,14 +471,14 @@ function AddFont($family, $style='', $file='')
 	if(isset($this->fonts[$fontkey]))
 		return;
 	$info = $this->_loadfont($file);
-	$info['i'] = (is_countable($this->fonts) ? count($this->fonts) : 0)+1;
+	$info['i'] = count($this->fonts)+1;
 	if(!empty($info['diff']))
 	{
 		// Search existing encodings
 		$n = array_search($info['diff'],$this->diffs);
 		if(!$n)
 		{
-			$n = (is_countable($this->diffs) ? count($this->diffs) : 0)+1;
+			$n = count($this->diffs)+1;
 			$this->diffs[$n] = $info['diff'];
 		}
 		$info['diffn'] = $n;
@@ -558,7 +558,7 @@ function SetFontSize($size)
 function AddLink()
 {
 	// Create a new internal link
-	$n = (is_countable($this->links) ? count($this->links) : 0)+1;
+	$n = count($this->links)+1;
 	$this->links[$n] = [0, 0];
 	return $n;
 }
@@ -900,7 +900,7 @@ function Image($file, $x=null, $y=null, $w=0, $h=0, $type='', $link='')
 		if(!method_exists($this,$mtd))
 			$this->Error('Unsupported image type: '.$type);
 		$info = $this->$mtd($file);
-		$info['i'] = (is_countable($this->images) ? count($this->images) : 0)+1;
+		$info['i'] = count($this->images)+1;
 		$this->images[$file] = $info;
 	}
 	else

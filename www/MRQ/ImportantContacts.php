@@ -275,13 +275,13 @@
         $aICMenu = GetICMenu($nClientID);
         //DebugArray($aICMenu, "ImportantContacts - aICMenu");
 
-        if ((is_countable($aICMenu) ? count($aICMenu) : 0) > 0) {
+        if (count($aICMenu) > 0) {
             HtmlSubTableStart(
-                is_countable($aICMenu) ? count($aICMenu) : 0,
+                count($aICMenu),
                 "width_100pr"
             );            // Sub Table oeffnen
             HtmlEmptyTabColums(
-                is_countable($aICMenu) ? count($aICMenu) : 0,
+                count($aICMenu),
                 "ohne_rahmen"
             );            // Tab Spalten formatieren
             HtmlTrOpen();                                                // TR oeffnen
@@ -322,7 +322,7 @@
         $aICAdress = GetICAdress(0, $nClientID, 0, $bPrivatAdr, $nRegionId);
         //DebugArray($aICAdress, "ImportantContacts - aICAdress");
 
-        if ((is_countable($aICAdress) ? count($aICAdress) : 0) > 0) {
+        if (count($aICAdress) > 0) {
             ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdress, $nCols, $nRegionId, $bPrivatAdr);
         } else {
             HtmlMakeLabel("No addresses available!", "ohne_rahmen text_bold_rot", "", $nCols);
@@ -367,7 +367,7 @@
         $aICAdress = GetICAdress(0, $nClientID, $nIcMenu, $bPrivatAdr, $nRegionId);
         //DebugArray($aICAdress, "ImportantContacts - aICAdress");
 
-        if ((is_countable($aICAdress) ? count($aICAdress) : 0) > 0) {
+        if (count($aICAdress) > 0) {
             ShowAdrEntries($aBerechtigung, $nBerID, $nMenuID, $nIcMenu, $aICAdress, $nCols, $nRegionId, $bPrivatAdr);
         } else {
             HtmlMakeLabel("No addresses available!", "ohne_rahmen text_bold_rot", "", $nCols);
@@ -598,9 +598,7 @@
             $aGleich = $db->GetDBAssoc($sSqlGleich);
             unset($db);
 
-            if ((is_countable($aGleich) ? count(
-                    $aGleich
-                ) : 0) > 0)                                    // Gleiche Regionen ?
+            if (count($aGleich) > 0)                                    // Gleiche Regionen ?
             {
                 foreach ($aGleich AS $aGleichEntry) {
                     $sRegion .= $aGleichEntry['ID'].",";                // Aneinander ketten
@@ -669,7 +667,7 @@
     {
         $sMenuName = "";
 
-        $sSql = "	SELECT	MenuName 
+        $sSql = "	SELECT	MenuName
 				FROM	ImportantContactMenu
 				WHERE	ID = ".$nIcMenu."
 			;";

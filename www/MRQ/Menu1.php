@@ -375,18 +375,14 @@
         $aSpalten = GetSpaltenAnzahl($aMenu, $nUID);                    // Anzahl benoetigter Spalten ermitteln
         //DebugArray($aSpalten, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalten", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-        $nSpaltenAnz = is_countable($aSpalten) ? count(
-            $aSpalten
-        ) : 0;                                // Spaltenanzahl festlegen
+        $nSpaltenAnz = count($aSpalten);                                // Spaltenanzahl festlegen
 
         if ($bWerbung == true)                                            // Werbespalte einblenden
         {
             $aWerbung = GetWerbungByRole($sRoleID);                        // Werbung aus DB lesen
             //DebugArray($aWerbung, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aWerbung", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-            if ((is_countable($aWerbung) ? count(
-                    $aWerbung
-                ) : 0) > 0)                                    // Werbung vorhanden ?
+            if (count($aWerbung) > 0)                                    // Werbung vorhanden ?
             {
                 $nSpaltenAnz += 1;
             }                                        // Spaltenanzahl erhoehen
@@ -488,9 +484,7 @@
 	echo "<TABLE id='men' class='or HorMenu' cellSpacing='1' cellPadding='1' width='".$nTableWith."%' border='0'>\n";				// Menu Tabelle
 
 	if (($bWerbung == true) &&                                        // Werbespalte aktiviert ?
-        ((is_countable($aWerbung) ? count(
-                $aWerbung
-            ) : 0) > 0))                                        // und Werbung vorhanden ?
+        (count($aWerbung) > 0))                                        // und Werbung vorhanden ?
     {
         echo "<TR><TD style='vertical-align:top;' width='".(($nTableWith / 4) * 3)."%' class='or HorMenu'>\n";
     }                        // Menu aufteilen
@@ -511,7 +505,7 @@
 //---
 	if ($bWerbung == true)                                            // Werbespalte aktiviert ?
     {
-        if ((is_countable($aWerbung) ? count($aWerbung) : 0) > 0) {
+        if (count($aWerbung) > 0) {
             echo "<TD class='td_ohneRahmen' style='vertical-align:top;' width='".(($nTableWith / 4) * 1)."%'><center>\n";    // Spalte anlegen
             echo "<TABLE id='werbung' cellSpacing='1' cellPadding='1' border='0', class='WerbeBG'>\n";                        // Eine eigene Tabelle je Spalte
 
@@ -740,7 +734,7 @@
         $aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
         //DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-        if ((is_countable($aNewsTexte) ? count($aNewsTexte) : 0) > 0) {
+        if (count($aNewsTexte) > 0) {
             return true;
         } else {
             return false;

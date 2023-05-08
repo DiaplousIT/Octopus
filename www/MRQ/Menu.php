@@ -380,9 +380,7 @@
         $aSpalten = GetSpaltenAnzahl($aMenu, $nUID);                    // Anzahl benoetigter Spalten ermitteln
         //DebugArray($aSpalten, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalten", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-        $nSpaltenAnz = is_countable($aSpalten) ? count(
-            $aSpalten
-        ) : 0;                                // Spaltenanzahl festlegen
+        $nSpaltenAnz = count($aSpalten);                                // Spaltenanzahl festlegen
         //ProtocN("Menu: nSpaltenAnz", $nSpaltenAnz, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
         if ($bWerbung == true)                                            // Werbespalte einblenden
@@ -390,9 +388,7 @@
             $aWerbung = GetWerbungByRole($sRoleID);                        // Werbung aus DB lesen
             //DebugArray($aWerbung, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aWerbung", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-            if ((is_countable($aWerbung) ? count(
-                    $aWerbung
-                ) : 0) > 0)                                    // Werbung vorhanden ?
+            if (count($aWerbung) > 0)                                    // Werbung vorhanden ?
             {
                 $nSpaltenAnz += 1;
             }                                        // Spaltenanzahl erhoehen
@@ -439,7 +435,7 @@
 
 //---
 //- News anzeigen
-//--- 
+//---
 	ShowNews($nUID, $sRoleID, $nSpaltenAnz);
 
 
@@ -618,7 +614,7 @@
 
 	if ($bWerbung == true)                                            // Werbespalte aktiviert ?
     {
-        if ((is_countable($aWerbung) ? count($aWerbung) : 0) > 0) {
+        if (count($aWerbung) > 0) {
             echo "	<TD class='td_ohneRahmen' style='vertical-align:top;'><center>\n";        // Spalte anlegen
             echo "		<TABLE cellSpacing='1' cellPadding='1' border='0'>\n";                // Eine eigene Tabelle je Spalte
 
@@ -794,7 +790,7 @@
         $aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
         //DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-        if ((is_countable($aNewsTexte) ? count($aNewsTexte) : 0) > 0) {
+        if (count($aNewsTexte) > 0) {
             return true;
         } else {
             return false;

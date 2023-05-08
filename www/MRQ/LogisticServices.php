@@ -176,7 +176,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -314,25 +314,15 @@
             $aAuftragDetails = GetAuftragDetails($nLsId, $aOfferEntry['ID']);
             //DebugArray($aAuftragDetails, "LogisticServicesOut - aAuftragDetails");
 
-            $nAnzahl = ((is_countable($aAuftragDetails) ? count(
-                    $aAuftragDetails
-                ) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdAnzahl'] : "";
-            $sArtikel = ((is_countable($aAuftragDetails) ? count(
-                    $aAuftragDetails
-                ) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdArtikel'] : $aOfferEntry['Artikel'];
-            $nEinzelPreis = ((is_countable($aAuftragDetails) ? count(
-                    $aAuftragDetails
-                ) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdEinzelpreis'] : $aOfferEntry['Einzelpreis'];
-            $nTotalPreis = ((is_countable($aAuftragDetails) ? count(
-                    $aAuftragDetails
-                ) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdGesamtpreis'] : 0;
-            $nLdId = ((is_countable($aAuftragDetails) ? count(
-                    $aAuftragDetails
-                ) : 0) > 0) ? $aAuftragDetails[$nDefIdx]['LdID'] : 0;
+            $nAnzahl = (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdAnzahl'] : "";
+            $sArtikel = (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdArtikel'] : $aOfferEntry['Artikel'];
+            $nEinzelPreis = (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdEinzelpreis'] : $aOfferEntry['Einzelpreis'];
+            $nTotalPreis = (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdGesamtpreis'] : 0;
+            $nLdId = (count($aAuftragDetails) > 0) ? $aAuftragDetails[$nDefIdx]['LdID'] : 0;
             $nTotalId = "PriceTotal:".$nOfferKey;
             $nGrandTotal += $nTotalPreis;
 
-            if (((is_countable($aAuftragDetails) ? count($aAuftragDetails) : 0) == 0) && ($aOfferEntry['Aktiv'] == 0)) {
+            if ((count($aAuftragDetails) == 0) && ($aOfferEntry['Aktiv'] == 0)) {
                 continue;
             }
 
@@ -405,7 +395,7 @@
                 "Anz",
                 "hidden",
                 "",
-                is_countable($aLogisticsOffer) ? count($aLogisticsOffer) : 0,
+                count($aLogisticsOffer),
                 true
             );                    // Anzahl Datensaetze
             HtmlTrClose();                                                // TR schliessen
@@ -653,8 +643,8 @@
 					AND lo.Aktiv = 1";
 
             $sSqlPort = "	SELECT		DISTINCT
-									lo.PortID 
-									, lp.PortName 
+									lo.PortID
+									, lp.PortName
 						FROM		LogisticOffer			AS	lo
 						LEFT JOIN	LogisticPorts			AS	lp	ON lp.PortID = lo.PortID
 						WHERE		".$sWhere."
@@ -667,9 +657,7 @@
 
             //DebugArray($aLogisticPorts, "aLogisticPorts");			// DEBUG
 
-            ($nPortId == 0 && ((is_countable($aLogisticPorts) ? count(
-                        $aLogisticPorts
-                    ) : 0) > 0)) ? $aReg['PortId'] = $nPortId = $aLogisticPorts[$nDefIdx]['PortID'] : "";
+            ($nPortId == 0 && (count($aLogisticPorts) > 0)) ? $aReg['PortId'] = $nPortId = $aLogisticPorts[$nDefIdx]['PortID'] : "";
         }
 
         echo "Port: <SELECT name='Po' id='Po' onchange=\"LsFilter(this, '".$sOriginalFile."', '".$nMenuID."', 'Ve=".$nVendorId."');\">\n";
@@ -744,7 +732,7 @@
 
         $nLsId > 0 ? $sWhereAdd2 = "AND lol.LsID = ".$nLsId." " : $sWhereAdd2 = "";
 
-        $sSql = "	SELECT		lol.LsID																			AS	LsID	
+        $sSql = "	SELECT		lol.LsID																			AS	LsID
 							, lol.LsAuftragsNr																	AS	Bestellnr
 							, lol.LsComment																		AS	LsComment
 							, DATE_FORMAT(lol.LsOrderDate, '%d.%m.%Y')											AS	OrderDate
@@ -754,7 +742,7 @@
 							, CASE	WHEN	(DATEDIFF(CURRENT_TIMESTAMP, lol.LsOrderDate) > ".$nMaxDaysEdit.")
 									THEN	1
 									ELSE	0
-									END																			AS	Gesperrt 
+									END																			AS	Gesperrt
 
 				FROM		LogisticOrderListe																	AS	lol
 				LEFT JOIN	lov_clients																			AS	lc	ON	lc.ID 		= lol.LsClientID
@@ -865,8 +853,8 @@
                 break;
         } // switch $sActive
 
-        $sSql = "	SELECT		* 
-					FROM		LogisticOffer 
+        $sSql = "	SELECT		*
+					FROM		LogisticOffer
 					WHERE		ClientID = ".$nClientId."
 								AND PortID = ".$nPortId."
 								".$sWhereAdd."
@@ -920,18 +908,18 @@
             $sBestellNr = GetAuftragsNr();
 
             $sSql = "	INSERT INTO LogisticOrderListe
-									(	
+									(
 										LsClientID
 										, LsVendorID
 										, LsPortID
 										, LsAuftragsNr
 										, LsComment
 										, LsOrderDate
-									) 
-								VALUES	
-									(	
+									)
+								VALUES
+									(
 										".$sLsClientId."
-										, ".$sLsVendorId." 
+										, ".$sLsVendorId."
 										, ".$sLsPortId."
 										, '".$sBestellNr."'
 										, '".$sComment."'
@@ -995,18 +983,18 @@
                     //protoc("sLdId", $sLdId);
 
                     $sSql = "	INSERT INTO LogisticOrderDetails
-											(	
+											(
 												LsID
 												, LdOfferID
 												, LdAnzahl
 												, LdArtikel
 												, LdEinzelpreis
 												, LdGesamtpreis
-											) 
-										VALUES	
-											(	
+											)
+										VALUES
+											(
 												".$nNewHeaderID."
-												, ".$sOfferId." 
+												, ".$sOfferId."
 												, ".$sQuantity."
 												, '".$sArtikel."'
 												, '".$sEinzelpreis."'
@@ -1065,18 +1053,18 @@
 
                 if ($sLdId == 0) {
                     $sSql = "	INSERT INTO LogisticOrderDetails
-											(	
+											(
 												LsID
 												, LdOfferID
 												, LdAnzahl
 												, LdArtikel
 												, LdEinzelpreis
 												, LdGesamtpreis
-											) 
-										VALUES	
-											(	
+											)
+										VALUES
+											(
 												".$nLsId."
-												, ".$sOfferId." 
+												, ".$sOfferId."
 												, ".$sQuantity."
 												, '".$sArtikel."'
 												, '".$sEinzelpreis."'
@@ -1084,13 +1072,13 @@
 											)
 						;";
                 } else {
-                    $sSql = "	UPDATE 	LogisticOrderDetails  
+                    $sSql = "	UPDATE 	LogisticOrderDetails
 							SET 	LdOfferID		= ".$sOfferId."
 									, LdAnzahl		= ".$sQuantity."
 									, LdEinzelpreis	= '".$sEinzelpreis."'
 									, LdGesamtpreis	= '".$sGesamtpreis."'
 							WHERE 	LdID	 = ".$sLdId."
-									AND LsID = ".$nLsId." 
+									AND LsID = ".$nLsId."
 						;";
                 }
 
@@ -1121,7 +1109,7 @@
 //- Header speichern
 //---
             if ($sMsg == "") {
-                $sSql = "	UPDATE 	LogisticOrderListe  
+                $sSql = "	UPDATE 	LogisticOrderListe
 							SET 	LsComment = '".$sComment."'
 							WHERE 	LsID	  = ".$nLsId."
 						;";

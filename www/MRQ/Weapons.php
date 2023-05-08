@@ -159,9 +159,9 @@ $nContrMissionF == 1 ? $nBack2Report = 1 : "";
 			function KeyCheck(e)
 			{
 				//alert ('keyCode=('+e.keyCode+')');
-				if (e.keyCode != 13) 
-					return true; 
-				else 
+				if (e.keyCode != 13)
+					return true;
+				else
 					return false;
 			} // KeyCheck()
 
@@ -230,7 +230,7 @@ HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalF
     {
         $aWeaponStamm	= GetWeaponStammdaten($nPmscId, 0, $nAktivFilter, $sSearchText, $nSearchInType, $sDbOrder);	// Stammdaten einlesen
 
-        if (($nPmscId == 0) && (is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) > 0)
+        if (($nPmscId == 0) && count($aWeaponStamm) > 0)
         {
             $aColumnheader	= ["PMSC", "Weapon Type", "Serial No", "Calibre", "Last Test Fire", "Last Inspection", "Set", "Status", ""];
             $aDbFields		= ["PMSC", "WeaponType", "SerialNo", "Calibre", "FireTestLast", "InspectionLast", "WeaponSet", "Status", "Details"];
@@ -271,7 +271,7 @@ HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalF
 //---
 //- Tabellen Daten
 //---
-        if ((is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) > 0)
+        if (count($aWeaponStamm) > 0)
         {
             foreach($aWeaponStamm AS $aDbEntry)							// Ueber alle Weapon Stammdaten
             {
@@ -316,7 +316,7 @@ HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalF
                                 else
                                 {
                                     echo "<script type='text/javascript'> var aWeaponStamm = ". json_encode($aWeaponStamm, JSON_THROW_ON_ERROR) ."; </script>";
-                                    $sJs = "onclick=\"javascript:MissionSelectWeapon(this, '". $nId ."', '". $nContractId ."', '". (is_countable($aWeaponStamm) ? count($aWeaponStamm) : 0) ."', aWeaponStamm);\"";
+                                    $sJs = "onclick=\"javascript:MissionSelectWeapon(this, '". $nId ."', '". $nContractId ."', '". count($aWeaponStamm) ."', aWeaponStamm);\"";
                                     $sText = "<INPUT type='checkbox' name='Sel4MissionF' id='Sel4MissionF' value='' ". $sJs .">\n";
                                     $sStyle2 = "text-align:center;";
                                 }

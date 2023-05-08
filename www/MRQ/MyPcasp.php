@@ -273,7 +273,7 @@ $sMode 				= $_GET['mode'];								// Modus uebernehmen
 $sDsId				= $_GET['key'];									// Datensatznummer
 $sTitle				= "PCASP";										// Fenstertitel
 $nDefIdx			= 1;											// Default Index
-$nPmscId			= 0;											// Default Pmsc Id 
+$nPmscId			= 0;											// Default Pmsc Id
 $bBack				= true;											// Ruecksprung / close
 $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
@@ -297,7 +297,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 $aUserData	= GetUserDetailsByUserId($_SESSION['UID']);				// Userdaten in Array ablegen
 $sRoleID	= $_SESSION['Role'];									// Role ID merken
 
-if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '') 
+if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
 	$nPmscId = $aUserData[$nDefIdx]['fk_company'];
 
 
@@ -317,7 +317,7 @@ isset($_GET['vfb'])		&& $_GET['vfb'] 	!= "" ? $nViewFlagBox	= $_GET['vfb']	: $nV
 isset($_GET['Typ'])		&& $_GET['Typ'] 	!= "" ? $nFlagTyp		= $_GET['Typ']	: $nFlagTyp 	= -1;
 isset($_GET['bk'])		&& $_GET['bk'] 		!= "" ? $nBackFromUpl	= $_GET['bk']	: $nBackFromUpl = 0;
 isset($_GET['chm'])		&& $_GET['chm'] 	!= "" ? $sChM			= $_GET['chm']	: $sChM 		= "";
-isset($_GET['stid'])	&& $_GET['stid'] 	!= "" ? $nStammPmscId	= $_GET['stid']	: $nStammPmscId = 0; 
+isset($_GET['stid'])	&& $_GET['stid'] 	!= "" ? $nStammPmscId	= $_GET['stid']	: $nStammPmscId = 0;
 
 isset($_GET['S10'])		&& $_GET['S10'] 	== "1" ? $bS10			= true	: $bS10 = false;
 isset($_GET['FS'])		&& $_GET['FS'] 		== "1" ? $bFS			= true	: $bFS  = false;
@@ -380,17 +380,17 @@ if (($sMode == "save") &&
 		$sDsId = $aMsg['NewId'];
 
 //	$sMode = "";
-}	
+}
 
 if ($sMode == "delete")
-	$sMsg = PcaspDelete($sDsId, $_POST, $sBlock, $nEntryId);	
+	$sMsg = PcaspDelete($sDsId, $_POST, $sBlock, $nEntryId);
 
 if ($sMode == "rem")
 {
 	isset($_GET['wy'])	&& $_GET['wy'] 	!= "" ? $nWay	= $_GET['wy']	: "";
 	$sMsg = DeaktivatePcasp($sDsId, $nWay, $_POST);
 	$sDsId = 0;
-}	
+}
 
 
 //---
@@ -419,16 +419,16 @@ $sJs =  "
 				if (confirm(messagebox) == false)
 					return;
 
-				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode=delete&bl='+sBlock+'&EId='+nEntryId+'&key=". $sDsId ."&p=". $nPmscId ."&CRep=". $nBack2Report ."'; 
+				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode=delete&bl='+sBlock+'&EId='+nEntryId+'&key=". $sDsId ."&p=". $nPmscId ."&CRep=". $nBack2Report ."';
 				document.data.submit();
 			} // DeleteEntry()
 
 
-			function funPcasp(mode, nDsId, nFlag)	
+			function funPcasp(mode, nDsId, nFlag)
 			{
 				//alert('funPcasp. mode=('+mode+'), nDsId=('+nDsId+'), nFlag=('+nFlag+')');
 
-				switch (mode) 
+				switch (mode)
 				{
 					case 'Back':
 						//RefreshOpener() // das wird bereits beim Speichern gemacht
@@ -439,7 +439,7 @@ $sJs =  "
 						break;
 
 					case 'cancel':
-						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&p=". $nPmscId ."&CRep=". $nBack2Report ."&vft=". $nViewFlagTyp ."&vfb=". $nViewFlagBox ."'; 
+						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&p=". $nPmscId ."&CRep=". $nBack2Report ."&vft=". $nViewFlagTyp ."&vfb=". $nViewFlagBox ."';
 						document.data.submit();
 						break;
 
@@ -448,7 +448,7 @@ $sJs =  "
 						break;
 
 					case 'delete':
-						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&mode=rem&wy='+nFlag+''; 
+						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&mode=rem&wy='+nFlag+'';
 						document.data.submit();
 						break;
 
@@ -463,19 +463,19 @@ $sJs =  "
 						break;
 
 					case 'save':
-						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode='+mode+'&key=". $sDsId ."&p=". $nPmscId ."&CRep=". $nBack2Report ."&vft=". $nViewFlagTyp ."&vfb=". $nViewFlagBox ."&stid='+nFlag+''; 
+						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&mode='+mode+'&key=". $sDsId ."&p=". $nPmscId ."&CRep=". $nBack2Report ."&vft=". $nViewFlagTyp ."&vfb=". $nViewFlagBox ."&stid='+nFlag+'';
 						document.data.submit();
 						break;
 
 					case 'view':
-						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&p=". $nPmscId ."&CRep=". $nBack2Report ."&stid='+nFlag+''; 
+						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&key='+nDsId+'&p=". $nPmscId ."&CRep=". $nBack2Report ."&stid='+nFlag+'';
 						document.data.submit();
 						break;
 				} // switch
 			} // funClientDetails()
 
 
-			function funOpenUpload(nMenuId, sFileKat, nKey, sOriginalfile, nPcaspId, nQualiTypId) 
+			function funOpenUpload(nMenuId, sFileKat, nKey, sOriginalfile, nPcaspId, nQualiTypId)
 			{
 				//alert('funOpenUpload. nMenuId=('+nMenuId+'), sFileKat=('+sFileKat+'), nKey=('+nKey+'), sOriginalfile=('+sOriginalfile+'), nPcaspId=('+nPcaspId+'), nQualiTypId=('+nQualiTypId+')');
 				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&key='+nKey+'&client=". $nPmscId ."&pc='+nPcaspId+'&qt='+nQualiTypId+'&t=PCASP', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
@@ -492,7 +492,7 @@ HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs, $sJSFileName);
 HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, "", $sDsId, "", "", "", $sBodyJSFileName, 100, $aTmpArg);
 
 
-if (($sDsId > 0) || 
+if (($sDsId > 0) ||
 	($sMode == "new") ||
 	($sMode == "save"))
 {
@@ -514,7 +514,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 
@@ -577,7 +577,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 	$aDbFields	= ["FamilyName", "GivenNames", "Birthday", "TeamLeader", "TeamLeader2nd", "TeamMember", "Medical", "Status", "View"];
 	$aPcaspStamm = GetPcaspStammdaten($nPmscId, 0, $nAktivFilter);	// Stammdaten einlesen
-	$nPcaspStammAnz = is_countable($aPcaspStamm) ? count($aPcaspStamm) : 0;
+	$nPcaspStammAnz = count($aPcaspStamm);
 
 
 //---
@@ -586,7 +586,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 	$aDepot = MyGetDepotPmscId($nPmscId);
 	//DebugArray($aDepot, "MyPcasp - ". __FUNCTION__ ." - ". __LINE__ ." - aDepot", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((is_countable($aDepot) ? count($aDepot) : 0) > 0)											// Depot Daten vorhanden ?
+	if (count($aDepot) > 0)											// Depot Daten vorhanden ?
 	{
 		foreach ($aDepot AS $aDepotEntry)
 		{
@@ -594,7 +594,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 			foreach ($aDepotPcasp AS $nDepKey => $aDepotPcaspEntry)
 			{
-				if ((is_countable($aDepotPcaspEntry) ? count($aDepotPcaspEntry) : 0) > 0)					// Daten vorhanden ?
+				if (count($aDepotPcaspEntry) > 0)					// Daten vorhanden ?
 				{
 					$aPcaspStamm[++$nPcaspStammAnz] = $aDepotPcaspEntry;	//	an PCASP Stammdaten Array anhaengen
 				}
@@ -609,7 +609,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 		if ($sRoleID == "")											// MRQ ?
 			SelectPMSC($nMenuID, $nPmscId, $sOriginalFile);			// PMSC auswaehlen
-		else 
+		else
 			HtmlLeerTd(1, "ohne_rahmen");							// Leere Tab Spalte
 
 		SelectPcaspAktivFilter($nMenuID, $nPmscID, $sOriginalFile, $nAktivFilter);
@@ -625,7 +625,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 		$nRowSpan = 1;
 
 	HtmlTrOpen();
-	echo "<TD class='ohne_rahmen'>\n";								// Spalte anlegen	
+	echo "<TD class='ohne_rahmen'>\n";								// Spalte anlegen
 	echo "<TABLE class='table' style='margin-top:10px; border:solid 1px;'>\n";		// Eine eigene Tabelle je Spalte
 	HtmlTrOpen();
 	echo "<TH class='tabheader' style='vertical-align:bottom;' rowspan='". $nRowSpan ."'> Family Name </TH>\n";
@@ -671,7 +671,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "background-color:Gainsboro;";
-			else 
+			else
 				$sStyleFirst = "background-color: #FFFFFF; ";
 
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
@@ -719,7 +719,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 						else
 						{
 							echo "<script type='text/javascript'> var aPcaspStamm = ". json_encode($aPcaspStamm, JSON_THROW_ON_ERROR) ."; </script>";
-							$sJs = "onclick=\"javascript:MissionSelect(this, '". $nId ."', '". $nContractId ."', '". (is_countable($aPcaspStamm) ? count($aPcaspStamm) : 0) ."', aPcaspStamm);\"";
+							$sJs = "onclick=\"javascript:MissionSelect(this, '". $nId ."', '". $nContractId ."', '". count($aPcaspStamm) ."', aPcaspStamm);\"";
 							$sText = "<INPUT type='checkbox' name='Sel4MissionF' id='Sel4MissionF' value='' ". $sJs .">\n";
 							$sStyle2 = "text-align:center;";
 						}
@@ -780,7 +780,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 //-					(string) $sMode					- Modus					-
 //-					(int)	 $nDsId					- Datensatz ID			-
 //-					(int)	 $nViewFlagTyp			- Anzeige Flag Box		-
-//-					(int)	 $nViewFlagBox,			- Flag Box Status		- 					
+//-					(int)	 $nViewFlagBox,			- Flag Box Status		-
 //-					(array)	 $aStatusOption			- Status Optionen		-
 //-					(int)	 $nBack2Report			- Ruecksprung StatusRep.-
 //-					(int)	 $nAktivFilter			- De-/Aktiv Filter		-
@@ -797,7 +797,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 //-					 5.02.2014 - B. Fischer									-
 //-						- Block Vaccination in Vaccination Old geaendert 	-
 //-							und auskommentiert.								-
-//-						- Block Vaccination New angelegt (neue Ausgabe)		- 
+//-						- Block Vaccination New angelegt (neue Ausgabe)		-
 //-							Aus der Struct Vaccinations wird nur noch der	-
 //-								Header verwendet.							-
 //-					 6.02.2014 B. Fischer									-
@@ -817,7 +817,7 @@ function PcaspListenOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 //-						- Block Insurance deaktiviert (auskommentiert)		-
 //-						- Block Seamansbook zugefuegt						-
 //-					15.05.2014 - B. Fischer									-
-//-						- Bei Neuanlage nur Block Passport Details anzeigen - 
+//-						- Bei Neuanlage nur Block Passport Details anzeigen -
 //-					23.06.2014 - B. Fischer									-
 //-						- Block JobQuali deaktiviert (auskommentiert)		-
 //-					19.08.2014 - B. Fischer									-
@@ -867,7 +867,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
     $nTabIndex	 = 0;												// Tabfeld Index
 	$nDefIdx	 = 1;												// Default Index
 	$nInputCols	 = 1;
-	$bUpload	 = false;											// Upload 
+	$bUpload	 = false;											// Upload
 	$aPcaspStamm = [];											// Leeres Stammdaten Array
 	$sJsDatum	 = "onchange=\"javascript:CheckDatum(this.value, this, 0);\"";		// JS Datumspruefung
 
@@ -941,7 +941,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		$bChk = $aPcaspStamm[$nDefIdx]['CheckUrgent'] == 1 ? " checked " : "";
 		HtmlMakeInputField("CheckUrgent", "checkbox", "width_70px", $aPcaspStamm[$nDefIdx]['CheckUrgent'], $sReadOnly, "", $bChk, "", 1, "class='ohne_rahmen width_70px'");
 	}
-	else 
+	else
 	{
 		$sText = $aPcaspStamm[$nDefIdx]['CheckUrgent'] == 1 ? "<img src=\"images/ok.jpg\" border='0'>" : "<img src=\"images/nok.jpg\" border='0'>";
 		HtmlMakeLabel($sText, "ohne_rahmen text_norm", "text-align:center;");
@@ -1002,7 +1002,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 			$aVisaDetails = GetPcaspVisaDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
 			//DebugArray($aVisaDetails, "MyPcasp - ". __FUNCTION__ ." - ". __LINE__ ." - aVisaDetails", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-			$nVisaZeilen = is_countable($aVisaDetails) ? count($aVisaDetails) : 0;
+			$nVisaZeilen = count($aVisaDetails);
 			//protoc("nVisaZeilen", $nVisaZeilen);
 
 			$nMaxVisaKey = GetMaxVisaKey($aPcaspStamm[$nDefIdx]['ID'], 0, 1);
@@ -1045,7 +1045,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				else
 					HtmlLeerTd(1, "ohne_rahmen");					// Leeres Feld anzeigen
 
-				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung	
+				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung
 
 				if (($sRoleID != CLIENT_MRQ) ||
 					($bNurLesen == true))
@@ -1121,7 +1121,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aVisa2Details = GetPcaspVisaDetails($aPcaspStamm[$nDefIdx]['ID'], 0, 2);
-			$nVisa2Zeilen = is_countable($aVisa2Details) ? count($aVisa2Details) : 0;
+			$nVisa2Zeilen = count($aVisa2Details);
 			$nMaxVisa2Key = GetMaxVisaKey($aPcaspStamm[$nDefIdx]['ID'], 0, 2);
 		}
 
@@ -1161,7 +1161,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				else
 					HtmlLeerTd(1, "ohne_rahmen");					// Leeres Feld anzeigen
 
-				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung	
+				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung
 
 				if (($sRoleID != CLIENT_MRQ) ||
 					($bNurLesen == true))
@@ -1208,7 +1208,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aSmbDetails = GetPcaspSmbDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
-			$nSmbZeilen = is_countable($aSmbDetails) ? count($aSmbDetails) : 0;
+			$nSmbZeilen = count($aSmbDetails);
 			$nMaxSmbKey = GetMaxSmbKey($aPcaspStamm[$nDefIdx]['ID'], 0);
 		}
 
@@ -1236,7 +1236,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		else
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
 
-		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung	
+		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung
 
 		if (($sRoleID != CLIENT_MRQ) ||
 			($bNurLesen == true))
@@ -1258,7 +1258,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		else
 			HtmlLeerTd(1, "ohne_rahmen width_12px");				// Leeres Feld anzeigen
 
-		if (($aSmbDetails[$nDefIdx]['SmbFileName'] != "") && 
+		if (($aSmbDetails[$nDefIdx]['SmbFileName'] != "") &&
 			($bUpload == true))										// Delete erlaubt
 			HtmlMakeInputField("SmbDel", "button", "button_border width_60px", "Delete", true, "", "", "onclick=\"javascript:DeleteEntry('Smb', '". $aSmbDetails[$nDefIdx]['ID'] ."');\"", 1, "class='ohne_rahmen width_60px'");
 		else
@@ -1278,7 +1278,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aSmCardDetails = GetPcaspSmCardDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
-			$nSmCardZeilen = is_countable($aSmbDetails) ? count($aSmbDetails) : 0;
+			$nSmCardZeilen = count($aSmbDetails);
 			$nMaxSmCardKey = GetMaxSmCardKey($aPcaspStamm[$nDefIdx]['ID'], 0);
 		}
 
@@ -1296,7 +1296,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		else
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
 
-		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung	
+		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung
 
 		if (($sRoleID != CLIENT_MRQ) ||
 			($bNurLesen == true))
@@ -1356,7 +1356,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		else
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
 
-		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung	
+		$bNurLesen = $sMode == "edit" ? false : true;				// Lese-/Schreibberechtigung
 
 		if (($sRoleID != CLIENT_MRQ) ||
 			($bNurLesen == true))
@@ -1404,7 +1404,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aVaccinationDetails = GetPcaspVaccinationDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
-			$nVacZeilen = is_countable($aVaccinationDetails) ? count($aVaccinationDetails) : 0;
+			$nVacZeilen = count($aVaccinationDetails);
 			$nMaxVacKey = GetMaxVaccinationKey($aPcaspStamm[$nDefIdx]['ID'], 0);
 		}
 
@@ -1427,7 +1427,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 			$sJs = "onclick=\"javascript:OpenWindowShowFile('". $nMenuID ."', '". $sPath ."', '". $s1stPageFileName ."', '". $bPic ."', '". $aPcaspStamm[$nDefIdx]['PmscID'] ."');\"";
 			HtmlMakeInputField("VacView1stPage", "button", "button_border width_70px", "View 1st", true, "", "", $sJs, 1, "class='ohne_rahmen'");
 		}
-		else														// Keine First Page 
+		else														// Keine First Page
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
 
 		if ($bUpload == true)
@@ -1435,7 +1435,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 			$sJs = "onclick=\"javascript:funOpenUpload('". $nMenuID ."','PCASP_VAC1', '". $nDsId ."', '". $sOriginalFile ."', '". $aVaccinationEntry['ID'] ."');\"";
 			HtmlMakeInputField("VacUpl1stPage", "button", "button_border width_70px", "Upload 1st", true, "", "", $sJs, 1, "class='ohne_rahmen'");
 		}
-		else														// Keine First Page 
+		else														// Keine First Page
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
 
 		$s2ndPageFileName = $aPcaspStamm[$nDefIdx]['Vac2ndPage'];	// Second Page ermitteln
@@ -1452,7 +1452,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				$sJs = "onclick=\"javascript:OpenWindowShowFile('". $nMenuID ."', '". $sPath ."', '". $s2ndPageFileName ."', '". $bPic ."', '". $aPcaspStamm[$nDefIdx]['PmscID'] ."');\"";
 				HtmlMakeInputField("VacView2ndPage", "button", "button_border width_60px", "View 2nd", true, "", "", $sJs, 1, "class='ohne_rahmen'");
 			}
-			else													// Keine Second Page 
+			else													// Keine Second Page
 				HtmlLeerTd(1, "ohne_rahmen width_12px");			// Leeres Feld anzeigen
 
 			if ($bUpload == true)
@@ -1461,7 +1461,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				HtmlMakeInputField("VacUpl2ndPage", "button", "button_border width_70px", "Upload 2nd", true, "", "", $sJs, 2, "class='ohne_rahmen'");
 			}
 			else													// Keine Second Page
-			{ 
+			{
 				if ((($sRoleID == CLIENT_PMSC) || ($sRoleID == CLIENT_MRQ)) &&					// PMSC
 					($aBerechtigung[$nBerID]['RW'] == 1) &&			// Schreibberechtigt
 					($sReadOnly == false))							// Edit Mode
@@ -1505,7 +1505,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 					else
 						HtmlLeerTd(1, "ohne_rahmen");				// Leeres Feld anzeigen
 
-					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung	
+					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung
 
 					if (($sRoleID != CLIENT_MRQ) ||
 						($bNurLesen == true))
@@ -1592,7 +1592,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aLangDetails = GetPcaspLanguageDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
-			$nLanguageZeilen = is_countable($aLangDetails) ? count($aLangDetails) : 0;
+			$nLanguageZeilen = count($aLangDetails);
 			$nMaxLangKey = GetMaxLangKey($aPcaspStamm[$nDefIdx]['ID'], 0);
 		}
 
@@ -1675,7 +1675,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 		if ($sMode != "new")
 		{
 			$aQualiDetails = GetPcaspQualificationDetails($aPcaspStamm[$nDefIdx]['ID'], 0);
-			$nQualiZeilen = is_countable($aQualiDetails) ? count($aQualiDetails) : 0;
+			$nQualiZeilen = count($aQualiDetails);
 			$nMaxQualiKey = GetMaxQualificationKey($aPcaspStamm[$nDefIdx]['ID'], 0);
 		}
 
@@ -1694,7 +1694,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 			(count($aDefQualiDetails) == 0))
 		{
 			$aDefQualiDetails = GetPcaspFlagQualification(0, 0, 1, 0);
-			$nDefQualiZeilen = is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0;
+			$nDefQualiZeilen = count($aDefQualiDetails);
 		}
 
 		echo "<TABLE class='width_100pr' id='DefQualification' cellSpacing='0' cellPadding='0' border='1'>\n";
@@ -1758,7 +1758,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 			$nViewFlagBox = 1;
 			$sJsPM = "onclick=\"javascript:FlagReqView('". $nMenuID ."', '". $sOriginalFile ."', '". $sMode ."', '". $nPmscId ."', '". $nPcaspId ."', '". $aFlagReq[$nDefIdx]['ID'] ."', '". $nBack2Report ."', '". $nViewFlagBox ."');\"";
 			$sButtonText = "<img src='images/PlusButton.png' width='30px' border='0' ". $sJsPM .">";
-		} 			
+		}
 
 		HtmlMakeLabel("view: ",  "ohne_rahmen text_bold width_30px", "", 1);
 		HtmlMakeLabel($sButtonText,  "ohne_rahmen text_bold width_10px", "", 1);
@@ -1801,7 +1801,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				else
 					HtmlLeerTd(1, "ohne_rahmen");					// Leeres Feld anzeigen
 
-				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung	
+				$bNurLesen = $sMode == "edit" ? false : true;		// Lese-/Schreibberechtigung
 
 				if (($sRoleID != CLIENT_MRQ) ||
 					($bNurLesen == true))
@@ -1863,7 +1863,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 					else
 						HtmlLeerTd(1, "ohne_rahmen");				// Leeres Feld anzeigen
 
-					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung	
+					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung
 
 					if (($sRoleID != CLIENT_MRQ) ||
 						($bNurLesen == true))
@@ -2017,7 +2017,7 @@ function PcaspStammOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 					else
 						HtmlLeerTd(1, "ohne_rahmen");				// Leeres Feld anzeigen
 
-					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung	
+					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung
 
 					if (($sRoleID != CLIENT_MRQ) ||
 						($bNurLesen == true))
@@ -2601,9 +2601,9 @@ function GetMaxLangKey($nPcaspId, $nDsId)
 		$sWhereAdd = "AND pl.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pl.LangKey) 	AS LangKey
-				FROM	PcaspLanguage		AS pl 
+				FROM	PcaspLanguage		AS pl
 				WHERE	pl.PcaspID  = ". $nPcaspId ."
-						". $sWhereAdd ." 
+						". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2633,9 +2633,9 @@ function GetMaxQualificationKey($nPmscId, $nDsId)
 		$sWhereAdd = "AND pq.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pq.QualiKey)	AS QualiKey
-				FROM	PcaspQualification	AS pq 
+				FROM	PcaspQualification	AS pq
 				WHERE	pq.PcaspID = ". $nPmscId ."
-						". $sWhereAdd ." 
+						". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2665,9 +2665,9 @@ function GetMaxSmbKey($nPmscId, $nDsId)
 		$sWhereAdd = "AND pv.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pv.SmbKey) 		AS SmbKey
-				FROM	PcaspSmb 			AS pv 
+				FROM	PcaspSmb 			AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2697,9 +2697,9 @@ function GetMaxSmCardKey($nPmscId, $nDsId)
 		$sWhereAdd = "AND pv.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pv.SmCardKey) 	AS SmCardKey
-				FROM	PcaspSmb 			AS pv 
+				FROM	PcaspSmb 			AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2729,9 +2729,9 @@ function GetMaxVaccinationKey($nPmscId, $nDsId)
 		$sWhereAdd = "AND pv.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pv.VacKey) AS VacKey
-				FROM	PcaspVaccination AS pv 
+				FROM	PcaspVaccination AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2762,10 +2762,10 @@ function GetMaxVisaKey($nPmscId, $nDsId, $nPass)
 		$sWhereAdd = "AND pv.ID = ". $nDsId ."";					// WHERE erweitern
 
 	$sSql = "	SELECT	MAX(pv.VisaKey) 	AS VisaKey
-				FROM	PcaspVisa 			AS pv 
+				FROM	PcaspVisa 			AS pv
 				WHERE		pv.PcaspID  = ". $nPmscId ."
 							AND Pass	= ". $nPass ."
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -2891,7 +2891,7 @@ function MyGetPcaspStatus($nPcaspId)
 //- Name		:	NewInputLine											-
 //- Descript	:	Zeilenschaltung der Erfassungsfelder					-
 //- Args		:	(int)	$nLine			- (Adresse) Zeile				-
-//-					(array) $aInputStruct	- Struktur der Inputfelder		- 
+//-					(array) $aInputStruct	- Struktur der Inputfelder		-
 //-					(int)	$nKey			- Array Element	(Index)			-
 //-					(int)	$nTab			- (Adresse) Anz. Tabs			-
 //- Ret-Values	:	keine (void)											-
@@ -2916,7 +2916,7 @@ function NewInputLine(&$nLine, $aInputStruct, $nKey, &$nTab)
 //- Name		:	PcaspDelete												-
 //- Descript	:	Setzt einen Pcasp Eintrag auf inaktiv					-
 //- Args		:	(int)	 $sDsId			- Datensatz ID					-
-//-					(array)  $aPostData		- POST Daten					- 
+//-					(array)  $aPostData		- POST Daten					-
 //-					(string) $sBlock		- Blockbezeichnung				-
 //-					(int) 	 $nEntryId		- DB Index						-
 //- Ret-Values	:	(string) $sMsg			- Fehlernachricht				-
@@ -3089,7 +3089,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 
 		if ((($aPostData['Status'] == '1') ||						// Status positiv
 			($aPostData['Status'] == '2')) &&						//	oder concerns
-			($nIntQualiAppr == 0))									// Int. Quali. nicht Approved 
+			($nIntQualiAppr == 0))									// Int. Quali. nicht Approved
 		{
 			$aMsg['Text'] = "To change this status, the International Qualification approval is missing.";
 			$aMsg['NewId'] = $nDsId;
@@ -3097,7 +3097,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 		}
 	}
 
-	foreach ($aPcaspStructurLabel AS $sPcaspStructurEntry)			// Pcasp Structuren durchlaufen 
+	foreach ($aPcaspStructurLabel AS $sPcaspStructurEntry)			// Pcasp Structuren durchlaufen
 	{
 		$aInputStruct = GetInputStructur($sPcaspStructurEntry);
 
@@ -3148,7 +3148,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
  								$sSqlUpd .= $sKomma . " StatusChangedBy = " . $_SESSION['UID'];
  								$sInputValue = 0;					// 	sondern irgendwas anderes, also pending
  							}
- 							else 
+ 							else
  							{
  								//ProtocN("MyPcasp: Change MRQ -> Status - sInputValue", $sInputValue, false, __FUNCTION__, __LINE__, "test.log");
  								$sSqlUpd .= $sKomma . " StatusChanged = " . "CURRENT_TIMESTAMP";
@@ -3214,7 +3214,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 	{
 		$sSqlUpdAdd .= "	, CvName		= '". $sCv ."'
 							, CvValidFrom	= ". $sCvValidFrom ."
-							". $sSetCvApproved ." 
+							". $sSetCvApproved ."
 						";
 
 		$sSqlPcaspStamm = 	"	UPDATE 	PcaspStammdaten
@@ -3354,7 +3354,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				}
 				else
 					ProtocN("MyPcasp: sSqlPcaspVac", $sSqlPcaspVac, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			} // foreach 
+			} // foreach
 		}
 	}
 
@@ -3457,7 +3457,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				}
 				else
 					ProtocN("MyPcasp: sSqlPcaspLang", $sSqlPcaspLang, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			} // foreach 
+			} // foreach
 		}
 	}
 
@@ -3590,10 +3590,10 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 			if ($sVisa != "")										// Leere Felder nicht speichern
 			{
 				$sDbSatzId	= "";
-				$sSqlTest	= "	SELECT 	ID 
-								FROM 	PcaspVisa 
-								WHERE 	PcaspID = ". $nDsId ." 
-										AND PmscID = ". $nPmscId ." 
+				$sSqlTest	= "	SELECT 	ID
+								FROM 	PcaspVisa
+								WHERE 	PcaspID = ". $nDsId ."
+										AND PmscID = ". $nPmscId ."
 										AND VisaKey = ". $nVisaKey ."
 										AND Pass = 1
 							;";
@@ -3655,7 +3655,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				else
 					ProtocN("MyPcasp: sSqlPcaspVisa", $sSqlPcaspVisa, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 			} // foreach
-		} 
+		}
 	}
 
 
@@ -3683,10 +3683,10 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 			if ($sVisa2 != "")										// Leere Felder nicht speichern
 			{
 				$sDbSatzId	= "";
-				$sSqlTest	= "	SELECT 	ID 
-								FROM 	PcaspVisa 
-								WHERE 	PcaspID = ". $nDsId ." 
-										AND PmscID = ". $nPmscId ." 
+				$sSqlTest	= "	SELECT 	ID
+								FROM 	PcaspVisa
+								WHERE 	PcaspID = ". $nDsId ."
+										AND PmscID = ". $nPmscId ."
 										AND VisaKey = ". $nVisa2Key ."
 										AND Pass = 2
 							;";
@@ -3748,7 +3748,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				else
 					ProtocN("MyPcasp: sSqlPcaspVisa2", $sSqlPcaspVisa2, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 			} // foreach
-		} 
+		}
 	}
 
 
@@ -3831,7 +3831,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				else
 					ProtocN("MyPcasp: sSqlPcaspDefQuali", $sSqlPcaspDefQuali, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 			} // foreach
-		} 
+		}
 	}
 
 
@@ -3915,7 +3915,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				else
 					ProtocN("MyPcasp: sSqlPcaspQuali", $sSqlPcaspQuali, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 			} // foreach
-		} 
+		}
 	}
 
 
@@ -4001,7 +4001,7 @@ function PcaspStammSave($nDsId, $sRoleID, $aPostData, $nFlagTyp)
 				ProtocN("MyPcasp: sSqlPcaspFlagReq", $sSqlPcaspFlagReq, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 		} // foreach
-	} 
+	}
 
 	if ($bSqlExecAUS == false)										// Debug OFF
 	{
@@ -4076,7 +4076,7 @@ function SelectPcaspPass($nPcaspId, $sStyleFirst)
 								, PlaceIssued2
 					FROM		PcaspStammdaten
 					WHERE		ID = ". $nPcaspId ."
-				;";	
+				;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	= new db();
 	$aPcasp	= $db->GetDBAssoc($sSql);
@@ -4131,9 +4131,9 @@ function SelectPMSC($nMenuID, $nPmscID, $sOriginalFile)
 					FROM		lov_clients
 					WHERE		role = '" . CLIENT_PMSC . "'
 								AND deleted IS NULL
-								AND activated IS NOT NULL 
+								AND activated IS NOT NULL
 					ORDER BY	Name
-				;";	
+				;";
 	//ProtocN("MyPcasp: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	= new db();
 	$aPmsc	= $db->GetDBAssoc($sSql);
@@ -4231,7 +4231,7 @@ function SetDropdownBox($aInputStruct, $nKey, $nTabIndex, $aPcaspStamm, $sReadOn
 		{
 			HtmlMakeLabel($aStatusOption[$aPcaspStamm[$nDefIdx][$aInputStruct[$nKey]['DbName']]], "ohne_rahmen text_bold", $sStyle);
 		}
-		else														// Status mit Changed By Anzeigt 
+		else														// Status mit Changed By Anzeigt
 		{
 			//DebugArray($aPcaspStamm, "MyPcasp - ". __FUNCTION__ ." - ". __LINE__ ." - aPcaspStamm", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 			HtmlMakeLabel($aStatusOption[$aPcaspStamm[$nDefIdx][$aInputStruct[$nKey]['DbName']]], "ohne_rahmen text_bold", $sStyle);
@@ -4241,7 +4241,7 @@ function SetDropdownBox($aInputStruct, $nKey, $nTabIndex, $aPcaspStamm, $sReadOn
 				$sLabelText = "changed: ". $aPcaspStamm[$nDefIdx]['StatusChanged'] ." by ". GetUserNameById($aPcaspStamm[$nDefIdx]['StatusChangedBy']);
 				HtmlMakeLabel($sLabelText, "ohne_rahmen text_norm", "", 2);	// Label Name
 			}
-			else 
+			else
 				HtmlLeerTd(2, "ohne_rahmen");						// Leeres Feld anzeigen
 
 			$nTab+=2;												// Tab Zaehler erhoehen
@@ -4383,7 +4383,7 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 				$sAktJahr = date('Y');
 
 				if ((($sAktJahr - $sGebJahr) >= 45) || (($sAktJahr - $sGebJahr) <= 18))
-					$sTextColor = "text_norm_rot"; 
+					$sTextColor = "text_norm_rot";
 			}
 		}
 
@@ -4396,8 +4396,8 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 		{
 			if (($sRoleId == CLIENT_MRQ) ||							// Nur MRQ
 				(($sRoleId == CLIENT_PMSC) &&						// PMSC
-				(($aPcaspStamm[$nDefIdx]['Status'] == 2) ||			// darf concerns 
-				 ($aPcaspStamm[$nDefIdx]['Status'] == 3))))			//   oder negativ Status lesen und text schreiben 
+				(($aPcaspStamm[$nDefIdx]['Status'] == 2) ||			// darf concerns
+				 ($aPcaspStamm[$nDefIdx]['Status'] == 3))))			//   oder negativ Status lesen und text schreiben
 
 			{
 				HtmlMakeLabel($aInputStruct[$nKey]['FName'], "ohne_rahmen text_norm", "", $nLabelCols);	// Label Name
@@ -4451,7 +4451,7 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 
 					if ($sPassFileName != "")
 						$sJs = "onclick=\"javascript:OpenWindowShowFile('". $nMenuID ."', '". $sPath ."', '". $sPassFileName ."', '". $bPic ."', '". $aPcaspStamm[$nDefIdx]['PmscID'] ."');\"";
-					else 
+					else
 						$bShowButton = false;
 					break;
 
@@ -4465,7 +4465,7 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 
 					if ($sPass2FileName != "")
 						$sJs = "onclick=\"javascript:OpenWindowShowFile('". $nMenuID ."', '". $sPath ."', '". $sPass2FileName ."', '". $bPic ."', '". $aPcaspStamm[$nDefIdx]['PmscID'] ."');\"";
-					else 
+					else
 						$bShowButton = false;
 					break;
 
@@ -4489,13 +4489,13 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 			{
 				if ($sRoleId == CLIENT_MRQ)							// Nur MRQ
 				{
-					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung				
+					$bNurLesen = $sMode == "edit" ? false : true;	// Lese-/Schreibberechtigung
 					HtmlMakeInputField($aInputStruct[$nKey]['DbName'], "text", "width_". $aInputStruct[$nKey]['Size'] ."px", $aPcaspStamm[$nDefIdx][$aInputStruct[$nKey]['DbName']], $bNurLesen, "", "", $sJs, $nInputCols, "class='ohne_rahmen'", $sTdAdd, $bExport, $nTabIndex);
 					$nTab++;
 				}
 				elseif (($sRoleId == CLIENT_PMSC) &&				// PMSC
-						(($aPcaspStamm[$nDefIdx]['Status'] == 2) ||	// darf concerns 
-						 ($aPcaspStamm[$nDefIdx]['Status'] == 3)))	//   oder negativ Status lesen und text schreiben 
+						(($aPcaspStamm[$nDefIdx]['Status'] == 2) ||	// darf concerns
+						 ($aPcaspStamm[$nDefIdx]['Status'] == 3)))	//   oder negativ Status lesen und text schreiben
 				{
 					HtmlMakeInputField($aInputStruct[$nKey]['DbName'], "text", "width_". $aInputStruct[$nKey]['Size'] ."px", $aPcaspStamm[$nDefIdx][$aInputStruct[$nKey]['DbName']], true, "", "", $sJs, $nInputCols, "class='ohne_rahmen'", $sTdAdd, $bExport, $nTabIndex);
 					$nTab++;
@@ -4526,7 +4526,7 @@ function ShowStructure($aBerechtigung, $nBerID, $nMenuID, $aInputStruct, $nKey, 
 	if (($sMode == "new") &&
 		($aInputStruct[$nKey]['DbName'] == "UploadPass") &&
 		($bSubTable == true))
-		HtmlSubTableEnd();											// Subtable schliessen	
+		HtmlSubTableEnd();											// Subtable schliessen
 } // ShowStructure()
 
 

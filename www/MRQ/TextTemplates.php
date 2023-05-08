@@ -278,7 +278,7 @@ function TextTemplatesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 	{
 		$aTextTemplates = GetTextTemplates($sRoleId, $nReederId, $nWestafrica, $nIndianOcean);	// Templates aus DB lesen
 
-		if ((is_countable($aTextTemplates) ? count($aTextTemplates) : 0) > 0)
+		if (count($aTextTemplates) > 0)
 		{
 			foreach ($aTextTemplates AS $nKey => $aTextTemplatesEntry)
 			{
@@ -457,7 +457,7 @@ function SaveTextTemplate($aPostData)
 
 		if ($nDsnr == 0)												// neuen Satz einfuegen
 		{
-			$sSql = "	INSERT INTO TextTemplates							
+			$sSql = "	INSERT INTO TextTemplates
 								(
 									ReederId
 									, LfdNr

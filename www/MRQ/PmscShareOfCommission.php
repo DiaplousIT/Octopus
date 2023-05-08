@@ -104,11 +104,11 @@ if ($sMode == "save")
 //---
 //- JavaScript
 //---
-$sJs =  "	
+$sJs =  "
 
-			function perform(mode, nReg)	
+			function perform(mode, nReg)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'close':
 						window.close();
@@ -157,7 +157,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -190,11 +190,11 @@ function PmscShareOfCommissionOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalF
 	$nSoID = null;
     $aShCommEntry = [];
     global $nPostCurrency;											// Global Nachkommastellen
-	$nDefIdx		= 1;											// Default Index 
+	$nDefIdx		= 1;											// Default Index
 	$nMaxCol 		= 8;											// Max Tab Spalten
 	$aUseShCommIds	= [];										// Array
 
-	$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;		// Edit Modus ? 
+	$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;		// Edit Modus ?
 
 	$aShComm = GetShareOfCommissions($nPmscId, $nWaIoRegion);		// Commissionsdaten aus DB lesen
 	$aSo = GetShipOwner($nSoID);									// Ship Manager aus DB
@@ -224,7 +224,7 @@ function PmscShareOfCommissionOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalF
 //---
 //- ShipOwner Commissions
 //---
-	if ((is_countable($aShComm) ? count($aShComm) : 0) == 0)										// Nur Defaul anzeigen
+	if (count($aShComm) == 0)										// Nur Defaul anzeigen
 	{
 		HtmlTrOpen();												// TR oeffnen
 		HtmlMakeLabel("Default", "ohne_rahmen text_bold", "", 2);	// Label - Name
@@ -354,7 +354,7 @@ function GetShareOfCommissions($nPmscId, $nWaIoRegion)
 	$sAddWhere = $nWaIoRegion == WESTAFRICA ? " AND psoc.Westafrica = 1 " : ($nWaIoRegion == INDIANOCEAN ? " AND psoc.IndianOcean = 1 " : "");
 
 	$sSql 		= "	SELECT 		psoc.*
-								, Name					AS	ShipOwnerName 
+								, Name					AS	ShipOwnerName
 					FROM 		PmscShareOfCommission	AS	psoc
 					LEFT JOIN	lov_clients				AS	lc		ON lc.ID = psoc.SoID
 					WHERE 		PmscID = ". $nPmscId ."
@@ -384,11 +384,11 @@ function GetShipOwner($nSoID)
 	$sSql	= 	"	SELECT		ID
 								, Name
 					FROM		lov_clients
-					WHERE		deleted IS NULL 
-								AND activated IS NOT NULL 
-								AND role = '" . CLIENT_REEDER . "' 
+					WHERE		deleted IS NULL
+								AND activated IS NOT NULL
+								AND role = '" . CLIENT_REEDER . "'
 					ORDER BY	Name
-				;";	
+				;";
 	//ProtocN("PmscShareOfCommission: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  = new db();
 	$aSo = $db->GetDBAssoc($sSql);
@@ -446,7 +446,7 @@ function SavePmscShareOfCommissions($aPostData)
 			isset($aPostData['ShCommAktiv'][$nSoKey]) && $aPostData['ShCommAktiv'][$nSoKey] != "" ? $nAktiv = 1    : $nAktiv = 0;
 			$sAddSet = $nWaIoRegion == WESTAFRICA ? " , Westafrica = 1 " : ($nWaIoRegion == INDIANOCEAN ? " ,IndianOcean = 1 " : "");
 
-			$sSql = "	UPDATE PmscShareOfCommission 
+			$sSql = "	UPDATE PmscShareOfCommission
 						SET 		SoId				 	= ". $nSoId ."
 									, CommissionTeam 	 	= ". $sCommissionTeam ."
 									, CommissionMobili 	 	= ". $sCommissionMobili ."
@@ -522,34 +522,34 @@ function SavePmscShareOfCommissions($aPostData)
 				$sVal = " , 1";
 			}
 
-			if (((is_countable($aAnzTest) ? count($aAnzTest) : 0) == 0) &&
+			if ((count($aAnzTest) == 0) &&
 				($sSoId != 0))
 			{
-				$sSqlDefault = "INSERT INTO PmscShareOfCommission 
-												( 
-													PmscID 
-													, SoID 
-													, CommissionTeam 
-													, CommissionMobili 
-													, CommissionDemobili 
-													, CommissionOther 
+				$sSqlDefault = "INSERT INTO PmscShareOfCommission
+												(
+													PmscID
+													, SoID
+													, CommissionTeam
+													, CommissionMobili
+													, CommissionDemobili
+													, CommissionOther
 													, CommissionFinalAlter
 													, CommissionMinimum
 													, MinimumIsFixed
-													, Aktiv 
+													, Aktiv
 													". $sKey ."
-												) 
-										VALUES 	( 
-													". $nPmscId ." 
-													, 0 
-													, 0 
-													, 0 
-													, 0 
+												)
+										VALUES 	(
+													". $nPmscId ."
 													, 0
-													, 0 
-													, '0.00' 
 													, 0
-													, 1 
+													, 0
+													, 0
+													, 0
+													, 0
+													, '0.00'
+													, 0
+													, 1
 													". $sVal ."
 												)
 								;";
@@ -566,7 +566,7 @@ function SavePmscShareOfCommissions($aPostData)
 			}
 
 
-			$sSql	= "	INSERT INTO PmscShareOfCommission 
+			$sSql	= "	INSERT INTO PmscShareOfCommission
 										(
 											PmscID
 											, SoID

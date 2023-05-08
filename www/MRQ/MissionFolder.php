@@ -1134,7 +1134,7 @@
         unset($db);
 
         $nAnzWeapon = $aDummy[$nDefIdx]['AnzWeapon'];
-        $nAnzPcasp = (is_countable($aMfData) ? count($aMfData) : 0) - $nAnzWeapon;
+        $nAnzPcasp = count($aMfData) - $nAnzWeapon;
 
         return $aMfData;
     } // GetMissionFolderDaten()
@@ -1418,9 +1418,7 @@
         }
         //DebugArray($aUser, "MissionFolder - ". __FUNCTION__ ." - ". __LINE__ ." - aUser", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
-        if (((is_countable($aPostData['MailCheck']) ? count(
-                    $aPostData['MailCheck']
-                ) : 0) > 0) ||                     // Nur wenn Files selektiert wurden
+        if ((count($aPostData['MailCheck']) > 0) ||                     // Nur wenn Files selektiert wurden
             ($aPostData['MailCheckP'][0] == 1) ||                     //  oder PCASP
             ($aPostData['MailCheckW'][0] == 1))                         //  oder Weapons
         {
@@ -1448,9 +1446,7 @@
                 } // foreach
             }
 
-            if ((is_countable($aPostData['MailCheck']) ? count(
-                    $aPostData['MailCheck']
-                ) : 0) > 0)                     // Uploaded Files ?
+            if (count($aPostData['MailCheck']) > 0)                     // Uploaded Files ?
             {
                 foreach ($aPostData['MailCheck'] AS $nMailKey => $aMailEntry)   // Selektierte Files
                 {
@@ -1580,9 +1576,7 @@
 //---
 //- Pcasp speichern
 //---
-            if ((is_countable($aPostData['MfPcaspId']) ? count(
-                    $aPostData['MfPcaspId']
-                ) : 0) > 0)                     // PCASP vorhanden ?
+            if (count($aPostData['MfPcaspId']) > 0)                     // PCASP vorhanden ?
             {
                 foreach ($aPostData['MfPcaspId'] AS $nMfKey => $aMfEntry) {
                     $sMfPcaspName = SecureInput($aPostData['MfPcaspName'][$nMfKey]);
@@ -1604,9 +1598,7 @@
                     $db = new db();                         // Neues DB Object
                     $aMfCheckData = $db->GetDBAssoc($sSqlMfCheck);    // Query
                     unset($db);                                         // DB Object zerstoeren
-                    (is_countable($aMfCheckData) ? count(
-                        $aMfCheckData
-                    ) : 0) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
+                    count($aMfCheckData) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
 
                     if ($bNew == false)                                 // Update
                     {
@@ -1689,9 +1681,7 @@
 //---
             //DebugArray($aPostData, "MissionFolder - ". __FUNCTION__ ." - ". __LINE__ ." - PostData", DEBUG_LOGFILE);  // Debugausgabe des Arrays
 
-            if ((is_countable($aPostData['MfWeaponID']) ? count(
-                    $aPostData['MfWeaponID']
-                ) : 0) > 0)                    // Weapons vorhanden ?
+            if (count($aPostData['MfWeaponID']) > 0)                    // Weapons vorhanden ?
             {
                 foreach ($aPostData['MfWeaponID'] AS $nMfKey => $aMfEntry) {
                     $sMfWeaponType = SecureInput($aPostData['MfWeaponType'][$nMfKey]);
@@ -1714,9 +1704,7 @@
                     $db = new db();                         // Neues DB Object
                     $aMfCheckData = $db->GetDBAssoc($sSqlMfCheck);    // Query
                     unset($db);                                         // DB Object zerstoeren
-                    (is_countable($aMfCheckData) ? count(
-                        $aMfCheckData
-                    ) : 0) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
+                    count($aMfCheckData) > 0 ? $bNew = false : $bNew = true;    // Update oder Insert
 
                     if ($bNew == false)                                 // Update
                     {
@@ -2092,7 +2080,7 @@
 
         HtmlTrOpen();                                                   // TR Oeffnen
 
-        if ((is_countable($aTfFiles) ? count($aTfFiles) : 0) > 0) {
+        if (count($aTfFiles) > 0) {
             HtmlMakeLabel("Filename", "text_table_header", "", 2);      // Label anzeigen
             HtmlMakeLabel("File", "text_table_header", "", 1);          // Label anzeigen
 
@@ -2112,9 +2100,7 @@
             HtmlLeerTd(($nAnzTabs - 6), "ohne_rahmen");                 // Leere Tab Felder
             HtmlTrOpen();                                               // TR Oeffnen
 
-            if ((is_countable($aAccess4) ? count(
-                    $aAccess4
-                ) : 0) > 0)                                   // Access 4 vorhanden
+            if (count($aAccess4) > 0)                                   // Access 4 vorhanden
             {
                 foreach ($aAccess4 AS $aAccess4Entry)                   // Berechtigung durchlaufen
                 {
@@ -2253,7 +2239,7 @@
         //DebugArray($aTfFiles, "MissionFolder - TransitFolderFiles - SM aTfFiles". __FUNCTION__ ." - ". __LINE__ ." - aTfFiles", DEBUG_LOGFILE);   // Debugausgabe des Arrays
         HtmlTrOpen();                                                   // TR Oeffnen
 
-        if ((is_countable($aTfFiles) ? count($aTfFiles) : 0) > 0) {
+        if (count($aTfFiles) > 0) {
             HtmlMakeLabel("Filename", "text_table_header", "", 2);      // Label anzeigen
             HtmlMakeLabel("File", "text_table_header", "", 1);          // Label anzeigen
 
@@ -2419,9 +2405,7 @@
             }
         }
 
-        if ((is_countable($aAddPdf) ? count(
-                $aAddPdf
-            ) : 0) > 0)                                        // Files vorhanden ?
+        if (count($aAddPdf) > 0)                                        // Files vorhanden ?
         {
             foreach ($aAddPdf AS $nAddPdfKey => $aAddPdfEntry) {
                 //ProtocN("MissionFolder: nAddPdfKey", $nAddPdfKey, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);

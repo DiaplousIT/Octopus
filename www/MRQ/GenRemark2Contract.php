@@ -30,7 +30,7 @@ require_once ('lib/email.php');										// Lib Funktionen
 
 $bSqlExecAUS = false;												// speichern der Datensaetze (Global)
 
-// ShowGET();														// Debug GET 
+// ShowGET();														// Debug GET
 // ShowPOST();														// Debug POST
 
 
@@ -155,7 +155,7 @@ function GenRemark2ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode
 {
 	//ProtocN("GenRemark2Contract: nSameContractNo", $nSameContractNo, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if ((is_countable(GetContractIdsBySCNo($nSameContractNo)) ? count(GetContractIdsBySCNo($nSameContractNo)) : 0) > 0)					// Contracts vorhanden
+	if (count(GetContractIdsBySCNo($nSameContractNo)) > 0)					// Contracts vorhanden
 	{
 		HtmlSubTableStart(1, "width_100pr", "border:dotted black 1px;");	// Sub Table oeffen
 		HtmlEmptyTabColums(1, "ohne_rahmen");								// Anz Tab formatieren
@@ -207,7 +207,7 @@ function SaveRemark2Contracts($aPostData, $nSameContractNo, $sRoleId)
 	$aContractIds = GetContractIdsBySCNo($nSameContractNo);			// Contract IDs der SCNo
 	//DebugArray($aContractIds,	"GenRemark2Contract - ". __FUNCTION__ ." - ". __LINE__ ." - aContractIds", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((is_countable($aContractIds) ? count($aContractIds) : 0) == 0)	 								// Contracts vorhanden ?
+	if (count($aContractIds) == 0)	 								// Contracts vorhanden ?
 		$sMsg = "no contracts";										// Fehlertext setzen
 
 	if ($sRemarkText == "")											// Text vorhanden ?

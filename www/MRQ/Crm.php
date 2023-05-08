@@ -168,7 +168,7 @@ $sCrmText = null;
 	$aCrm = $nClientId > 0 ? GetCrmData($nClientId, $sFromDate, $sSearch4) : [];
 	//DebugArray($aCrm, "Crm - ". __FUNCTION__ ." - ". __LINE__ ." - aCrm", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((is_countable($aCrm) ? count($aCrm) : 0) > 0)											// Nur wenn History gefunden
+	if (count($aCrm) > 0)											// Nur wenn History gefunden
 	{
 		foreach ($aCrm AS $aCrmEntry)								// CRM durchlaufen
 		{
@@ -279,7 +279,7 @@ function CrmSave($nClientId, $aPostData)
 function GetCrmData($nClientId, $sFromDate, $sSearch4 = "")
 {
 	$sDateFrom = Date2SearchDate($sFromDate);						// Datum nach Suchdatum umwandeln
-	$sWhereSearch = $sSearch4 != "" ? " AND NoticeText LIKE '%". $sSearch4 ."%' " : ""; 
+	$sWhereSearch = $sSearch4 != "" ? " AND NoticeText LIKE '%". $sSearch4 ."%' " : "";
 
 	$sSql	= 	"	SELECT		*
 								, DATE_FORMAT(NoticeDate, '%d.%m.%Y')				AS	DateNotice

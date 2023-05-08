@@ -217,7 +217,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 	$mail->AltBody  =  $sText;
 
 
-	if ((is_countable($aMailAttachment) ? count($aMailAttachment) : 0) > 0)								// Attachment vorhanden?
+	if (count($aMailAttachment) > 0)								// Attachment vorhanden?
 	{
 		foreach ($aMailAttachment AS $aMailAttach)
 		{
@@ -306,7 +306,7 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$sBccEmpfaenger = "";
 	}
 
-	if ((is_countable($aAddArgs['Attachment']) ? count($aAddArgs['Attachment']) : 0) > 0)
+	if (count($aAddArgs['Attachment']) > 0)
 	{
 		foreach ($aAddArgs['Attachment'] AS $aAttachment)
 		{

@@ -113,28 +113,28 @@
 //---
 //- JavaScript
 //---
-    $sJs = "	
+    $sJs = "
 
 		var popup = null;
 
 
-		function funUnloadMe() 
+		function funUnloadMe()
 		{
 			document.data.action='Menu.php';
 			document.data.submit();
 		} // funUnload_e()
 
 
-		function funManageUploadTerms(mode)	
+		function funManageUploadTerms(mode)
 		{
-			switch (mode) 
+			switch (mode)
 			{
 				case 'back':
 				case 'close':
 					if (popup && !popup.closed)
 						popup.close();
 
-					if (mode == 'close') 
+					if (mode == 'close')
 					{
 						window.close();
 						break;
@@ -155,13 +155,13 @@
 		} // funManageUploadTerms()
 
 
-		function funOpenUpload(nMenuID, sFileKat, nClientId, sOriginalfile) 
+		function funOpenUpload(nMenuID, sFileKat, nClientId, sOriginalfile)
 		{
 			return window.open('SimpleUpload.php?B='+nMenuID+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client=".$nTermId."&t=".$sTermName."&r=".$bTermWithRegion."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 		} // funOpenUpload()
 
 
-		function OpenWindowShowFile(sPath, sFile) 
+		function OpenWindowShowFile(sPath, sFile)
 		{
 			//sOpenFile = sPath+'/'+sFile;
 			//alert('sPath=('+sPath+'), sFile=('+sFile+')');
@@ -185,7 +185,7 @@
 		}
 
 
-		function Perform(mode, key)	
+		function Perform(mode, key)
 		{
 			document.data.action='".$sOriginalFile."?B=".$nMenuID."&GTM=".$nTermId."&key='+key+'&mode='+mode+'';
 			document.data.submit();
@@ -232,7 +232,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 //---------------------------------------------------------------------------
 //- Name		:	ManageGeneralTermsOut									-
@@ -274,7 +274,7 @@
             }
         } // foreach
 
-        if ((is_countable($aDbData) ? count($aDbData) : 0) > 0) {
+        if (count($aDbData) > 0) {
             if ($bWithRegion == true) {
                 $aColumnheader = [
                     "Contents",
@@ -697,26 +697,26 @@
     {
         $sAddWhere = $nDsnr > 0 ? " AND gt.ID = ".$nDsnr : "";
 
-        $sSql = "	SELECT 		gt.ID											AS	ID 
-							, gt.LfdNr										AS	LfdNr 
+        $sSql = "	SELECT 		gt.ID											AS	ID
+							, gt.LfdNr										AS	LfdNr
 							, gt.UplFileName								AS	UplFileName
 							, gt.PathName									AS	PathName
 							, gt.RegionID									AS	RegionID
-							, DATE_FORMAT(gt.Uploaded, '%d.%m.%Y')			AS	Uploaded	
-							, DATE_FORMAT(gt.ValidFrom, '%d.%m.%Y')			AS	ValidFrom	
-							, DATE_FORMAT(gt.Approved, '%d.%m.%Y')			AS	Approved	
-							, DATE_FORMAT(gt.Approved, '%d.%m.%Y')			AS	ApprovedAt	
-							, DATE_FORMAT(gt.ActiveFrom, '%d.%m.%Y')		AS	ActiveFrom	
+							, DATE_FORMAT(gt.Uploaded, '%d.%m.%Y')			AS	Uploaded
+							, DATE_FORMAT(gt.ValidFrom, '%d.%m.%Y')			AS	ValidFrom
+							, DATE_FORMAT(gt.Approved, '%d.%m.%Y')			AS	Approved
+							, DATE_FORMAT(gt.Approved, '%d.%m.%Y')			AS	ApprovedAt
+							, DATE_FORMAT(gt.ActiveFrom, '%d.%m.%Y')		AS	ActiveFrom
 							, DATE_FORMAT(gt.ActiveFrom, '%Y%m%d')			AS	ActiveFromSort
 							, gt.Comment									AS	Comment
-							, lu.UserName									AS	UploadedBy 
+							, lu.UserName									AS	UploadedBy
 							, lu2.UserName									AS	ApprovedBy
 
 				FROM 		GeneralTerms									AS	gt
 				LEFT JOIN 	lov_clients										AS	lc	ON lc.ID = gt.ClientID
 				LEFT JOIN 	lov_user										AS	lu	ON lu.User_ID = gt.UploadedBy
 				LEFT JOIN 	lov_user										AS	lu2 ON lu2.User_ID = gt.ApprovedBy
-				WHERE 		Category = ".$nTermId." 
+				WHERE 		Category = ".$nTermId."
 							".$sAddWhere."
 				ORDER BY	ActiveFromSort, LfdNr
 			;";

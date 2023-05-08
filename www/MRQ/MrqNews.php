@@ -156,9 +156,7 @@
         $aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);    // Gelesene rausfiltern
         //DebugArray($aNewsTexte, "MrqNews - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-        if ((is_countable($aNewsTexte) ? count(
-                $aNewsTexte
-            ) : 0) > 0)                                        // Noch News vorhanden
+        if (count($aNewsTexte) > 0)                                        // Noch News vorhanden
         {
             foreach ($aNewsTexte AS $nKey => $aNewsTexteEntry)            // alle Durchlaufen / Anzeigen
             {
@@ -239,9 +237,7 @@
 //---
 //- Seen setzen
 //---
-        if ((is_countable($aDummy) ? count(
-                $aDummy
-            ) : 0) > 0)                                            // DB Eintrag gefunden = Update
+        if (count($aDummy) > 0)                                            // DB Eintrag gefunden = Update
         {
             $sSql = "	UPDATE 	NewsSeen
 					SET 	SeenDate	= CURRENT_TIMESTAMP

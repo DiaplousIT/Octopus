@@ -152,9 +152,7 @@
 
         foreach ($aMissionDoku AS $nKey => $aMissionDokuEntry) {
             HtmlTrOpen();                                                // TR oeffnen
-            $sChk = $nKey <= 1 ? " checked disabled " : ((is_countable($aMissionDokuDB) ? count(
-                $aMissionDokuDB
-            ) : 0) > 0 ? ($aMissionDokuDB[$nDefIdx][$aMissionDokuEntry['DB']] == 1 ? " checked " : "") : ($aMissionDokuEntry['Print'] == 1 ? " checked " : ""));
+            $sChk = $nKey <= 1 ? " checked disabled " : (count($aMissionDokuDB) > 0 ? ($aMissionDokuDB[$nDefIdx][$aMissionDokuEntry['DB']] == 1 ? " checked " : "") : ($aMissionDokuEntry['Print'] == 1 ? " checked " : ""));
             HtmlMakeLabel($aMissionDokuEntry['Name'], "or text_norm", "", 2);
             HtmlMakeInputField(
                 $aMissionDokuEntry['DB'],
@@ -247,7 +245,7 @@
             {
                 $sSql = "	UPDATE 	MfPcaspDoku
 								SET		Stammdaten	= 1
-										, MfData	= 1		 
+										, MfData	= 1
 										 ".$sUpdKey."
 								WHERE	ContractRefID = ".$nContrRefId."
 							;";

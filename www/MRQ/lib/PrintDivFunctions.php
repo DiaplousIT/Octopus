@@ -74,7 +74,7 @@ function PrintEmptyTimeSheet($pdf, $aArg)
 //---
 	$aBoardingData = GetPmscPortDataByContractId($nContractRefId);	// Boarding Data aus DB holen
 	$aPricingData  = GetPricingDetails($nContractRefId, GetPricingIdByContractId($nContractRefId));	 // Pricing Data aus DB holen
-	$nPersAnz = $aPricingData[$nDefIdx]['SecTeamLeaderUsd24Anz'] + $aPricingData[$nDefIdx]['SecTeamMembersUsd24Anz']; 
+	$nPersAnz = $aPricingData[$nDefIdx]['SecTeamLeaderUsd24Anz'] + $aPricingData[$nDefIdx]['SecTeamMembersUsd24Anz'];
 
 
 //---
@@ -222,7 +222,7 @@ function PrintTimeSheet($pdf, $aArg)
 	$aTsData = GetTimeSheetData($nContractRefId);					// Time Sheet Daten aus DB holen
 
 
-	if ((is_countable($aTsData) ? count($aTsData) : 0) > 0)
+	if (count($aTsData) > 0)
 	{
 		$bFirst = true;
 //---
@@ -282,10 +282,10 @@ function PrintTimeSheet($pdf, $aArg)
 				WritePdf($pdf, $nPosTimeGmt,	$pdf->GetY(), $sTsTimeGmt);
 				$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 			}
-			else 
+			else
 			{
 				if ($bFirst == false)
-				{				
+				{
 					$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 					WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "From");
 					WritePdf($pdf, $nPosPlace,		$pdf->GetY(), $sFromPlace);
@@ -302,7 +302,7 @@ function PrintTimeSheet($pdf, $aArg)
 //- Until / to anzeigen
 //---
 			if ($nTsKey > 1)										// Erste Zeile Home anzeigen
-			{			
+			{
 				$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
 				WritePdf($pdf, $nDefLSpPos,		$pdf->GetY(), "Until / to");
 				WritePdf($pdf, $nPosPlace,		$pdf->GetY(), $aTsEntry['TsPlace']);
@@ -348,7 +348,7 @@ function PrintTimeSheet($pdf, $aArg)
 //-						- $bTmpFlag fuer Tmp Speichern zugefuegt			-
 //---------------------------------------------------------------------------
 
-function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $bTmpFlag = false) 
+function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $bTmpFlag = false)
 {
 	if ($sMailEmpfaenger != "")										// Wenn Mailempfaenger dann als Mail
 	{
@@ -362,13 +362,13 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 //- Warten bis das PDF Dokument komplett erstellt ist
 //---
 		$nTimeout = 8;
-    	$nStart = date('s'); 
+    	$nStart = date('s');
     	$nEnde = $nStart + $nTimeout;
-    	while (! file_exists($sFileName)) 
+    	while (! file_exists($sFileName))
 		{
-    		if (date('s') >= $nEnde) 
+    		if (date('s') >= $nEnde)
     		{
-        		protoc("PrintDivFunctions - ErrInfo=Time Out erreicht", "", "Err.log");    
+        		protoc("PrintDivFunctions - ErrInfo=Time Out erreicht", "", "Err.log");
         		exit;
 	    	}
 	    	usleep(100); 											//100 Mikrosekunden warten
@@ -386,14 +386,14 @@ function zeigeDBPdf($pdf, $sMailEmpfaenger = "", $nCoId = 0, $sFileName = "", $b
 		$aAddArgs['FileName']	= $sFile;							// Invoice -> array
 		$sMsg = PostMail($sMailEmpfaenger, "", "", "Contract Details Information", $sMailText, $nCoId, "CDM", $aAddArgs);
 
-		if ($sMsg != '') 
+		if ($sMsg != '')
 		{
 			protoc("Mailer Error", $sMsg, "Err.log");
 			protoc("nCoId", $nCoId, "Err.log");
 			protoc("sMailEmpfaenger", $sMailEmpfaenger, "Err.log");
 			protoc("sFileName", $sFileName, "Err.log");
 			protoc("-----", "", "Err.log");
-		} 
+		}
 	}
 	else															// PDF Datei anzeigen - Preview
 	{

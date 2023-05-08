@@ -111,9 +111,9 @@ switch ($sMode)
 //---
 $sJs =  "
 
-			function Perform(mode, nId)	
+			function Perform(mode, nId)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'close':
 						window.close();
@@ -207,7 +207,7 @@ function ReminderOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigin
 	$aReminders = GetReminder($nContractRefId, $nInvoiceId);
 	//DebugArray($aReminders, "Reminder - ". __FUNCTION__ ." - ". __LINE__ ." - aReminders", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if ((is_countable($aReminders) ? count($aReminders) : 0) > 0)										// Reminder vorhanden?
+	if (count($aReminders) > 0)										// Reminder vorhanden?
 	{
 		HtmlTabHeader($sName, $aColumnheader, $aDbFields);			// Tabelle mit Ueberschrift erzeugen (lib)
 

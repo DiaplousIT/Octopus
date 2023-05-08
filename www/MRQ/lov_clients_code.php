@@ -33,7 +33,7 @@
 //-				26.03.2018 - B. Fischer										-
 //-					- DeleteMe()				geaendert					-
 //-				 8.05.2018 - B. Fischer										-
-//-					- Button Vetting eingebunden							- 
+//-					- Button Vetting eingebunden							-
 //-				25.06.2019 - B. Fischer										-
 //-					- DisplayRows()				geaendert					-
 //-					- SelectFilter()			geaendert					-
@@ -55,7 +55,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -279,11 +279,11 @@
             printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT AUS DB GELOESCHT </h1><br>\n");
         }
 
-        $sSql = "	UPDATE 	lov_clients 
+        $sSql = "	UPDATE 	lov_clients
 				SET 				deleted			= CURRENT_TIMESTAMP
 									, deletedBy		= ".$nUID."
 									, activated		= null
-									, activatedBy	= null 
+									, activatedBy	= null
 				WHERE 				ID = ".$nDsnr."
 			;";
         //ProtocN("lov_clients_code: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -409,11 +409,7 @@
                     $aPersContact,
                     JSON_THROW_ON_ERROR
                 )."; </script>";
-            echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '".(is_countable(
-                    $aPersContact
-                ) ? count(
-                    $aPersContact
-                ) : 0)."', '".$sName."', '".$sTitle."', '".$_SESSION['myid']."', '".$_SESSION['whoiswho']."', '".$_SERVER['HTTP_HOST']."', '".$_SERVER['REQUEST_URI']."', '".$nMenuID."', '".$sRoleID."');\">\n";
+            echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '".count($aPersContact)."', '".$sName."', '".$sTitle."', '".$_SESSION['myid']."', '".$_SESSION['whoiswho']."', '".$_SERVER['HTTP_HOST']."', '".$_SERVER['REQUEST_URI']."', '".$nMenuID."', '".$sRoleID."');\">\n";
         }
 
         if (($sRoleID == CLIENT_MRQ) &&
@@ -449,7 +445,7 @@
 //-							kann nicht auf die LIB Funktion zurueck-		-
 //-							gegriffen werden, sondern gibt es hier die 		-
 //-							eigene Version									-
-//-																			- 
+//-																			-
 //- Args		:	(string) $sName			- Name der HTML Page/Funktion...-
 //- 				(array)  $aColumnheader	- Spaltenueberschriften			-
 //-					(array)	 $aDbFields		- Datenbankfelder				-
@@ -510,7 +506,7 @@
 
 
 //---
-//- Tabellenverlaengerung fuer z.B. Buttons 
+//- Tabellenverlaengerung fuer z.B. Buttons
 //---
         echo "	<TH class='tabheader' colspan='".$nAnzahlLeer."' style='vertical-align: top;'>&nbsp;</TH>\n";
         echo "	</TR></thead>\n";

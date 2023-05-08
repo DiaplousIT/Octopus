@@ -150,7 +150,7 @@ function ReportHistoryOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:0");					// Sub Table oeffnen
 
-	if ((is_countable($aFileList) ? count($aFileList) : 0) > 0)										// Files vorhanden
+	if (count($aFileList) > 0)										// Files vorhanden
 	{
 		HTMLSpaceline("ohne_rahmen", 2, 0, 10);						// Leerzeile
 		HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");				// Spalten formatieren

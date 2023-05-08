@@ -89,7 +89,7 @@ if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 $aUserData = GetUserDetailsByUserId($nUID);							// ein Client darf hier nur seine eigenen Daten sehen
 //DebugArray($aUserData);
 
-if (isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_company'] != '') 
+if (isset($aUserData[1]['fk_company']) && $aUserData[1]['fk_company'] != '')
 {
 	$nClientID = $aUserData[1]['fk_company'];
 //	$sRoleID = $aUserData[1]['role'];
@@ -136,12 +136,12 @@ switch ($sRoleID)													// Titel anpassen an die Role
 
 
 
-if ($sRoleID != '') 
+if ($sRoleID != '')
 {
 	$aColumnheader	= ["Contents", "Button ID", "Button text", "uploaded", "by", "Valid from", "approved", "at", "by", "active<br>from", "Active"];
 	$aDbFields		= ["comment", "ContractButtonID", "ButtonText", "uploaded", "uploader", "datefrom", "approved", "approvedAt", "approver", "ActiveFrom", "Active"];
-} 
-else 
+}
+else
 {
 	$aColumnheader	= ["Contents", "Button ID", "Button text", "uploaded", "by", "Valid from", "approved", "at", "by", "active<br>from", "Active"];
 	$aDbFields		= ["comment", "ContractButtonID", "ButtonText", "uploaded", "uploader", "datefrom", "approved", "approvedAt", "approver", "ActiveFrom", "Active"];
@@ -151,17 +151,17 @@ else
 //---
 //- Mode Auswerten
 //---
-$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ? 
+$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ?
 $sBodyFunction = '';
 
-if ($sMode == "save")												// Save Modus? 
+if ($sMode == "save")												// Save Modus?
 {
 	$nDsnr = SaveMe($_POST, $nDsnr, $nUID, $sLogTable);				// Aenderungen speichern
-	// Hierdurch wird die aufrufende Liste aktualisiert und zeigt Aenderungen sofort an 
+	// Hierdurch wird die aufrufende Liste aktualisiert und zeigt Aenderungen sofort an
 	//$sBodyFunction = "<BODY style='background-color:". $sBgColor .";' onload=\"RefreshOpener();\">";
 }
 
-if ($sMode == 'edit') 
+if ($sMode == 'edit')
 	$bReadOnly = false;
 else
 	$nDsnr = 0;
@@ -170,7 +170,7 @@ else
 //---
 //- JavaScript
 //---
-$sJs =  "	
+$sJs =  "
 
 			var popup = null;
 
@@ -183,14 +183,14 @@ $sJs =  "
 			} // RefreshOpener
 
 
-			function SubmitClientTerms(mode) 
+			function SubmitClientTerms(mode)
 			{
 				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&m=".$_GET['m']."&lst=".$sListe."&r=".$sRoleID."&key=".$nClientID."&mode='+mode;
 				document.data.submit();
 			} // SubmitBoarding
 
 
-			function funUnloadMe() 
+			function funUnloadMe()
 			{
 				document.data.action='Menu.php';
 				document.data.submit();
@@ -199,16 +199,16 @@ $sJs =  "
 
 			function funClientTerms(mode)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'back':
 					case 'close':
 						//	RefreshOpener() 						// das wird bereits beim Speichern gemacht
 
-						if (popup && !popup.closed)					// 	wenn das Uploadfenster noch geoeffnet ist, dann wird es nun geschlossen 
+						if (popup && !popup.closed)					// 	wenn das Uploadfenster noch geoeffnet ist, dann wird es nun geschlossen
 							popup.close();
 
-						if (mode == 'close') 
+						if (mode == 'close')
 						{
 							window.close();
 							break;
@@ -229,9 +229,9 @@ $sJs =  "
 			} // funClientTerms()
 
 
-			function perform(mode, key)	
+			function perform(mode, key)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'save':
 						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&CRep=". $nBack2Report ."&m=".$_GET['m']."&lst=".$sListe."&r=".$sRoleID."&client=".$nClientID."&key='+key+'&mode=save';
@@ -309,19 +309,19 @@ if ((($nClientID != "0") && ($sRoleID != "")) ||
 							, ct.Active									AS	Active
 							, lc.name									AS	client
 							, luup.UserName								AS	uploader
-							, luapp.UserName							AS	approver 
+							, luapp.UserName							AS	approver
 				FROM		client_terms								AS	ct
-				LEFT JOIN	lov_clients									AS	lc		ON lc.ID = ct.fk_client 
-				LEFT JOIN	lov_user									AS	luup	ON luup.User_ID = ct.uploadedBy 
-				LEFT JOIN	lov_user									AS	luapp	ON luapp.User_ID = ct.approvedBy 
-				WHERE		fk_client = ". $nClientID ." 
+				LEFT JOIN	lov_clients									AS	lc		ON lc.ID = ct.fk_client
+				LEFT JOIN	lov_user									AS	luup	ON luup.User_ID = ct.uploadedBy
+				LEFT JOIN	lov_user									AS	luapp	ON luapp.User_ID = ct.approvedBy
+				WHERE		fk_client = ". $nClientID ."
 							AND category = ". FILEKAT_TERMS ."
 			";
 
-	if ($nDsnr > 0) 
+	if ($nDsnr > 0)
 		$sSql .= " AND ct.ID= ". $nDsnr ."";
 
-	$sSql .= " ORDER BY ActiveFrom DESC, datefrom DESC, ct.LfdNr DESC;";			
+	$sSql .= " ORDER BY ActiveFrom DESC, datefrom DESC, ct.LfdNr DESC;";
 	//ProtocN("ClientTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  		= new db();
 	$aDbData	= $db->GetDBAssoc($sSql);
@@ -351,7 +351,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 //---------------------------------------------------------------------------
 //- Name		:	DisplayRows												-
@@ -377,12 +377,12 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 	global $position;
 	$nMaxCol 		= 5;
 	$nLabelColumn	= 2;
-	$nTabIndex  	= 0;	
+	$nTabIndex  	= 0;
 	$nZeile 		= 0;
 
 	$bApprove = (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
 
-	if ((is_countable($aDbData) ? count($aDbData) : 0) > 0)
+	if (count($aDbData) > 0)
 	{
 		foreach($aDbData as $nDbKey => $aDbEntry)
 		{
@@ -401,10 +401,10 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 
 				if ($nZeile % 2 == 0)
 					$sStyleFirst = "'";
-				else 
+				else
 					$sStyleFirst = "'background-color:Gainsboro;";
 
-				$sText = $aDbEntry[$sFn];		
+				$sText = $aDbEntry[$sFn];
 
 				switch ($sFn)										// Auswerten den Feldnamens
 				{
@@ -436,7 +436,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 					case "datefrom":
 						$sStyle2 	= "width:80px;";
 						$nShowArt = $bReadOnly ? 0 : 1;
-						if ($nShowArt > 0)							// valid from soll nicht geaendert werden duerfen, wenn es bereits active ist 
+						if ($nShowArt > 0)							// valid from soll nicht geaendert werden duerfen, wenn es bereits active ist
 						{
 							if ($aDbEntry['ActiveFrom'] != '')
 								$nShowArt = 0;
@@ -462,19 +462,19 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 
 				$sStyle = "style=". $sStyleFirst . $sStyle2 ."'";
 
-				if ($nShowArt == 0 || $nDsnr != $nId) 
+				if ($nShowArt == 0 || $nDsnr != $nId)
 				{
-					switch ($sFn) 
+					switch ($sFn)
 					{
 						case "Active":
-							if (($sText == '') || ($sText == 0)) 
+							if (($sText == '') || ($sText == 0))
 								echo "<TD ". $sStyle ." align=center><img src=\"images/nok.jpg\" border=0></TD>\n";
 							else
 								echo "<TD ". $sStyle ." align=center><img src=\"images/ok.jpg\" border=0></TD>\n";
 							break;
 
 						case "approved":
-							if ($sText == '') 
+							if ($sText == '')
 								echo "<TD ". $sStyle ." align=center><img src=\"images/nok.jpg\" border=0></TD>\n";
 							else
 								echo "<TD ". $sStyle ." align=center><img src=\"images/ok.jpg\" border=0></TD>\n";
@@ -484,10 +484,10 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 							echo "<TD ". $sStyle .">". $sText ."</TD>\n";
 							break;
 					} // switch $sFn
-				} 
+				}
 				else 												// Edit Zeile
 				{
-					switch ($sFn) 
+					switch ($sFn)
 					{
 						case "Active":								// Active setzen
 							if ((strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") ||
@@ -499,7 +499,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 							else
 							{
 								//ProtocN("ClientTerms 2: sText", $sText, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-								if (($sText == '') || ($sText == 0)) 
+								if (($sText == '') || ($sText == 0))
 									echo "<TD ". $sStyle ." align=center><img src=\"images/nok.jpg\" border=0></TD>\n";
 								else
 								{
@@ -518,7 +518,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 							}
 							else
 							{
-								if ($sText == '') 
+								if ($sText == '')
 									echo "<TD ". $sStyle ." align=center><img src=\"images/nok.jpg\" border=0></TD>\n";
 								else
 									echo "<TD ". $sStyle ." align=center><img src=\"images/ok.jpg\" border=0></TD>\n";
@@ -539,7 +539,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 
 			$sStyle = "style=". $sStyleFirst . "'";
 
-			if ($bReadOnly == true) 
+			if ($bReadOnly == true)
 			{
 				if ($aBerechtigung[$nBerID]['RW'] == 1)
 				{
@@ -549,15 +549,15 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 					echo "<TD class='width_10px' $sStyle>\n";
 					echo "<input class='button_border' $sStyle type='button' value='show' name='show' onclick=\"javascript:OpenWindowShowFile('$aDbEntry[path]','$aDbEntry[filename]');\">\n";
 					echo "</TD>\n";
-				} 
-				else 
+				}
+				else
 				{
 					echo "<TD class='width_10px' $sStyle colspan='2'>&nbsp;</TD>\n";
 				}
-			} 
-			else 
+			}
+			else
 			{
-				if ($nDsnr == $nId)	
+				if ($nDsnr == $nId)
 				{
 					echo "<TD class='width_10px' $sStyle>\n";
 					echo "<input class='button_border' $sStyle type='button' value='save' name='save' onclick=\"javascript:perform('save','". $nId ."');\">\n";
@@ -565,8 +565,8 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 					echo "<TD class='width_10px' $sStyle>\n";
 					echo "<input class='button_border' $sStyle type='button' value='cancel' name='cancel' onclick=\"javascript:funClientTerms('cancel');\">\n";
 					echo "</TD>\n";
-				} 
-				else 
+				}
+				else
 				{
 					echo "<TD class='width_10px' $sStyle colspan='2'>&nbsp;</TD>\n";
 				}
@@ -590,7 +590,7 @@ function DisplayRows($aBerechtigung, $nBerID, $sMode, $nClientID, $aDbData, $aDb
 function DisplayClient($nClientID)
 {
 	$sText = '';
-	if ($nClientID == 0) 
+	if ($nClientID == 0)
 		$sText = 'MRQ';
 	else
 		$sText = ReadClient($nClientID);
@@ -615,7 +615,7 @@ function ReadClient($nClientID)
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
 					WHERE		ID = ". $nClientID ."
-				;";	
+				;";
 	//ProtocN("ClientTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	= new db();
 	$aData	= $db->GetDBAssoc($sSql);
@@ -668,7 +668,7 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 
 	//ProtocN("ClientTerms: nAktive", $nAktive, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if ($nDsnr > 0)													// hier gibt es nur Updates 
+	if ($nDsnr > 0)													// hier gibt es nur Updates
 	{
 		$nCheckID = "";
 		$sSqlCheck = "	SELECT	ID
@@ -737,29 +737,29 @@ function SaveMe($aPostData, $nDsnr, $nUID, $sLogTable)
 	else
 		ProtocN("ClientTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if (isset($aPostData['approved']))								// ActiveFrom soll entweder validfrom oder das aktuelle Datum annehmen, je nachdem was groesser (spaeter) ist 
+	if (isset($aPostData['approved']))								// ActiveFrom soll entweder validfrom oder das aktuelle Datum annehmen, je nachdem was groesser (spaeter) ist
 	{
-		$sSql = "	UPDATE 	client_terms 
+		$sSql = "	UPDATE 	client_terms
 					SET 	approved 			= CURRENT_TIMESTAMP
 							, approvedBy 		= ". $nUID ."
 							, Active			= ". $nAktive ."
-							, ActiveFrom 		= 	CASE 	WHEN 	CURRENT_TIMESTAMP > validfrom 
-															THEN 	CURRENT_TIMESTAMP 
-															ELSE 	validfrom 
+							, ActiveFrom 		= 	CASE 	WHEN 	CURRENT_TIMESTAMP > validfrom
+															THEN 	CURRENT_TIMESTAMP
+															ELSE 	validfrom
 															END
-					WHERE 	approved IS NULL 
+					WHERE 	approved IS NULL
 							AND ID = ". $nDsnr ."
 				;";
-	} 
-	else 
+	}
+	else
 	{
-		$sSql = "	UPDATE 	client_terms 
+		$sSql = "	UPDATE 	client_terms
 					SET 	approved 			= NULL
 						/*	, ContractButtonID	= NULL */
 							, approvedBy		= NULL
 							, ActiveFrom		= NULL
 							, Active			= ". $nAktive ."
-					WHERE 	approved IS NOT NULL 
+					WHERE 	approved IS NOT NULL
 							AND ID = ". $nDsnr ."
 				;";
 	}
@@ -828,9 +828,9 @@ function SelectPMSC($nMenuID, $nClientID, $sRoleID, $sOriginalFile, $sActive)
 					FROM		lov_clients
 					WHERE		role = '" . CLIENT_PMSC . "'
 								AND deleted IS NULL
-								AND activated IS NOT NULL 
+								AND activated IS NOT NULL
 					ORDER BY	Name
-				;";	
+				;";
 	//ProtocN("ClientTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	= new db();
 	$aPmsc	= $db->GetDBAssoc($sSql);
@@ -872,11 +872,11 @@ function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile, $sActive)
 
 	$sSql	= 	"	SELECT		*
 					FROM		lov_clients
-					WHERE		deleted IS NULL 
-								AND activated IS NOT NULL 
-								AND role = '" . CLIENT_REEDER . "' 
+					WHERE		deleted IS NULL
+								AND activated IS NOT NULL
+								AND role = '" . CLIENT_REEDER . "'
 					ORDER BY	Name
-				;";	
+				;";
 	//ProtocN("ClientTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	= new db();
 	$aDatas	= $db->GetDBAssoc($sSql);
@@ -890,12 +890,12 @@ function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile, $sActive)
 	$bSelected = false;
 	foreach ($aDatas AS $aData)
 	{
-		if ($nReederID == $aData['ID']) 
+		if ($nReederID == $aData['ID'])
 		{
 			$sSelect = " selected";
 			$bSelected = true;
-		} 
-		else 
+		}
+		else
 		{
 			$sSelect = "";
 		}

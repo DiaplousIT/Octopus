@@ -221,7 +221,7 @@ if ($sDsId == "")
 }
 
 if ((($nInvStatus == 0) || ($nInvStatus == 2)) &&
-	($sDateFrom == "")) 
+	($sDateFrom == ""))
 	$sDateFrom = $sStartDate;
 
 switch ($sMode)
@@ -291,7 +291,7 @@ $sJs =  "
 			function EditInvoice(nId, sRole, nInvoiceTyp)
 			{
 				//alert('Edit ID=('+nId+'), sRole=('+sRole+'), nInvoiceTyp=('+nInvoiceTyp+')');
-				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=edit&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+''; 
+				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=edit&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+'';
 				document.data.submit();
 			} // EditInvoice()
 
@@ -303,7 +303,7 @@ $sJs =  "
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
 
-				window.open('Contracts.php?B='+nMenuID+'&li='+nList+'&p=1&cl=0&CRep=1&CoId='+nContractId+'&SCNo=0', 'Contract', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'); 
+				window.open('Contracts.php?B='+nMenuID+'&li='+nList+'&p=1&cl=0&CRep=1&CoId='+nContractId+'&SCNo=0', 'Contract', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenContract()
 
 
@@ -343,14 +343,14 @@ $sJs =  "
 			 	var left	= (screen.width  - width) / 2;
 				var top		= (screen.height - height) / 2;
 
-				window.open('Reminder.php?B=". $nMenuID ."&key='+nId+'&cid='+nContractRefId+'&r='+nRoleId+'', 'Reminder', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no'); 
+				window.open('Reminder.php?B=". $nMenuID ."&key='+nId+'&cid='+nContractRefId+'&r='+nRoleId+'', 'Reminder', 'top='+top+',left='+left+',width='+width+'px,height='+height+'px,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // ReminderList()
 
 
 			function ResendInvoice(nId, sRole, nInvoiceTyp)
 			{
 				//alert('Resend ID=('+nId+'), sRole=('+sRole+'), nInvoiceTyp=('+nInvoiceTyp+')');
-				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=resend&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+''; 
+				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=resend&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+'';
 				document.data.submit();
 			} // ResendInvoice()
 
@@ -358,7 +358,7 @@ $sJs =  "
 			function SetComplete(nContractRefId)
 			{
 				//alert('SetComplete nContractRefId=('+nContractRefId+')');
-				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=sc&key='+nContractRefId+''; 
+				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=sc&key='+nContractRefId+'';
 				document.data.submit();
 			} // SetComplete()
 
@@ -370,7 +370,7 @@ $sJs =  "
 				//alert('nPaid=('+nPaid+')');
 				window.open('BorderoSo.php?B=". $nMenuID ."&c='+nCompanyId+'&bk=0&id='+nContractRefId+'&am='+nPaid+'&ro='+sRole+'', 'Bordero','left=80,width=1580,height=890,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 
-				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=save&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+''; 
+				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=save&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+'';
 				document.data.submit();
 			} // SaveInvoice()
 
@@ -386,7 +386,7 @@ $sJs =  "
 			{
 				//alert('Storno ID=('+nId+'), sRole=('+sRole+'), nCompanyId=('+nCompanyId+'), nInvoiceTyp=('+nInvoiceTyp+'), nContractRefId=('+nContractRefId+')');
 
-				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=storno&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+'&c='+nContractRefId+''; 
+				document.data.action='UnpaidInvoices.php?". $_SESSION['UnpaidInvoices'] ."&mode=storno&key='+nId+'&r='+sRole+'&i='+nInvoiceTyp+'&c='+nContractRefId+'';
 				document.data.submit();
 			} // StornoInvoice()
 
@@ -418,7 +418,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 
@@ -511,7 +511,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $nCompanyId, $sRoleId, $nReederId, $sDateFrom, $sDateTo, $sDsId, $sRoleTyp, $sInvTyp, $nInvStatus, $sSearchFor, $nSo, $nPmsc)
 {
-	global $nPostCurrency; 
+	global $nPostCurrency;
 	$nFix 	 = 0;													// TimeSheet bei Final immer mit drucken
 	$nDefIdx = 1;													// Default Index
 
@@ -524,7 +524,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 	foreach($aOpenInvoices AS $nInvoiceKey => $aInvoices)
 	{
-		if ((is_countable($aInvoices) ? count($aInvoices) : 0) == 0)
+		if (count($aInvoices) == 0)
 			continue;
 
 		foreach($aInvoices AS $aDbEntry)
@@ -578,7 +578,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 					if ($nZeile % 2 == 0)
 						$sStyleFirst = "background-color:Gainsboro;";
-					else 
+					else
 						$sStyleFirst = "background-color: #FFFFFF; ";
 
 					if ($bStorno == true)							// Storno
@@ -661,8 +661,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 								if ($sRoleId == CLIENT_MRQ)			// Nur MRQ darf editieren
 								{
 									if (($sMode == "edit") &&
-										($sRoleTyp == "S") && 
-										($sInvTyp == $aDbEntry['InvTyp'])  && 
+										($sRoleTyp == "S") &&
+										($sInvTyp == $aDbEntry['InvTyp'])  &&
 										($nId == $sDsId))
 									{
 										$sJsEdit	= "onclick=\"javascript:SaveInvoice('". $nId ."', 'S', '". $aDbEntry['CompanyID'] ."', '". $aDbEntry['InvTyp'] ."', '". $nContractRefId ."');\"";
@@ -686,7 +686,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 											$sRemButtonColor = "style='background-color:#FA463C;'";			// Button = rot
 											$aReminder = GetReminderDues($nContractRefId, $nId);			// Reminder Daten einlesen
 
-											if ((is_countable($aReminder) ? count($aReminder) : 0) > 0)										// Reminder vorhanden
+											if (count($aReminder) > 0)										// Reminder vorhanden
 											{
 												$sRemButtonColor = "style='background-color:#00FF00;'";		// Button = gruen
 
@@ -722,8 +722,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 					$sStyle = $sStyleFirst . $sStyle2;
 
-					if (($sRoleTyp == "S") && 
-						($sInvTyp == $aDbEntry['InvTyp'])  && 
+					if (($sRoleTyp == "S") &&
+						($sInvTyp == $aDbEntry['InvTyp'])  &&
 						($nId == $sDsId)  &&
 						($bEditField == true))
 					{
@@ -793,7 +793,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 						if ($nZeile % 2 == 0)
 							$sStyleFirst = "background-color:Gainsboro;";
-						else 
+						else
 							$sStyleFirst = "background-color: #FFFFFF; ";
 
 						if ($bStorno == true)							// Storno
@@ -877,8 +877,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 									if ($sRoleId == CLIENT_MRQ)		// Nur MRQ darf editieren
 									{
 										if (($sMode == "edit") &&
-											($sRoleTyp == "P") && 
-											($sInvTyp == $aDbEntry['InvTyp'])  && 
+											($sRoleTyp == "P") &&
+											($sInvTyp == $aDbEntry['InvTyp'])  &&
 											($nId == $sDsId))
 										{
 											$sJsEdit = "onclick=\"javascript:SaveInvoice('". $nId ."', 'P', '0', '". $aDbEntry['InvTyp'] ."', '". $nContractRefId ."');\"";
@@ -909,8 +909,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 						$sStyle = $sStyleFirst . $sStyle2;
 
-						if (($sRoleTyp == "P") && 
-							($sInvTyp == $aDbEntry['InvTyp'])  && 
+						if (($sRoleTyp == "P") &&
+							($sInvTyp == $aDbEntry['InvTyp'])  &&
 							($nId == $sDsId)  &&
 							($bEditField == true))
 						{
@@ -980,7 +980,7 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 						if ($nZeile % 2 == 0)
 							$sStyleFirst = "background-color:Gainsboro;";
-						else 
+						else
 							$sStyleFirst = "background-color: #FFFFFF; ";
 
 						if ($bStorno == true)							// Storno
@@ -1060,8 +1060,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 									if ($sRoleId == CLIENT_MRQ)		// Nur MRQ darf editieren
 									{
 										if (($sMode == "edit") &&
-											($sRoleTyp == "M") && 
-											($sInvTyp == $aDbEntry['InvTyp'])  && 
+											($sRoleTyp == "M") &&
+											($sInvTyp == $aDbEntry['InvTyp'])  &&
 											($nId == $sDsId))
 										{
 											$sJsEdit = "onclick=\"javascript:SaveInvoice('". $nId ."', 'M', '0', '". $aDbEntry['InvTyp'] ."', '". $nContractRefId ."');\"";
@@ -1092,8 +1092,8 @@ function UnpaidInvoicesOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $s
 
 						$sStyle = $sStyleFirst . $sStyle2;
 
-						if (($sRoleTyp == "M") && 
-							($sInvTyp == $aDbEntry['InvTyp'])  && 
+						if (($sRoleTyp == "M") &&
+							($sInvTyp == $aDbEntry['InvTyp'])  &&
 							($nId == $sDsId)  &&
 							($bEditField == true))
 						{
@@ -1476,8 +1476,8 @@ function CreateSortOptions($sDbOrder)
 	{
 		case "UnpaidInvoices":
 			$aSortOptions[0]['name'] = 'IssuedSearch';							// Sortieren nach
-			$aSortOptions[0]['sort'] = "ASC";									// Aufsteigend  
-			$aSortOptions[0]['case'] = "TRUE"; 
+			$aSortOptions[0]['sort'] = "ASC";									// Aufsteigend
+			$aSortOptions[0]['case'] = "TRUE";
 			break;
 	} // switch
 
@@ -1675,15 +1675,15 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 			$sAddFinalLocked = ", 0 AS FinalLocked";
 		}
 
-		$sSql	= "	SELECT		c.* 
-								, lv.IMO										AS	IMO 
-								, lc.Name										AS	CompanyName 
-								, lc2.Name										AS	PmscName 
+		$sSql	= "	SELECT		c.*
+								, lv.IMO										AS	IMO
+								, lc.Name										AS	CompanyName
+								, lc2.Name										AS	PmscName
 
 								, i.ID											AS	InvoiceID
 								, i.FixCost										AS	FixCost
 								, '". $sInvoiceTyp ."' 							AS 	InvTyp
-								, i.ContractRefID								AS	ContractRefID 
+								, i.ContractRefID								AS	ContractRefID
 								, i.InvoiceAmountSo								AS	InvoiceAmountSo
 								, i.InvoiceAmountPmsc							AS	InvoiceAmountPmsc
 								, i.InvoiceAmountMrq							AS	InvoiceAmountMrq
@@ -1721,24 +1721,24 @@ function GetInvoicesData($sRoleId, $nCompanyID, $sDateFrom, $sDateTo, $sSearchFo
 								, CASE	WHEN	(DATEDIFF(CURRENT_TIMESTAMP, DATE_ADD(InvoiceDateSo, INTERVAL ". $nReminderDays ." DAY)) > 0)
 									THEN	1
 									ELSE	0
-									END																					AS	InvDue 
+									END																					AS	InvDue
 
 					FROM		". $sTable ."									AS	i
-					LEFT JOIN	Contracts										AS	c	ON	c.ID	= i.ContractRefID 
-					LEFT JOIN	lov_vessels										AS	lv	ON	lv.IMO	= c.IMO 
-					LEFT JOIN	lov_clients										AS	lc	ON	lc.ID	= c.CompanyID 
-					LEFT JOIN	lov_clients										AS	lc2	ON	lc2.ID	= c.fk_pmsc 
+					LEFT JOIN	Contracts										AS	c	ON	c.ID	= i.ContractRefID
+					LEFT JOIN	lov_vessels										AS	lv	ON	lv.IMO	= c.IMO
+					LEFT JOIN	lov_clients										AS	lc	ON	lc.ID	= c.CompanyID
+					LEFT JOIN	lov_clients										AS	lc2	ON	lc2.ID	= c.fk_pmsc
 					WHERE		i.Canceled IS NULL
 								AND i.Send = 1
 							". $sAddWhere ."
-					ORDER BY	IssuedSearch  
+					ORDER BY	IssuedSearch
 				;";
 		//ProtocN("UnpaidInvoices: GetInvoicesData (". $sTable ."): sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 		$db  		= new db();
 		$aInvoices	= $db->GetDBAssoc($sSql);
 		unset($db);
 
- 		if ((is_countable($aInvoices) ? count($aInvoices) : 0) > 0)
+ 		if (count($aInvoices) > 0)
  		{
 			$aOpenInvoices[] = $aInvoices;
  		}
@@ -1888,7 +1888,7 @@ function InvoiceResend($aPostData, $sRoleTyp, $sInvTyp, $sDsId)
 		$sInvoiceDateDbField = "InvoiceDateMrq";
 		$sFileNameDbField = "FilenameMrq";
  	}
- 	elseif ($sRoleTyp == "S")										// SO Invoice 
+ 	elseif ($sRoleTyp == "S")										// SO Invoice
  	{
  		if ($bNewInvoice == true)									// Neues Invoice Verfahren
  		{
@@ -2065,7 +2065,7 @@ function InvoiceSave($aPostData, $sRoleTyp, $sInvoiceTyp, $sDsId)
 		return "Unknow DB Structure in Unpaid Invoices. Roletype=(". $sRoleTyp .")";
 
 	if 	($sPaidDatum != "")											// und Datum vorhanden
-	{	
+	{
 		$sSqlInvoice = "	UPDATE 	". $sTable ."
 							SET		". $sDbPaid	."		= ". $sPaid ."
 									, ". $sDbDate ."	= ". $sDatePaid ."

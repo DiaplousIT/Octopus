@@ -812,7 +812,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 	$sDropOffTime  = $sDropOffTime  == "" ? "00:00" : $sDropOffTime;
 	$sBoardingTime = $sBoardingTime == "" ? "00:00" : $sBoardingTime;
 
-	if ((is_countable($aGmtTimes) ? count($aGmtTimes) : 0) == 0)
+	if (count($aGmtTimes) == 0)
 		$aBoardingTimestamp = CreateTimestamp($sBoardingDate, $sBoardingTime, 0);							// Timestamp erzeugen
 	else
 		$aBoardingTimestamp = CreateTimestamp($sBoardingDate, $sBoardingTime, $aGmtTimes['GmtBoarding']);	// Timestamp erzeugen
@@ -825,7 +825,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 		ProtocN("LIB: BoardingDate",  date('d.m.Y H:i:s', $sBoardingMk), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	}
 
-	if ((is_countable($aGmtTimes) ? count($aGmtTimes) : 0) == 0)
+	if (count($aGmtTimes) == 0)
 		$aDropOffTimestamp  = CreateTimestamp($sDropOffDate, $sDropOffTime, 0);								// Timestamp erzeugen
 	else
 		$aDropOffTimestamp  = CreateTimestamp($sDropOffDate, $sDropOffTime, $aGmtTimes['GmtDropoff']);		// Timestamp erzeugen
@@ -2646,7 +2646,7 @@ function GetGuardconAdrBox3($nReederID, &$nTyp = "", $nAktivFilter = 0, $nGuardc
 		$aCharterer = $db->GetDBAssoc($sSql);						// Query
 		$nTyp = $aAltGuardconBox3['Charterer'];						// Typ Charterer festlegen
 
-		if ((is_countable($aCharterer) ? count($aCharterer) : 0) == 0)								// Keine Charterer also in client_vessel suchen
+		if (count($aCharterer) == 0)								// Keine Charterer also in client_vessel suchen
 		{
 			$sSql = "	SELECT		*
 									, GuardName			AS ChartererName
@@ -5646,7 +5646,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		$aPersContact = GetPersonalContact($sRoleID);
 		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>\n";
 		$sUri = $_SERVER['REQUEST_URI'];
-		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". (is_countable($aPersContact) ? count($aPersContact) : 0) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $sUri ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
+		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $sUri ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
 	}
 
 	if (($sName != "Menu") &&
@@ -7579,7 +7579,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);		// Vessel Name ermitteln
 			$sIntRefNo	 	= GetInternalRefNoByContractDbId($nContrRefId);	// Interne Referenz No
 
-			if ((is_countable($aMails) ? count($aMails) : 0) > 0)									// Empfaenger vorhanden ?
+			if (count($aMails) > 0)									// Empfaenger vorhanden ?
 			{
 				foreach ($aMails AS $aMailsEntry)						// alle Empfaenger
 				{
@@ -7605,7 +7605,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-				if ((is_countable($aMails) ? count($aMails) : 0) == 0)
+				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
 				$sMailEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
@@ -7654,7 +7654,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-				if ((is_countable($aMails) ? count($aMails) : 0) == 0)
+				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
 				$sMailEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
@@ -7703,7 +7703,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-				if ((is_countable($aMails) ? count($aMails) : 0) == 0)
+				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
 				$sBccEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
@@ -7808,7 +7808,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
 
-				if ((is_countable($aMails) ? count($aMails) : 0) == 0)
+				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
 				$sMailEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen

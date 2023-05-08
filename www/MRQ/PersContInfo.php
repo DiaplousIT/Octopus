@@ -82,7 +82,7 @@ $sJs =  "
 
 		function perform(mode, key)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'close':
 						window.close();
@@ -200,7 +200,7 @@ function ShowPersContPics($aPersContact)
 	} // foreach
 	HtmlTrClose();													// TR schliessen
 
-	if ((is_countable($aPersDetails) ? count($aPersDetails) : 0) > 0)									// Noch Details anzuzeigen ?
+	if (count($aPersDetails) > 0)									// Noch Details anzuzeigen ?
 		ShowPersContDetails($aPersDetails);							// Details anzeigen
 } // ShowPersContPics()
 

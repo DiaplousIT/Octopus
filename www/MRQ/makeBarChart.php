@@ -226,9 +226,7 @@
             $aDbData = GetMrqInvoiceData($nYearFrom);                        // Chart Daten
             //DebugArray($aDbData, "makeBarChart - ". __FUNCTION__ ." - ". __LINE__ ." - aDbData", "test.log");	// Debugausgabe des Arrays
 
-            if ((is_countable($aDbData) ? count(
-                    $aDbData
-                ) : 0) > 0)                                    // Daten vorhanden
+            if (count($aDbData) > 0)                                    // Daten vorhanden
             {
                 $aCounter = [];                                    // Array neu anlegen
                 $aWert = [];                                    // Array neu anlegen
@@ -352,9 +350,7 @@
             $aDbData = GetInvoiceData($nYearFrom);                        // Chart Daten
             //DebugArray($aDbData, "makeBarChart - ". __FUNCTION__ ." - ". __LINE__ ." - aDbData", "test.log");	// Debugausgabe des Arrays
 
-            if ((is_countable($aDbData) ? count(
-                    $aDbData
-                ) : 0) > 0)                                    // Daten vorhanden
+            if (count($aDbData) > 0)                                    // Daten vorhanden
             {
                 $aCounter = [];                                    // Array neu anlegen
                 $aWert = [];                                    // Array neu anlegen

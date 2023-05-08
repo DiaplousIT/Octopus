@@ -13,7 +13,7 @@
 //-				29.10.2013 - B. Fischer										-
 //-					- PrintDiv()					eingebunden				-
 //-				 4.11.2013 - B. Fischer										-
-//-					- SaveTimeSheet()				geaendert				-	
+//-					- SaveTimeSheet()				geaendert				-
 //-					- TimeSheetOut()				geaendert				-
 //-					- GetPricingIdByContractId()	zugefuegt				-
 //-				 6.11.2013 - B. Fischer										-
@@ -24,7 +24,7 @@
 //-				 8.11.2013 - B. Fischer										-
 //-					- PrintDiv("EmptyTimeSheet")	zugefuegt				-
 //-						JS download Funktion oeffnet kein statisches File	-
-//-						mehr, sondern erzeugt ein leeres PDF Dokument		- 
+//-						mehr, sondern erzeugt ein leeres PDF Dokument		-
 //-				13.12.2013 - B. Fischer										-
 //-					- GetExtensionSymbol() Ausgelagert nach -> LIB			-
 //-				18.06.2014 - B. Fischer										-
@@ -177,7 +177,7 @@
 				window.opener.document.data.action='Contracts.php?B=".$nMenuID."&li=".$nList."&CRep='+sBack+'&cl=0&p=1&CoId=".$nContractRefId."&l=".$nLock."';	// Refresh des Opener Windows
 				window.opener.document.data.submit();
 
-				if (OpFI && !OpFI.closed) 
+				if (OpFI && !OpFI.closed)
 				{
 					OpFI.close();
 				}
@@ -235,7 +235,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -402,7 +402,7 @@
 //- Tabellen Daten
 //---
         echo "<script type='text/javascript'> var aTsType = ".json_encode($aTsType, JSON_THROW_ON_ERROR)."; </script>";
-        $nAnzTsData = is_countable($aTsData) ? count($aTsData) : 0;
+        $nAnzTsData = count($aTsData);
 
         if ($nAnzTsData > 1)                                            // Wenn bereits Daten vorhanden sind
         {
@@ -880,9 +880,7 @@
         HtmlMakeLabel("Uploaded time sheets", "ohne_rahmen text_bold", "", $nAnzTabs);
         HtmlTrClose();                                                    // TR schliessen
 
-        if ((is_countable($aTimeSheets) ? count(
-                $aTimeSheets
-            ) : 0) > 0)                                    // Nur anzeigen wenn Uploads vorhanden
+        if (count($aTimeSheets) > 0)                                    // Nur anzeigen wenn Uploads vorhanden
         {
             HtmlTrOpen();                                                // TR oeffnen
 
@@ -983,7 +981,7 @@
     {
         global $bSqlExecAUS;                                            // Globaler Schalter fuer Speichern
 
-        $sSqlTs = "	UPDATE 	ContractTimeSheets 
+        $sSqlTs = "	UPDATE 	ContractTimeSheets
 				SET		TsLock = CURRENT_TIMESTAMP
 				WHERE	ContractRefID	= ".$nContractRefId."
 			  ;";
@@ -1148,7 +1146,7 @@
 											, '".$sTsComment."'
 											, ".$nTsKey."
 											, ".$_SESSION['myid']."
-											)	
+											)
 							;";
                 }
 

@@ -248,7 +248,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //-					 7.10.2014 - B. Fischer									-
 //-						- Passport (PDF / JPEG) als Add File				-
 //-					 9.10.2014 - B. Fischer									-
-//-						- Block Signed Waiver zugefuegt						- 
+//-						- Block Signed Waiver zugefuegt						-
 //-					 7.11.2014 - B. Fischer									-
 //-						- CV (Lebenslauf) eingebunden						-
 //-					 8.04.2019 - B. Fischer									-
@@ -345,7 +345,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 		$pdf->Image($sUploadPath.$aPcaspData[$nDefIdx]['PicFileName'], $nTab3, $sPicLine, 0, 30);	// Pic Anzeigen
 
 
-	if ((is_countable($aPcaspPass) ? count($aPcaspPass) : 0) > 0)
+	if (count($aPcaspPass) > 0)
 	{
 	 	$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Passport");
@@ -389,7 +389,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Seamans Book & Card
 //---
-	if ((is_countable($aSmbDetails) ? count($aSmbDetails) : 0) > 0)									// Nur wenn Daten vorhanden
+	if (count($aSmbDetails) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Seaman's Discharge Book");
@@ -402,7 +402,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	}
 
-	if ((is_countable($aSmCardDetails) ? count($aSmCardDetails) : 0) > 0)									// Nur wenn Daten vorhanden
+	if (count($aSmCardDetails) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 		WritePdf($pdf, $nDefLSpPos,	$pdf->GetY(), "Seaman's Card");
@@ -416,7 +416,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Visa Details
 //---
-	if ((is_countable($aPcaspVisaData) ? count($aPcaspVisaData) : 0) > 0)									// Nur wenn Daten vorhanden
+	if (count($aPcaspVisaData) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -438,7 +438,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Vaccination Details
 //---
-	if ((is_countable($aPcaspVacData) ? count($aPcaspVacData) : 0) > 0)									// Nur wenn Daten vorhanden
+	if (count($aPcaspVacData) > 0)									// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -460,7 +460,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Default Qualification Details
 //---
-	if ((is_countable($aDefQualiDetails) ? count($aDefQualiDetails) : 0) > 0)								// Nur wenn Daten vorhanden
+	if (count($aDefQualiDetails) > 0)								// Nur wenn Daten vorhanden
 	{
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -482,7 +482,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Eigene Qualification Details
 //---
-	if ((is_countable($aPcaspQualiData) ? count($aPcaspQualiData) : 0) > 0)								// Nur wenn Daten vorhanden
+	if (count($aPcaspQualiData) > 0)								// Nur wenn Daten vorhanden
 	{
 		$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
 		$pdf->SetFont($sSchriftart, '', $nTextLabelSize);
@@ -501,7 +501,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 //- Pcasp Flag requirements (Qualifications)
 //---
-	if ((is_countable($aFlagReq) ? count($aFlagReq) : 0) > 0)										// Flagstate Typen vorhanden
+	if (count($aFlagReq) > 0)										// Flagstate Typen vorhanden
 	{
 		foreach ($aFlagReq AS $aFlagReqEntry)						// Jeden auswerten
 		{
@@ -511,7 +511,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 			{
 				$aFlagQuali = GetPcaspFlagQualification($nPmscId, $nPcaspId, $aFlagReqEntry['ID']);
 
-				if ((is_countable($aFlagQuali) ? count($aFlagQuali) : 0) > 0)							// Nur wenn Daten vorhanden
+				if (count($aFlagQuali) > 0)							// Nur wenn Daten vorhanden
 				{
 					$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 					$pdf->SetFont($sSchriftart, 'B', $nTextLabelSize);
@@ -590,7 +590,7 @@ function GetPcaspMissionFolderDaten($nPcaspId, $nContractRefId)
 	$aMfData	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aMfData;	
+	return $aMfData;
 } // GetPcaspMissionFolderDaten()
 
 
@@ -609,7 +609,7 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 	$sSelPassNr 	= $nPassId == 1 ? "PassportNumber"	: "PassportNumber2";
 	$sSelPassFile	= $nPassId == 1 ? "PassFileName"	: "Pass2FileName";
 	$sSelPassPlace	= $nPassId == 1 ? "PlaceIssued"		: "PlaceIssued2";
-	$sSelPassIssued	= $nPassId == 1 ? "DATE_FORMAT(PassDateIssued, '%d.%m.%Y')"	: "DATE_FORMAT(PassDateIssued2, '%d.%m.%Y')"; 
+	$sSelPassIssued	= $nPassId == 1 ? "DATE_FORMAT(PassDateIssued, '%d.%m.%Y')"	: "DATE_FORMAT(PassDateIssued2, '%d.%m.%Y')";
 	$sSelPassValid	= $nPassId == 1 ? "DATE_FORMAT(PassValidUntil, '%d.%m.%Y')"	: "DATE_FORMAT(PassValidUntil2, '%d.%m.%Y')";
 
 	$sSql	= 	"	SELECT		". $sSelPassNr ."		AS PassportNumber
@@ -620,7 +620,7 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 
 					FROM		PcaspStammdaten
 					WHERE		ID = ". $nPcaspId ."
-				;";	
+				;";
 	//ProtocN("PrintMissionFolder: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
 	$db  		= new db();
 	$aPcaspPass	= $db->GetDBAssoc($sSql);
@@ -646,7 +646,7 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 //-						- Verzeichnis anlegen, wenn noch nicht vorhanden	-
 //---------------------------------------------------------------------------
 
-function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId = 0, $sMfWeaponId = 0, $sFileName = "", $bSaveFlag = false) 
+function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId = 0, $sMfWeaponId = 0, $sFileName = "", $bSaveFlag = false)
 {
 	$sSaveFileName = "";
 
@@ -666,7 +666,7 @@ function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId 
 		elseif ($sMfWeaponId > 0)										// Weapon File ?
 			$sSaveFileName = "MF_W_". $sMfWeaponId .".pdf";				// Filename erzeugen
 
-		$sFileName = $sSavePathName.$sSaveFileName;						// Pfad + Filename 
+		$sFileName = $sSavePathName.$sSaveFileName;						// Pfad + Filename
 		$pdf->Output($sFileName, 'F');									// File speichern
 	}
 	else

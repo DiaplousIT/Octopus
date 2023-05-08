@@ -124,7 +124,7 @@ if (isset($_GET['pi']))
 {
 	if ($_GET['pi'] != "")
 	{
-		$aTmp = preg_split('/[\:]+/', (string) $_GET['pi'], -1, PREG_SPLIT_DELIM_CAPTURE); 
+		$aTmp = preg_split('/[\:]+/', (string) $_GET['pi'], -1, PREG_SPLIT_DELIM_CAPTURE);
 		$nPricingId = $aTmp[0];
 		$nPricingLabel = $aTmp[1];
 	}
@@ -367,44 +367,44 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 
 	if ($nWaIoRegion != WESTAFRICA)									// Mobilisation + Demobilisation nicht in Westafrica
 	{
-		if (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&								// SO Terms vorhanden
-			((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&								// UND PMSC Terms vorhanden
+		if ((count($aTermsSo) > 0) &&								// SO Terms vorhanden
+			(count($aTermsPmsc) > 0) &&								// UND PMSC Terms vorhanden
 			(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))									// UND MRQ Terms vorhanden
 		{
 			$aUseContr = $aUseContract;								// Array komplett uebernehem
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// ABER keine PMSC Terms vorhanden
+		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
+				(count($aTermsPmsc) == 0) &&						// ABER keine PMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// UND keine MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'X', 'Ship Manager', 'X'];		// Nur SO Terms
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// ABER PMSC Terms vorhanden
+		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
+				(count($aTermsPmsc) > 0) &&							// ABER PMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// UND keine MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'X', 'X', 'PMSC'];				// Nur PMSC Terms
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// UND keine PMSC Terms vorhanden
+		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
+				(count($aTermsPmsc) == 0) &&						// UND keine PMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// ABER MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'MRQ', 'X', 'X'];				// Nur MRQ Terms
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// UND PMSC Terms vorhanden
+		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
+				(count($aTermsPmsc) > 0) &&							// UND PMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) == 0))							// ABER keine MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'X', 'Ship Manager', 'PMSC'];	// Nur SO + PMSC Terms
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) > 0) &&							// SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) == 0) &&						// ABER keine PMSC Terms vorhanden
+		elseif ((count($aTermsSo) > 0) &&							// SO Terms vorhanden
+				(count($aTermsPmsc) == 0) &&						// ABER keine PMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// ABER MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'MRQ', 'Ship Manager', 'X'];		// Nur SO + MRQ Terms
 		}
-		elseif (((is_countable($aTermsSo) ? count($aTermsSo) : 0) == 0) &&							// Keine SO Terms vorhanden
-				((is_countable($aTermsPmsc) ? count($aTermsPmsc) : 0) > 0) &&							// ABER kPMSC Terms vorhanden
+		elseif ((count($aTermsSo) == 0) &&							// Keine SO Terms vorhanden
+				(count($aTermsPmsc) > 0) &&							// ABER kPMSC Terms vorhanden
 				(($aTermMrq === null ? 0 : count($aTermMrq)) > 0))								// UND MRQ Terms vorhanden
 		{
 			$aUseContr = ['', 'MRQ', 'X', 'PMSC'];				// Nur PMSC + MRQ Terms
@@ -416,7 +416,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 
 		foreach ($aUseContr AS $nContrKey => $aUseContrEntry)
 		{
-			if (($nContrKey == 0) ||								// Erstes Element 
+			if (($nContrKey == 0) ||								// Erstes Element
 				($aUseContrEntry == 'X'))							// 	+ leeres Element uebergehen
 				continue;
 
@@ -465,10 +465,10 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 
 			for ($nTermNr = 1; $nTermNr <= 4; $nTermNr++)
 			{
-				if ($aTerms[$nTermNr]['ButtonID'] == 4)				// Westafrica Term 
+				if ($aTerms[$nTermNr]['ButtonID'] == 4)				// Westafrica Term
 					continue;										// uebergehen
 
-				if (((is_countable($aTerms) ? count($aTerms) : 0) > 0) &&							// Button anzeigen, wenn Term vorhanden
+				if ((count($aTerms) > 0) &&							// Button anzeigen, wenn Term vorhanden
 					($aTerms[$nTermNr]['ID'] != ""))
 				{
 					HtmlMakeInputField("Terms".$nContrKey.".".$nTermNr,   "button", "button_border", $aTerms[$nTermNr]['ButtonText'], true, "", "", "onclick=\"javascript:ViewTerms('". $aTerms[$nTermNr]['path'] ."', '". $aTerms[$nTermNr]['filename'] ."');\"", 2, "class='ohne_rahmen'");
@@ -508,7 +508,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 //---
 //- Uploaded Files
 //---
-	if ((is_countable($aUplFile) ? count($aUplFile) : 0) > 0)										// Upload File Daten vorhanden ?
+	if (count($aUplFile) > 0)										// Upload File Daten vorhanden ?
 	{
 		$sPath = "uploads/Pricing/";								// Path festlegen
 
@@ -518,7 +518,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 
 			if ($UplFileKey == 1)									// Vor erstem File das Label setzen
 				HtmlMakeLabel("Uploaded Files:", "ohne_rahmen text_bold", "", 2);	// Labe anzeigen
-			else 
+			else
 				HtmlLeerTd(2, "ohne_rahmen");						// Leeres Tab
 
 			$nFileOk = ($aUplFileEntry['Approved'] == 1 || $sRoleID == CLIENT_MRQ ) ? true : false;	// Nur Approved anzeigen lassen
@@ -585,7 +585,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlLeerTd(2, "ohne_rahmen");									// Leere Tabs
 	HtmlMakeLabel("Transit Prices are calculated on a basis of ", "ohne_rahmen text_norm", "", 2);		// Headline
-	$sButtonText = ""; 
+	$sButtonText = "";
 	$nTage = $aPricing[$nDefIdx]['SecTeamPriceUp2Days'] != "" ? $aPricing[$nDefIdx]['SecTeamPriceUp2Days'] : "";	//$nDays;
 	HtmlMakeInputField("SecTeamPriceUp2Days", "text", "text_bold", $nTage, $sReadOnly, "text-align:right;", "tabindex='". ++$nTabIndex ."' size='2' maxlength='4'", "onchange=\"Punkt2Komma(this);CheckUp2Days(this);\"", 2, "class='ohne_rahmen text_norm'", "days".$sButtonText);
 	HtmlMakeLabel("USD", "ohne_rahmen text_norm", "", 1);			// Currency
@@ -826,7 +826,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 0, 10);					// Leerzeile
 	HtmlTrOpen();													// TR Oeffnen
 	HtmlMakeLabel("Comment:", "ohne_rahmen text_bold", "", 2);		// Headline
-	$sComment = "All monetary amounts mentioned are in USD.<br>";	// Kommentartext 
+	$sComment = "All monetary amounts mentioned are in USD.<br>";	// Kommentartext
 	HtmlMakeLabel($sComment, "ohne_rahmen text_norm", "", 8);		// Headline
 	HtmlTrClose();													// TR Schliessen
 

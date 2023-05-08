@@ -88,7 +88,7 @@ isset($_POST['Comment']) 	 && $_POST['Comment'] 		!= ""	? $sComment			= SecureIn
 isset($_POST['MailAdresse']) && $_POST['MailAdresse'] 	!= ""	? $sMailAdr			= SecureInput($_POST['MailAdresse']) : $sMailAdr 	 = "";
 
 //---
-//- Preview gibt Postdaten weiter 
+//- Preview gibt Postdaten weiter
 //---
 if ($bPdf == true)
 {
@@ -106,7 +106,7 @@ if ($bPdf == true)
 								<input type='hidden' name='nMail' 			value='". $nMail ."'>
 							</form>\n";
 	}
-	else 
+	else
 	{
 		$sBodyFunction = "	<BODY style='background-color:". $sBgColor .";' onload='document.autocert.submit()'>
 							<form action='ContractDetailsPdf.php?B=". $nMenuID ."&key=". $nCoId. "' name='autocert' method='post' target='_blank'>
@@ -119,7 +119,7 @@ if ($bPdf == true)
 								<input type='hidden' name='MailAdresse' 	value='". $sMailAdr ."'>
 								<input type='hidden' name='nMail' 			value='". $nMail ."'>
 							</form>\n";
-	}	
+	}
 }
 
 
@@ -159,7 +159,7 @@ HtmlFoot($sName);												// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -198,7 +198,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $
 
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "background-color:Gainsboro;";
-			else 
+			else
 				$sStyleFirst = "background-color: #FFFFFF; ";
 
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
@@ -347,7 +347,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Via Ports
 //---
-	if ((is_countable($aContractViaPorts) ? count($aContractViaPorts) : 0) > 0)								// Viaports vorhanden?
+	if (count($aContractViaPorts) > 0)								// Viaports vorhanden?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
@@ -373,7 +373,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Statements
 //---
-	if ((is_countable($aContractStatements) ? count($aContractStatements) : 0) > 0)							// Contract Statements vorhanden ?
+	if (count($aContractStatements) > 0)							// Contract Statements vorhanden ?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
@@ -416,7 +416,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 //---
 //- Terms
 //---
-	if ((is_countable($aContractTerms) ? count($aContractTerms) : 0) > 0)									// Contract Terms vorhanden ?
+	if (count($aContractTerms) > 0)									// Contract Terms vorhanden ?
 	{
 		HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);				// Leerzeile ausgeben (Abstand)
 		HtmlTrOpen();
@@ -469,7 +469,7 @@ function GetConcludedVesselsByCompanyId($nCompanyId)
 							c.IMO
 				FROM		Contracts		AS	c
 				WHERE		c.CompanyID = ". $nCompanyId ."
-							AND ConcludedBySo IS NOT NULL 
+							AND ConcludedBySo IS NOT NULL
 							AND ConcludedByPmsc IS NOT NULL
 				ORDER BY	c.VesselName
 			;";
@@ -498,28 +498,28 @@ function GetContracts($nCompanyId, $nImo)
 
 	$sWhereImo 		= $nImo 		!= 0 ? "AND c.IMO = '". $nImo ."'" 			: "";
 
-	$sSql = "	SELECT		c.ID 										AS ID 
-							, c.ContractID								AS ContractID 
+	$sSql = "	SELECT		c.ID 										AS ID
+							, c.ContractID								AS ContractID
 							, c.CompanyID								AS CompanyID
-							, c.VesselName								AS VesselName 
-							, lv.IMO									AS IMO 
-							, c.fk_pmsc									AS PmscID 
-							, lc2.Name									AS PmscName 
-							, cbd.BoardingPoint							AS BoardingPoint 
+							, c.VesselName								AS VesselName
+							, lv.IMO									AS IMO
+							, c.fk_pmsc									AS PmscID
+							, lc2.Name									AS PmscName
+							, cbd.BoardingPoint							AS BoardingPoint
 							, cbd.DropOffPoint							AS DropOffPoint
 							, DATE_FORMAT(cbd.BoardingEta, '%d.%m.%Y')	AS	BoardingEta
 							, DATE_FORMAT(cbd.DropOffEta, '%d.%m.%Y')	AS	DropOffEta
 
-				FROM		Contracts									AS c 
-				LEFT JOIN	lov_vessels									AS lv	ON	lv.IMO = c.IMO 
-				LEFT JOIN	lov_clients									AS lc	ON	lc.ID = c.CompanyID 
-				LEFT JOIN	lov_clients									AS lc2	ON	lc2.ID = c.fk_pmsc 
-				LEFT JOIN	ContractBoardingDropoff						AS cbd	ON	cbd.ContractRefID = c.ID 
-				WHERE		c.CompanyID = '". $nCompanyId ."' 
+				FROM		Contracts									AS c
+				LEFT JOIN	lov_vessels									AS lv	ON	lv.IMO = c.IMO
+				LEFT JOIN	lov_clients									AS lc	ON	lc.ID = c.CompanyID
+				LEFT JOIN	lov_clients									AS lc2	ON	lc2.ID = c.fk_pmsc
+				LEFT JOIN	ContractBoardingDropoff						AS cbd	ON	cbd.ContractRefID = c.ID
+				WHERE		c.CompanyID = '". $nCompanyId ."'
 							". $sWhereImo ."
-							AND ConcludedBySo IS NOT NULL 
+							AND ConcludedBySo IS NOT NULL
 							AND ConcludedByPmsc IS NOT NULL
-				ORDER BY	c.ID DESC 
+				ORDER BY	c.ID DESC
 			;";
 	//ProtocN("ContractDetailsMail: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	 = new db();

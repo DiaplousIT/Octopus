@@ -188,7 +188,7 @@
 
 
 //---
-//- Menu Eigener Daten-/Tabellenbereich 
+//- Menu Eigener Daten-/Tabellenbereich
 //---
         ContractPrintAuswahl($aBerechtigung, $nBerID, $nMenuID, $nContractRefId, $sRoleId, $nList, $nWaIoRegion);
 
@@ -263,9 +263,7 @@
                 $nTermId = $aContractData[$nDefIdx][$sTermFeldName];    // TermID ermitteln
                 $aTerms = $nTermId != "" ? GetTermsById($nTermId) : [];    // Meine Terms aus DB lesen
 
-                if ((is_countable($aTerms) ? count(
-                        $aTerms
-                    ) : 0) > 0)                                    // Term vorhanden
+                if (count($aTerms) > 0)                                    // Term vorhanden
                 {
                     $aFiles[] = $aTerms[$nDefIdx]['path'].$aTerms[$nDefIdx]['filename'];
                 }    // Term File uebernehmen
@@ -323,7 +321,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -355,7 +353,7 @@
         $nAnzTabs = 8;
         $nDefIdx = 1;
         $sTermFileName = "";
-//	$nType = 0;	
+//	$nType = 0;
 
         $nCtrWithoutPmsc = IsWithoutPmsc($sRoleId, 0, $nContractRefId);    // Mit / Ohne Pmsc Beteiligung
         //ProtocN("ContractPrint: nCtrWithoutPmsc", $nCtrWithoutPmsc, true, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -424,9 +422,7 @@
             $aTerms = GetTermsById($nTermId);                            // Meine Terms aus DB lesen
             //DebugArray($aTerms, "ContractPrint - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-            if ((is_countable($aTerms) ? count(
-                    $aTerms
-                ) : 0) > 0)                                        // Term vorhanden
+            if (count($aTerms) > 0)                                        // Term vorhanden
             {
                 HtmlTrOpen();                                            // TR oeffnen
                 HtmlMakeLabel($aTerms[$nDefIdx]['ButtonText'], "ohne_rahmen text_norm", "", 3);
@@ -545,18 +541,18 @@
 
         switch ($sKat) {
             case "GTM":
-                $sSql = "	SELECT		gt.ID 
-									, gt.UplFileName 							AS	UplFileName 
+                $sSql = "	SELECT		gt.ID
+									, gt.UplFileName 							AS	UplFileName
 									, gt.PathName 								AS	PathName
 									, DATE_FORMAT(gt.ActiveFrom, '%d.%m.%Y')	AS	ActiveFrom
 									, DATE_FORMAT(gt.ActiveFrom, '%Y%m%d')		AS	ActiveFromTest
 									, DATE_FORMAT(CURRENT_TIMESTAMP, '%Y%m%d')	AS	CurrentTest
 
 						FROM		GeneralTerms								AS	gt
-						INNER JOIN	(	SELECT 	MAX(ActiveFrom) 				AS	MaxActivFrom 
-										FROM 	GeneralTerms 
+						INNER JOIN	(	SELECT 	MAX(ActiveFrom) 				AS	MaxActivFrom
+										FROM 	GeneralTerms
 										WHERE 	Category = ".$nFileId."
-												AND ActiveFrom IS NOT NULL 
+												AND ActiveFrom IS NOT NULL
 												AND ValidFrom IS NOT NULL)		AS	p	ON gt.ActiveFrom = p.MaxActivFrom
 						WHERE 		Category = ".$nFileId."
 						LIMIT		1

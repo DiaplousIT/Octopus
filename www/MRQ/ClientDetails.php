@@ -753,7 +753,7 @@ function DisplayFields($aBerechtigung, $sMode, $nDsnr, $aDbData, $aDbFields, $aC
                             $aPmscDepot = GetDepotPmscName($aDbEntry['ID']);
                             //DebugArray($aPmscDepot, "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aPmscDepot", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-                            if ((is_countable($aPmscDepot) ? count($aPmscDepot) : 0) > 0)             // PMSC Depot vorhanden ?
+                            if (count($aPmscDepot) > 0)             // PMSC Depot vorhanden ?
                             {
                                 foreach ($aPmscDepot AS $aPmscDepotEntry)
                                 {
@@ -950,7 +950,7 @@ function xDisplayShareOfCommissions($nPmscId, $sRoleID, $bReadOnly, $nDefCommiss
     HtmlMakeInputField("ShareOfCommission", "text", "width_40px", myNumberFormat($nDefCommission, $nPostCurrency), $bReadOnly, "text-align:right;",  "", "", 1, "class='ohne_rahmen'", " %");
 
     if ($bReadOnly == false)
-        HtmlMakeInputField("AddCommissionButton", "button", "width_40px button_border", "add", true, "", "", "onclick=\"javascript:AddCommission(this, '". ((is_countable($aShComm) ? count($aShComm) : 0) + 2) ."');\"", 1, "class='ohne_rahmen'");
+        HtmlMakeInputField("AddCommissionButton", "button", "width_40px button_border", "add", true, "", "", "onclick=\"javascript:AddCommission(this, '". (count($aShComm) + 2) ."');\"", 1, "class='ohne_rahmen'");
     else
         HtmlLeerTd(($nMaxCol - 2), "ohne_rahmen");                  // Leere Tabs
     HtmlTrClose();                                                  // TR schliessen
@@ -1562,7 +1562,7 @@ function SaveMe($aPostData, $nDsnr, $sRoleID, $nUID, $sLogTable)
     //ProtocN("ClientDetails: count aPostData['LendPmscID']", count($aPostData['LendPmscID']), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
     //DebugArray($aPostData['DepotPmscID'], "ClientDetails - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData['DepotPmscID']", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
-    if ((is_countable($aPostData['DepotPmscID']) ? count($aPostData['DepotPmscID']) : 0) > 0)                       // Depot Daten vorhanden ?
+    if (count($aPostData['DepotPmscID']) > 0)                       // Depot Daten vorhanden ?
     {
         $sSql = "DELETE FROM PmscDeposit WHERE StammPmscID = ". $nDsnr .";";
         //ProtocN("ClientDetails: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);

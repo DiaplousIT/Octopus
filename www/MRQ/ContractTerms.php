@@ -235,7 +235,7 @@
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -292,7 +292,7 @@
 	$aContractTerms = GetContractTerms($nContractId);				// Contract Terms aus DB lesen
 	//DebugArray($aContractTerms, "ContractTerms - ContractTermsOut: aContractTerms");
 
-	$nAnzTerms = is_countable($aContractTerms) ? count($aContractTerms) : 0;							// Anzahl Contract Terms
+	$nAnzTerms = count($aContractTerms);							// Anzahl Contract Terms
 
 	echo "<TR><TD class='ohne_rahmen' style='width:100%;'>\n";
 	echo "<TABLE class='table' style='margin-top:10px;border:solid 1px;width:100%;'>\n";
@@ -401,7 +401,7 @@
             if (($nKey == 1) &&                                        // Nur beim ersten Term die Textbox anzeigen
                 ($nRole > 0))                                        // MRQ darf kein Text einstellen
             {
-                echo "<TD rowspan='".($nAnzTerms)."' style='vertical-align:top;text-align:center;border:1px solid;'> 
+                echo "<TD rowspan='".($nAnzTerms)."' style='vertical-align:top;text-align:center;border:1px solid;'>
 					<textarea name='newterm' id='newterm' ".$sNurLesen." cols='100' rows='10' wrap='soft'></textarea>";
                 echo "<BR><BR>\n";
                 if ($sNurLesen == "") {
@@ -592,7 +592,7 @@
 
             echo "<TR>\n";
             HtmlLeerTd($nAnzCols, "ohne_rahmen", "width:50%;");
-            echo "<TD style='vertical-align:top;text-align:center;border:1px solid;'> 
+            echo "<TD style='vertical-align:top;text-align:center;border:1px solid;'>
 						<textarea name='newterm' id='newterm' ".$sNurLesen." cols='100' rows='10' wrap='soft'>".$sContractText."</textarea>";
             echo "<BR><BR>\n";
 
@@ -633,7 +633,7 @@
 
         $sSql = "	SELECT		ConcludedByPmsc
 							, ConcludedBySo
-				FROM		Contracts 
+				FROM		Contracts
 				WHERE		ID = ".$nContractRefId."
 			;";
         //ProtocN("ContractTerms: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -818,7 +818,7 @@
             $sRoleId = CLIENT_PMSC;
         }
 
-        $sSql = "	INSERT INTO ContractTerms 
+        $sSql = "	INSERT INTO ContractTerms
 						(
 							ContractRefID,
 							ContractTermsText,

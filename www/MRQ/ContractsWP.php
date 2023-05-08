@@ -146,7 +146,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //-					(int)	 $nStatusFilter			- Status Filter			-
 //-					(string) $sDateFrom				- Datum von				-
 //-					(string) $sDateTo				- Datum bis				-
-//-					(string) $sDbOrder				- Sortierreihenfolge	- 
+//-					(string) $sDbOrder				- Sortierreihenfolge	-
 //-					(array)	 $aTmpArg				- Temp Arguments		-
 //- Ret-Values	:	keine (void)											-
 //- created		:	29.01.2018 - B. Fischer									-
@@ -170,7 +170,7 @@ function ContractsWPListenOut($aBerechtigung, $nBerID, $nMenuId, $sName, $sOrigi
 
 	MyOwnHtmlTabHeader($sName, $sOriginalFile, $nMenuId, $nReederId, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", true, false, false, [], 100, $nCols);
 
-	if ((is_countable($aListContracts) ? count($aListContracts) : 0) > 0)									// Daten gefunden
+	if (count($aListContracts) > 0)									// Daten gefunden
 	{
 		foreach($aListContracts AS $aDbEntry)						// Daten anzeigen
 		{
@@ -331,7 +331,7 @@ function MyGetListContracts($nList, $sRoleId, $nCompanyId, $aAccess4, $nReederId
 			break;
 
 		default:													// 0 = Transits
-			$sWhere .= " AND DeclinedBySo IS NULL 
+			$sWhere .= " AND DeclinedBySo IS NULL
 						 AND ConcludedBySo IS NOT NULL ";			// Declined nicht gesetzt, Concluded gesetzt in DB
 			break;
 	} // switch
