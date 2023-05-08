@@ -97,7 +97,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$nTextNormSize		= 10;										// Normale Schriftgroesse
 	$nTextLabelSize		= 12;										// Label Schriftgroesse
 	$sSchriftart		= "Times";									// Schriftart
-	$aAddPdf			= array();									// Additional PDF Files
+	$aAddPdf			= [];									// Additional PDF Files
 	$sTextViaPorts		= "";										// Via Ports Text String
 
 	$pdf->setProgName('PcaspIndividualWaiver');						// Prog.Name fuer Header / Footer setzen
@@ -117,7 +117,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //---
 	$sSmName 	= (trim($aContractDetails[$nDefIdx]['ShipCompany']) != "") ?  $aContractDetails[$nDefIdx]['ShipCompany'] : $aContractDetails[$nDefIdx]['SoName'];
 	$sPmscName	= trim($aContractDetails[$nDefIdx]['PmscName']);
-	
+
 	foreach ($aContractViaPorts AS $nContractViaPortsKey => $aContractViaPortsEntry)
 	{
 		if (($aContractViaPortsEntry['Port'] != "") &&				// Via Port nicht leer
@@ -127,7 +127,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 			$sTextViaPorts .= " ".$aContractViaPortsEntry['Port'].",";	// Port eintragen
 		}
 	} // foreach
-	
+
 	if ($sTextViaPorts != "")														// Wenn Viaports vorhanden
 		$sTextViaPorts = substr($sTextViaPorts, 0, strlen($sTextViaPorts) - 1);		// Letztes Komma wieder entfernen
 
@@ -176,7 +176,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 		$pdf->MultiCell(10, $pdf->nZeile, $i.".", 0, 'L', 0);
 		$sTmpTxt = "sTextBlock".$i;				// Variable erzeugen
 		$pdf->SetXY($nTab2, $nLine);
-		$pdf->MultiCell(0, $pdf->nZeile, $$sTmpTxt, 0, 'L', 0);
+		$pdf->MultiCell(0, $pdf->nZeile, ${$sTmpTxt}, 0, 'L', 0);
 		$pdf->SetY($pdf->GetY() + $pdf->nZeile);
 	} // for
 
@@ -248,7 +248,7 @@ function PrintPcaspIndividualWaiver($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 //-					 7.10.2014 - B. Fischer									-
 //-						- Passport (PDF / JPEG) als Add File				-
 //-					 9.10.2014 - B. Fischer									-
-//-						- Block Signed Waiver zugefuegt						- 
+//-						- Block Signed Waiver zugefuegt						-
 //-					 7.11.2014 - B. Fischer									-
 //-						- CV (Lebenslauf) eingebunden						-
 //-					 8.04.2019 - B. Fischer									-
@@ -264,7 +264,7 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$nTextNormSize		= 10;										// Normale Schriftgroesse
 	$nTextLabelSize		= 12;										// Label Schriftgroesse
 	$sSchriftart		= "Arial";									// Schriftart
-	$aAddPdf			= array();									// Additional PDF Files
+	$aAddPdf			= [];									// Additional PDF Files
 
 	$nTab2				=  80;
 	$nTab3				= 130;
@@ -286,16 +286,16 @@ function PrintPcaspMissionFolder($pdf, $nMfDsnr, $nPcaspId, $nContractRefId)
 	$aPcaspData = GetPcaspStammdaten(0, $nPcaspId);					// Immer Pcasp Stammdaten aus DB lesen
 	$nPmscId = $aPcaspData[$nDefIdx]['PmscID'];
 	$aMfData = GetPcaspMissionFolderDaten($nPcaspId, $nContractRefId);	// Immer Pcasp Mission Folder Daten aus DB lesen
-	$aPcaspPass = $aMissionDoku[$nDefIdx]['PassData'] == 1 ? GetPcaspPassportDaten($nPcaspId, $aMfData[$nDefIdx]['PcaspPass']) : array();	// Passdaten aus DB lesen
+	$aPcaspPass = $aMissionDoku[$nDefIdx]['PassData'] == 1 ? GetPcaspPassportDaten($nPcaspId, $aMfData[$nDefIdx]['PcaspPass']) : [];	// Passdaten aus DB lesen
 	$sUploadPath    = "uploads/Client/". $nPmscId ."/PCASP/";		// Upload Path
 	$sDocumentPath  = "Documents/Contracts/".$nContractRefId."/";	// Document Path
-	$aSmbDetails = $aMissionDoku[$nDefIdx]['SeamansBook'] == 1 ? GetPcaspSmbDetails($nPcaspId, 0) : array();		// SMD Daten aus DB lesen
-	$aSmCardDetails = $aMissionDoku[$nDefIdx]['SeamansCard'] == 1 ? GetPcaspSmCardDetails($nPcaspId, 0) : array();		// Seamans Card Daten aus DB lesen
-	$aPcaspVisaData = $aMissionDoku[$nDefIdx]['Visa'] == 1 ? GetPcaspVisaDetails($nPcaspId, 0, $aMfData[$nDefIdx]['PcaspPass']) : array();	// Pcasp Visa Daten aus DB lesen
-	$aPcaspVacData	= $aMissionDoku[$nDefIdx]['Vaccination'] == 1 ? GetPcaspVaccinationDetails($nPcaspId) : array();	// Pcasp Vaccination Daten aus DB lesen
-	$aDefQualiDetails = $aMissionDoku[$nDefIdx]['IntQuali'] == 1 ? GetPcaspFlagQualification($nPmscId, $nPcaspId, 1, 0) : array();	// international Quali
-	$aPcaspQualiData = $aMissionDoku[$nDefIdx]['Quali'] == 1 ? GetPcaspQualificationDetails($nPcaspId) : array();			// Pcasp Eigene Qualification Daten aus DB lesen
-	$aFlagReq = $aMissionDoku[$nDefIdx]['FlagRequest'] == 1 ? MyGetFlagstateReq() : array();						// Flag requests aus DB lesen
+	$aSmbDetails = $aMissionDoku[$nDefIdx]['SeamansBook'] == 1 ? GetPcaspSmbDetails($nPcaspId, 0) : [];		// SMD Daten aus DB lesen
+	$aSmCardDetails = $aMissionDoku[$nDefIdx]['SeamansCard'] == 1 ? GetPcaspSmCardDetails($nPcaspId, 0) : [];		// Seamans Card Daten aus DB lesen
+	$aPcaspVisaData = $aMissionDoku[$nDefIdx]['Visa'] == 1 ? GetPcaspVisaDetails($nPcaspId, 0, $aMfData[$nDefIdx]['PcaspPass']) : [];	// Pcasp Visa Daten aus DB lesen
+	$aPcaspVacData	= $aMissionDoku[$nDefIdx]['Vaccination'] == 1 ? GetPcaspVaccinationDetails($nPcaspId) : [];	// Pcasp Vaccination Daten aus DB lesen
+	$aDefQualiDetails = $aMissionDoku[$nDefIdx]['IntQuali'] == 1 ? GetPcaspFlagQualification($nPmscId, $nPcaspId, 1, 0) : [];	// international Quali
+	$aPcaspQualiData = $aMissionDoku[$nDefIdx]['Quali'] == 1 ? GetPcaspQualificationDetails($nPcaspId) : [];			// Pcasp Eigene Qualification Daten aus DB lesen
+	$aFlagReq = $aMissionDoku[$nDefIdx]['FlagRequest'] == 1 ? MyGetFlagstateReq() : [];						// Flag requests aus DB lesen
 
 
 //---
@@ -590,7 +590,7 @@ function GetPcaspMissionFolderDaten($nPcaspId, $nContractRefId)
 	$aMfData	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aMfData;	
+	return $aMfData;
 } // GetPcaspMissionFolderDaten()
 
 
@@ -609,18 +609,18 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 	$sSelPassNr 	= $nPassId == 1 ? "PassportNumber"	: "PassportNumber2";
 	$sSelPassFile	= $nPassId == 1 ? "PassFileName"	: "Pass2FileName";
 	$sSelPassPlace	= $nPassId == 1 ? "PlaceIssued"		: "PlaceIssued2";
-	$sSelPassIssued	= $nPassId == 1 ? "DATE_FORMAT(PassDateIssued, '%d.%m.%Y')"	: "DATE_FORMAT(PassDateIssued2, '%d.%m.%Y')"; 
+	$sSelPassIssued	= $nPassId == 1 ? "DATE_FORMAT(PassDateIssued, '%d.%m.%Y')"	: "DATE_FORMAT(PassDateIssued2, '%d.%m.%Y')";
 	$sSelPassValid	= $nPassId == 1 ? "DATE_FORMAT(PassValidUntil, '%d.%m.%Y')"	: "DATE_FORMAT(PassValidUntil2, '%d.%m.%Y')";
-	
+
 	$sSql	= 	"	SELECT		". $sSelPassNr ."		AS PassportNumber
 								, ". $sSelPassIssued ." AS PassDateIssued
 								, ". $sSelPassValid ."	AS PassValidUntil
 								, ". $sSelPassFile ."	AS PassFileName
 								, ". $sSelPassPlace ."	AS PlaceIssued
-								
+
 					FROM		PcaspStammdaten
 					WHERE		ID = ". $nPcaspId ."
-				;";	
+				;";
 	//ProtocN("PrintMissionFolder: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
 	$db  		= new db();
 	$aPcaspPass	= $db->GetDBAssoc($sSql);
@@ -646,27 +646,27 @@ function GetPcaspPassportDaten($nPcaspId, $nPassId)
 //-						- Verzeichnis anlegen, wenn noch nicht vorhanden	-
 //---------------------------------------------------------------------------
 
-function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId = 0, $sMfWeaponId = 0, $sFileName = "", $bSaveFlag = false) 
+function zeigePdf($pdf, $sMailEmpfaenger = "", $nContractRefId = 0, $sMfPcaspId = 0, $sMfWeaponId = 0, $sFileName = "", $bSaveFlag = false)
 {
 	$sSaveFileName = "";
 
 	if ($bSaveFlag == true)
 	{
 		$sSavePathName = "Documents/Contracts/".$nContractRefId."/";	// Pfad erzeugen
-		
+
 		if (!is_dir($sSavePathName))									// Wenn Verzeichnis noch nicht vorhanden ...
 		{
 			if (!mkdir($sSavePathName, 0777, true))						// ... anlegen, rekursiv
 				ProtocN("PrintMissionFolder: mkdir Err. SavePathName", $sSavePathName, false, __FUNCTION__, __LINE__, "Err.log");
 		}
-		
+
 
 		if ($sMfPcaspId > 0)											// Pcasp File ?
 			$sSaveFileName = "MF_". $sMfPcaspId .".pdf";				// Filename erzeugen
 		elseif ($sMfWeaponId > 0)										// Weapon File ?
 			$sSaveFileName = "MF_W_". $sMfWeaponId .".pdf";				// Filename erzeugen
 
-		$sFileName = $sSavePathName.$sSaveFileName;						// Pfad + Filename 
+		$sFileName = $sSavePathName.$sSaveFileName;						// Pfad + Filename
 		$pdf->Output($sFileName, 'F');									// File speichern
 	}
 	else

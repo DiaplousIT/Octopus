@@ -93,9 +93,9 @@ clearstatcache();													// Cache loeschen
 //---
 $sJs =  "
 
-			function perform(key, nReederId, mode)	
+			function perform(key, nReederId, mode)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'save':
 					case 'edit':
@@ -157,8 +157,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOriginalFile, $sRoleID, $sDsId, $nReederID, $nAktivFilter)
 {
-	$aColumnheader	= array("Name",				"Town",		"ZipCode",	"Street",	"Country",	"Contact",	"Phone",	"Email",	"Active");
-	$aDbFields		= array("ChartererName",	"Town",		"ZipCode",	"Street",	"Country",	"Contact",	"TelNr",	"Email",	"Aktiv");
+    $nZeile = 0;
+	$sStyle = null;
+    $aColumnheader	= ["Name", "Town", "ZipCode", "Street", "Country", "Contact", "Phone", "Email", "Active"];
+	$aDbFields		= ["ChartererName", "Town", "ZipCode", "Street", "Country", "Contact", "TelNr", "Email", "Aktiv"];
 	$bEditMode 		= $sMode == "edit" ? true : false;				// Edit Modus
 
 	$aCharterer = GetCharterer($nReederID, $nAktivFilter);			// Charterer Daten einlesen
@@ -236,7 +238,7 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 						HtmlMakeInputField($sFn, $sType, "", $sText, false, "", $sChk, "", 1, "class='ohne_rahmen' style='". $sStyle ."'");
 					}
 					else
-					{ 
+					{
 						if ($bCheckBox == true)						// Checkbox ?
 							$sText == "1" ? $sText = "<img src='images/checkbox_checked.jpg' border=0>" : $sText = "<img src='images/checkbox_unchecked.jpg' border=0>";
 
@@ -255,7 +257,7 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 			}
 			else
 				HtmlLeerTd(2, "ohne_rahmen", $sStyle);				// Leeres Feld
-					
+
 			HtmlMakeInputField("reeder", "hidden", "", $nReederID, true, "", "", "", 1);	// Reeder ID merken
 
 			$nZeile++;												// Zeilenzaehler erhoehen
@@ -281,7 +283,8 @@ function ChartererOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigi
 
 function ChartererSave($aPostData, $nDsId)
 {
-	global $bSqlExecAUS;
+	$sMsg = null;
+    global $bSqlExecAUS;
 	$sMg = "";
 
 	if ($bSqlExecAUS == true)
@@ -321,7 +324,7 @@ function ChartererSave($aPostData, $nDsId)
 	else															// Neu Anlegen - Insert
 	{
 		$sSql = "INSERT INTO Charterer
-							(	
+							(
 								  ClientID
 								, ChartererName
 								, Town
@@ -333,7 +336,7 @@ function ChartererSave($aPostData, $nDsId)
 								, Email
 								, Aktiv
 							)
-					VALUES 	(	
+					VALUES 	(
 								  ". $nReederId ."
 								, '". $sChartererName ."'
 								, '". $sTown ."'
@@ -404,7 +407,7 @@ function SelectReeder($nMenuID, $nReederID, $sRoleID, $sOriginalFile)
 	foreach ($aDatas AS $aData)
 	{
 		$sSelect = ($nReederID == $aData['ID']) ? " selected" : "";
-		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities($aData['Name']) ."</OPTION>\n";
+		echo "<OPTION value='". $aData['ID'] ."' ". $sSelect ."> ". htmlentities((string) $aData['Name']) ."</OPTION>\n";
 	} // foreach
 	echo "</select>\n";
 

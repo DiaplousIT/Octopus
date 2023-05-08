@@ -50,4 +50,3 @@ class FilterASCIIHexDecode
         return current(unpack('H*', $data)) . ($leaveEOD ? '' : '>');
     }
 }
-?>

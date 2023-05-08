@@ -85,7 +85,7 @@ if ($sRoleID != CLIENT_MRQ)											// Nur MRQ darf hier rein
 //---
  isset($_GET['rid'])	&& $_GET['rid'] 	!= ""	? $sReminderId		= $_GET['rid']		: $sReminderId = 0;
 
- 
+
 switch ($sMode)
 {
 	case "create":
@@ -111,9 +111,9 @@ switch ($sMode)
 //---
 $sJs =  "
 
-			function Perform(mode, nId)	
+			function Perform(mode, nId)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'close':
 						window.close();
@@ -143,11 +143,11 @@ $sJs =  "
 			function OpenWindowShowFile(sReminderFile, nContractRefId, nKey)
 			{
 				var nFix = (nFix == null) ? 0 : nFix;		// es gibt in JS kein default, deshalb hier setzen, wenn nicht uebergeben
-			
+
 				//alert('OpenWindowShowFile - sInvoiceFileName=('+sInvoiceFileName+'), nContractRefId=('+nContractRefId+'), nKey=('+nKey+'), nFix=('+nFix+')');
 				window.open('ShowPdfFile.php?B=". $nMenuID ."&f='+sReminderFile+'&key='+nContractRefId+'&i='+nKey+'&Fix=1', 'ShowFile','left=80,width=1240,height=890,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');
 			} // OpenWindowShowFile()
-		
+
 		";
 
 
@@ -201,8 +201,8 @@ function ReminderOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sMode, $sOrigin
 {
 	global $nPostCurrency;
 
-	$aColumnheader	= array("Reminder Date",	"Send Date",	"");
-	$aDbFields		= array("ReminderDate",		"SendDate",		"View");
+	$aColumnheader	= ["Reminder Date", "Send Date", ""];
+	$aDbFields		= ["ReminderDate", "SendDate", "View"];
 
 	$aReminders = GetReminder($nContractRefId, $nInvoiceId);
 	//DebugArray($aReminders, "Reminder - ". __FUNCTION__ ." - ". __LINE__ ." - aReminders", DEBUG_LOGFILE);	// Debugausgabe des Arrays
@@ -314,13 +314,13 @@ function CreateReminder($nInvoiceId, $nContractRefId)
 								)
 			;";
 	//ProtocN("Reminder: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
-	
+
 	if ($bSqlExecAUS == false)
 	{
 		$db 		= new db();
 		$aDbResult	= $db->execute($sSql);
 		unset($db);
-	
+
 		if ($aDbResult == false)
 		{
 			ProtocN("Reminder: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
@@ -347,7 +347,7 @@ function CreateReminder($nInvoiceId, $nContractRefId)
 function GetInvoiceFilename($nInvoiceId, $nContractRefId)
 {
 	$sInvoiceFilename = "";
-	
+
 	$sSql = "	SELECT	i.FilenameSo
 				FROM	InvoiceFinal	AS i
 				WHERE	i.ID = ". $nInvoiceId ."
@@ -407,7 +407,7 @@ function GetReminder($nContractRefId, $nInvoiceId)
 function GetReminderFilename($nReminderId, $nInvoiceId, $nContractRefId)
 {
 	$sReminderFilename = "";
-	
+
 	$sSql = "	SELECT	r.ReminderFile
 				FROM	Reminder	AS r
 				WHERE	r.ID = ". $nReminderId ."
@@ -498,8 +498,8 @@ function SendReminder($nReminderId, $nInvoiceId, $nContractRefId, $sRoleID)
 	$sReminderFilename = GetReminderFilename($nReminderId, $nInvoiceId, $nContractRefId);
 	$sInvoiceFilename  = GetInvoiceFilename($nInvoiceId, $nContractRefId);
 
-	$aAddArgs					= array();							// Argumentenarray anlegen
-	$aAddArgs['Attachment']		= array();							// Attachment Array in Argumentenarray anlegen
+	$aAddArgs					= [];							// Argumentenarray anlegen
+	$aAddArgs['Attachment']		= [];							// Attachment Array in Argumentenarray anlegen
 	$aAddArgs['Attachment'][]	= $sPath.'/'.$sReminderFilename;	// Reminder -> Attachment
 	$aAddArgs['Attachment'][]	= $sPath.'/'.$sInvoiceFilename;		// Invoice -> Attachment
 	$aAddArgs['InvoiceId']		= $nInvoiceId;						// Invoice Id -> array

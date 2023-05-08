@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 //---------------------------------------------------------------------------
 //- Name	:	function.php												-
@@ -661,7 +661,7 @@ GetUserNameById();
 GetUserRoleByUserId();
 GetWeaponSN();
 GetWerbungByRole();
-HtmlBody();	
+HtmlBody();
 HtmlBodyFoot();
 HtmlEmptyTabColums();
 HtmlFoot();
@@ -718,7 +718,7 @@ ZipFile();
 
 //---
 //- LIB Funktionen ----------------------------------------
-//--- 
+//---
 
 
 
@@ -737,8 +737,8 @@ ZipFile();
 function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 {
 	$nDefIdx		= 1;											// Default Index
-	$aEmailData		= array();										// eMail Data Array
-	$aAccEmailData	= array();										// Access eMail Data Array
+	$aEmailData		= [];										// eMail Data Array
+	$aAccEmailData	= [];										// Access eMail Data Array
 	$sSql	 		= "	SELECT 		c.IMO			AS	IMO
 									, c.CompanyID	AS	CompanyID
             						, v.ID			AS	VesselID
@@ -769,10 +769,10 @@ function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 	if ($aAccEmailData[$nDefIdx]['eMailAlertCopy'] != "")			// eMail Adresse vorhanden
 	{
 		$sEmailAdr = trim($sEmailAdr);								// Fuehrende und Folgende Blanks entfernen
-	
+
 		if (($nPos = strrpos($sEmailAdr, ';', -1)) != (strlen($sEmailAdr) - 1))	// Letztes Zeichen kein ;
 			$sEmailAdr .= ";";													// ; anhaengen
-	
+
 		$sEmailAdr	.= $aAccEmailData[$nDefIdx]['eMailAlertCopy'];	// Alert Copy Empfaenger anhaengen
 	}
 
@@ -798,17 +798,17 @@ function AddAlertEmailCopyTo($sEmailAdr, $nContrRefId)
 //-						- $bOnlyDay zugefuegt								-
 //---------------------------------------------------------------------------
 
-function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDropOffTime, $aGmtTimes = array(), $bOnlyDay = false)
+function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDropOffTime, $aGmtTimes = [], $bOnlyDay = false)
 {
 	$nDeb = 0;
-	$aOnBoardTime = array();
-	
+	$aOnBoardTime = [];
+
 	if ($nDeb == 1)
 	{
 		printf("sBoardingDate=(%s), sBoardingTime=(%s), BoardingGMT=(%s)<br>\n", $sBoardingDate, $sBoardingTime, $aGmtTimes['GmtBoarding']);
 		printf("sDropOffDate=(%s), sDropOffTime=(%s), BoardingGMT=(%s)<br><br>\n", $sDropOffDate, $sDropOffTime, $aGmtTimes['GmtDropoff']);
 	}
-	
+
 	$sDropOffTime  = $sDropOffTime  == "" ? "00:00" : $sDropOffTime;
 	$sBoardingTime = $sBoardingTime == "" ? "00:00" : $sBoardingTime;
 
@@ -840,7 +840,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 
 	$sDiff = $sDropOffMk - $sBoardingMk;									// Differenz
 
-	$aDiffTime = DiffTime($sDiff);											// Differenz in Std + Min zerlegen 
+	$aDiffTime = DiffTime($sDiff);											// Differenz in Std + Min zerlegen
 
 	if ($nDeb == 1)
 		DebugArray($aDiffTime, "aDiffTime");
@@ -851,7 +851,7 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 		$aOnBoardTime['Std'] = $aDiffTime['std'] + ($aDiffTime['tag'] * 24);	// Array mit Std fuellen
 		$aOnBoardTime['Tag'] = 0;
 	}
-	else																	// OnBoard Time nur in Tage 
+	else																	// OnBoard Time nur in Tage
 	{
 		$aOnBoardTime['Tag'] = $aDiffTime['tag'];							// Array mit Tage fuellen
 	}
@@ -876,18 +876,21 @@ function CalculateTimeDiff($sBoardingDate, $sBoardingTime, $sDropOffDate, $sDrop
 
 function ChangeDegreeSign($sString)
 {
-	$sDegreeHtml = "&deg;";
+	$sTxta = null;
+ $sTxtb = null;
+ $sTxtc = null;
+ $sDegreeHtml = "&deg;";
 
-	for ($nPos = 0; $nPos < strlen($sString); $nPos++)
+	for ($nPos = 0; $nPos < strlen((string) $sString); $nPos++)
 	{
-		$byte = substr($sString, $nPos);
+		$byte = substr((string) $sString, $nPos);
 
 		if ((ord($byte) == 194) &&
-			(ord(substr($sString, ($nPos + 1))) == 176))
+			(ord(substr((string) $sString, ($nPos + 1))) == 176))
 		{
-			$sTxta = substr($sString, 0, $nPos);
+			$sTxta = substr((string) $sString, 0, $nPos);
 			$sTxtb = $sDegreeHtml;
-			$sTxtc = substr($sString, ($nPos + 2));
+			$sTxtc = substr((string) $sString, ($nPos + 2));
 			$nPos++;
 		}
 	} // for
@@ -910,10 +913,10 @@ function ChangeDegreeSign($sString)
 
 function CheckTmpSession()
 {
-	if (!isset($_SESSION['look_this'])) 
+	if (!isset($_SESSION['look_this']))
 		header("Location:login.php");
 
-	if ($_SESSION['look_this'] != "9tXci.!42MRQ") 
+	if ($_SESSION['look_this'] != "9tXci.!42MRQ")
 		header("Location:login.php");
 
 	$_SESSION['whoiswho'] = GetUserLoginNameById($_SESSION['myid']);
@@ -934,21 +937,22 @@ function CheckTmpSession()
 //- change		:	 														-
 //---------------------------------------------------------------------------
 
-function CheckSession() 
+function CheckSession()
 {
-	$nDefIdx = 1;
+	session_start();
+    $nDefIdx = 1;
 
-	if (!isset($_SESSION['look_this'])) 
+	if (!isset($_SESSION['look_this']))
 	{
 		header("Location:login.php");
 	}
 
-	if ($_SESSION['look_this'] != "9tXci.!42MRQ") 
+	if ($_SESSION['look_this'] != "9tXci.!42MRQ")
 	{
 		header("Location:login.php");
 	}
 
-	if (!isset($_SESSION['whoiswho'])) 
+	if (!isset($_SESSION['whoiswho']))
 	{
 		header("Location:login.php");
 	}
@@ -959,7 +963,7 @@ function CheckSession()
 //---
 	$sSql = "	SELECT 	User_ID,
 						position
-				FROM 	lov_user 
+				FROM 	lov_user
 				WHERE 	LoginName='". $_SESSION['whoiswho'] ."';";
 	$db 	= new db();
 	$aData	= $db->GetDBAssoc($sSql);
@@ -973,8 +977,8 @@ function CheckSession()
 	$_SESSION['UID']		= $aData[$nDefIdx]['User_ID'];
 	$_SESSION['Group']		= $aData[$nDefIdx]['position'];
 
-	$sSql = "	SELECT 		b.* 
-				FROM 		Berechtigungen AS b 
+	$sSql = "	SELECT 		b.*
+				FROM 		Berechtigungen AS b
 				LEFT JOIN	lov_user AS u ON LoginName = '". $_SESSION['whoiswho'] ."'
 				WHERE 		b.UserID=u.User_ID
 				ORDER BY	MenuID
@@ -1000,8 +1004,8 @@ function CheckSession()
 
 function ConvertCR2HtmlCR($sText)
 {
-	$aOrder = (array("\r\n", "\n", "\r"));					// Filterarray mit Zeilenumbruechen erzeugen
-	$sText = str_replace($aOrder, "<BR>", $sText);			// Zeilenumbrueche in HTML Format umsetzen
+	$aOrder = (["\r\n", "\n", "\r"]);					// Filterarray mit Zeilenumbruechen erzeugen
+	$sText = str_replace($aOrder, "<BR>", (string) $sText);			// Zeilenumbrueche in HTML Format umsetzen
 	return $sText;
 } // ConvertCR2HtmlCR()
 
@@ -1020,8 +1024,8 @@ function ConvertCR2HtmlCR($sText)
 
 function ConvertCR2JsCR($sText)
 {
-	$aOrder = (array("\r\n", "\n", "\r"));					// Filterarray mit Zeilenumbruechen erzeugen
-	$sText = str_replace($aOrder, "\\n", $sText);			// Zeilenumbrueche in JS Format umsetzen
+	$aOrder = (["\r\n", "\n", "\r"]);					// Filterarray mit Zeilenumbruechen erzeugen
+	$sText = str_replace($aOrder, "\\n", (string) $sText);			// Zeilenumbrueche in JS Format umsetzen
 	return $sText;
 } // ConvertCR2JsCR()
 
@@ -1037,8 +1041,8 @@ function ConvertCR2JsCR($sText)
 
 function ConvertStr($sText)
 {
-	$aOrder = (array("'", "\""));							// Filterarray erzeugen
-	$sText = str_replace($aOrder, '', $sText);				// Zeichen loeschen
+	$aOrder = (["'", "\""]);							// Filterarray erzeugen
+	$sText = str_replace($aOrder, '', (string) $sText);				// Zeichen loeschen
 	return $sText;
 } // ConvertStr()
 
@@ -1057,8 +1061,8 @@ function ConvertStr($sText)
 
 function ConvertStr2JsStr($sText)
 {
-	$aOrder = (array("'", "\""));							// Filterarray erzeugen
-	$sText = str_replace($aOrder, '', $sText);				// Zeichen loeschen
+	$aOrder = (["'", "\""]);							// Filterarray erzeugen
+	$sText = str_replace($aOrder, '', (string) $sText);				// Zeichen loeschen
 	return $sText;
 } // ConvertStr2JsStr()
 
@@ -1074,8 +1078,8 @@ function ConvertStr2JsStr($sText)
 
 function CorrectPathName($sPath)
 {
-	$nLen = strlen($sPath);
-	$nPos = strripos($sPath,"/") + 1;
+	$nLen = strlen((string) $sPath);
+	$nPos = strripos((string) $sPath,"/") + 1;
 
 	if ($nLen != $nPos)
 		$sPath .= "/";
@@ -1099,7 +1103,8 @@ function CorrectPathName($sPath)
 
 function CreateTimestamp($sDate, $sTime, $nGmtDiff)
 {
-	if ($sDate == "")												// Wenn kein Datum angegeben
+	$aTimeStamp = [];
+ if ($sDate == "")												// Wenn kein Datum angegeben
 		return false;												// 		mit Fehler zurueck
 
 	$aDate = explode(".", $sDate, 3);								// Datumstring zerlegen
@@ -1129,7 +1134,8 @@ function CreateTimestamp($sDate, $sTime, $nGmtDiff)
 
 function CreateTimestampPlusDays($sDate, $sTime, $nGmtDiff, $nPlusDays = 0)
 {
-	if ($sDate == "")												// Wenn kein Datum angegeben
+	$aTimeStamp = [];
+ if ($sDate == "")												// Wenn kein Datum angegeben
 		return false;												// 		mit Fehler zurueck
 
 	$aDate = explode(".", $sDate, 3);								// Datumstring zerlegen
@@ -1137,7 +1143,7 @@ function CreateTimestampPlusDays($sDate, $sTime, $nGmtDiff, $nPlusDays = 0)
 	$nTestMESZ = date('I', mktime($aTime[0], $aTime[1], 0, $aDate[1], ($aDate[0] + $nPlusDays), $aDate[2]));
 	$nMESZ = $nTestMESZ == 1 ? 0 : $nTestMESZ;
 	$nGmtDiffSekunden = (($nGmtDiff * 60) * 60);											// Differenz in Sek
-	$sMkTime = mktime($aTime[0], $aTime[1], 0, $aDate[1], ($aDate[0] + $nPlusDays), $aDate[2], $nMESZ);		// Date + Time Timestamp umwandeln
+	$sMkTime = mktime($aTime[0], $aTime[1], 0, $aDate[1], ($aDate[0] + $nPlusDays), $aDate[2]);		// Date + Time Timestamp umwandeln
 	$aTimeStamp['Time'] = $sMkTime;									// Date + Time in Array
 	$aTimeStamp['Diff'] = $nGmtDiffSekunden;						// Differenz in Array
 	return $aTimeStamp;												// Array zurueck
@@ -1159,10 +1165,10 @@ function CreateTimestampPlusDays($sDate, $sTime, $nGmtDiff, $nPlusDays = 0)
 
 function Date2SearchDate($sDate)
 {
-	$aDatum = preg_split('/[\:\.\-\/]+/', $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
+	$aDatum = preg_split('/[\:\.\-\/]+/', (string) $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
 	$sSearchDate = $aDatum[2].$aDatum[1].$aDatum[0];
-	
-	return $sSearchDate;	
+
+	return $sSearchDate;
 } // Date2SearchDate()
 
 
@@ -1202,13 +1208,13 @@ function DeleteDoubleEmailAdr($sEmailAdrs)
 //---------------------------------------------------------------------------
 
 function DiffTime($sTimestamp)
-{  
+{
 	$sTag  = floor($sTimestamp / (3600 * 24));						// Berechnung Tage
 	$sStd  = floor($sTimestamp / 3600 % 24);						// Berechnung Stunden
 	$sMin  = floor($sTimestamp / 60 % 60);							// Berechnung Minuten
 	$sSek  = floor($sTimestamp % 60);								// Berechnung Sekunden
 
-	return array("sek"=>$sSek,"min"=>$sMin,"std"=>$sStd,"tag"=>$sTag);	// Als Array zurueck
+	return ["sek"=>$sSek, "min"=>$sMin, "std"=>$sStd, "tag"=>$sTag];	// Als Array zurueck
 } // DiffTime()
 
 
@@ -1232,8 +1238,8 @@ function ExistFinalInvoice($nContractRefId)
 {
 	$sFinalInvoiceId = "";
 	$sSql	= " SELECT 		ID
-							, PartialBillNr 
-				FROM 		InvoiceFinal 
+							, PartialBillNr
+				FROM 		InvoiceFinal
 				WHERE 		ContractRefID = ". $nContractRefId ."
 							AND Canceled IS NULL
 							AND Storno = 0
@@ -1262,7 +1268,7 @@ function ExistFinalInvoice($nContractRefId)
 function ExistMissionFolder($nContractRefId)
 {
 	$sAnzMissionFolder = "";
-	
+
 	$sSql = "	SELECT	COUNT(ID)	AS Anz
 				FROM	ContractMissionFolder
 				WHERE	ContractRefID = ". $nContractRefId ."
@@ -1289,7 +1295,7 @@ function ExistMissionFolder($nContractRefId)
 function ExistPostReports($nContractRefId)
 {
 	$sAnzPostReports = "";
-	
+
 	$sSql = "	SELECT	COUNT(ID)	AS Anz
 				FROM	ContractPostReports
 				WHERE	ContractRefID = ". $nContractRefId ."
@@ -1316,9 +1322,9 @@ function ExistPostReports($nContractRefId)
 function ExistTempAccess($nContractRefId)
 {
 	$sAnzTempAccess = "";
-	
+
 	$sSql = "	SELECT 	COUNT(ID)	AS Anz
-				FROM 	ContractShowLogin 
+				FROM 	ContractShowLogin
 				WHERE 	ContractRefID = ". $nContractRefId ."
 	";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -1343,17 +1349,17 @@ function ExistTempAccess($nContractRefId)
 function ExistValidFlagstateReg($nClientId)
 {
 	$sAktDate  = date('Ymd');										// Aktuelles Datum
-	
-	$sSql = "	SELECT		fsr.ID 
-				FROM		FlagStateReg			AS fsr 
-				WHERE		fsr.ClientID = ". $nClientId ." 
+
+	$sSql = "	SELECT		fsr.ID
+				FROM		FlagStateReg			AS fsr
+				WHERE		fsr.ClientID = ". $nClientId ."
 							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	$db = new db();
 	$aDummy = $db->execute($sSql);
-	
+
 	$nAnz = $db->num_rows();										// Passenden Datenbankeintrag gefunden
 	unset($db);
 
@@ -1435,6 +1441,10 @@ function FlagStateRegNeeded($nFlagId)
 
 function GetAccess4($nCompanyId)
 {
+	if ($nCompanyId == null)
+	{
+		return null;
+	}
 	$sSql = "	SELECT		DISTINCT
 							fk_client
 							, fk_vessel
@@ -1480,7 +1490,7 @@ function GetAlertEmailCopyAdress($nCompanyId, $nVesselId)
 //---------------------------------------------------------------------------
 //- Name		:   GetAllPricingsByContractRefId							-
 //- Descript	:   Alle Preise der Proposals eines Contracts auslesen		-
-//- Args		:	(int)	 $nContractRefId	- Contract Ref ID			-	
+//- Args		:	(int)	 $nContractRefId	- Contract Ref ID			-
 //- Ret-Values	:   (array)	 $aPricingSum		- Pricing Details			-
 //- created		:   22.06.2015 - Bernd Fischer								-
 //- change		:															-
@@ -1500,7 +1510,7 @@ function GetAllPricingsByContractRefId($nContractRefId)
 	$db  			= new db();
 	$aPricingSum	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aPricingSum;
 } // GetAllPricingsByContractRefId()
 
@@ -1508,7 +1518,7 @@ function GetAllPricingsByContractRefId($nContractRefId)
 //---------------------------------------------------------------------------
 //- Name		:   GetAnzahlFalseLogins									-
 //- Descript	:   Anzahl der Fehlerhaften Logins aus DB abfragen			-
-//- Args		:	(void) keine											-	
+//- Args		:	(void) keine											-
 //- Ret-Values	:   (void) keine											-
 //- created		:   17.07.2009 - Bernd Fischer								-
 //- change		:															-
@@ -1536,7 +1546,7 @@ function GetAnzahlFalseLogins()
 
 function GetAnzPricingDetails($nCDBID)
 {
-	$aPricings = array();
+	$aPricings = [];
 
 	$sSql 		= "	SELECT ID, ContractRefID FROM ContractPricing WHERE ContractRefID = ". $nCDBID ." ORDER BY ID;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -1562,7 +1572,7 @@ function GetAnzPricingDetails($nCDBID)
 function GetBestPrice($nSCNo, $nContrRefId)
 {
 	$sBestPrice = "";
-	
+
 	$sAddWhere = $nSCNo == 0 ? "ID = ". $nContrRefId ."" : "SCNo = ". $nSCNo ."";
 
 	$sSql = "	SELECT 	MIN(GrandTotal)
@@ -1601,9 +1611,9 @@ function GetBerechtigungsID($aBerechtigung, $nMenuID)
 	{
 		foreach ($aAuth AS $sKey => $sValue)
 		{
- 			if (($sKey == "MenuID") && 
+ 			if (($sKey == "MenuID") &&
  				($nMenuID == $sValue) &&
- 				($aAuth[Activ] == 1))
+ 				($aAuth['Activ'] == 1))
 			{
 				return $nBerKey;
 			}
@@ -1626,7 +1636,8 @@ function GetBerechtigungsID($aBerechtigung, $nMenuID)
 
 function GetCharterer($nReederID, $nAktivFilter = 0)
 {
-	switch ($nAktivFilter)
+	$sAddWhere = null;
+ switch ($nAktivFilter)
 	{
 		case 0: 														// all
 			break;
@@ -1669,10 +1680,8 @@ function GetCharterer($nReederID, $nAktivFilter = 0)
 
 function GetChartererById($nChartererID, $nGuardconBox3Typ, $nGuardconBox3ID)
 {
-	switch ($nGuardconBox3Typ)
-	{
-		case 2:														// Daten kommen aus Alt Guardcon Box 3 Daten
-			$sSql = "	SELECT		Box3NameLine1			AS ChartererName
+	$sSql = match ($nGuardconBox3Typ) {
+     2 => "	SELECT		Box3NameLine1			AS ChartererName
 									, Box3NameLine1a		AS ChartererName2
 									, Box3NameLine2			AS Town
 									, Box3OfficeLine1		AS ZipCode
@@ -1681,16 +1690,12 @@ function GetChartererById($nChartererID, $nGuardconBox3Typ, $nGuardconBox3ID)
 
 						FROM		ContractAltGuardconB3
 						WHERE		ID = ". $nGuardconBox3ID ."
-					;";
-			break;
-	
-		default:													// Aus Charterer
-			$sSql = "	SELECT		*
+					;",
+     default => "	SELECT		*
 						FROM		Charterer
 						WHERE		ID = ". $nChartererID ."
-					;";
-			break;
-	} // switch
+					;",
+ }; // switch
 
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -1784,8 +1789,8 @@ function GetConcludeWithPricingId($nContractRefId)
 {
 	$nPricingID = 0;
 
-	$sSql	= " SELECT	ConcludeWithPricingID 
-				FROM	Contracts 
+	$sSql	= " SELECT	ConcludeWithPricingID
+				FROM	Contracts
 				WHERE	ID = ". $nContractRefId ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -1808,7 +1813,7 @@ function GetConcludeWithPricingId($nContractRefId)
 
 function GetConfig()
 {
-	$aConf = array();
+	$aConf = [];
 	$sSql  = " SELECT * FROM config WHERE ConfID='1'; ";
 	//ProtocN("LIB - sSql", $sSql, false, __FUNCTION__, __LINE__);
 
@@ -1819,9 +1824,9 @@ function GetConfig()
 	foreach ($aRetValue[1] AS $nKey => $sVar)
 	{
 		$aConf[$nKey] = $sVar;
-	} // foreach 
+	} // foreach
 
-	return $aConf;	
+	return $aConf;
 } // GetConfig()
 
 
@@ -1849,10 +1854,10 @@ function GetContractDataById($nContractRefId)
 				FROM 		Contracts											AS	c
 				LEFT JOIN	lov_vessels											AS	lv		ON	lv.IMO				=	c.IMO
 				LEFT JOIN	lov_countries										AS	lc		ON	lc.ID				=	lv.fk_flag
-				LEFT JOIN	lov_clients											AS	lcl		ON	lcl.ID		 		=	c.CompanyID 
-				LEFT JOIN	lov_clients											AS	lcl2	ON	lcl2.ID		 		=	c.fk_pmsc 
-				LEFT JOIN	client_vessels										AS	cv		ON	cv.fk_vessel 		=	lv.ID 
-				LEFT JOIN	ContractBoardingDropoff								AS	cbd		ON	cbd.ContractRefID	=	c.ID 
+				LEFT JOIN	lov_clients											AS	lcl		ON	lcl.ID		 		=	c.CompanyID
+				LEFT JOIN	lov_clients											AS	lcl2	ON	lcl2.ID		 		=	c.fk_pmsc
+				LEFT JOIN	client_vessels										AS	cv		ON	cv.fk_vessel 		=	lv.ID
+				LEFT JOIN	ContractBoardingDropoff								AS	cbd		ON	cbd.ContractRefID	=	c.ID
 				WHERE 		c.ID = ". $nContractRefId .";";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
 
@@ -1877,13 +1882,13 @@ function GetContractDataById($nContractRefId)
 function GetContractedPricingIdByContractDbId($nContractRefId)
 {
 	$sPricingId = "";
-	
+
 	$sSql = "SELECT ConcludeWithPricingID FROM Contracts WHERE ID = ". $nContractRefId .";";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db = new db();
 	$aDbData = $db->GetSqlValue($sSql, $sPricingId);
 	unset($db);
-	
+
 	return $sPricingId;
 } // GetContractedPricingIdByContractDbId()
 
@@ -1954,7 +1959,7 @@ function GetContractLastAction($sRoleId, $nContrRefId)
 	{
 		case CLIENT_REEDER:											// Reeder
 		case CLIENT_BROKER:											// Broker
-			
+
 			$sSeenDate	= "DATE_FORMAT(SeenSoDate, '%d.%m.%Y')	AS	SeenDate";
 			$sSeenTime	= "DATE_FORMAT(SeenSoDate, '%H:%i:%s')  AS	SeenTime";
 			$sSeenBy	= "c.SeenSoUserID";
@@ -1994,7 +1999,7 @@ function GetContractLastAction($sRoleId, $nContrRefId)
 	$aLastAction	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aLastAction;	
+	return $aLastAction;
 } // GetContractLastAction()
 
 
@@ -2012,21 +2017,11 @@ function GetContractLastActionSeenStatus($sRoleId, $nContrRefId)
 {
 	$nAnzUnseen = 0;
 
-	switch ($sRoleId)
-	{
-		case CLIENT_REEDER:											// Reeder
-		case CLIENT_BROKER:											// Broker
-			$sSelect = "SeenSO";
-			break;
-
-		case CLIENT_PMSC:											// Pmsc
-			$sSelect = "SeenPmsc";
-			break;
-
-		default:													// MRQ
-			$sSelect = "SeenMrq";
-			break;
-	} // switch
+	$sSelect = match ($sRoleId) {
+     CLIENT_REEDER, CLIENT_BROKER => "SeenSO",
+     CLIENT_PMSC => "SeenPmsc",
+     default => "SeenMrq",
+ }; // switch
 
 	$sSql = "	SELECT		COUNT(". $sSelect .")
 				FROM		ContractLastAction		AS	c
@@ -2038,7 +2033,7 @@ function GetContractLastActionSeenStatus($sRoleId, $nContrRefId)
 	$aDbData = $db->GetSqlValue($sSql, $nAnzUnseen);
 	unset($db);
 
-	return $nAnzUnseen;	
+	return $nAnzUnseen;
 } // GetContractLastActionSeenStatus()
 
 
@@ -2096,7 +2091,7 @@ function GetContractSpecTermsOpenStatus($sRoleId, $nContrRefId)
 	$aDbData = $db->GetSqlValue($sSql, $nAnzOpenTerms);
 	unset($db);
 
-	return $nAnzOpenTerms;	
+	return $nAnzOpenTerms;
 } // GetContractSpecTermsOpenStatus()
 
 
@@ -2113,9 +2108,15 @@ function GetContractSpecTermsOpenStatus($sRoleId, $nContrRefId)
 //-						- Statusabfrage + Status "Canceled" zugefuegt		-
 //---------------------------------------------------------------------------
 
-function GetContractStatus($nContrRefId)
+function GetContractStatus($nContrRefId = null)
 {
-	$nDefIdx = 1;													// Default Index
+    $sStatusText = null;
+    $nDefIdx = 1;													// Default Index
+
+	if ($nContrRefId == null)
+	{
+		return null;
+	}
 
 	$sSql = "	SELECT		ID
 							, Proposed
@@ -2126,8 +2127,8 @@ function GetContractStatus($nContrRefId)
 							, DeclinedBySo
 							, Withdrawn
 							, Canceled
-				FROM		Contracts 
-				WHERE		ID =  ". $nContrRefId ." 
+				FROM		Contracts
+				WHERE		ID =  ". $nContrRefId ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -2156,7 +2157,7 @@ function GetContractStatus($nContrRefId)
 	elseif ($aContrStatus[$nDefIdx]['Proposed'] != "")
 		$sStatusText = "proposed";
 
-	return $sStatusText; 	
+	return $sStatusText;
 } // GetContractStatus()
 
 
@@ -2180,7 +2181,7 @@ function GetContractTerms($nContractId)
 						, DATE_FORMAT(Pmsc_Accepted, '%d.%m.%Y')	AS	Pmsc_Accepted
 						, DATE_FORMAT(SoBr_Declined, '%d.%m.%Y')	AS	SoBr_Declined
 						, DATE_FORMAT(Pmsc_Declined, '%d.%m.%Y')	AS	Pmsc_Declined
-				FROM 	ContractTerms 
+				FROM 	ContractTerms
 				WHERE 	ContractRefID = ". $nContractId ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -2188,7 +2189,7 @@ function GetContractTerms($nContractId)
 	$db  			= new db();
 	$aContractTerms	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aContractTerms;
 } // GetContractTerms()
 
@@ -2278,8 +2279,12 @@ function GetDateCreateContract($nContractRefId)
 
 function GetDepotPmscId($nPmscId)
 {
+	if ($nPmscId == null)
+	{
+		return null;
+	}
 	$sSqlDepot = "	SELECT 		pd.LendPmscID
-					FROM 		MRQ.PmscDeposit			AS	pd
+					FROM 		PmscDeposit			AS	pd
 					WHERE		pd.StammPmscID = ". $nPmscId ."
 				;";
 	//ProtocN("LIB: sSqlDepot", $sSqlDepot, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -2327,10 +2332,10 @@ function GetExtension($sFileName)
 {
 	$sFext = "";
 
-	if (($nPos = strrpos($sFileName, '.')) != false)
+	if (($nPos = strrpos((string) $sFileName, '.')) != false)
 	{
-		$sFname = substr($sFileName, 0, $nPos);
-		$sFext	= substr($sFileName, - (strlen($sFileName) - ($nPos + 1)));
+		$sFname = substr((string) $sFileName, 0, $nPos);
+		$sFext	= substr((string) $sFileName, - (strlen((string) $sFileName) - ($nPos + 1)));
 	}
 
 	return $sFext;
@@ -2347,7 +2352,7 @@ function GetExtension($sFileName)
 //-					(int)	 $nWidth		- Breite						-
 //-					(int)	 $nClientId		- Client ID						-
 //-					(bool)	 $nFileOk		- true (mit JS) / false (ohne JS)-
-//-					(string) $sUserInfo		- Info fuer MouseOver			- 
+//-					(string) $sUserInfo		- Info fuer MouseOver			-
 //- Ret-Values	:	(string) $sSymbol		- Image mit Link				-
 //- created		:	22.10.2013 - B. Fischer									-
 //- change		:	 4.02.2014 - B. Fischer									-
@@ -2371,7 +2376,7 @@ function GetExtensionSymbol($nMenuID, $sPath, $sFilename, $nHight = 35, $nWidth 
 		case "GIF":
 		case "BMP":
 			$sJsShow = $bFileOk == true ? "\"javascript:OpenWindowShowFile('". $nMenuID ."', '". $sPath ."', '". $sFilename ."', '1', '". $nClientId ."');\"" : "";
-			$sSymbol = "<img alt='". $sAlt ."' src='images/jpeg_extension.jpeg' width='". ($nWidth + 10) ."'  height='". ($nHight + 10) ."' border='0'  ". $sJsMouseOver ." onclick=". $sJsShow .">"; 
+			$sSymbol = "<img alt='". $sAlt ."' src='images/jpeg_extension.jpeg' width='". ($nWidth + 10) ."'  height='". ($nHight + 10) ."' border='0'  ". $sJsMouseOver ." onclick=". $sJsShow .">";
 			break;
 
 		case "ZIP":
@@ -2429,9 +2434,10 @@ function GetExtensionSymbol($nMenuID, $sPath, $sFilename, $nHight = 35, $nWidth 
 
 function GetFileNameIntro($sFileName)
 {
-	if (($nPos = stripos($sFileName, '_')) != false)
+	$sFileIntro = null;
+ if (($nPos = stripos((string) $sFileName, '_')) != false)
 	{
-		$sFileIntro = substr($sFileName, 0, $nPos);
+		$sFileIntro = substr((string) $sFileName, 0, $nPos);
 	}
 
 	return $sFileIntro;
@@ -2449,14 +2455,14 @@ function GetFileNameIntro($sFileName)
 
 function GetFilesFromDir($sPath)
 {
-	$aFilePart 	= array();
-	$aFileList	= array();
+	$aFilePart 	= [];
+	$aFileList	= [];
 	$dir 		= new DirectoryIterator($sPath);
 	$i 			= 0;
 
 	foreach ($dir AS $fileinfo)
 	{
-		$aFilePart = split("_", $fileinfo->getFilename(), 4);
+		$aFilePart = preg_split('#_#m', $fileinfo->getFilename(), 4);
 
 		if ($aFilePart[0][0] != ".")				// .Dir uebergehen
 		{
@@ -2538,7 +2544,7 @@ function GetFlagByID($nFlagId)
 
 function GetFlagQualificationById($nQualiTyp)
 {
-	$sSql = "	SELECT		pmq.ID				AS ID	
+	$sSql = "	SELECT		pmq.ID				AS ID
 							, pmq.Bezeichnung 	AS QualiBezeichnung
 				FROM		PcaspMdQuali		AS	pmq
 				WHERE		TypID = ". $nQualiTyp ."
@@ -2548,7 +2554,7 @@ function GetFlagQualificationById($nQualiTyp)
 	$aDefQuali	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aDefQuali; 
+	return $aDefQuali;
 } // GetFlagQualificationById()
 
 
@@ -2673,7 +2679,7 @@ function GetGuardconAdrBox3($nReederID, &$nTyp = "", $nAktivFilter = 0, $nGuardc
 
 function GetGuardconAdrBox20($nGuardconBox3Typ, $nGuardconBox3ID)
 {
-	$aBox20Details = array();										// Array anlegen
+	$aBox20Details = [];										// Array anlegen
 	if ($nGuardconBox3Typ == 2)
 	{
 		$sSql = "	SELECT		Box20NameLine1			AS Box20Name
@@ -2689,7 +2695,7 @@ function GetGuardconAdrBox20($nGuardconBox3Typ, $nGuardconBox3ID)
 					WHERE		ID = ". $nGuardconBox3ID ."
 				;";
 		//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, "test.log");
-	
+
 		$db  	 	= new db();										// Neues DB Object
 		$aBox20Details = $db->GetDBAssoc($sSql);					// Query
 		unset($db);													// DB Object zerstoeren
@@ -2739,7 +2745,8 @@ function GetGuardconAdrBox3IdByContractId($nContractRefId)
 
 function GetAdmHtmlTexte($nUID, $sRoleID, $nKatId, $sOrder = "")
 {
-	switch ($sRoleID)
+	$sWhereAdd = null;
+ switch ($sRoleID)
 	{
 		case CLIENT_REEDER:
 			$sWhereAdd = " AND ShowSm = 1  ";
@@ -2852,18 +2859,18 @@ function GetPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountryID 
 		$sCountryID = strval($sCountryID);
 		$sAddWhere1 = $sCountryID != "" ? " AND pmt.CountryID = ". $sCountryID ."" : "";
 
-		$sSql = "	SELECT		pfq.* 
-								, pmt.TypBezeichnung 							AS TypBezeichnung 
-								, pmt.CountryID 								AS CountryID 
-								, pmq.Bezeichnung 								AS QualiBezeichnung 
+		$sSql = "	SELECT		pfq.*
+								, pmt.TypBezeichnung 							AS TypBezeichnung
+								, pmt.CountryID 								AS CountryID
+								, pmq.Bezeichnung 								AS QualiBezeichnung
 								, DATE_FORMAT(pfq.QualiValidFrom, '%d.%m.%Y')	AS ValidFrom
 								, DATE_FORMAT(pfq.QualiUntil, '%d.%m.%Y')		AS Until
 								, DATE_FORMAT(pfq.QualiUntil, '%Y%m%d')			AS QualificationUntil
-					FROM		PcaspFlagQualification 							AS pfq 
+					FROM		PcaspFlagQualification 							AS pfq
 					LEFT JOIN	PcaspMdTypen 									AS pmt ON pmt.ID = pfq.QualiTypID
-					LEFT JOIN	PcaspMdQuali 									AS pmq ON pmq.ID = pfq.QualiID 
+					LEFT JOIN	PcaspMdQuali 									AS pmq ON pmq.ID = pfq.QualiID
 					WHERE		pfq.QualiTypID  = ". $nQualiTyp ."
-								AND pfq.QualiPmscID = ". $nPmscId ." 
+								AND pfq.QualiPmscID = ". $nPmscId ."
 								AND pfq.QualiPcaspID = ". $nPcaspId ."
 								". $sAddWhere1 ."
 				;";
@@ -2876,7 +2883,7 @@ function GetPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountryID 
 								, pmt.TypBezeichnung	AS	TypBezeichnung
 								, pmt.CountryID 		AS	CountryID
 					FROM		PcaspMdQuali			AS	pmq
-					LEFT JOIN	PcaspMdTypen			AS	pmt ON pmt.ID = pmq.TypID 
+					LEFT JOIN	PcaspMdTypen			AS	pmt ON pmt.ID = pmq.TypID
 					WHERE		TypID = 1
 				;";
 	}
@@ -2885,7 +2892,7 @@ function GetPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountryID 
 	$aFlagQuali	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aFlagQuali; 
+	return $aFlagQuali;
 } // GetPcaspFlagQualification()
 
 
@@ -2956,7 +2963,8 @@ function GetProvisionalInvoiceIdByContractRefId($nContractRefId)
 
 function GetGmtTimeDiff($nBoardingPmscPointId, $nDropoffPointId)
 {
-	$nBoardingGmt = 0;
+	$aGmtTimes = [];
+ $nBoardingGmt = 0;
 	$sSql	= " SELECT GMT_Offset FROM PMSC_points	WHERE ID = ". $nBoardingPmscPointId .";";
 	$db 	 = new db();
 	$aDbData = $db->GetSqlValue($sSql, $nBoardingGmt);
@@ -2965,7 +2973,7 @@ function GetGmtTimeDiff($nBoardingPmscPointId, $nDropoffPointId)
 	$sSql	= " SELECT GMT_Offset FROM dropoffs		WHERE ID = ". $nDropoffPointId .";";
 	$aDbData = $db->GetSqlValue($sSql, $nDropoffGmt);
 	unset($db);
-	
+
 	$aGmtTimes['GmtBoarding'] = $nBoardingGmt;
 	$aGmtTimes['GmtDropoff']  = $nDropoffGmt;
 
@@ -3008,10 +3016,10 @@ function GetGroupByUserId($nUserID)
 
 function GetGuardconSpecialData($nContractRefId)
 {
-	$sSql		= " SELECT 		* 
+	$sSql		= " SELECT 		*
 								, DATE_FORMAT(Box9EmbDate, '%d.%m.%Y')		AS	EmbDate
 								, DATE_FORMAT(Box9EmbDate, '%H:%i:%s')		AS	EmbTime
-					FROM 		GuardconSpecial 
+					FROM 		GuardconSpecial
 					WHERE 		ContractRefID = ". $nContractRefId ."
 				;";
 	//ProtocN("AdmGuardconP1Change: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -3035,7 +3043,7 @@ function GetGuardconSpecialData($nContractRefId)
 
 function GetHoursFromTime($sTime)
 {
-	$aZeit = preg_split('/[\:\.\-\/]+/', $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+	$aZeit = preg_split('/[\:\.\-\/]+/', (string) $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
 	return $aZeit[0];
 } // GetHoursFromTime()
 
@@ -3061,7 +3069,8 @@ function GetHoursFromTime($sTime)
 
 function GetInvPart($sInvLabel)
 {
-	$aInvPartLabel = "a".$sInvLabel;
+	$aOther = [];
+ $aInvPartLabel = "a".$sInvLabel;
 
 	$aOther[0]['Name']		= "Other fixed fees:";
 	$aOther[1]['Text']		= "-input-";
@@ -3082,7 +3091,7 @@ function GetInvPart($sInvLabel)
 	$aOther[4]['Field']		= "Other4";
 
 
-	return $$aInvPartLabel;
+	return ${$aInvPartLabel};
 } // GetInvPart()
 
 
@@ -3113,7 +3122,7 @@ function GetKndImage($nUserId)
 	if ($sImageFile == "")
 		$sImageFile = "mrq.jpg";
 
-	return $sImageFile; 
+	return $sImageFile;
 } // GetKndImage()
 
 
@@ -3151,8 +3160,9 @@ function GetLogisticPortNameById($nPortId)
 
 function GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleID)
 {
-	$sLeftJoin	= "";
-	$aMails 	= array();
+	$sSql = null;
+ $sLeftJoin	= "";
+	$aMails 	= [];
 
 	if (($sRoleID == CLIENT_BROKER) ||						// Broker
  		($sRoleID == CLIENT_REEDER))						// oder Reeder
@@ -3216,7 +3226,7 @@ function GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleID)
 function GetMailEmpfaengerInvoice($nContrRefId, $sRoleID)
 {
 	$sSql		= "";
-	$aMails 	= array();
+	$aMails 	= [];
 
 	if (($sRoleID == CLIENT_BROKER) ||								// Broker
 		($sRoleID == CLIENT_REEDER))								// oder Reeder
@@ -3282,10 +3292,10 @@ function GetMailEmpfaengerInvoice($nContrRefId, $sRoleID)
 
 function GetMailEmpfaengerMrq($sGroup)
 {
-	$aMails = array();
+	$aMails = [];
 
-	$sSql = "	SELECT 	eMail 
-				FROM 	lov_user 
+	$sSql = "	SELECT 	eMail
+				FROM 	lov_user
 				WHERE 	position = '". $sGroup ."'
 						AND Status = 1
 			;";
@@ -3315,11 +3325,11 @@ function GetMailEmpfaengerMrq($sGroup)
 
 function GetMailEmpfaengerNeuerContract($nContrRefId, $bNotOwn = false, $bOnlyMyOwn = false)
 {
-	$aMails = array();
+	$aMails = [];
 
 	$sAddWhere = $bNotOwn == true ? " AND c.ID != ". $nContrRefId ." " : "";
 	$sAddWhere2 = $bOnlyMyOwn == true ? " AND c.ID = ". $nContrRefId ." " : "";
- 
+
 	$sSql = "	SELECT		lc.Email,
 							lc.Name
 				FROM		Contracts		AS	c
@@ -3373,11 +3383,11 @@ function GetMenuDataFromDb($sRole = '', $nID = 0)
 {
 	$bDeb = false;
 
-	if ($nID > 0) 
+	if ($nID > 0)
 	{
 		$sSql 		= "SELECT * FROM Menu WHERE ID=". $nID ." ORDER BY Spalte, Line;";
-	} 
-	else 
+	}
+	else
 	{
 		if ($sRole == '')
 			$sSql 		= "SELECT * FROM Menu WHERE role IS NULL ORDER BY Spalte, Line;";
@@ -3385,7 +3395,7 @@ function GetMenuDataFromDb($sRole = '', $nID = 0)
 			$sSql 		= "SELECT * FROM Menu WHERE role = '".$sRole."' ORDER BY Spalte, Line;";
 	}
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	$bDeb == true ? protoc("Menu.php - GetMenuDataFromDb: sSql", $sSql, DEBUG_LOGFILE) : "";
 
 	$db = new db();
@@ -3412,7 +3422,7 @@ function GetMenuID($sPhpPage, $sRole)
 	$sAddWhere = $sRole == CLIENT_MRQ ? " AND role IS NULL " : "AND role = '". $sRole ."'";
 
 	$sMenuId = "";
-	$sSql = "	SELECT	ID	FROM Menu	
+	$sSql = "	SELECT	ID	FROM Menu
 				WHERE	Link='". $sPhpPage ."'
 						". $sAddWhere ."
 			;";
@@ -3438,7 +3448,7 @@ function GetMenuID($sPhpPage, $sRole)
 
 function GetMinutesFromTime($sTime)
 {
-	$aZeit = preg_split('/[\:\.\-\/]+/', $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+	$aZeit = preg_split('/[\:\.\-\/]+/', (string) $sTime, -1, PREG_SPLIT_DELIM_CAPTURE);
 	return $aZeit[1];
 } // GetMinutesFromTime()
 
@@ -3459,19 +3469,19 @@ function GetMinutesFromTime($sTime)
 
 function GetNewPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountryID = "")
 {
-	$sSql = "	SELECT		pmq.ID 				AS 	NewID 
+	$sSql = "	SELECT		pmq.ID 				AS 	NewID
 							, pmq.Bezeichnung	AS	QualiBezeichnung
 							, ''				AS	ValidFrom
-							, ''				AS	Until 
+							, ''				AS	Until
 							, ''				AS	QualiApproved
-							, pmq.TypID			AS	QualiTypID 
-				FROM		PcaspMdQuali 		AS	pmq 
+							, pmq.TypID			AS	QualiTypID
+				FROM		PcaspMdQuali 		AS	pmq
 				WHERE		TypID = ". $nQualiTyp ."
 							AND pmq.ID NOT IN (	SELECT		QualiID
 												FROM		PcaspFlagQualification AS pfq
-												WHERE		pfq.QualiTypID = ". $nQualiTyp ." 
-															AND pfq.QualiPmscID = ". $nPmscId ." 
-															AND pfq.QualiPcaspID = ". $nPcaspId ." 
+												WHERE		pfq.QualiTypID = ". $nQualiTyp ."
+															AND pfq.QualiPmscID = ". $nPmscId ."
+															AND pfq.QualiPcaspID = ". $nPcaspId ."
 												)
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -3479,7 +3489,7 @@ function GetNewPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountry
 	$aNewFlagQuali	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aNewFlagQuali; 
+	return $aNewFlagQuali;
 } // GetNewPcaspFlagQualification()
 
 
@@ -3498,7 +3508,7 @@ function GetNewPcaspFlagQualification($nPmscId, $nPcaspId, $nQualiTyp, $sCountry
 
 function GetNewsUnSeen($nUID, $nRoleID, $nKatId, $aNews)
 {
-	$aNewsTexte = array();											// Array Buffer
+	$aNewsTexte = [];											// Array Buffer
 
 	foreach ($aNews AS $nKey => $aNewsEntry)						// News durchlaufen
 	{
@@ -3556,7 +3566,7 @@ function GetOceanRegionByContractId($nContractRefId)
 	unset($db);														// DB Object zerstoeren
 
 	$nRet = $aOceanReg[$nDefIdx]['Westafrica'] == 1 ? WESTAFRICA : ($aOceanReg[$nDefIdx]['IndianOcean'] == 1 ? INDIANOCEAN : 0);
- 	return $nRet; 
+ 	return $nRet;
 } // GetOceanRegionByContractId()
 
 
@@ -3596,7 +3606,7 @@ function GetOperationsByClientId($nClientId)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetPcaspLanguageDetails($nPcaspId, $nDsId = 0) 
+function GetPcaspLanguageDetails($nPcaspId, $nDsId = 0)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3613,7 +3623,7 @@ function GetPcaspLanguageDetails($nPcaspId, $nDsId = 0)
 							, pl.LangBasic					AS	LangBasic
 				FROM		PcaspLanguage					AS pl
 				WHERE		pl.PcaspID = ". $nPcaspId ."
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  			= new db();
@@ -3635,7 +3645,7 @@ function GetPcaspLanguageDetails($nPcaspId, $nDsId = 0)
 //-						- QualiApproved zugefuegt							-
 //---------------------------------------------------------------------------
 
-function GetPcaspQualificationDetails($nPcaspId, $nDsId = 0) 
+function GetPcaspQualificationDetails($nPcaspId, $nDsId = 0)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3659,7 +3669,7 @@ function GetPcaspQualificationDetails($nPcaspId, $nDsId = 0)
 				FROM		PcaspQualification								AS pq
 				WHERE		pq.PcaspID = ". $nPcaspId ."
 							AND pq.active = 1
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 				ORDER BY	pq.QualiKey
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -3681,7 +3691,7 @@ function GetPcaspQualificationDetails($nPcaspId, $nDsId = 0)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetPcaspSmbDetails($nPmscId, $nDsId = 0) 
+function GetPcaspSmbDetails($nPmscId, $nDsId = 0)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3700,11 +3710,11 @@ function GetPcaspSmbDetails($nPmscId, $nDsId = 0)
 							, DATE_FORMAT(pv.SmbValidFrom, '%d.%m.%Y')	AS	SmbValidFrom
 							, DATE_FORMAT(pv.SmbUntil, '%d.%m.%Y')		AS	SmbUntil
 							, DATE_FORMAT(pv.SmbDateUpload, '%d.%m.%Y')	AS	SmbDateUpload
-				
+
 				FROM		PcaspSmb									AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
 							AND pv.SmbActive = 1
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  			= new db();
@@ -3725,7 +3735,7 @@ function GetPcaspSmbDetails($nPmscId, $nDsId = 0)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetPcaspSmCardDetails($nPmscId, $nDsId = 0) 
+function GetPcaspSmCardDetails($nPmscId, $nDsId = 0)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3744,11 +3754,11 @@ function GetPcaspSmCardDetails($nPmscId, $nDsId = 0)
 							, DATE_FORMAT(pv.SmCardValidFrom, '%d.%m.%Y')	AS	SmCardValidFrom
 							, DATE_FORMAT(pv.SmCardUntil, '%d.%m.%Y')		AS	SmCardUntil
 							, DATE_FORMAT(pv.SmCardDateUpload, '%d.%m.%Y')	AS	SmCardDateUpload
-				
+
 				FROM		PcaspSmb									AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
 							AND pv.SmCardActive = 1
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  			= new db();
@@ -3797,8 +3807,8 @@ function GetPcaspStammdaten($nPmscId, $nDsId = 0, $nPcaspAktiv = 1)
 	{
 		$sWhere = "WHERE ID = ". $nDsId ."";
 	}
-	else 
-		return array();
+	else
+		return [];
 
 	$sSql = "	SELECT		*
 							, DATE_FORMAT(EmployeeSince, '%d.%m.%Y')			AS	EmployeeSince
@@ -3842,7 +3852,7 @@ function GetPcaspStammdaten($nPmscId, $nDsId = 0, $nPcaspAktiv = 1)
 //-						- QualiApproved zugefuegt							-
 //---------------------------------------------------------------------------
 
-function GetPcaspVaccinationDetails($nPmscId, $nDsId = 0) 
+function GetPcaspVaccinationDetails($nPmscId, $nDsId = 0)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3861,11 +3871,11 @@ function GetPcaspVaccinationDetails($nPmscId, $nDsId = 0)
 							, DATE_FORMAT(pv.VacValidFrom, '%d.%m.%Y')	AS	VacValidFrom
 							, DATE_FORMAT(pv.VacUntil, '%d.%m.%Y')		AS	VacUntil
 							, DATE_FORMAT(pv.VacDateUpload, '%d.%m.%Y')	AS	VacDateUpload
-				
+
 				FROM		PcaspVaccination							AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
 							AND pv.active = 1
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  					= new db();
@@ -3887,7 +3897,7 @@ function GetPcaspVaccinationDetails($nPmscId, $nDsId = 0)
 //-						- $nPass zugefuegt									-
 //---------------------------------------------------------------------------
 
-function GetPcaspVisaDetails($nPmscId, $nDsId = 0, $nPass = 1) 
+function GetPcaspVisaDetails($nPmscId, $nDsId = 0, $nPass = 1)
 {
 	$sWhereAdd = "";												// Where Add string
 
@@ -3906,12 +3916,12 @@ function GetPcaspVisaDetails($nPmscId, $nDsId = 0, $nPass = 1)
 							, DATE_FORMAT(pv.VisaValidFrom, '%d.%m.%Y')		AS	VisaValidFrom
 							, DATE_FORMAT(pv.VisaUntil, '%d.%m.%Y')			AS	VisaUntil
 							, DATE_FORMAT(pv.VisaDateUpload, '%d.%m.%Y')	AS	VisaDateUpload
-				
+
 				FROM		PcaspVisa										AS pv
 				WHERE		pv.PcaspID = ". $nPmscId ."
 							AND PASS = ". $nPass ."
 							AND pv.active = 1
-							". $sWhereAdd ." 
+							". $sWhereAdd ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  			= new db();
@@ -3936,7 +3946,7 @@ function GetPersonalContact($sRoleID)
 {
 	$nDefIdx = 1;
 
-	$aPersContact = array();
+	$aPersContact = [];
 	$aPersContact[$nDefIdx]['UserName'] = "OCTOPUS Help Desk";
 	$aPersContact[$nDefIdx]['Phone']	= "Phone: +49 (0) 421 5907 321";
 	$aPersContact[$nDefIdx]['Info1']	= "(available 24/7)";
@@ -4104,7 +4114,7 @@ function GetPositionByUserId($nUserId)
 
 function GetPricingDetails($nContractRefId, $nPricingId)
 {
-	$aPricingData = array();
+	$aPricingData = [];
 
 	$sSql 			= "	SELECT * FROM ContractPricing WHERE ContractRefID = ". $nContractRefId ." AND ID = ". $nPricingId ." ;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -4160,11 +4170,11 @@ function GetQualiTypStamm($nPcaspId, $nTypId)
 
 function GetRandFilename($sFileName)
 {
-	if (($nPos = strrpos($sFileName, '.')) != false)
+	if (($nPos = strrpos((string) $sFileName, '.')) != false)
 	{
-		$sFname = substr($sFileName, 0, $nPos);
-		$sFext	= substr($sFileName, -4);
-		$nZufall = mt_rand(1000, 9999);
+		$sFname = substr((string) $sFileName, 0, $nPos);
+		$sFext	= substr((string) $sFileName, -4);
+		$nZufall = random_int(1000, 9999);
 		$sFileName = $sFname . '_' . $nZufall . $sFext;
 		return $sFileName;
 	}
@@ -4237,7 +4247,7 @@ function GetScnoByContractId($nContractRefId)
 	$db 	 = new db();
 	$aDbData = $db->GetSqlValue($sSql, $nScNo);
 	unset($db);
-	
+
 	return $nScNo;
 } // GetScnoByContractId()
 
@@ -4295,16 +4305,20 @@ function GetShipManagerFromContractByContractId($nContractRefId)
 
 function GetShipManagerOceanRegionBySmId($nReederId)
 {
+	if ($nReederId == null)
+	{
+		return null;
+	}
 	$sSql = "	SELECT 		Westafrica
 							, IndianOcean
-				FROM 		MRQ.lov_clients
+				FROM 		lov_clients
 				WHERE		ID = ". $nReederId ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	 = new db();
 	$aSmReg = $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aSmReg;
 } // GetShipManagerOceanRegionBySmId()
 
@@ -4346,7 +4360,8 @@ function GetShipnameByContractId($nContractRefId)
 
 function GetTimeSheetData($nContractRefId, $sTsKey = "")
 {
-	$aTsData = array();
+	$sAddWhere = null;
+ $aTsData = [];
 
 	if ($sTsKey != "")
 		$sAddWhere = " AND TsKey = ". $sTsKey ."";
@@ -4399,14 +4414,14 @@ function GetTermsByCompanyId($nCompanyId, $nTermNr)
 	}
 
 	$sSql = "	SELECT		ct.ID
-							, ct.filename 
+							, ct.filename
 							, ct.path
 							, ct.ButtonText								AS	ButtonText
 							, ct.ContractButtonID						AS	ButtonID
 							, DATE_FORMAT(ct.validfrom, '%d.%m.%Y')		AS	datefrom
 				FROM		client_terms								AS	ct
-				LEFT JOIN	lov_clients									AS	lc	ON lc.ID = ct.fk_client 
-				WHERE		ct.fk_client = ". $nCompanyId ." 
+				LEFT JOIN	lov_clients									AS	lc	ON lc.ID = ct.fk_client
+				WHERE		ct.fk_client = ". $nCompanyId ."
 							". $sButton ."
 							AND ct.category = ". FILEKAT_TERMS ."
 							AND ct.approved IS NOT NULL
@@ -4436,8 +4451,12 @@ function GetTermsByCompanyId($nCompanyId, $nTermNr)
 
 function GetTermsById($nTermId)
 {
+	if ($nTermId == null)
+	{
+		return null;
+	}
 	$sSql = "	SELECT		ct.ID
-							, ct.filename 
+							, ct.filename
 							, ct.path
 							, ct.ButtonText								AS	ButtonText
 							, DATE_FORMAT(ct.validfrom, '%d.%m.%Y')		AS	datefrom
@@ -4474,7 +4493,8 @@ function GetTermsById($nTermId)
 
 function GetUniqueFile($sPath, $sFilename)
 {
-	do
+	$sFile = null;
+ do
 	{
 		$sFilename = GetRandFilename($sFilename);
 		if ($sFilename == false)
@@ -4499,22 +4519,22 @@ function GetUniqueFile($sPath, $sFilename)
 
 function GetUserDetailsByUserId($nId)
 {
-	$aUserDetails	= array();							// User Array
+	$aUserDetails	= [];							// User Array
 	$sSql = " SELECT		lu.User_ID			AS	UserID
-							, lu.LoginName 		AS  name 
+							, lu.LoginName 		AS  name
 							, lu.UserName		AS	UserName
-							, lu.position 
-							, lu.fk_company 
-							, lu.eMail			AS	eMail 
-							, lu.Phone 
-							, lu.Status 
+							, lu.position
+							, lu.fk_company
+							, lu.eMail			AS	eMail
+							, lu.Phone
+							, lu.Status
 							, lu.SubAdmin
-							, lu.fk_parent 
-							, lc.name			AS	company 
+							, lu.fk_parent
+							, lc.name			AS	company
 							, lc.role			AS	role
 							, lc.LfdNr			AS	ClientLfdNr
 				FROM		lov_user			AS	lu
-				LEFT JOIN	lov_clients			AS	lc	ON lc.ID = lu.fk_company 
+				LEFT JOIN	lov_clients			AS	lc	ON lc.ID = lu.fk_company
 				WHERE		lu.User_ID = ". $nId ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -4523,7 +4543,7 @@ function GetUserDetailsByUserId($nId)
 	$aUserDetails	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aUserDetails; 
+	return $aUserDetails;
 } // GetUserDetailsByUserId()
 
 
@@ -4560,12 +4580,16 @@ function GetUserLoginNameById($nId)
 function GetUserNameById($nId)
 {
 	$sName = "";								// Username
-	$sSql = "SELECT UserName FROM lov_user WHERE User_ID=". $nId .";";
-	$db = new db();
-	$aDbData = $db->GetSqlValue($sSql, $sName);
-	unset($db);
+	if(is_int($nId) > 0) {
+        $sSql = "SELECT UserName FROM lov_user WHERE User_ID=".$nId.";";
+        $db = new db();
+        $aDbData = $db->GetSqlValue($sSql, $sName);
+        unset($db);
 
-	return $sName; 
+        return $sName;
+    }
+
+	return $sName;
 } // GetUserNameById()
 
 
@@ -4605,11 +4629,11 @@ function GetWeaponSN($nId = 0)
 				". $sWhere ."
 			;";
 	//ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	
+
 	$db  		= new db();
 	$aWeaponSN	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aWeaponSN;
 } // GetWeaponSN()
 
@@ -4787,7 +4811,7 @@ function GetWerbungByRole($sRole)
 //-						- case "CoronaNews" zugefuegt						-
 //---------------------------------------------------------------------------
 
-function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = array(), $nAnzTabs = 1)
+function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile = "", $sMsg = "", $sBodyFunction = "", $sWert = "", $sMenu = "", $sPosition = "", $sAddWert = "", $sBodyJSFileName = "", $nTableWidth = 0, $aTmpArg = [], $nAnzTabs = 1)
 {
 	global $sBgColor;
 	global $sBgColor2;
@@ -4799,17 +4823,17 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 	$aUserData	= GetUserDetailsByUserId($_SESSION['UID']);			// Userdaten in Array ablegen
 	$sRoleID	= $aUserData[$nDefIdx]['role'];						// Role ID merken
 
-	if (strlen($sBgColor) < 7)
+	if (strlen((string) $sBgColor) < 7)
 		$sBgColor = "#FFFFFF";
 
 	if ($sBodyFunction == "")
 	{
 		if ($sBgColor2 != "")
 			echo "<body style='background:linear-gradient(". $sBgColor .", ". $sBgColor2 .") no-repeat; background-size: 100% auto; min-height: 100%;'>\n";
-		else 
+		else
 			echo "<body style='background-color:". $sBgColor .";'>\n";
 	}
-	else 
+	else
 		echo $sBodyFunction;
 
 	if ($sBodyJSFileName != "")
@@ -4821,7 +4845,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
 	if ($sName != "Menu")
 	{
-		$sTableWidth = $nTableWidth > 0 ? "style='width:". $nTableWidth ."%'" : $sTableWidth = ""; 
+		$sTableWidth = $nTableWidth > 0 ? "style='width:". $nTableWidth ."%'" : $sTableWidth = "";
 		echo "<TABLE id='bodytable' class='ohne_rahmen' ". $sTableWidth .">\n";
 		HtmlEmptyTabColums($nAnzTabs, "", "border:2px;");			// Spalten formatieren
 		HtmlTrOpen();												// TR Oeffnen
@@ -4842,7 +4866,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
 			if ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
- 				if ($sMode != 'Edit' && 
+ 				if ($sMode != 'Edit' &&
  					$sMode != 'New' &&
  					$aTmpArg['HtmlKat'] > 0)
  				{
@@ -4867,11 +4891,11 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "areas":
-			if ($sMode == "edit" || $sMode == "insert") 
+			if ($sMode == "edit" || $sMode == "insert")
 				break;
 
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
-			if ($aBerechtigung[$nBerID]['RW'] == 1) 
+			if ($aBerechtigung[$nBerID]['RW'] == 1)
 				echo "<input type='button' value='New' class='button' onclick=\"javascript:data_doit('insert', 'wonder', '". $sMenu ."');\">\n";
 			break;
 
@@ -4883,7 +4907,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php?B=". $nMenuID ."'\">\n";
 
 			if (($aBerechtigung[$nBerID]['RW'] == 1) &&
-				($sMode != "edit")) 
+				($sMode != "edit"))
 			{
 				echo "<input class='button' type='button' value='Add new Report' onclick=\"funOpenUpload('". $nMenuID ."', 'BIANNUAL_REPORT', 0, '". $sOriginalFile ."');\">\n";
 			}
@@ -4894,7 +4918,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 				echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 			else
 				echo "<input type='button' value='Close' class='button' onclick=\"return funBorderoSo('close');\">\n";
-		
+
 			if (($aBerechtigung[$nBerID]['RW'] == 1) &&
 				($aTmpArg['ContractSel'] == 0) &&
 				($aTmpArg['ClientId'] >= 0) &&
@@ -4906,17 +4930,17 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "ClientDetails":
-			if ($sMode != 'edit' && $sMode != 'insert') 
+			if ($sMode != 'edit' && $sMode != 'insert')
 				echo "<input class='button' type='button' value='Close' onclick='return funClientDetails(\"close\");'>\n";
 
-			if ($sMode == "edit") 
+			if ($sMode == "edit")
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick='return funClientDetails(\"cancel\");'>\n";
 				echo "<input class='button' type='button' value='Save'   onclick='return funClientDetails(\"save\");'>\n";
-			} 
-			elseif ($aBerechtigung[$nBerID]['RW'] == 1) 
+			}
+			elseif ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
-				if ($sWert > 0) 
+				if ($sWert > 0)
 					echo "<input class='button' type='button' value='Edit'   onclick='return funClientDetails(\"edit\");'>\n";
 			}
 			echo "<SPAN class='info' id='checking'>&nbsp;</SPAN>\n";
@@ -4930,28 +4954,28 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "ClientFlagstateReg":
-			if ($sMode != 'edit' && $sMode != 'new') 
+			if ($sMode != 'edit' && $sMode != 'new')
 				echo "<input class='button' type='button' value='Close' onclick='return funClientFlagstateDetails(\"close\");'>\n";
 
-			if (($sMode == "edit") || ($sMode == "new")) 
+			if (($sMode == "edit") || ($sMode == "new"))
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick='return funClientFlagstateDetails(\"cancel\");'>\n";
 				echo "<input class='button' type='button' value='Save'   onclick='return funClientFlagstateDetails(\"save\");'>\n";
-			} 
-			elseif ($aBerechtigung[$nBerID]['RW'] == 1) 
+			}
+			elseif ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
-				if ($sWert > 0) 
+				if ($sWert > 0)
 					echo "<input class='button' type='button' value='Edit'  onclick='return funClientFlagstateDetails(\"edit\");'>\n";
 
 				if ($aTmpArg['nValidfilter'] != "2")
 					echo "<input class='button' type='button' value='New'   onclick='return funClientFlagstateDetails(\"new\");'>\n";
 			}
 			break;
-			
+
 		case "ClientTerms":
-			if ($sMode != 'edit' && $sMode != 'insert') 
+			if ($sMode != 'edit' && $sMode != 'insert')
 			{
-				if ($sMenu == 'close') 
+				if ($sMenu == 'close')
 					echo "<input type='button' value='Close' class='button' onclick=\"return funClientTerms('close');\">\n";
 				else
 				{
@@ -4961,7 +4985,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 						echo "<input type='button' value='Back' class='button' onclick=\"return funClientTerms('back');\">\n";
 				}
 
-				if (($aBerechtigung[$nBerID]['RW'] == 1) && ($aTmpArg['NewTerm'] == true)) 
+				if (($aBerechtigung[$nBerID]['RW'] == 1) && ($aTmpArg['NewTerm'] == true))
 					echo "<input class='button' type='button' value='Add new terms' onclick=\"return funClientTerms('new');\">\n";
 			}
 			echo "<SPAN class='info' id='checking'>&nbsp;</SPAN>\n";
@@ -5022,8 +5046,8 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		case "ContractPricing":
 			echo "<input type='button' class='button' value='Close' onclick=\"return ContractPricingUnload('". $aTmpArg['Back2Report'] ."');\">\n";
 			echo "<input type='button' class='button' value='Print' onclick=\"return ContractPricingPrint('". $nMenuID ."', '". $aTmpArg['ContractRefId'] ."', '". $aTmpArg['pi'] ."', '". $aTmpArg['Role'] ."', '". $aTmpArg['li'] ."');\">\n";
-			
-			if (($sWert == CLIENT_PMSC) && 
+
+			if (($sWert == CLIENT_PMSC) &&
 				($aTmpArg['li'] != CONCLUDED_CONTRACTS) || ($aTmpArg['bTs'] == true))
 			{
 				if ($sMode == "edit")
@@ -5051,7 +5075,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
 		case "CoronaNews":
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php?B=". $nMenuID ."'\">\n";
-		
+
 			if (($aBerechtigung[$nBerID]['RW'] == 1) &&
 					($sMode != "edit"))
 			{
@@ -5060,7 +5084,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case 'countries':
-			if ($sMode == "edit" || $sMode == "insert") 
+			if ($sMode == "edit" || $sMode == "insert")
 				break;
 
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
@@ -5080,7 +5104,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
 		case "FinalInvoiceAdd":
 			echo "<input type='button' class='button' value='Close' onclick=\"return FinalInvoiceAddUnload('". $aTmpArg['Back2Report'] ."', '". $aTmpArg['NotApprInv'] ."');\">\n";
-			
+
 			if (($sRoleID == CLIENT_PMSC) ||						// PMSC
 				($sRoleID == CLIENT_MRQ))							//	+ MRQ darf editieren
 			{
@@ -5092,7 +5116,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 						echo "<input type='button' class='button' value='Edit' onclick=\"javascript:FinalInvoiceAddEdit('". $nMenuID ."', '". $aTmpArg['ContractRefId'] ."', '". $aTmpArg['li'] ."', '". $aTmpArg['NotApprInv'] ."', '". $aTmpArg['FinalInvoiceId'] ."','". $aTmpArg['InvAdd'] ."');\">\n";
 
 					echo "<input type='button' class='button' value='Lock Final Invoice' onclick=\"javascript:FinalInvoiceAddLock('". $nMenuID ."', '". $aTmpArg['ContractRefId'] ."', '". $aTmpArg['li'] ."', '1', '". $aTmpArg['FinalInvoiceId'] ."', '". $aTmpArg['NotApprInv'] ."');\">\n";
-				}	
+				}
 			}
 			break;
 
@@ -5125,13 +5149,13 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		case "LogisticPorts":
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 
-			if ($sMode == "new") 
+			if ($sMode == "new")
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick=\"return perform('cancel', 0);\">\n";
 				echo "<input class='button' type='button' value='Save'   onclick=\"return perform('save', 0);\">\n";
-			} 
+			}
 			elseif (($aBerechtigung[$nBerID]['RW'] == 1) &&
-					($sMode != "edit")) 
+					($sMode != "edit"))
 			{
 				echo "<input class='button' type='button' value='New'    onclick=\"return perform('new', 0);\">\n";
 			}
@@ -5142,7 +5166,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			{
 				echo "<input type='button' value='Back' class='button' onclick='document.data.action=\"". $sOriginalFile ."?B=". $nMenuID ."&Ve=". $aTmpArg['VendorId'] ."&Po=". $aTmpArg['PortId'] ."\";document.data.submit();'>\n";
 
-				if ($sMode == 'edit') 
+				if ($sMode == 'edit')
 					echo "<input class='button' type='button' value='Save' onclick=\"return LsPerform('". $sOriginalFile ."', '". $nMenuID ."', 'save', '". $aTmpArg['VendorId'] ."', '". $aTmpArg['PortId'] ."', '". $aTmpArg['key'] ."');\">\n";
 			}
 			else
@@ -5150,7 +5174,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 				echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 
 				if ($sMode == 'new')
-				{ 
+				{
 					echo "<input class='button' type='button' value='Cancel' onclick=\"return LsPerform('". $sOriginalFile ."', '". $nMenuID ."', 'cancel', '". $aTmpArg['VendorId'] ."', '". $aTmpArg['PortId'] ."', '". $aTmpArg['key'] ."');\">\n";
 					echo "<input class='button' type='button' value='Save'   onclick=\"return LsPerform('". $sOriginalFile ."', '". $nMenuID ."', 'save',   '". $aTmpArg['VendorId'] ."', '". $aTmpArg['PortId'] ."', '". $aTmpArg['key'] ."');\">\n";
 				}
@@ -5158,7 +5182,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "ManageGeneralTerms":
-			if ($sMode != 'edit' && $sMode != 'insert') 
+			if ($sMode != 'edit' && $sMode != 'insert')
 			{
 				if ($sMenu == 'close')
 					echo "<input type='button' value='Close' class='button' onclick=\"return funManageUploadTerms('close');\">\n";
@@ -5183,7 +5207,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		case "MenuPosManagement":
 			if ($sWert == "usr")
 				echo "<input class='button' type='button' value='Back' onclick=\"location.href='UserVerwaltung.php?B=". $nMenuID ."&bk=usr'\">\n";
-			else 
+			else
 				echo "<input class='button' type='button' value='Back' onclick=\"location.href='lov_ProgConfig.php?B=". $nMenuID ."'\">\n";
 
 			if ($aBerechtigung[$nBerID]['RW'] == 1)
@@ -5265,17 +5289,17 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "MyBrokersDetails":
-			if ($sMode != 'edit' && $sMode != 'insert') 
+			if ($sMode != 'edit' && $sMode != 'insert')
 				echo "<input class='button' type='button' value='Close' onclick='return funClientDetails(\"close\");'>\n";
 
-			if ($sMode == "edit") 
+			if ($sMode == "edit")
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick='return funClientDetails(\"cancel\");'>\n";
 				echo "<input class='button' type='button' value='Save'   onclick='return funClientDetails(\"save\");'>\n";
-			} 
-			elseif ($aBerechtigung[$nBerID]['RW'] == 1) 
+			}
+			elseif ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
-				if ($sWert > 0) 
+				if ($sWert > 0)
 					echo "<input class='button' type='button' value='Edit'   onclick='return funClientDetails(\"edit\");'>\n";
 
 				echo "<input class='button' type='button' value='Add new broker' onclick='return funClientDetails(\"new\");'>\n";
@@ -5287,20 +5311,20 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 
 			if (($sMode == "new") ||
-				($sMode == "newtype")) 
+				($sMode == "newtype"))
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick=\"return perform('cancel', 0, '". $sWert ."');\">\n";
 				echo "<input class='button' type='button' value='Save'   onclick=\"return perform('save', 0, '". $sWert ."');\">\n";
-			} 
+			}
 			elseif (($aBerechtigung[$nBerID]['RW'] == 1) &&
-					($sMode != "edit")) 
+					($sMode != "edit"))
 			{
 				if ($sWert > 0)
 					echo "<input class='button' type='button' value='New'    				 onclick=\"return perform('new', 	 0, '". $sWert ."');\">\n";
 				else
 					echo "<input class='button' type='button' value='New Qualification Type' onclick=\"return perform('newtype', 0, '-1');\">\n";
 			}
-			
+
 			break;
 
 		case "PcaspStamm":
@@ -5344,12 +5368,12 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		case "PmscShareOfCommission":
 			echo "<input type='button' class='button' value='Close' onclick=\"return perform('close', '". $aTmpArg['WaIoRegion'] ."');\">\n";
 
-			if (($sMode == "edit") || ($sMode == "new")) 
+			if (($sMode == "edit") || ($sMode == "new"))
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick=\"return perform('cancel', '". $aTmpArg['WaIoRegion'] ."');\">\n";
 				echo "<input class='button' type='button' value='Save'   onclick=\"return perform('save', '". $aTmpArg['WaIoRegion'] ."');\">\n";
-			} 
-			elseif ($aBerechtigung[$nBerID]['RW'] == 1) 
+			}
+			elseif ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
 				echo "<input class='button' type='button' value='New' onclick=\"return perform('new', '". $aTmpArg['WaIoRegion'] ."');\">\n";
 				echo "<input class='button' type='button' value='Edit' onclick=\"return perform('edit', '". $aTmpArg['WaIoRegion'] ."');\">\n";
@@ -5397,14 +5421,14 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			if (($sRoleID == CLIENT_REEDER) && ($sMode != 'edit'))
 				echo "<input class='button' type='button' value='Upload' onclick=\"javascript:funPuIDetails('upload');\">\n";
 
-			if ($sMode == "edit") 
+			if ($sMode == "edit")
 			{
 				echo "<input class='button' type='button' value='Cancel' onclick=\"return funPuIDetails('cancel');\">\n";
 				echo "<input class='button' type='button' value='Save'   onclick=\"return funPuIDetails('save');\">\n";
-			} 
-			elseif ($aBerechtigung[$nBerID]['RW'] == 1) 
+			}
+			elseif ($aBerechtigung[$nBerID]['RW'] == 1)
 			{
-				if ($sWert > 0) 
+				if ($sWert > 0)
 					echo "<input class='button' type='button' value='Edit'   onclick=\"return funPuIDetails('edit');\">\n";
 			}
 
@@ -5412,7 +5436,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 				break;
 
 		case "ReederPmsc":
-			if ($sMode != 'edit') 
+			if ($sMode != 'edit')
 				echo "<input class='button' type='button' value='Back' onclick=\"location.href='Menu.php'\">\n";
 			break;
 
@@ -5433,25 +5457,25 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "shiptypes":
-			if ($sMode == "edit" || $sMode == "insert") 
+			if ($sMode == "edit" || $sMode == "insert")
 				break;
 
-			if ($sMenu == 'close') 
+			if ($sMenu == 'close')
 				echo "<input type='button' value='Close' class='button' onclick=\"window.close();\">\n";
 			else
 				echo "<input type='button' value='Back' class='button' onclick=\"location.href='Menu.php'\">\n";
 
-			if ($aBerechtigung[$nBerID]['RW'] == 1) 
+			if ($aBerechtigung[$nBerID]['RW'] == 1)
 				echo "<input type='button' value='New' class='button' onclick=\"javascript:data_doit('insert', 'wonder', '". $sMenu ."');\">\n";
 
 			break;
 
-		case "ShowPic": 
+		case "ShowPic":
 			echo "<input type='button' value='Close' class='button' onclick=\"window.close();\">\n";
 			break;
 
 		case 'SimpleUpload':
-			if ($sMode != 'edit' && $sMode != 'insert') 
+			if ($sMode != 'edit' && $sMode != 'insert')
 				echo "<input class='button' type='button' value='Close' onclick=\"return funSimpleUpload('close');\">\n";
 			break;
 
@@ -5481,15 +5505,15 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 				}
 			}
 			break;
-					
+
 		case "Usermanagement":
 			echo "<input class='button' type='button' value='Back' onclick=\"location.href='Menu.php'\">\n";
 
-			if ($sMode != "edit" && $sMode != "insert") 
+			if ($sMode != "edit" && $sMode != "insert")
 			{
 				$bAdmin  = (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN");
 
-				if (($aBerechtigung[$nBerID]['RW'] == 1) ||	$bAdmin) 
+				if (($aBerechtigung[$nBerID]['RW'] == 1) ||	$bAdmin)
 				{
 					echo "	<input class='button' type='button' value='New User' onclick=\"javascript:perform('insert', 'wonder', '". $sMenu ."');\">\n";
 
@@ -5567,7 +5591,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 			break;
 
 		case "Benutzerdaten Protokoll":
-			if (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN") 
+			if (strtoupper(GetGroupByUserId($aBerechtigung[$nBerID]['UserID'])) == "ADMIN")
 			{
 				if ($aTmpArg['ViewPw'] == 1)
 					echo "<input type='button' value='Hide Passwords' class='button' onclick=\"location.href='userprot.php?B=". $nMenuID ."&p=". $aTmpArg['ViewPw'] ."&u=". $_GET['u'] ."'\">\n";
@@ -5604,21 +5628,11 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 
 	if ($sHelpFile != "")
 	{
-		switch ($sRoleID)											// Role ID auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sHelpFileName = $bSmHelp == true ? "S_".$sHelpFile : "";
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sHelpFileName = $bPmscHelp == true ? "P_".$sHelpFile : "";
-				break;
-
-			default:												// MRQ
-				$sHelpFileName = $bMrqHelp == true ? "M_".$sHelpFile : "";
-				break;
-		} // switch
+		$sHelpFileName = match ($sRoleID) {
+      CLIENT_REEDER, CLIENT_BROKER => $bSmHelp == true ? "S_".$sHelpFile : "",
+      CLIENT_PMSC => $bPmscHelp == true ? "P_".$sHelpFile : "",
+      default => $bMrqHelp == true ? "M_".$sHelpFile : "",
+  }; // switch
 
 		if ($sHelpFileName != "")
 			echo "<input type='button' value='Help' class='menu_help' onclick=\"window.open('help/". $sHelpFileName .".pdf');\">\n";
@@ -5630,7 +5644,7 @@ function HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $s
 		($sRoleID != CLIENT_MRQ))									// Nicht bei MRQ
 	{
 		$aPersContact = GetPersonalContact($sRoleID);
-		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact) ."; </script>\n";
+		echo "<script type='text/javascript'> var aPersContact = ". json_encode($aPersContact, JSON_THROW_ON_ERROR) ."; </script>\n";
 		$sUri = $_SERVER['REQUEST_URI'];
 		echo "<input type='button' value='Your personal contact' class='button' onclick=\"PersonalContact(aPersContact, '". count($aPersContact) ."', '". $sName ."', '". $sTitle ."', '". $_SESSION['myid'] ."', '". $_SESSION['whoiswho'] ."', '". $_SERVER['HTTP_HOST'] ."', '". $sUri ."', '". $nMenuID ."', '". $sRoleID ."');\">\n";
 	}
@@ -5703,7 +5717,7 @@ function HtmlBodyFoot($sName)
 //- Descript	:	Leere HTML Tab Spalten erzeugen							-
 //- Args		:	(int) $nAnzahl		- Anzahl leere td Spalten			-
 //-					(string) $sClass	- CSS Class							-
-//-					(string) $sStyle	- Style								- 
+//-					(string) $sStyle	- Style								-
 //- Ret-Values	:	keine (void)											-
 //- created		:	15.10.2010 - B. Fischer									-
 //- change		:	 5.01.2015 - B. Fischer									-
@@ -5808,7 +5822,7 @@ echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/Menu.css\">\n";
 
 	echo "	<script type=text/javascript>\n";
 	echo "	<!--\n";
-	echo "	
+	echo "
 
 			function funOrder(s_spalte, sFilter)
  			{
@@ -5833,7 +5847,7 @@ echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/Menu.css\">\n";
 
 			function doit(mode, key)
 			{
-				if (mode == 'delete') 
+				if (mode == 'delete')
 				{
 					if (!confirm('You really want to delete this?') == true)
 						return;
@@ -5846,7 +5860,7 @@ echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/Menu.css\">\n";
 
 			function data_doit(mode, key, menu)
 			{
-				if (mode == 'delete') 
+				if (mode == 'delete')
 				{
 					if (!confirm('You really want to delete this?') == true)
 						return;
@@ -5857,23 +5871,23 @@ echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/Menu.css\">\n";
 			} // data_doit()
 
 
-			function funCheckDate(element, bezeichnung) 
+			function funCheckDate(element, bezeichnung)
 			{
 				var d = new Date();
 
-				if (element.value == \"\") 
+				if (element.value == \"\")
 					return false;
 
 				d = CheckDate(element.value);
 
-				if (d == false) 
+				if (d == false)
 				{
 					alert(\"Wrong Date of \"+bezeichnung+\": \"+element.value+\". Use DD.MM.YYYY. \\n The wrong data will be removed\");
 					document.data.focus();
 					element.value = \"\";
 					element.focus();
-				} 
-				else 
+				}
+				else
 				{
 					element.value = d;
 				}
@@ -5888,14 +5902,14 @@ echo "	<link rel=\"stylesheet\" type=\"text/css\" href=\"css/Menu.css\">\n";
 	echo "	-->\n";
 	echo "	</script>\n";
 
-	if (defined('AUTOSUGGEST') && AUTOSUGGEST) 
+	if (defined('AUTOSUGGEST') && AUTOSUGGEST)
 	{
 		echo "<style type='text/css'> @IMPORT 'autosuggest/autosuggest.css';</style>\n";
 		echo "<script type='text/javascript' src='autosuggest/ajax-dynamic-list.js'></script>\n";
 	}
 	// XBT - Cross-Browser Tooltip
 
-	if (defined('XBTOOLTIP') && XBTOOLTIP) 
+	if (defined('XBTOOLTIP') && XBTOOLTIP)
 		echo "<script type='text/javascript' src='jscript/xbtooltip.js'></script>\n";
 
 	echo "	</HEAD>\n";
@@ -5956,7 +5970,10 @@ function HtmlLeerTd($nColspan, $sClass = "", $sStyle = "", $sTdAdd = "")
 
 function HtmlMakeInputField($sName, $sType, $sValueClass, $sValue, $bReadOnly = false, $sStyle = "", $sInputAdd = "", $sJS = "", $nColspan = 1, $sTdAdd = "", $sAddText = "", $bExport = false, $nTabIndex = 0, $bWithTitle = true, $bRadioValue = true, $sVorText = "")
 {
-	if ($sType != "button")
+	$sReadOnly = null;
+ $sTitle = null;
+ $sTabindex = null;
+ if ($sType != "button")
 	{
 		$bReadOnly == true ? $sReadOnly  	= "readonly='readonly'" 	: $sReadOnly = "";
 		$bReadOnly == true ? $sValueClass 	.= " background_inactive"  	: "";
@@ -5989,7 +6006,7 @@ function HtmlMakeInputField($sName, $sType, $sValueClass, $sValue, $bReadOnly = 
 
 		if ($bExport == false)
 		{
-			if (($nPos = strpos($sValue, '"')) != false)			// Anfuerungsstriche muessen im Value anders behandelt werden
+			if (($nPos = strpos((string) $sValue, '"')) != false)			// Anfuerungsstriche muessen im Value anders behandelt werden
 			{
 				echo "". $sVorText ."<INPUT ". $sReadOnly ." ". $sInputAdd ." class='". $sValueClass ."' style='". $sStyle ."' name='". $sName ."' id='". $sName ."' ". $sTitle ." type='". $sType ."' value='". $sValue ."' ". $sTabindex ." ". $sJS .">\n";
 			}
@@ -6158,12 +6175,12 @@ function HtmlSubTableEnd($nColspan = 0)
 //-						- $aColumnSort zugefuegt							-
 //---------------------------------------------------------------------------
 
-function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = array(), $nTableWidth = 100, $nColspan = 1, $aColumnSort = array())
+function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap = "nowrap", $nAnzLeer = 0, $sShow = "", $sAddStr = "", $bSort = false, $bReadOnly = false, $bExport = false, $aColumsize = [], $nTableWidth = 100, $nColspan = 1, $aColumnSort = [])
 {
 	$bExport == true ? $nBorder = 1  : $nBorder = 0;
 	$bExport == true ? $nAnzLeer = 0 : "";
 
-	switch ($sName) 
+	switch ($sName)
 	{
 		case 'vessels':
 			break;
@@ -6174,7 +6191,7 @@ function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap 
 	} // switch
 
 	$sTableWidthAdd = "";
-	$sTableWidthAdd = $nTableWidth > 0 ? " width:". $nTableWidth ."%;" : ""; 
+	$sTableWidthAdd = $nTableWidth > 0 ? " width:". $nTableWidth ."%;" : "";
 	echo "<TABLE id='headertable' class='table' style='margin-top:10px; border:solid 1px;". $sTableWidthAdd ."'>\n";
 	echo "	<thead ><TR>\n";
 
@@ -6182,7 +6199,7 @@ function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap 
 //---
 //- Tabellenspalten (Ueberschriften) ausgeben
 //---
-	foreach ($aColumnheader AS $nKey => $sHeader) 
+	foreach ($aColumnheader AS $nKey => $sHeader)
 	{
 		$aDbFields[$nKey] != "" ? $sFn = $aDbFields[$nKey] : "";
 
@@ -6228,7 +6245,7 @@ function HtmlTabHeader($sName, $aColumnheader, $aDbFields, $nFilter = 0, $sWrap 
 
 
 //---
-//- Tabellenverlaengerung fuer z.B. Buttons 
+//- Tabellenverlaengerung fuer z.B. Buttons
 //---
  	switch ($sName)
  	{
@@ -6265,7 +6282,7 @@ function HtmlTabHeaderFoot($sName = '')
 {
 	echo "	</TABLE>\n";
 
-	switch ($sName) 
+	switch ($sName)
 	{
 		case 'ClientDetails':
 		case 'vessels':
@@ -6330,13 +6347,15 @@ function HtmlTrOpen($sTrAdd = "")
 
 function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver)
 {
-	$sDefaultFileName	= '.pdf';									// PDF Extension
+	$aInvoiceAmount = null;
+ $bSqlExecAUS = null;
+ $sDefaultFileName	= '.pdf';									// PDF Extension
 	$bNewInvoice		= IsFinalInvoiceApproved($nInvoiceId);		// Neues / altes Invoice Verfahren (Neue werden approved)
 	$pdf  				= new PDF();								// neues PDF Object
 
 	$bIssue == true ? $bDraft = false : "";
 
-	
+
 	if ($nReceiver == CLIENT_PMSC)
 	{
 		if ($bNewInvoice == true)									// neues Invoice Verfahren
@@ -6344,7 +6363,7 @@ function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver
 		else														// altes Invoice Verfahren
 			$aInvoiceAmount = CreateInvoicePmscPdf($pdf, $nInvoiceId, $nCoId, $bFinal, $bDraft, $bIssue);	// Alte Invoice
 	}
-	
+
 	if ($bIssue == true)
 	{
 		if ($bNewInvoice == true)										// neues Invoice Verfahren
@@ -6364,9 +6383,9 @@ function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver
 
 		if (!is_dir($sPath))										// Wenn Verzeichnis noch noch nicht vorhanden
 			@mkdir($sPath, 0777);									// Anlegen
-	
+
 		$pdf->Output($sDestFile, "F");								// PDF File speichern
-	
+
 		SetIssue2Invoice($nInvoiceId, $nCoId, $bFinal, $aInvoiceAmount, $sPath, $sFilename, $nReceiver);
 	}
 
@@ -6423,9 +6442,9 @@ function InvoicePrint($bIssue, $bDraft, $nInvoiceId, $nCoId, $bFinal, $nReceiver
 			{
 				protoc("InvoicePrint: Problems occurred when saving", $sSqlInvoice, "Err.log");
 			}
-			else 
+			else
 			{
-				$aAddArgs = array();									// Argumentenarray anlegen
+				$aAddArgs = [];									// Argumentenarray anlegen
 				$aAddArgs['Path'] 		= $sPath;						// Pfad -> array
 				$aAddArgs['FileName']	= $sFilename;					// Invoice -> array
 				$aAddArgs['InvoiceId']	= $nInvoiceId;					// Invoice Id -> array
@@ -6529,7 +6548,8 @@ function InsertContractLastAction($nContractId, $sActionText)
 
 function InsertContractNotice($nContractId, $sNoticeText)
 {
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+	$sMsg = null;
+ global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
 
 
 	$sNoticeText = ltrim($sNoticeText);
@@ -6540,7 +6560,7 @@ function InsertContractNotice($nContractId, $sNoticeText)
 		$sMe		 = $_SESSION['whoiswho'];
 		$sNoticeText = date('d.m.Y H:i:s') . " - ". $sMe .": ".$sNoticeText . "\n\n";
 	}
-	
+
 	$sSqlNotice = "INSERT INTO ContractNotice
 									(
 										ContractRefID
@@ -6618,7 +6638,7 @@ function IsContractUrgent($nContractRefId)
 	$db = new db();
 	$aDbData = $db->GetSqlValue($sSql, $nUrgent);
 	unset($db);
-	
+
 	return $nUrgent;
 } // IsContractUrgent()
 
@@ -6682,7 +6702,8 @@ function IsFinalInvoiceLocked($nFinalInvoiceId)
 
 function IsNewSeen($nUID, $nRoleID, $nKatId, $aNewsEntry)
 {
-	$sWhereAdd = empty($aNewsEntry['ClientID']) ? " AND ClientID IS NULL " : " AND ClientID = ". $aNewsEntry['ClientID'] ." ";
+	$bSeen = null;
+ $sWhereAdd = empty($aNewsEntry['ClientID']) ? " AND ClientID IS NULL " : " AND ClientID = ". $aNewsEntry['ClientID'] ." ";
 
 	$sSql = "	SELECT		ID
 				FROM		NewsSeen
@@ -6722,7 +6743,7 @@ function IsNewSeen($nUID, $nRoleID, $nKatId, $aNewsEntry)
 
 function IsValidDateTime($sDate, $sTime)
 {
-	$sTag = substr($sDate, 0, strpos($sDate, '.'));
+	$sTag = substr((string) $sDate, 0, strpos((string) $sDate, '.'));
 
 	if (strlen($sTag) == 1)											// Datum (Tag) muss zweistellig sein
 		$sDate = "0".$sDate;										// wenn 1stellig, eine 0 vorsetzen
@@ -6730,7 +6751,7 @@ function IsValidDateTime($sDate, $sTime)
 	if ($sTime == "")												// Zeit leer (muss vorhanden sein)
 		$sTime = "00:00:00";										// Default auf 0 setzen
 
-	if (strlen($sTime) == 5)										// Wenn Zeit nur Std + Min
+	if (strlen((string) $sTime) == 5)										// Wenn Zeit nur Std + Min
 		$sTime .= ":00";											// Sekunden 0 zufuegen
 
 	$sDateTime = $sDate."-".$sTime;									// Datumstring zusammensetzen
@@ -6739,9 +6760,9 @@ function IsValidDateTime($sDate, $sTime)
 	$sDateTime = str_replace(':', ' ', $sDateTime);					// : gegen Blank tauschen
 	$sDateTime = str_replace('.', ' ', $sDateTime);					// . gegen Blank tauschen
 
-    if (preg_match("/^(\d{2}) (\d{2}) (\d{4}) ([01][0-9]|2[0-3]) ([0-5][0-9]) ([0-5][0-9])$/", $sDateTime, $sMatches)) 
+    if (preg_match("/^(\d{2}) (\d{2}) (\d{4}) ([01][0-9]|2[0-3]) ([0-5][0-9]) ([0-5][0-9])$/", $sDateTime, $sMatches))
     {
-        if (checkdate($sMatches[2], $sMatches[1], $sMatches[3])) 
+        if (checkdate($sMatches[2], $sMatches[1], $sMatches[3]))
             return true;
     }
 
@@ -6768,6 +6789,10 @@ function IsValidDateTime($sDate, $sTime)
 
 function IsWithoutPmsc($sRoleID, $nReederID, $nContractRefId = 0, $nList = 0, $nCoId = 0)
 {
+	if ($nReederID == null)
+	{
+		return 0;
+	}
 	$nCtrWithoutPmsc = 0;
 	$sSql = "";
 
@@ -6781,7 +6806,7 @@ function IsWithoutPmsc($sRoleID, $nReederID, $nContractRefId = 0, $nList = 0, $n
 					WHERE 	ID = ". $nContractRefId ."
 				;";
 	}
-	else															// Flag aus lov_client lesen 
+	else															// Flag aus lov_client lesen
 	{
 		if (($sRoleID == CLIENT_MRQ) ||
 			($sRoleID == CLIENT_REEDER))
@@ -6829,7 +6854,8 @@ function IsWithoutPmsc($sRoleID, $nReederID, $nContractRefId = 0, $nList = 0, $n
 
 function MakeDropdownBox($sSelectboxId, $aSelect, $sSelectOptionValue = "", $sSelectOptionName = "", $nSelected = 1, $bLeerOption = false, $sLabel = "", $sClass = "", $nColspan = 1, $bAutoselect = false,  $sAutoselectUrl = "", $nMenuID = "")
 {
-	$sClass != "" ? $sClass = "class='".$sClass."'" : $sClass = "";
+	$nTabIndex = null;
+ $sClass != "" ? $sClass = "class='".$sClass."'" : $sClass = "";
 	echo "<td ". $sClass ." colspan=". $nColspan ."> $sLabel \n";
 
 	if ($bAutoselect == false)
@@ -6867,7 +6893,8 @@ function MakeDropdownBox($sSelectboxId, $aSelect, $sSelectOptionValue = "", $sSe
 
 function MakeStdMinString($nDezTime)
 {
-	$aStdMin['Std'] = (int)$nDezTime;
+	$aStdMin = [];
+ $aStdMin['Std'] = (int)$nDezTime;
 	$nStandByMin = fmod($nDezTime, 1);
 	$aStdMin['Min'] = sprintf("%1.0f", ($nStandByMin * 60));
 
@@ -6891,7 +6918,7 @@ function MarkUserMessageAsRead($nMsgId)
 	$db = new db();
 	$dummy = $db->execute($sSql);
 	unset($db);
-	
+
 	WriteStProt("UserMsg: ". $nMsgId ." gelesen am ". date('d.m.Y - H:i'));
 } // MarkUserMessageAsRead();
 
@@ -6910,7 +6937,7 @@ function MarkUserMessageAsRead($nMsgId)
 //-						- $aArg + $bTmpFlag zugefuegt						-
 //---------------------------------------------------------------------------
 
-function PrintDiv($sDocArt, $aArg = array(), $bTmpFlag = false)
+function PrintDiv($sDocArt, $aArg = [], $bTmpFlag = false)
 {
 	switch ($sDocArt)
 	{
@@ -6923,7 +6950,7 @@ function PrintDiv($sDocArt, $aArg = array(), $bTmpFlag = false)
 		case 'TimeSheet':
 			$pdf = new PDF();
 			PrintTimeSheet($pdf, $aArg);
-		
+
 			if ($bTmpFlag == true)
 				zeigeDBPdf($pdf, "", $aArg['nContractRefId'], "Time sheet", true);
 			else
@@ -6953,7 +6980,7 @@ function PrintDiv($sDocArt, $aArg = array(), $bTmpFlag = false)
 
 function RemoveSingleQuotation($sVar)
 {
-	return str_replace("'", "", $sVar);
+	return str_replace("'", "", (string) $sVar);
 } // RemoveSingleQuotation()
 
 
@@ -6967,9 +6994,9 @@ function RemoveSingleQuotation($sVar)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function RoleId2Text($sRole, $bInclMrq = true) 
+function RoleId2Text($sRole, $bInclMrq = true)
 {
-	switch ($sRole) 
+	switch ($sRole)
 	{
 		case CLIENT_PMSC:
 			return 'PMSC';
@@ -7021,7 +7048,10 @@ function SaltPassword($sPassword, $nSalt)
 
 function SecureInput($sPostVar)
 {
-	return strip_tags(stripslashes($sPostVar));
+    $result = stripslashes($sPostVar);
+    $result = strip_tags($result);
+    $result = str_replace("'", "\'", $result);
+    return $result;
 } // SecureInput()
 
 
@@ -7036,7 +7066,7 @@ function SecureInput($sPostVar)
 
 function SelectPaymentDue($sPaymentDue)
 {
-	$aDues = array('', '21 days', 'at once');
+	$aDues = ['', '21 days', 'at once'];
 	echo "<TD colspan='7' class='norm_text ohne_rahmen'>\n";
 	echo "<SELECT class='width_110px' name='PaymentDue' id='PaymentDue'>\n";
 
@@ -7062,7 +7092,7 @@ function SelectPaymentDue($sPaymentDue)
 
 function SelectTaxExemption(&$nTabIndex, $sExemption)
 {
-	$aTaxExemption = array('', 'Free of Tax');	//, 'Tax applicable');
+	$aTaxExemption = ['', 'Free of Tax'];	//, 'Tax applicable');
 	echo "<TD class='ohne_rahmen'> <SELECT name='TaxExemption' id='TaxExemption' tabindex='". ++$nTabIndex ."' onChange=\"javascript:CheckTax(this);\">\n";
 
 	foreach ($aTaxExemption AS $nKey => $aTaxExemptionEntry)
@@ -7109,7 +7139,8 @@ function SelectTaxExemption(&$nTabIndex, $sExemption)
 
 function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList = "", $sFlag = "", $sInfoText = "")
 {
-	global $bSqlExecAUS;											// DB Schreiben deaktiviert
+	$sMailText = null;
+ global $bSqlExecAUS;											// DB Schreiben deaktiviert
 	global $bSendMail;												// Mail versenden?
 	global $sMailIntern1;											// Mail Intern 1
 	global $sMailIntern2;											// Mail Intern 2
@@ -7121,7 +7152,7 @@ function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList 
 	$sMailEmpfaenger = "";
 	$sMsg			 = "";
 	$nUrgent		 = 0;											// Dringlichkeit default AUS
-	$aMails			 = array();
+	$aMails			 = [];
 
 	if ($bSqlExecAUS == true)
 		return $sMsg;
@@ -7239,7 +7270,7 @@ function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList 
 		$sText = "Mail send to: ". $sMailEmpfName ." - ". $sMailEmpfaenger ."";
 		$sSubject = "Contract Information";							// Betreff festlegen
 		$nUrgent == 1 ? $sSubject = "--URGENT-- ".$sSubject : "";	// Urgent in Subject
-		
+
 		if ($bSendMail == true)										// Mail versenden
 			$sMsg = PostMail($sMailEmpfaenger, "", "", $sSubject, $sMailText, $nContrRefId, "CI");
 		else
@@ -7324,7 +7355,7 @@ function SendContractInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $nList 
 //-						- case "InvoiceChange" (19) zugefuegt				-
 //---------------------------------------------------------------------------
 
-function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", $sAusFunktion = "", $nAusZeile = 0, $aAddArgs = array())
+function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", $sAusFunktion = "", $nAusZeile = 0, $aAddArgs = [])
 {
 	global $bSqlExecAUS;											// DB Schreiben deaktiviert
 	global $bSendMail;												// Mail versenden?
@@ -7335,7 +7366,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 	global $bActivateTestEmail;										// Test Email Adresse aktivieren
 	global $sTestEmailAddress;										// Test Email Adresse
 	global $sMailPcaspCheck;										// PCASP Check Urgent mail
-	
+
 	$sMailEmpfName	= "";											// Mail Empfaenger Name
 	$sMailEmpfAdr	= "";											// Mail Empfaenger Adresse
 	$sBccEmpfAdr	= "";											// Mail BCC Empfaenger Adresse
@@ -7346,7 +7377,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 	$sFileName		= "";											// Attachment
 	$nUrgent		= 0;											// Dringlichkeit default AUS
 	$nDefIdx		= 1;											// Default DB Index
-	$aMails			= array();										// Buffer fuer Maildaten
+	$aMails			= [];										// Buffer fuer Maildaten
 	$bProtModus		= true;											// Protokollmodus
 	$bDbProtoc		= true;											// In Datenbank protokollieren
 	$sAbsTyp		= "CI";											// Absender Type
@@ -7388,7 +7419,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 			$sBccEmpfAdr = AddAlertEmailCopyTo($sBccEmpfAdr, $nContrRefId);	// Alert Copy Adr anhaengen
 			$sBccEmpfAdr = DeleteDoubleEmailAdr($sBccEmpfAdr);				// Doppelte Adressen entfernen
-			
+
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
 
@@ -7437,7 +7468,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			break;
 
 		case "NewRemark":											// DB ID 4 = New Remark
-			$sMyRoldId 		= $sRoleId == CLIENT_MRQ ? "all" : $sRoleId;	// SO + Pmsc Mail Adr ermitteln			
+			$sMyRoldId 		= $sRoleId == CLIENT_MRQ ? "all" : $sRoleId;	// SO + Pmsc Mail Adr ermitteln
 			$aMails			= GetMailEmpfaengerBestehendenContract($nContrRefId, $sMyRoldId);
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);	// Contract Id ermitteln
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);		// Vessel Name ermitteln
@@ -7448,7 +7479,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 			if ($aMails[$nDefIdx]['Email2'] != "")							// Existiert 2te eMail Adresse ?
 			{
-				if (($nPos = strrpos($sMailEmpfAdr, ';', -1)) != (strlen($sMailEmpfAdr) - 1))	// Letztes Zeichen kein ;
+				if (($nPos = strrpos((string) $sMailEmpfAdr, ';', -1)) != (strlen((string) $sMailEmpfAdr) - 1))	// Letztes Zeichen kein ;
 					$sMailEmpfAdr .= ";";														// ; anhaengen
 
 				$sMailEmpfAdr	.= $aMails[$nDefIdx]['Email2'];				// Empfaenger zuordnen
@@ -7482,11 +7513,11 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
 
 			$sMailText = "	Congratulations on winning this contract, please now conclude from your side as soon as possible.
-			 				
+
 							URGENT To remain highly transparent and also compliant with industry standards and contracts please complete the following As Soon As Possible:
-							Upload Weapons list for this transit into the transit folder accompanied by 
-							1. Purchase documentation 
-							2. EUC/Export Licence  
+							Upload Weapons list for this transit into the transit folder accompanied by
+							1. Purchase documentation
+							2. EUC/Export Licence
 							3. Any licencing documentation e.g. OGTCL
 							Once a team has been allocated please feed them into the OCTOPUS transit folder and also print, stamp and sign Guardcon then scan an initialled copy into the transit folder.
 
@@ -7494,7 +7525,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 							Your OCTOPUS team
 						";
-				
+
 			$sMailText 		.= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern
 			$sAbsTyp		= "CI";											// Absender Type
 			break;
@@ -7536,12 +7567,12 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			break;
 
 		case "DeclinedBySm":										// DB ID 8 = Declined by SM
-			$aMails = array();										// Neues Mail Array anlegen
+			$aMails = [];										// Neues Mail Array anlegen
 			$sBccEmpfAdr = "";										// BCC Empfaengerliste loeschen
 
 			if ($sRoleId == "all")
 				$aMails = GetMailEmpfaengerNeuerContract($nContrRefId, true, false); // Mail Empfaenger ermitteln alle ausser eigene ID
-			else 
+			else
 				$aMails = GetMailEmpfaengerNeuerContract($nContrRefId, false, true); // Mail Empfaenger ermitteln nur eigene ID
 
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);	// Contract Id ermitteln
@@ -7573,7 +7604,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			if ($sRoleId != CLIENT_MRQ)								// SO + Pmsc Mail Adr ermitteln
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
-				
+
 				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
 
@@ -7604,13 +7635,13 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 					$sMailEmpfAdr .= ';'.$sMailBookkeeping.";";		// Buchhaltung anhaengen
 				}
-				else 
+				else
 					$sMailEmpfAdr = $sMailBookkeeping.";";			// Buchhaltung anhaengen
 			}
 
 			$sInvAddPath	= "Documents/div/";				// Path
 			$sInvAddFile	= "zahlungseingaenge_usd.pdf";	// Info File an jede Invoice
-			$aAddArgs['Attachment'][]	= $sInvAddPath.'/'.$sInvAddFile;		
+			$aAddArgs['Attachment'][]	= $sInvAddPath.'/'.$sInvAddFile;
 			$sAbsTyp		= "CI";									// Absender Type
 			break;
 
@@ -7618,14 +7649,14 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);	// Contract Id ermitteln
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);		// Vessel Name ermitteln
 			$sIntRefNo	 	= GetInternalRefNoByContractDbId($nContrRefId);	// Interne Referenz No
-			
+
 			if ($sRoleId != CLIENT_MRQ)								// SO + Pmsc Mail Adr ermitteln
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
-			
+
 				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
-			
+
 				$sMailEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
 				$sMailEmpfName	= $aMails[$nDefIdx]['Name1'];		// Namen zuordnen
 			}
@@ -7634,28 +7665,28 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sMailEmpfAdr	= "";								// Empfaenger zuordnen
 				$sMailEmpfName	= "intern";							// Namen zuordnen
 			}
-			
+
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
-			
+
 			$sMailText 		= $aMailData[$nDefIdx]['Text'];			// Text uebernehmen
 			$sMailText 		.= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern
-			
+
 			$sMailEmpfAdr = trim($sMailEmpfAdr);					// Fuehrende und Folgende Blanks entfernen
-			
+
 			if ($sMailBookkeeping != "")							// Buchhaltungsadresse vorhanden?
 			{
 				if ($sMailEmpfAdr != "")							// Bereits Empfaenger eingetragen
 				{
 					if (($nPos = strrpos($sMailEmpfAdr, ';', -1)) == (strlen($sMailEmpfAdr) - 1))
 						$sMailEmpfAdr = substr_replace($sMailEmpfAdr, "", -1);	// letztes ; entfernen
-			
+
 					$sMailEmpfAdr .= ';'.$sMailBookkeeping.";";		// Buchhaltung anhaengen
 				}
 				else
 					$sMailEmpfAdr = $sMailBookkeeping.";";			// Buchhaltung anhaengen
 			}
-			
+
 			$sAbsTyp		= "CI";									// Absender Type
 			break;
 
@@ -7678,7 +7709,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sBccEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
 				$sMailEmpfName	= $aMails[$nDefIdx]['Name1'];		// Namen zuordnen
 
-				if ($aMails[$nDefIdx]['Email1'][strlen($aMails[$nDefIdx]['Email1']) - 1] == ';')	// letztes Zeichen ';'
+				if ($aMails[$nDefIdx]['Email1'][strlen((string) $aMails[$nDefIdx]['Email1']) - 1] == ';')	// letztes Zeichen ';'
 					$aMails[$nDefIdx]['Email1'] = substr_replace($aMails[$nDefIdx]['Email1'], "", -1);	// ';' entfernen
 
 				$sBccEmpfAdr	.= '; '.$aMails[$nDefIdx]['Email2'];	// Empfaenger zuordnen
@@ -7688,7 +7719,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sMailEmpfAdr	= "";								// Empfaenger zuordnen
 				$sMailEmpfName	= "intern";							// Namen zuordnen
 			}
-		
+
 
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
@@ -7706,7 +7737,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);	// Contract Id ermitteln
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);		// Vessel Name ermitteln
 			$sIntRefNo	 	= GetInternalRefNoByContractDbId($nContrRefId);	// Interne Referenz No
-		
+
 			foreach ($aMails AS $aMailsEntry)						// alle Empfaenger
 			{
 				if ($aMailsEntry['Email'] != "")
@@ -7718,7 +7749,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
-		
+
 			$sMailText = $aMailData[$nDefIdx]['Text'];				// Text anhaengen
 			$sMailText .= "\n\n Contract: ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern (Schiffsname)
 			$sSubject  = $aMailData[$nDefIdx]['Betreff']." - ".$sVesselname;		// Betreff festlegen
@@ -7727,7 +7758,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 		case "Report":												// DB ID 14 = Report
 			$sMailEmpfAdr	= ""; // "bf-reports@lampe-schwartze.de;";
-			$sMailText		= $aMailData[$nDefIdx]['Text'];					// Text 
+			$sMailText		= $aMailData[$nDefIdx]['Text'];					// Text
 			$sMailText		.= "\n\n PCASP Report - ".date('d.m.Y')."\n";	// Text anhaengen
 			$sAbsTyp		= "SYS";										// Absender Type
 			$bDbProtoc		= false;										// Nicht protokolieren
@@ -7740,7 +7771,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
-		
+
 			$sMailText	= $aMailData[$nDefIdx]['Text'];				// Text uebernehmen
 			$sMailText	.= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern
 			$sMailText	.= "\n". $aAddArgs['RemText'] ."\n";		// Remark Text anfuegen
@@ -7749,12 +7780,12 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			break;
 
 		case "GuardconB3Change":									// DB ID 16 = GuardconB3Change
-			$sMyRoldId 		= $sRoleId == CLIENT_MRQ ? "all" : $sRoleId;		// SO + Pmsc Mail Adr ermitteln	
+			$sMyRoldId 		= $sRoleId == CLIENT_MRQ ? "all" : $sRoleId;		// SO + Pmsc Mail Adr ermitteln
 			$aMails			= GetMailEmpfaengerBestehendenContract($nContrRefId, $sMyRoldId);
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);			// Vessel Name ermitteln
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);		// Contract Id ermitteln
 			$sIntRefNo	 	= GetInternalRefNoByContractDbId($nContrRefId);		// Interne Referenz No
-			
+
 			if ($sIntRefNo != "")												// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
 
@@ -7762,7 +7793,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
  			$sMailEmpfName	= $aMails[$nDefIdx]['Name1'];						// Namen zuordnen
  			$sMailEmpfAdr	= AddAlertEmailCopyTo($sMailEmpfAdr, $nContrRefId);	// Alert Copy Adr anhaengen
 			$sMailEmpfAdr	= DeleteDoubleEmailAdr($sMailEmpfAdr);				// Doppelte Adressen entfernen
- 			$sMailText		= $aMailData[$nDefIdx]['Text'];									// Text 
+ 			$sMailText		= $aMailData[$nDefIdx]['Text'];									// Text
 			$sMailText 		.= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern (Schiffsname)
 			$sSubject  		= $aMailData[$nDefIdx]['Betreff']." - ".$sVesselname;			// Betreff festlegen
 			$sAbsTyp		= "CI";															// Absender Type
@@ -7772,14 +7803,14 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			$sContractId 	= GetContractIdByContractDbId($nContrRefId);	// Contract Id ermitteln
 			$sVesselname 	= GetShipnameByContractId($nContrRefId);		// Vessel Name ermitteln
 			$sIntRefNo	 	= GetInternalRefNoByContractDbId($nContrRefId);	// Interne Referenz No
-		
+
 			if ($sRoleId != CLIENT_MRQ)								// SO + Pmsc Mail Adr ermitteln
 			{
 				$aMails			= GetMailEmpfaengerInvoice($nContrRefId, $sRoleId);
-		
+
 				if (count($aMails) == 0)
 					$aMails		= GetMailEmpfaengerBestehendenContract($nContrRefId, $sRoleId);
-		
+
 				$sMailEmpfAdr	= $aMails[$nDefIdx]['Email1'];		// Empfaenger zuordnen
 				$sMailEmpfName	= $aMails[$nDefIdx]['Name1'];		// Namen zuordnen
 			}
@@ -7788,23 +7819,23 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sMailEmpfAdr	= "";								// Empfaenger zuordnen
 				$sMailEmpfName	= "intern";							// Namen zuordnen
 			}
-		
+
 			if ($sIntRefNo != "")									// Int Ref vorhanden
 				$sIntRefText = " - Internal Reference No: ".$sIntRefNo;
-		
+
 			$sMailText = $aMailData[$nDefIdx]['Text'];			// Text uebernehmen
 			$sMailText .= "\n\n Contract: ". $sContractId ." - ". $sVesselname ." ". $sIntRefText ."\n";	// Text erweitern
 			$sSubject  = $aMailData[$nDefIdx]['Betreff']." - ".$sVesselname;								// Betreff festlegen
-		
+
 			$sMailEmpfAdr = trim($sMailEmpfAdr);					// Fuehrende und Folgende Blanks entfernen
-		
+
 			if ($sMailBookkeeping != "")							// Buchhaltungsadresse vorhanden?
 			{
 				if ($sMailEmpfAdr != "")							// Bereits Empfaenger eingetragen
 				{
 					if (($nPos = strrpos($sMailEmpfAdr, ';', -1)) == (strlen($sMailEmpfAdr) - 1))
 						$sMailEmpfAdr = substr_replace($sMailEmpfAdr, "", -1);	// letztes ; entfernen
-		
+
 					$sMailEmpfAdr .= ';'.$sMailBookkeeping.";";		// Buchhaltung anhaengen
 				}
 				else
@@ -7813,7 +7844,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 			$sInvAddPath	= "Documents/div/";				// Path
 			$sInvAddFile	= "zahlungseingaenge_usd.pdf";	// Info File an jede Invoice
-			$aAddArgs['Attachment'][]	= $sInvAddPath.'/'.$sInvAddFile;		
+			$aAddArgs['Attachment'][]	= $sInvAddPath.'/'.$sInvAddFile;
 
 			$sAbsTyp		= "CI";									// Absender Type
 			break;
@@ -7823,7 +7854,7 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 				$sMailEmpfAdr	= $sMailPcaspCheck;					// Mail Adr zuweisen
 
   			$sMailText		= $aMailData[$nDefIdx]['Text'];			// Text anhaengen
-			$sMailText	.= "\n\n PMSC : ". utf8_decode(GetPmscNameById($aAddArgs['PmscId'])) ."\n";	// Text erweitern
+			$sMailText	.= "\n\n PMSC : ". mb_convert_encoding(GetPmscNameById($aAddArgs['PmscId']), 'ISO-8859-1') ."\n";	// Text erweitern
  			$sMailText	.= "PCASP: ". $aAddArgs['PcaspName'] ."\n";									// Text erweitern
 
  			$sSubject	= $aMailData[$nDefIdx]['Betreff'];			// Betreff festlegen
@@ -7892,13 +7923,13 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 			ProtocN("LIB: nach ------------------> PostMail", "", 	false, __FUNCTION__, __LINE__, "mail.log");
 		}
 
-		if (($bSendMail == 1) && 
+		if (($bSendMail == 1) &&
 			($bActivateTestEmail == 1))
 			echo "<script type='text/javascript'> alert('eMail Testmode: Send Mail to ". $sTestEmailAddress ." instead ". $sText ."'); </script>";
 	}
 	else
 		$sMsg = "ERROR - Found no Mail receiver!";
-	
+
 	if ($bProtModus == true)
 	{
 		ProtocN("LIB: sSubject",	 $sSubject, 			false, __FUNCTION__, __LINE__, "mail.log");
@@ -7927,7 +7958,8 @@ function SendEmailAlert($nMailId, $nContrRefId = 0, $nList = "", $sRoleId = "", 
 
 function SendInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $sFlag = "", $sInfoText = "")
 {
-	global $bSqlExecAUS;											// DB Schreiben deaktiviert
+	$sMailText = null;
+ global $bSqlExecAUS;											// DB Schreiben deaktiviert
 	global $bSendMail;												// Mail versenden?
 	global $sMailIntern1;											// Mail Intern 1
 	global $sMailIntern2;											// Mail Intern 2
@@ -7937,7 +7969,7 @@ function SendInfoMail($sMailTyp, $nContrRefId, $sCoId, $sRoleID, $sFlag = "", $s
 	$sMailEmpfName	 = "";
 	$sMailEmpfaenger = "";
 	$sMsg			 = "";
-	$aMails			 = array();
+	$aMails			 = [];
 
 	if ($bSqlExecAUS == true)
 		return $sMsg;
@@ -8001,17 +8033,17 @@ function Send2Export($sFile)
 {
 	$sExpDate = $sDatum = date('d m Y H i', mktime(0, (date("i") + 10), 0, date("m"), date("d"), date("Y")));
 	$aBrowser = get_browser(null, true);
-	if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos($_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
+	if ((isset($_SERVER['HTTP_USER_AGENT']) && strpos((string) $_SERVER['HTTP_USER_AGENT'],'MSIE')) ||
 		($aBrowser['browser'] == "IE"))
 	{
 		header('Content-Disposition: inline; filename="'. $sFile .'"');
-		header("Expires: 0"); 				
-		header('Cache-Control: must-revalidate, post-check=0, pre-check=0'); 
+		header("Expires: 0");
+		header('Cache-Control: must-revalidate, post-check=0, pre-check=0');
 		header('Pragma: public');
-		header('Cache-Control: private'); 							// required for certain browsers 
+		header('Cache-Control: private'); 							// required for certain browsers
 		header('Content-Type: application/octet-stream');
 		header('Content-Type: application/force-download');
-    	header('Content-Description: File Transfer'); 
+    	header('Content-Description: File Transfer');
     	header('Content-Length: '. filesize($sFile) .'');
 	   	header('Content-Transfer-Encoding: binary');
 	}
@@ -8052,8 +8084,8 @@ function Send2Export($sFile)
 			header('Content-type: image/jpeg');
 			break;
 	}
-	
-	readfile("$sFile"); 
+
+	readfile("$sFile");
 } // Send2Export()
 
 
@@ -8068,7 +8100,10 @@ function Send2Export($sFile)
 
 function SendSystemInfoMail($sReason)
 {
-	$sMsg = "";
+	$sMailEmpfaenger = null;
+ $sBetreff = null;
+ $sText = null;
+ $sMsg = "";
 
 	$aMails = GetMailEmpfaengerMrq("admin");						// MRQ eMail Adressen einlesen
 
@@ -8147,7 +8182,7 @@ function SetIssue2Invoice($nInvoiceId, $nContractRefId, $bFinal, $aInvoiceAmount
 						, Locked     = 1";
 		}
 	}
-	
+
 	$sSqlInvoice = "	UPDATE 	". $sTable ."
 						SET		Issued						 = CURRENT_TIMESTAMP
 								, InvoiceAmountSo			 = ". $aInvoiceAmount['InvoiceAmountSo'] ."
@@ -8173,9 +8208,9 @@ function SetIssue2Invoice($nInvoiceId, $nContractRefId, $bFinal, $aInvoiceAmount
 		{
 			protoc("SetIssue2Invoice: Problems occurred when saving", $sSqlInvoice, "Err.log");
 		}
-		else 
+		else
 		{
-			$aAddArgs = array();									// Argumentenarray anlegen
+			$aAddArgs = [];									// Argumentenarray anlegen
 			$aAddArgs['Path'] 		= $sPath;						// Pfad -> array
 			$aAddArgs['FileName']	= $sFilename;					// Invoice -> array
 			$aAddArgs['InvoiceId']	= $nInvoiceId;					// Invoice Id -> array
@@ -8282,7 +8317,7 @@ function ShowUserMsg($nUID, $nSpaltenAnz)
 
 function SplitEmailAdress($sEmailAdrString)
 {
-	$aEmailAdrs = preg_split('/[\;]+/', $sEmailAdrString, -1, PREG_SPLIT_DELIM_CAPTURE);
+	$aEmailAdrs = preg_split('/[\;]+/', (string) $sEmailAdrString, -1, PREG_SPLIT_DELIM_CAPTURE);
 	return $aEmailAdrs;
 } // SplitEmailAdress()
 
@@ -8310,12 +8345,12 @@ function sqlPrepareDate($sDate, $sAddTime = "", $bDateOnly = false)
 		$sRet = "NULL";
 	else
 	{
-		$aDatum = preg_split('/[\:\.\-\/]+/', $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
-	
+		$aDatum = preg_split('/[\:\.\-\/]+/', (string) $sDate, -1, PREG_SPLIT_DELIM_CAPTURE);
+
 		if ($bDateOnly == false)
-			$aZeit = preg_split('/[\:\.\-\/]+/', $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
-	
-	
+			$aZeit = preg_split('/[\:\.\-\/]+/', (string) $sAddTime, -1, PREG_SPLIT_DELIM_CAPTURE);
+
+
 // --- Als String speichern in MySql, String in die einzelnen INSERT/UPDATE Funktionen gelegt.
 		if ($bDateOnly == false)
 			$sRet = sprintf("'%04d-%02d-%02d %02d:%02d:%02d'", $aDatum[2], $aDatum[1], $aDatum[0], $aZeit[0], $aZeit[1], $aZeit[2]);
@@ -8387,7 +8422,7 @@ function WriteLoginProtokoll($sName, $sPw, $nCompId, $sRemoteIp, $sRemotePort, $
 	$bStatus == true ? $bStatus = 1 : $bStatus = 0;
 	$nCompanyName = $nCompId > 0 ? MSSqlRealEscapeString(GetCompanyNameById($nCompId)) : "";
 
-	$sSql = "	INSERT INTO user_logins 
+	$sSql = "	INSERT INTO user_logins
 							(
 								name
 								, password
@@ -8396,7 +8431,7 @@ function WriteLoginProtokoll($sName, $sPw, $nCompId, $sRemoteIp, $sRemotePort, $
 								, RemoteIP
 								, RemotePort
 								, status
-							) 
+							)
 					VALUES 	(
 								'". $sName ."'
 								, '". $sPw ."'
@@ -8432,13 +8467,13 @@ function WriteStProt($sText)
 
 	$sText = MSSqlRealEscapeString($sText);
 
-	$sSql = "INSERT INTO stammlog (Zeitstempel, Benutzer, Erledigt, Logtext) 
+	$sSql = "INSERT INTO stammlog (Zeitstempel, Benutzer, Erledigt, Logtext)
 					VALUES (CURRENT_TIMESTAMP, '". $sUser ."', FALSE, '". $sText ."');";
 
 	$db 	   = new db();
 	$aDbResult = $db->execute($sSql);
 
-	if ($aDbResult == false) 
+	if ($aDbResult == false)
 	{
 		ProtocN("LIB: Problems occurred when Execute. sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
 		protoc("Problems occurred when saving Stammprotokoll<br>", "");
@@ -8453,13 +8488,13 @@ function WriteStProt($sText)
 	$db 	 = new db();
 	$aDbData = $db->GetSqlValue($sSqlPosition, $sPosition);
 	unset($db);
-	
+
 	if ($sPosition == "admin")						// Admin schreibt kein Protokolleintrag
 	{
-		$sErledigt	= true; 
-		$sErlAm		= "CURRENT_TIMESTAMP"; 
-		$sSql = "	UPDATE 	stammlog  
-					SET 	Erledigt = '". $sErledigt ."', Erl_Am = ". $sErlAm .", Erl_Von = '". $sUser ."' 
+		$sErledigt	= true;
+		$sErlAm		= "CURRENT_TIMESTAMP";
+		$sSql = "	UPDATE 	stammlog
+					SET 	Erledigt = '". $sErledigt ."', Erl_Am = ". $sErlAm .", Erl_Von = '". $sUser ."'
 					WHERE 	ID=". $nNeueDbID .";";
 		//protoc("LIB - WriteStProt: $sSql", $sSql, DEBUG_LOGFILE);
 
@@ -8467,7 +8502,7 @@ function WriteStProt($sText)
 		$aDbResult = $db->execute($sSql);
 		unset($db);
 
-		if ($aDbResult == false) 
+		if ($aDbResult == false)
 		{
 			ProtocN("LIB: Problems occurred when Execute. sSql", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
 			protoc("Problems occurred when saving Stammprotokoll<br>", "");
@@ -8489,12 +8524,12 @@ function WriteStProt($sText)
 
 function WriteToDoEntry($sInfoText, $sAccount)
 {
-	$sSql = "INSERT INTO MrqToDo 
+	$sSql = "INSERT INTO MrqToDo
 								(	CreateDate
 									, InfoText
 									, Account
-								) 
-						 VALUES	
+								)
+						 VALUES
 						 		(
 						 			CURRENT_TIMESTAMP
 						 			, '". $sInfoText ."'
@@ -8520,9 +8555,10 @@ function WriteToDoEntry($sInfoText, $sAccount)
 
 function ZipFile($sPath, $sFilename)
 {
-	$pZip = new ZipArchive();
+	$sZipFilename = null;
+ $pZip = new ZipArchive();
 
-	if (($nPos = strrpos($sFilename, '.')) != false)
+	if (($nPos = strrpos((string) $sFilename, '.')) != false)
 		$sZipFilename = substr_replace($sFilename, ".ZIP", $nPos);
 
 	$sZipPathFile = $sPath.$sZipFilename;
@@ -8531,7 +8567,7 @@ function ZipFile($sPath, $sFilename)
 	{
 		$sAddFile = $sPath.$sFilename;
 		$pZip->addFile($sAddFile);
-		$pZip->close();	
+		$pZip->close();
 	}
 	return $sZipPathFile;
 } // ZipFile()

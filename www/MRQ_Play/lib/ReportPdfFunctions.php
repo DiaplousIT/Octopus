@@ -61,7 +61,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 	$nTextLabelSize		=  12;										// Label Schriftgroesse
 	$sSchriftart		= "Arial";									// Schriftart
 
-	$aPcaspStatusOption	= array("pending", "positive", "concerns", "negative", "expired");
+	$aPcaspStatusOption	= ["pending", "positive", "concerns", "negative", "expired"];
 
 	$nPmscIdMerker		= 0;										// PMSC ID Merker
 	$nRetWert			= 0;										// Return Wert
@@ -128,7 +128,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					$pdf->AddPage();									// Neue Seite
 				}
 			}
-			
+
 
 //---
 //- PMSC / PCASP
@@ -139,7 +139,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 			WritePdf($pdf, $nSpalte3, $pdf->nZeilenPos, "Status: ".$aPcaspStatusOption[$aCheckArrayEntry['Status']]);	// Label
 			$pdf->SetFont($sSchriftart, '', $nTextNormSize);											// Normalschrift
 			$pdf->nZeilenPos += ($nZeile * 2);															// Zeilenvorschub
-					
+
 
 //---
 //- Headline
@@ -222,12 +222,12 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Vaccination
 //---
-			if ($aCheckArrayEntry['Vaccination'] == 1)					// Vaccination abgelaufen?			
+			if ($aCheckArrayEntry['Vaccination'] == 1)					// Vaccination abgelaufen?
 			{
 				if (count($aCheckArrayEntry['Vac']) > 0)				// Vaccination Eintraege vorhanden
 				{
@@ -243,7 +243,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Qualification
@@ -264,7 +264,7 @@ function PrintReport($pdf, $aCheckArray, $aPar, $nPmscId)
 					} // foreach
 				}
 			}
-			
+
 
 //---
 //- Automatisch auf Expired setzen

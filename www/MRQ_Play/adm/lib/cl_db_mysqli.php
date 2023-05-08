@@ -19,7 +19,7 @@ class db_mysqli
 	PROTECTED STATIC $con;
 	PROTECTED STATIC $queries;
 	PROTECTED STATIC $verbindungen;
-	
+
 	PUBLIC function __construct($datenbank)
 	{
 		if (!is_resource(self::$con))
@@ -30,21 +30,21 @@ class db_mysqli
 				//die('Fehler bei connect! ErrNo ('. mysql_errno() .') ErrMsg ('. mysql_error() .')');
 			++self::$verbindungen;
 		}
-		
+
 //  		mysqli_select_db(self::$con, $datenbank)
 //  			OR die('Fehler beim Verbinden zur Datenbank ('. $datenbank .' / '. $this->db_server .' / '. $this->db_user .')');
 			//OR die('Fehler beim Verbinden zur Datenbank ('. $datenbank .' / '. $this->db_server .' / '. $this->db_user .' / '. $this->db_pass .')');
 			//OR die('Fehler beim Verbinden zur Datenbank ('. $datenbank .')');
 	}
 
-	
+
 	PUBLIC function prepare($var)
 	{
 		return mysqli_real_escape_string($var);
 	} // prepare()
 
-	
-	PUBLIC function execute($sSql)
+
+	public function execute($sSql)
 	{
 		mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
@@ -64,13 +64,13 @@ class db_mysqli
 			} // while
 			mysqli_free_result($erg);
 			unset($array[$i]);
-			return $array;
+			return count($array)>0 ? true : false;
 		}
 
 		$this->insert_id = mysqli_insert_id(self::$con);
 		return true;
 	} // execute()
-	
+
 
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBAssoc													-
@@ -82,41 +82,42 @@ class db_mysqli
 //- change:		 5.01.2015 - B. Fischer										-
 //-					- Wenn keine Eintraege vorhanden, leeres Array zurueck	-
 //---------------------------------------------------------------------------
-	
-	PUBLIC function GetDBAssoc($sSql)
-	{
-		mysqli_set_charset(self::$con, 'utf8');
-		++self::$queries;
-		$erg = mysqli_query(self::$con, $sSql);
 
-		if ($erg == false)
-			return false;
+        PUBLIC function GetDBAssoc($sSql)
+        {
+            $array = [];
+            mysqli_set_charset(self::$con, 'utf8');
+            ++self::$queries;
+            $erg = mysqli_query(self::$con, $sSql);
 
-		$this->affected_rows = mysqli_affected_rows(self::$con);
-		$this->num_rows = @mysqli_num_rows($erg);
+            if ($erg == false)
+                return false;
 
-		if ($this->num_rows() == 0)
-			return array();
+            $this->affected_rows = mysqli_affected_rows(self::$con);
+            $this->num_rows = $erg->num_rows;
 
-		if ($this->num_rows)
-		{
-			$i = 1;
+            if ($this->num_rows() == 0)
+                return [];
 
-			while ($array[$i] = mysqli_fetch_assoc($erg))
-			{
-				++$i;
-			} // while
+            if ($this->num_rows)
+            {
+                $i = 1;
 
-			mysqli_free_result($erg);
-			unset($array[$i]);
+                while ($array[$i] = mysqli_fetch_assoc($erg))
+                {
+                    ++$i;
+                } // while
 
-			return $array;
-		}
+                mysqli_free_result($erg);
+                unset($array[$i]);
 
-		$this->insert_id = mysqli_insert_id(self::$con);
-		return true;
-	} // GetDBAssoc()
-	
+                return $array;
+            }
+
+            $this->insert_id = mysqli_insert_id(self::$con);
+            return true;
+        } // GetDBAssoc()
+
 
 //---------------------------------------------------------------------------
 //- Name:	 	GetDBArray													-
@@ -127,7 +128,7 @@ class db_mysqli
 //- created:	30.05.2007 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 //	PUBLIC function GetDBArray($sSql)
 //	{
 //		++self::$queries;
@@ -164,7 +165,8 @@ class db_mysqli
 
 	PUBLIC function GetDBArray($sSql)
 	{
-		mysqli_set_charset(self::$con, 'utf8');
+		$array = [];
+  mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
@@ -175,7 +177,7 @@ class db_mysqli
 		$this->num_rows = @mysqli_num_rows($erg);
 
 		if ($this->num_rows() == 0)
-			return array();
+			return [];
 
 		if ($this->num_rows)
 		{
@@ -189,13 +191,13 @@ class db_mysqli
 
 			//printf("array=(%s)<br>\n", print_r($array, true));
 
-			$aDbData = array();
+			$aDbData = [];
 			foreach($array[1] AS $nKey => $sVar)
 			{
 				//printf("nKey=(%s), sVar=(%s)<br>\n", $nKey, $sVar);
 				$aDbData[$nKey] = $sVar;
 			} // foreach
-			
+
 			return $aDbData;
 		}
 
@@ -219,15 +221,15 @@ class db_mysqli
 		mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
-	
+
 		if ($erg == false)
 			return false;
-	
+
 		$this->affected_rows = mysqli_affected_rows(self::$con);
 		$this->num_rows = @mysqli_num_rows($erg);
-	
+
 		if ($this->num_rows() == 0)
-			return array();
+			return [];
 
   		if ($this->num_rows)
   		{
@@ -242,7 +244,7 @@ class db_mysqli
   			return $row;
   		}
 
-  
+
 //  	if ($this->num_rows)
 //  	{
 // 			$i = 1;
@@ -252,17 +254,17 @@ class db_mysqli
 // 			} // while
 // 			mysqli_free_result($erg);
 // 			unset($array[$i]);
-	
+
 // 			$aDbData = array();
 // 			foreach($array[1] AS $nKey => $sVar)
 // 			{
 // 				//printf("nKey=(%s), sVar=(%s)<br>\n", $nKey, $sVar);
 // 				$aDbData[$nKey] = $sVar;
 // 			} // foreach
-				
+
 // 			return $aDbData;
 // 		}
-	
+
 		$this->insert_id = mysqli_insert_id(self::$con);
 		return true;
 	} // GetDBOject()
@@ -277,7 +279,7 @@ class db_mysqli
 //- created:	30.05.2007 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetDBRow($sSql)
 	{
 		mysqli_set_charset(self::$con, 'utf8');
@@ -299,7 +301,7 @@ class db_mysqli
 		$this->insert_id = mysqli_insert_id(self::$con);
 		return true;
 	} // GetDBArray()
-	
+
 
 //---------------------------------------------------------------------------
 //- Name:	 	GetSqlValue													-
@@ -316,11 +318,11 @@ class db_mysqli
 //- created:	30.05.2007 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetSqlValue($sSql, &$sRetValue = "")
 	{
 		mysqli_set_charset(self::$con, 'utf8');
-		$aDbData = array();
+		$aDbData = [];
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
 
@@ -333,32 +335,32 @@ class db_mysqli
 		$sRetValue = $aDbData[0];
 		return true;
 	} // GetSqlValue()
-	
+
 
 	PUBLIC function insert_id()
 	{
 		return $this->insert_id;
 	} // insert_id()
-	
+
 
 	PUBLIC function affected_rows()
 	{
 		return $this->affected_rows;
 	} // affected_rows()
-	
-	
+
+
 	PUBLIC function num_rows()
 	{
 		return $this->num_rows;
 	} // num_rows()
-	
-	
+
+
 	PUBLIC function queries()
 	{
 		return self::$queries;
 	} // queries()
-	
-	
+
+
 	PUBLIC function verbindungen()
 	{
 		return self::$verbindungen;
@@ -373,10 +375,11 @@ class db_mysqli
 //- created:	15.01.2010 - B. Fischer										-
 //- change:		 															-
 //---------------------------------------------------------------------------
-	
+
 	PUBLIC function GetFieldType($sSql)
 	{
-		++self::$queries;
+		$array = [];
+  ++self::$queries;
 		$erg 	= mysqli_query(self::$con, $sSql);
 		$nFields = mysqli_num_fields($erg);
 		$this->affected_rows = mysqli_affected_rows(self::$con);
@@ -395,8 +398,8 @@ class db_mysqli
 		mysqli_free_result($erg);
 		return $array;
 	} // GetFieldType()
-	
-	
+
+
 }//Ende class db_mysqli
 
 ?>

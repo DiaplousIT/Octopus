@@ -189,7 +189,8 @@ function ReportHistoryOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 function CreateSortOptions($sSortOrder)
 {
-	switch ($sSortOrder)
+	$aSortOptions = [];
+ switch ($sSortOrder)
 	{
 		case "CreateDate":
 			$aSortOptions[0]['name'] = "SortDate";
@@ -237,8 +238,8 @@ function DeleteReport($sRemoveFileName)
 
 function MyGetFilesFromDir($sPath)
 {
-	$aFilePart 	= array();
-	$aFileList	= array();
+	$aFilePart 	= [];
+	$aFileList	= [];
 	$dir 		= new DirectoryIterator($sPath);
 	$i 			= 0;
 

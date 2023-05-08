@@ -59,66 +59,67 @@
 //---
 //- In diesem Modul enthaltene Funktionen
 //---
-/*
-GetAnzNewRegistrations();
-GetMenuSpalten();
-GetOpenToDoEntries();
-ShowFooter();
-ShowMenu();
-GetSpaltenAnzahl();
-GetTableWidth();
-ShowNews();
-*/
+    /*
+    GetAnzNewRegistrations();
+    GetMenuSpalten();
+    GetOpenToDoEntries();
+    ShowFooter();
+    ShowMenu();
+    GetSpaltenAnzahl();
+    GetTableWidth();
+    ShowNews();
+    */
 
 
-require_once('lib/wuerth.php');										// Lib Funktionen
-require_once('lib/constant.php');
-require_once('lib/functions.php');									// Locale Lib Funktion
+    require_once('lib/wuerth.php');                                        // Lib Funktionen
+    require_once('lib/constant.php');
+    require_once('lib/functions.php');                                    // Locale Lib Funktion
 
 
 //ShowGET();
 //ShowPOST();
 
-define('TABLEWIDTH2', 	40);
-define('TABLEWIDTH3', 	52);
-define('TABLEWIDTH4', 	65);
-define('TABLEWIDTH5', 	77);
+    define('TABLEWIDTH2', 40);
+    define('TABLEWIDTH3', 52);
+    define('TABLEWIDTH4', 65);
+    define('TABLEWIDTH5', 77);
 
 
 //---
 //- Vars belegen
 //---
-$nUID			= $_SESSION['UID'];									// User ID
-$aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
-$nBerID			= -1;												// BerechtigungsID
-$nMenuID		= $_GET['B'];										// MenuID
-$sName			= "Menu";											// Name HTML Funktion
-$sHelpFile		= "";												// Hilfedatei
-$sOriginalFile  = basename(__FILE__);								// Original Filename
-$sMode 			= $_GET['mode'];									// Modus uebernehmen
-$sKey			= $_GET['key'];										// Datensatznummer
-$sTable			= "Menu";											// DB Tabellenname
-$sTitle			= "Menu";											// Fenstertitel
-$sMsg			= "";												// Feld fuer Messages
-$bDeb			= true;
-$aMenu			= array();
-$aSpalte		= array();
-$sRoleID		= GetUserRoleByUserId($nUID);
+    $nUID = $_SESSION['UID'];                                    // User ID
+    $aBerechtigung = $_SESSION['Auth'];                                // Berechtigungsarray
+    $nBerID = -1;                                                // BerechtigungsID
+    $nMenuID = $_GET['B'];                                        // MenuID
+    $sName = "Menu";                                            // Name HTML Funktion
+    $sHelpFile = "";                                                // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                                // Original Filename
+    $sMode = $_GET['mode'];                                    // Modus uebernehmen
+    $sKey = $_GET['key'];                                        // Datensatznummer
+    $sTable = "Menu";                                            // DB Tabellenname
+    $sTitle = "Menu";                                            // Fenstertitel
+    $sMsg = "";                                                // Feld fuer Messages
+    $bDeb = true;
+    $aMenu = [];
+    $aSpalte = [];
+    $sRoleID = GetUserRoleByUserId($nUID);
 
-$_SESSION['CsrfToken'] = '';
-$_SESSION['Role'] = $sRoleID;
+    $_SESSION['CsrfToken'] = '';
+    $_SESSION['Role'] = $sRoleID;
 
-isset($_GET['r']) && $_GET['r'] == "1" ? $bRead	= true	: $bRead = false;
+    isset($_GET['r']) && $_GET['r'] == "1" ? $bRead = true : $bRead = false;
 
 
-if ($bRead == true)
-	MarkUserMessageAsRead($_GET['rid']);
+    if ($bRead == true) {
+        MarkUserMessageAsRead($_GET['rid']);
+    }
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 
 		function OpenExtWindow(sLink)
@@ -145,31 +146,29 @@ $sJs =  "
 //---
 //- HTML Header Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);		// HTML Header aufbauen (lib)
-HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg);
+    HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);        // HTML Header aufbauen (lib)
+    HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg);
 
 //---
 //- Menu Eigener Daten-/Tabellenbereich
 //---
-$aMenu   = GetMenuDataFromDb($sRoleID);								// Menuedaten aus DB holen
+    $aMenu = GetMenuDataFromDb($sRoleID);                                // Menuedaten aus DB holen
 //DebugArray($aMenu, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aMenu", "test.log");	// Debugausgabe des Arrays
 
-$nTableWith = ShowMenu($aMenu, $aBerechtigung, $nUID, $position, $sRoleID);		// Menue anzeigen
-ShowFooter($position, $nTableWith);									// Impressum / Copyright
+    $nTableWith = ShowMenu($aMenu, $aBerechtigung, $nUID, $position, $sRoleID);        // Menue anzeigen
+    ShowFooter($position, $nTableWith);                                    // Impressum / Copyright
 
 
 //---
 //- HTML Foot Bereich erzeugen
 //---
-HtmlBodyFoot($sName);												// HTML Bodyende (lib)
-HtmlFoot($sName);													// HTML Seitenende (lib)
-
+    HtmlBodyFoot($sName);                                                // HTML Bodyende (lib)
+    HtmlFoot($sName);                                                    // HTML Seitenende (lib)
 
 
 //---
 //- Funktionen --------------------------------------------------------------
 //---
-
 
 
 //---------------------------------------------------------------------------
@@ -181,20 +180,20 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetAnzNewRegistrations()
-{
-	$sSql	= "	SELECT 		COUNT(ID) AS computed
+    function GetAnzNewRegistrations()
+    {
+        $sSql = "	SELECT 		COUNT(ID) AS computed
 				FROM 		Regist
 				WHERE 		Aktiv = 1
 			;";
-	//ProtocN("Menu: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        //ProtocN("Menu: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	$db = new db();
-	$aDbData = $db->GetDBAssoc($sSql);
-	unset($db);
+        $db = new db();
+        $aDbData = $db->GetDBAssoc($sSql);
+        unset($db);
 
-	return ($aDbData[1]['computed']);
-} // GetAnzNewRegistrations()
+        return ($aDbData[1]['computed']);
+    } // GetAnzNewRegistrations()
 
 
 //---------------------------------------------------------------------------
@@ -209,23 +208,24 @@ function GetAnzNewRegistrations()
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetMenuSpalten($aMenu, $nSpalte)
-{
-	$bDeb = false;
-	$aSpalte = array();
+    function GetMenuSpalten($aMenu, $nSpalte)
+    {
+        $bDeb = false;
+        $aSpalte = [];
 
-	$bDeb == true ? protoc("Menu.php - GetMenuSpalten: nSpalte", $nSpalte) : "";
+        $bDeb == true ? protoc("Menu.php - GetMenuSpalten: nSpalte", $nSpalte) : "";
 
-	foreach($aMenu AS $aMenuEntry)
-	{
-		$bDeb == true ? protoc("Menu.php - GetMenuSpalten: aMenuEntry", print_r($aMenuEntry, true)) : "";
-		if ($aMenuEntry['Spalte'] == $nSpalte)
-			$aSpalte[] = $aMenuEntry;
-	} // foreach
+        foreach ($aMenu AS $aMenuEntry) {
+            $bDeb == true ? protoc("Menu.php - GetMenuSpalten: aMenuEntry", print_r($aMenuEntry, true)) : "";
+            if ($aMenuEntry['Spalte'] == $nSpalte) {
+                $aSpalte[] = $aMenuEntry;
+            }
+        } // foreach
 
-	$bDeb == true ? protoc("Menu.php - GetMenuSpalten: aSpalte", print_r($aSpalte, true)) : "";
-	return $aSpalte;
-} // GetMenuDataFromDb()
+        $bDeb == true ? protoc("Menu.php - GetMenuSpalten: aSpalte", print_r($aSpalte, true)) : "";
+
+        return $aSpalte;
+    } // GetMenuDataFromDb()
 
 
 //---------------------------------------------------------------------------
@@ -238,24 +238,24 @@ function GetMenuSpalten($aMenu, $nSpalte)
 //-						- sAccount (fuer Manage all) zugefuegt				-
 //---------------------------------------------------------------------------
 
-function GetOpenToDoEntries()
-{
-	$sAccount = $_SESSION['ManAcc'] == "0" ? "" : " AND Account = '". $_SESSION['ManAcc'] ."' ";
+    function GetOpenToDoEntries()
+    {
+        $sAccount = $_SESSION['ManAcc'] == "0" ? "" : " AND Account = '".$_SESSION['ManAcc']."' ";
 
-	$sSql	= "	SELECT		COUNT(ID)			AS	computed
+        $sSql = "	SELECT		COUNT(ID)			AS	computed
 				FROM		MrqToDo				AS	m
 				WHERE		DoneDate IS NULL
 							AND UserID IS NULL
-							". $sAccount ."
+							".$sAccount."
 			;";
-	//ProtocN("Menu: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        //ProtocN("Menu: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	$db = new db();
-	$aDbData = $db->GetDBAssoc($sSql);
-	unset($db);
+        $db = new db();
+        $aDbData = $db->GetDBAssoc($sSql);
+        unset($db);
 
-	return ($aDbData[1]['computed']);
-} // GetOpenToDoEntries()
+        return ($aDbData[1]['computed']);
+    } // GetOpenToDoEntries()
 
 
 //---------------------------------------------------------------------------
@@ -269,31 +269,32 @@ function GetOpenToDoEntries()
 //-						- $nTableWith zugefuegt								-
 //---------------------------------------------------------------------------
 
-function ShowFooter($sUserGroup, $nTableWith)
-{
-	if ($sUserGroup == "admin")
-		$sVersion = "<a class='copyr' href=changelog.php>". VERSION ."</a>";
-	else
-		$sVersion = VERSION;
+    function ShowFooter($sUserGroup, $nTableWith)
+    {
+        if ($sUserGroup == "admin") {
+            $sVersion = "<a class='copyr' href=changelog.php>".VERSION."</a>";
+        } else {
+            $sVersion = VERSION;
+        }
 
-	echo "<TABLE id='footertable' cellSpacing=1 cellPadding=1 width='". $nTableWith ."%' border=0>\n";			// Haupttabelle anlegen
+        echo "<TABLE id='footertable' cellSpacing=1 cellPadding=1 width='".$nTableWith."%' border=0>\n";            // Haupttabelle anlegen
 
-	HtmlTrOpen();													// TR oeffnen
-	echo "	<TD class='impressum td_ohneRahmen' colspan=3 align=center>&nbsp;</TD>\n";
-	HtmlTrClose();													// TR schliessen
+        HtmlTrOpen();                                                    // TR oeffnen
+        echo "	<TD class='impressum td_ohneRahmen' colspan=3 align=center>&nbsp;</TD>\n";
+        HtmlTrClose();                                                    // TR schliessen
 
-	HtmlTrOpen();													// TR oeffnen
-	echo "	<TD class='impressum td_ohneRahmen' colspan=3 align=center>\n";
-	echo "		<a class='impressum td_ohneRahmen' href='Imprint.html' onclick=\"javascript:window.open('Imprint.html','_blank','left=80,width=825,height=560,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');return false\">Impressum</a>\n";
-	echo "	</TD>\n";
-	HtmlTrClose();													// TR schliessen
+        HtmlTrOpen();                                                    // TR oeffnen
+        echo "	<TD class='impressum td_ohneRahmen' colspan=3 align=center>\n";
+        echo "		<a class='impressum td_ohneRahmen' href='Imprint.html' onclick=\"javascript:window.open('Imprint.html','_blank','left=80,width=825,height=560,scrollbars=yes,resizable=yes,toolbar=no,menubar=no,location=no,status=no');return false\">Impressum</a>\n";
+        echo "	</TD>\n";
+        HtmlTrClose();                                                    // TR schliessen
 
-	HtmlTrOpen();													// TR oeffnen
-	echo "	<TD class='copyr td_ohneRahmen' colspan=3 align=center>
-			&copy; 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021  Marine Risk &amp Quality  &nbsp; / &nbsp; V. ". $sVersion ."</TD>\n";
-	HtmlTrClose();													// TR schliessen
-	echo "</TABLE>\n";
-} // ShowFooter()
+        HtmlTrOpen();                                                    // TR oeffnen
+        echo "	<TD class='copyr td_ohneRahmen' colspan=3 align=center>
+			&copy; 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021  Marine Risk &amp Quality  &nbsp; / &nbsp; V. ".$sVersion."</TD>\n";
+        HtmlTrClose();                                                    // TR schliessen
+        echo "</TABLE>\n";
+    } // ShowFooter()
 
 
 //---------------------------------------------------------------------------
@@ -348,83 +349,73 @@ function ShowFooter($sUserGroup, $nTableWith)
 //-						- Werbebanner + Info werden aus DB gelesen			-
 //---------------------------------------------------------------------------
 
-function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
-{
-	global $sPrgHeadline;
-	global $sHeadlineColor;
-	global $bTestLabel;
-	global $bWerbung;
-	global $sMainMenuButtonBg;
-	global $sMainMenuButtonFont;
-	global $sMainMenuButtonFontWeight;
+    function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
+    {
+        global $sPrgHeadline;
+        global $sHeadlineColor;
+        global $bTestLabel;
+        global $bWerbung;
+        global $sMainMenuButtonBg;
+        global $sMainMenuButtonFont;
+        global $sMainMenuButtonFontWeight;
 
-	$bDeb		= false;
-	$nLine		= 1;
-	$aLinkCheck = array();
-	$nDefIdx	= 1;
-	$sTestLabel = "";
+        $bDeb = false;
+        $nLine = 1;
+        $aLinkCheck = [];
+        $nDefIdx = 1;
+        $sTestLabel = "";
 
-	$sButtonBgColor 	= $sMainMenuButtonBg == "" ? "Transparent" : $sMainMenuButtonBg;
-	$sButtonFont		= $sMainMenuButtonFont != "" ? "font-family:". $sMainMenuButtonFont .";" : "";
-	$sButtonFontWeight	= $sMainMenuButtonFontWeight != "" ? "font-weight:". $sMainMenuButtonFontWeight .";" : "";
+        $sButtonBgColor = $sMainMenuButtonBg == "" ? "Transparent" : $sMainMenuButtonBg;
+        $sButtonFont = $sMainMenuButtonFont != "" ? "font-family:".$sMainMenuButtonFont.";" : "";
+        $sButtonFontWeight = $sMainMenuButtonFontWeight != "" ? "font-weight:".$sMainMenuButtonFontWeight.";" : "";
 
-	// 	ProtocN("Menu: sButtonBgColor", $sButtonBgColor, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	// 	ProtocN("Menu: sMainMenuButtonBg", $sMainMenuButtonBg, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        // 	ProtocN("Menu: sButtonBgColor", $sButtonBgColor, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        // 	ProtocN("Menu: sMainMenuButtonBg", $sMainMenuButtonBg, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	$aSpalten = GetSpaltenAnzahl($aMenu, $nUID);					// Anzahl benoetigter Spalten ermitteln
-	//DebugArray($aSpalten, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalten", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+        $aSpalten = GetSpaltenAnzahl($aMenu, $nUID);                    // Anzahl benoetigter Spalten ermitteln
+        //DebugArray($aSpalten, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalten", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	$nSpaltenAnz = count($aSpalten);								// Spaltenanzahl festlegen
+        $nSpaltenAnz = count($aSpalten);                                // Spaltenanzahl festlegen
 
-	if ($bWerbung == true)											// Werbespalte einblenden
-	{
-		$aWerbung = GetWerbungByRole($sRoleID);						// Werbung aus DB lesen
-		//DebugArray($aWerbung, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aWerbung", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+        if ($bWerbung == true)                                            // Werbespalte einblenden
+        {
+            $aWerbung = GetWerbungByRole($sRoleID);                        // Werbung aus DB lesen
+            //DebugArray($aWerbung, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aWerbung", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-		if (count($aWerbung) > 0)									// Werbung vorhanden ?
-			$nSpaltenAnz += 1;										// Spaltenanzahl erhoehen
-	}
+            if (count($aWerbung) > 0)                                    // Werbung vorhanden ?
+            {
+                $nSpaltenAnz += 1;
+            }                                        // Spaltenanzahl erhoehen
+        }
 
-	$nTableWith = GetTableWidth($nSpaltenAnz);						// notwendige Tabellenbreite ermitteln
-	//ProtocN("Menu: nTableWith", $nTableWith, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        $nTableWith = GetTableWidth($nSpaltenAnz);                        // notwendige Tabellenbreite ermitteln
+        //ProtocN("Menu: nTableWith", $nTableWith, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 
 //---
 //- Logos anzeigen.   Client Logo links / OCTOPUS rechts
 //---
-	echo "<TABLE id='MenuLogos' cellSpacing=1 cellPadding=1 width='". $nTableWith ."%' border=0>\n";	// Haupttabelle anlegen
-	HtmlEmptyTabColums($nSpaltenAnz, "ohne_rahmen");				// Spaltenbreite festlegen
+        echo "<TABLE id='MenuLogos' cellSpacing=1 cellPadding=1 width='".$nTableWith."%' border=0>\n";    // Haupttabelle anlegen
+        HtmlEmptyTabColums($nSpaltenAnz, "ohne_rahmen");                // Spaltenbreite festlegen
 
-	$sImageFile = GetKndImage($nUID);								// Kunden Image aus DB holen
-	HtmlTrOpen();													// TR oeffnen
+        $sImageFile = GetKndImage($nUID);                                // Kunden Image aus DB holen
+        HtmlTrOpen();                                                    // TR oeffnen
 
-	if ($sImageFile != "")											// Image vorhanden?
-		echo "<TD colspan='1' style='text-align:left;' class='td_ohneRahmen'><img border='0' src='images/companies/". $sImageFile ."' height='70'></TD>\n";	// Image anzeigen
-	else
-		HtmlLeerTd(1, "td_ohne_rahmen");							// Leeres Tab
+        if ($sImageFile != "")                                            // Image vorhanden?
+        {
+            echo "<TD colspan='1' style='text-align:left;' class='td_ohneRahmen'><img border='0' src='images/companies/".$sImageFile."' height='70'></TD>\n";
+        }    // Image anzeigen
+        else {
+            HtmlLeerTd(1, "td_ohne_rahmen");
+        }
+        $sOctopusLogoWith = match($sRoleID){
+        CLIENT_MRQ => "75%",
+     CLIENT_PMSC, CLIENT_LOGISTIC => "100%",
+     CLIENT_REEDER, CLIENT_BROKER => "80%",
+     default => "80%",
+ }; // switch
 
-	switch ($sRoleID)												// Role auswerten
-	{
-		case CLIENT_MRQ:											// MRQ ?
-			$sOctopusLogoWith = "75%";								// Logogroesse festlegen
-			break;
-
-		case CLIENT_PMSC:											// PMSC
-		case CLIENT_LOGISTIC:										// Logistic
-			$sOctopusLogoWith = "100%";								// Logogroesse festlegen
-			break;
-
-		case CLIENT_REEDER:											// Reeder
-		case CLIENT_BROKER:											// Broker
-			$sOctopusLogoWith = "80%";								// Logogroesse festlegen
-			break;
-
-		default:													// Default MRQ Logo groesse
-			$sOctopusLogoWith = "80%";								// Logogroesse festlegen
-			break;
-	} // switch
-
-	echo "<TD colspan='". ($nSpaltenAnz - 1) ."' style='text-align:right;' class='td_ohneRahmen'><img border='0' src='images/companies/OCTOPUS-Logo.png' width='". $sOctopusLogoWith ."'></TD>\n";
+	echo "<TD colspan='".($nSpaltenAnz - 1)."' style='text-align:right;' class='td_ohneRahmen'><img border='0' src='images/companies/OCTOPUS-Logo.png' width='".$sOctopusLogoWith."'></TD>\n";
 
 	HtmlTrClose();													// TR schliessen
 	echo "</TABLE>\n";												// Tabelle schliessen
@@ -433,7 +424,7 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 //---
 //- Menue anzeigen
 //---
-	echo "<TABLE id='menu' cellSpacing=1 cellPadding=1 width='". $nTableWith ."%' border=0>\n";	// Haupttabelle anlegen
+	echo "<TABLE id='menu' cellSpacing=1 cellPadding=1 width='".$nTableWith."%' border=0>\n";	// Haupttabelle anlegen
 	HtmlEmptyTabColums($nSpaltenAnz, "ohne_rahmen");				// Spaltenbreite festlegen
 
 
@@ -455,48 +446,34 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 //---
 	$aConf = GetConfig();											// Programm Config einlesen
 
-	if (($sSysMsg = ShowSystemMsg()) != "")							// Systemmessage vorhanden?
-	{
-		echo "<TR>\n";
-		HtmlMakeLabel($sSysMsg, "sysinfo_text_rot", "", $nSpaltenAnz);	// Label anzeigen
-		echo "</TR>\n";
+	if (($sSysMsg = ShowSystemMsg()) != "")                            // Systemmessage vorhanden?
+    {
+        echo "<TR>\n";
+        HtmlMakeLabel($sSysMsg, "sysinfo_text_rot", "", $nSpaltenAnz);    // Label anzeigen
+        echo "</TR>\n";
+    }
+
+	if ($aConf['system_activ'] == false) {
+        echo "<TR> <TD colspan='".$nSpaltenAnz."' class='sysinfo_text_rot'>	System temporarily closed!  </TD> </TR>\n";
+    }
+
+
+	if ($bTestLabel == true) {
+        $sTestLabel = match($sRoleID){
+        CLIENT_REEDER, CLIENT_BROKER => " (Shipowner)",
+      CLIENT_PMSC => " (PMSC)",
+      CLIENT_LOGISTIC => " (Logistic)",
+      default => " (MRQ)",
+  };
 	}
 
-	if ($aConf['system_activ'] == false)
-		echo "<TR> <TD colspan='".$nSpaltenAnz."' class='sysinfo_text_rot'>	System temporarily closed!  </TD> </TR>\n";
-
-
-	if ($bTestLabel == true)
-	{
-		switch ($sRoleID)											// Role auswerten
-		{
-			case CLIENT_REEDER:										// Reeder
-			case CLIENT_BROKER:										// Broker
-				$sTestLabel = " (Shipowner)";						// Label
-				break;
-
-			case CLIENT_PMSC:										// PMSC
-				$sTestLabel = " (PMSC)";							// Label
-				break;
-
-			case CLIENT_LOGISTIC:									// Logistic
-				$sTestLabel = " (Logistic)";						// Label
-				break;
-
-			default:												// Alle anderen (z.B. MRQ)
-				$sTestLabel = " (MRQ)";								// Label
-				break;
-		}
-	}
-
-	if ($sPrgHeadline != "")
-	{
-		HtmlTrOpen();												// TR oeffnen
-		echo "<TD colspan='".$nSpaltenAnz."' class='td_ohneRahmen progheadline' style='color:". $sHeadlineColor .";'>\n";
-		echo "<H2> ". $sPrgHeadline ." <span style='color:#FF0000;'> ". $sTestLabel ." </span></H2>\n";
-		echo "</TD>\n";
-		HtmlTrClose();												// TR schliessen
-	}
+	if ($sPrgHeadline != "") {
+        HtmlTrOpen();                                                // TR oeffnen
+        echo "<TD colspan='".$nSpaltenAnz."' class='td_ohneRahmen progheadline' style='color:".$sHeadlineColor.";'>\n";
+        echo "<H2> ".$sPrgHeadline." <span style='color:#FF0000;'> ".$sTestLabel." </span></H2>\n";
+        echo "</TD>\n";
+        HtmlTrClose();                                                // TR schliessen
+    }
 
 	HtmlEmptyTabColums($nSpaltenAnz, "td_ohneRahmen");				// Spaltenbreite festlegen
 
@@ -504,14 +481,17 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	echo "</TABLE>\n";												// Haupttabelle schliessen.
 
 
-	echo "<TABLE id='men' class='or HorMenu' cellSpacing='1' cellPadding='1' width='". $nTableWith ."%' border='0'>\n";				// Menu Tabelle
+	echo "<TABLE id='men' class='or HorMenu' cellSpacing='1' cellPadding='1' width='".$nTableWith."%' border='0'>\n";				// Menu Tabelle
 
-	if (($bWerbung == true) &&										// Werbespalte aktiviert ?
-		(count($aWerbung) > 0))										// und Werbung vorhanden ? 
-		echo "<TR><TD style='vertical-align:top;' width='". (($nTableWith / 4) * 3)."%' class='or HorMenu'>\n";						// Menu aufteilen
-	else
-		echo "<TR><TD colspan='". $nSpaltenAnz ."' style='vertical-align:top;' width='". $nTableWith."%' class='or HorMenu'>\n";	// Menue auf ganze Seite
-	
+	if (($bWerbung == true) &&                                        // Werbespalte aktiviert ?
+        (count($aWerbung) > 0))                                        // und Werbung vorhanden ?
+    {
+        echo "<TR><TD style='vertical-align:top;' width='".(($nTableWith / 4) * 3)."%' class='or HorMenu'>\n";
+    }                        // Menu aufteilen
+    else {
+        echo "<TR><TD colspan='".$nSpaltenAnz."' style='vertical-align:top;' width='".$nTableWith."%' class='or HorMenu'>\n";
+    }	// Menue auf ganze Seite
+
 
 //---
 //- Horizontales Menu anzeigen
@@ -523,27 +503,24 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 //---
 //- Werbebanner anzeigen
 //---
-	if ($bWerbung == true)											// Werbespalte aktiviert ?
-	{
-		if (count($aWerbung) > 0)
-		{
-			echo "<TD class='td_ohneRahmen' style='vertical-align:top;' width='". (($nTableWith / 4) * 1)."%'><center>\n";	// Spalte anlegen
-			echo "<TABLE id='werbung' cellSpacing='1' cellPadding='1' border='0', class='WerbeBG'>\n";						// Eine eigene Tabelle je Spalte
+	if ($bWerbung == true)                                            // Werbespalte aktiviert ?
+    {
+        if (count($aWerbung) > 0) {
+            echo "<TD class='td_ohneRahmen' style='vertical-align:top;' width='".(($nTableWith / 4) * 1)."%'><center>\n";    // Spalte anlegen
+            echo "<TABLE id='werbung' cellSpacing='1' cellPadding='1' border='0', class='WerbeBG'>\n";                        // Eine eigene Tabelle je Spalte
 
-			foreach ($aWerbung AS $aWerbeEntry)
-			{
-				if ($sRoleID == $aWerbeEntry['Role'])
-				{
-					//ProtocN("Menu: aWerbeEntry['LinkAdr']", $aWerbeEntry['LinkAdr'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-					//ProtocN("Menu: aWerbeEntry['FileName']", $aWerbeEntry['FileName'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-					echo "<TR><TD class='ohne_rahmen' align='center'><a href='". $aWerbeEntry[LinkAdr] ."'	target='blank'> <img src='images/". $aWerbeEntry[FileName] ."'width='". $aWerbeEntry[WidthScar] ."%' border='0'></a></TD></TR>\n";
-				}
-			} // foreach
+            foreach ($aWerbung AS $aWerbeEntry) {
+                if ($sRoleID == $aWerbeEntry['Role']) {
+                    //ProtocN("Menu: aWerbeEntry['LinkAdr']", $aWerbeEntry['LinkAdr'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+                    //ProtocN("Menu: aWerbeEntry['FileName']", $aWerbeEntry['FileName'], false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+                    echo "<TR><TD class='ohne_rahmen' align='center'><a href='".$aWerbeEntry['LinkAdr']."'	target='blank'> <img src='images/".$aWerbeEntry['FileName']."'width='".$aWerbeEntry['WidthScar']."%' border='0'></a></TD></TR>\n";
+                }
+            } // foreach
 
-			echo "</TABLE>\n";										// Spaltentabelle Schliessen
-			echo "</center></TD>\n";								// Spalte beenden
-		}
-	}
+            echo "</TABLE>\n";                                        // Spaltentabelle Schliessen
+            echo "</center></TD>\n";                                // Spalte beenden
+        }
+    }
 
 	HtmlTrOpen();													// TR Open
 	HtmlMakeLabel("Hier könnten dann", "or text_label_test", "", $nSpaltenAnz);			// Daten anzeigen
@@ -552,12 +529,11 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 	HtmlMakeLabel("jede Menge Infos oder kleine Boxen kommen", "or text_label_test", "", $nSpaltenAnz);			// Daten anzeigen
 	HtmlTrClose();													// TR Schliessen
 
-	for ($i = 0; $i < 23; $i++)
-	{
-		HtmlTrOpen();													// TR Open
-		HtmlLeerTd(1, "or");											// Leeres Tab
-		HtmlTrClose();													// TR Schliessen
-	} // for	
+	for ($i = 0; $i < 23; $i++) {
+        HtmlTrOpen();                                                    // TR Open
+        HtmlLeerTd(1, "or");                                            // Leeres Tab
+        HtmlTrClose();                                                    // TR Schliessen
+    } // for
 
 
 	echo "</TABLE>\n";											// Menu Tabelle schliessen
@@ -566,92 +542,87 @@ function ShowMenu($aMenu, $aBerechtigung, $nUID, $sUserGroup, $sRoleID)
 } // ShowMenu()
 
 
+    function MakeMenuHorizon($aMenu)
+    {
+        //DebugArray($aMenu, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aMenu", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+        $bOpenLi = false;
+        $bOpenUl = false;
 
+        echo "<ul class='BfMenu1_dropdown BfMenu1_dropdown-horizontal'>\n";
 
-function MakeMenuHorizon($aMenu)
-{
-	//DebugArray($aMenu, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aMenu", DEBUG_LOGFILE);	// Debugausgabe des Arrays
-	$bOpenLi = false;
-	$bOpenUl = false;
+        for ($i = 1; $i <= MENU_SPALTEN; $i++)                            // Ueber jede Spalte
+        {
+            $aSpalte = GetMenuSpalten($aMenu, $i);                        // Spaltendaten ermitteln
+            //DebugArray($aSpalte, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	echo "<ul class='BfMenu1_dropdown BfMenu1_dropdown-horizontal'>\n";
-	
-	for ($i = 1; $i <= MENU_SPALTEN; $i++)							// Ueber jede Spalte
-	{
-		$aSpalte = GetMenuSpalten($aMenu, $i);						// Spaltendaten ermitteln
-		//DebugArray($aSpalte, "Menu - ". __FUNCTION__ ." - ". __LINE__ ." - aSpalte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+            foreach ($aSpalte AS $aSpalteEntry) {
+                if ($aSpalteEntry['Abstand'] == '-1') {
+                    continue;
+                }
 
-		foreach ($aSpalte AS $aSpalteEntry)
-		{
-			if ($aSpalteEntry['Abstand'] == '-1')
-				continue;
+                //ProtocN("Menu: aSpalteEntry", $aSpalteEntry, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-		//ProtocN("Menu: aSpalteEntry", $aSpalteEntry, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
-			if (($aSpalteEntry['Line'] == 0) ||
-				($aSpalteEntry['Abstand'] == 'H'))
-			{
-				if ($bOpenUl == true)
-				{
-					echo "</ul>\n";
-					$bOpenUl = true;
-				}
+                if (($aSpalteEntry['Line'] == 0) ||
+                    ($aSpalteEntry['Abstand'] == 'H')) {
+                    if ($bOpenUl == true) {
+                        echo "</ul>\n";
+                        $bOpenUl = true;
+                    }
 
-				if ($bOpenLi == true)
-				{
-					echo "</li>\n";
-					$bOpenLi = true;
-				}
+                    if ($bOpenLi == true) {
+                        echo "</li>\n";
+                        $bOpenLi = true;
+                    }
 
-				echo "<li class='dir'> ". $aSpalteEntry['Text'] ."\n";
-				echo "<ul>\n";
-				$bOpenLi = true;
-				$bOpenUl = true;
-			}
-			else 
-			{
-				list ($sLinkAdr, $sTemp) = explode('?', $aSpalteEntry['Link'], 2);	// POST Var Zerlegen Link Adr + Arg
-				//printf("sEntry[Link]=(%s), sLinkAdr=(%s), sEntry[ID]=(%s), sTemp=(%s)<br>\n", $sEntry['Link'], $sLinkAdr, $sEntry['ID'], $sTemp);
+                    echo "<li class='dir'> ".$aSpalteEntry['Text']."\n";
+                    echo "<ul>\n";
+                    $bOpenLi = true;
+                    $bOpenUl = true;
+                } else {
+                    [$sLinkAdr, $sTemp] = explode('?', $aSpalteEntry['Link'], 2);    // POST Var Zerlegen Link Adr + Arg
+                    //printf("sEntry[Link]=(%s), sLinkAdr=(%s), sEntry['ID']=(%s), sTemp=(%s)<br>\n", $sEntry['Link'], $sLinkAdr, $sEntry['ID'], $sTemp);
 
 //---
 //- Programme mit eigenen Argumenten auswerten
 //---
-				switch (trim($sLinkAdr))							//$sEntry['Link'])
-				{
-					case "Contracts.php":
-					case "ContractsWP.php":
-					case "lov_Reeder.php":
-					case "lov_PMSC.php":
-					case "lov_Logistic.php":
-					case "GeneralTerm.php":
-					case "ClientTerms.php":
-						$sLink = $sLinkAdr."?B=". $aSpalteEntry['ID'] ."&". $sTemp;
-						break;
+                    switch (trim($sLinkAdr))                            //$sEntry['Link'])
+                    {
+                        case "Contracts.php":
+                        case "ContractsWP.php":
+                        case "lov_Reeder.php":
+                        case "lov_PMSC.php":
+                        case "lov_Logistic.php":
+                        case "GeneralTerm.php":
+                        case "ClientTerms.php":
+                            $sLink = $sLinkAdr."?B=".$aSpalteEntry['ID']."&".$sTemp;
+                            break;
 
-					case "RegistManage.php":
-						$sLink = $sEntry['Link']."?B=". $sEntry['ID'];
-						$nAnzNewEntries = GetAnzNewRegistrations();
-						//ProtocN("Menu: nAnzNewEntries", $nAnzNewEntries, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
- 						break;
+                        case "RegistManage.php":
+                            $sLink = $sEntry['Link']."?B=".$sEntry['ID'];
+                            $nAnzNewEntries = GetAnzNewRegistrations();
+                            //ProtocN("Menu: nAnzNewEntries", $nAnzNewEntries, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+                            break;
 
-					default:
-						$sLink = $aSpalteEntry['Link']."?B=". $aSpalteEntry['ID'];
-						break;
-				} // switch
-								
-				echo "<li> <a href='". $sLink ."'> ". $aSpalteEntry['Text'] ." </a></li>\n";
-			}
-		}
-	} // for	
+                        default:
+                            $sLink = $aSpalteEntry['Link']."?B=".$aSpalteEntry['ID'];
+                            break;
+                    } // switch
 
-	if ($bOpenUl == true)
-		echo "</ul>\n";
+                    echo "<li> <a href='".$sLink."'> ".$aSpalteEntry['Text']." </a></li>\n";
+                }
+            }
+        } // for
 
-	if ($bOpenLi == true)
-		echo "</li>\n";
-	
-	echo "</ul>\n";
-} // MakeMenuHorizon()
+        if ($bOpenUl == true) {
+            echo "</ul>\n";
+        }
+
+        if ($bOpenLi == true) {
+            echo "</li>\n";
+        }
+
+        echo "</ul>\n";
+    } // MakeMenuHorizon()
 
 
 //---------------------------------------------------------------------------
@@ -663,26 +634,24 @@ function MakeMenuHorizon($aMenu)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetSpaltenAnzahl($aMenu, $nUID)
-{
-	$aSpalten = array();
+    function GetSpaltenAnzahl($aMenu, $nUID)
+    {
+        $aSpalten = [];
 
-	foreach ($aMenu AS $aMenuEntry)
-	{
-		$nAuth = GetMenuAccess($aMenuEntry['ID'], $nUID);
-		//ProtocN("Menu: nAuth", $nAuth, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        foreach ($aMenu AS $aMenuEntry) {
+            $nAuth = GetMenuAccess($aMenuEntry['ID'], $nUID);
+            //ProtocN("Menu: nAuth", $nAuth, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-		if (($aMenuEntry['Line'] == "0") &&
-			(($aMenuEntry['Abstand'] != "-1") && ($aMenuEntry['Text'] != "")) &&
-			($aMenuEntry['Abstand'] != "H") &&
-			($nAuth == 1))
-		{
-			$aSpalten[] = $aMenuEntry['Spalte'];
-		}
-	} // foreach
+            if (($aMenuEntry['Line'] == "0") &&
+                (($aMenuEntry['Abstand'] != "-1") && ($aMenuEntry['Text'] != "")) &&
+                ($aMenuEntry['Abstand'] != "H") &&
+                ($nAuth == 1)) {
+                $aSpalten[] = $aMenuEntry['Spalte'];
+            }
+        } // foreach
 
-	return $aSpalten;
-} // GetSpaltenAnzahl()
+        return $aSpalten;
+    } // GetSpaltenAnzahl()
 
 
 //---------------------------------------------------------------------------
@@ -694,30 +663,15 @@ function GetSpaltenAnzahl($aMenu, $nUID)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function GetTableWidth($nSpaltenAnz)
-{
-	switch ($nSpaltenAnz)
-	{
-		case 2:
-			$nTableWith = TABLEWIDTH2;
-			break;
-		
-		case 3:
-			$nTableWith = TABLEWIDTH3;
-			break;
-		
-		case 4:
-			$nTableWith = TABLEWIDTH4;
-			break;
-		
-		case 5:
-			$nTableWith = TABLEWIDTH5;
-			break;
-		
-		default:
-			$nTableWith = TABLEWIDTH4;
-			break;
-	} // switch
+    function GetTableWidth($nSpaltenAnz)
+    {
+        $nTableWith = match($nSpaltenAnz){
+        2 => TABLEWIDTH2,
+     3 => TABLEWIDTH3,
+     4 => TABLEWIDTH4,
+     5 => TABLEWIDTH5,
+     default => TABLEWIDTH4,
+ }; // switch
 	//$nSpaltenAnz = MENU_SPALTEN;
 
 	return $nTableWith;
@@ -735,32 +689,31 @@ function GetTableWidth($nSpaltenAnz)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function ShowNews($nUID, $sRoleID, $nSpaltenAnz)
-{
-	$bMarquee = false;												// Schalter fuer Lauftext
+    function ShowNews($nUID, $sRoleID, $nSpaltenAnz)
+    {
+        $bMarquee = false;                                                // Schalter fuer Lauftext
 
-	if (ExistNews($nUID, $sRoleID) == true)							// Nur wenn neue News anliegen
-	{
-		HtmlTrOpen();												// TR oeffnen
+        if (ExistNews($nUID, $sRoleID) == true)                            // Nur wenn neue News anliegen
+        {
+            HtmlTrOpen();                                                // TR oeffnen
 
-		$sNewsText = "News - News (Click here) News - News";		// News Textstring
+            $sNewsText = "News - News (Click here) News - News";        // News Textstring
 
-		if ($bMarquee == true)										// Lauftext
-		{
-			echo "<TD class='or' colspan='". $nSpaltenAnz ."'>\n";	// TD oeffnen
-			$sMarqueeString = "<marquee class='marquee' behavior='alternate' direction='left' scrollamount='5' scrolldelay='80' onmouseover='this.stop()' onmouseout='this.start()' onclick=\"javascript:OpenNewsWindow(this);\">  ". $sNewsText ."  </marquee>\n";
-			echo $sMarqueeString ;									// Marquee anzeigen
-			echo "</TD>\n";											// TD schliessen
-		}
-		else 														// Fester Text
-		{
-			$sJs = "onclick=\"javascript:OpenNewsWindow(this)\"";	// als Button
-			HtmlMakeLabel($sNewsText, "text_news", "", $nSpaltenAnz, false, $sJs);	// Label anzeigen
-		}
+            if ($bMarquee == true)                                        // Lauftext
+            {
+                echo "<TD class='or' colspan='".$nSpaltenAnz."'>\n";    // TD oeffnen
+                $sMarqueeString = "<marquee class='marquee' behavior='alternate' direction='left' scrollamount='5' scrolldelay='80' onmouseover='this.stop()' onmouseout='this.start()' onclick=\"javascript:OpenNewsWindow(this);\">  ".$sNewsText."  </marquee>\n";
+                echo $sMarqueeString;                                    // Marquee anzeigen
+                echo "</TD>\n";                                            // TD schliessen
+            } else                                                        // Fester Text
+            {
+                $sJs = "onclick=\"javascript:OpenNewsWindow(this)\"";    // als Button
+                HtmlMakeLabel($sNewsText, "text_news", "", $nSpaltenAnz, false);    // Label anzeigen
+            }
 
-		HtmlTrClose();												// TR schliessen
-	}
-} // ShowNews()
+            HtmlTrClose();                                                // TR schliessen
+        }
+    } // ShowNews()
 
 
 //---------------------------------------------------------------------------
@@ -773,18 +726,20 @@ function ShowNews($nUID, $sRoleID, $nSpaltenAnz)
 //- changes		:															-
 //---------------------------------------------------------------------------
 
-function ExistNews($nUID, $sRoleID)
-{
-	$aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
-	//DebugArray($aNews, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);	// Debugausgabe des Arrays
-	$aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
-	//DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+    function ExistNews($nUID, $sRoleID)
+    {
+        $nRoleID = null;
+        $aNews = GetAdmHtmlTexte($nUID, $sRoleID, HTML_TXT_NEWS);
+        //DebugArray($aNews, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNews", DEBUG_LOGFILE);	// Debugausgabe des Arrays
+        $aNewsTexte = GetNewsUnSeen($nUID, $nRoleID, HTML_TXT_NEWS, $aNews);
+        //DebugArray($aNewsTexte, "AdmHtmlTxtEd - ". __FUNCTION__ ." - ". __LINE__ ." - aNewsTexte", DEBUG_LOGFILE);	// Debugausgabe des Arrays
 
-	if (count($aNewsTexte) > 0)
-		return true;
-	else
-		return false;
-} // ExistNews()
+        if (count($aNewsTexte) > 0) {
+            return true;
+        } else {
+            return false;
+        }
+    } // ExistNews()
 
 
 ?>

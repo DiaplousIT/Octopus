@@ -187,7 +187,7 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW
             {
                 header("Location:Menu.php");                        // Menu anzeigen
 
-                protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login_play.log");
+                protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
 
                 WriteLoginProtokoll($name, $sSaltPW, $aUser[$nDefIdx]['fk_company'], $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], true);   // Login Erfolgreich - Protokoll
             }
@@ -215,15 +215,14 @@ if ($_POST['user'] != "" && $_POST['pw'] != "")                     // User + PW
             header("Location:Contracts.php?B=0");                   // Contract anzeigen
         }
 
-        protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login_play.log");
+        protoc("login successful", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
 
         WriteLoginProtokoll($name, $pw, $aUserShow[$nDefIdx]['CompanyID'], $_SERVER['REMOTE_ADDR'], $_SERVER['REMOTE_PORT'], true); // Login Erfolgreich - Protokoll
     }
     else                                                            // Login inkorrekt
     {
-        //protoc("LOGIN FALSCH!", "");
-        protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login_play.log");
-        //$sAnzFalseLogins = GetAnzahlFalseLogins();                    // Fehlerhafte Logins ermitteln
+        protoc("login failed", $_SERVER['REMOTE_ADDR'] . ";" . $name, "../../../mylogs/login.log");
+        $sAnzFalseLogins = GetAnzahlFalseLogins();                  // Fehlerhafte Logins ermitteln
         //printf("fehlversuch (%s), MaxFalseLogin=(%s)<br>\n", $sAnzFalseLogins, $aConf['MaxFalseLogin']);  // DEBUG
 
         //if ($sAnzFalseLogins >= $aConf['MaxFalseLogin'])          // Max Fehlerhafte Logins ueberschritten
@@ -333,7 +332,7 @@ if ($bHtmlAusgabe)
             </td>
             <td class='norm_text or'>
             <p><center><strong>
-                Software Licence Agreement for Marine Risk &amp; Quality (MRQ) Web based Programs
+                Software Licence Agreement for MRQ Octopus UG (MRQ) Web based Programs
             </strong></center>
 
             <p>
@@ -352,7 +351,7 @@ if ($bHtmlAusgabe)
                     You must not alter the software, user licence or installer in any way.
                 </li>
                 <li>
-                    You acknowledge that Marine Risk &amp; Quality owns all associated intellectual
+                    You acknowledge that MRQ Octopus UG owns all associated intellectual
                     property rights relating to the software.
                 </li>
                 <li>
@@ -407,50 +406,12 @@ if ($bHtmlAusgabe)
         echo "<td class='ohne_rahmen' width='60%' align='center'><img src='". $sFile ."' width='70%' border='0'></td>\n";
         echo "<td class='ohne_rahmen text_norm' width='20%' > &nbsp; </td>\n";
         echo "</tr>\n";
-    }
-    else
-    {
-        echo "<table width='98%' border='0' style='border-spacing:0pt;'>\n";
-
-//---
-//- Logo Zeile 1
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/CastorValiLogo2.png'                   width='50%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/BowlineDefenceNewLogoWeb.png'          width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/PVI_logo_4c_CS-01.jpg'                 width='50%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/163105-SalamaFikira-Logo-Large.png'    width='40%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/SeagullLogo.png'                       width='45%' border='0'></a></td>\n";
-        echo "</tr>\n";
-
-//---
-//- Logo Zeile 2
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/SAS_Logo.png'                          width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/ESC_GlobalSecurity_logo.png'           width='40%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/MAST_Logo.png'                         width='30%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/EOS_Risk_Group_Logo.jpg'               width='60%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/DiaplousLogo.jpg'                      width='50%' border='0'></a></td>\n";
-        echo "</tr>\n";
-
-//---
-//- Logo Zeile 3
-//---
-        echo "<tr>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/zeal-logo.jpg'                         width='45%' border='0'></a></td>\n";
-//      echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/HRMC_Logo.jpg'                         width='45%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/Nico.png'                              width='60%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/LGS_LOGO.png'                          width='65%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'><a>  <img src='images/Securewest_Logo.jpg'                   width='55%' border='0'></a></td>\n";
-        echo "<td class='ohne_rahmen' width='19.6%' align='center'></td>\n";
-        echo "</tr>\n";
+        echo "</table>";
     }
 
 ?>
 
-    </table>
 </div>
 </body>
 </html>
-<? }?>
+<?php }?>

@@ -96,8 +96,8 @@ $sOriginalFile  	= basename(__FILE__);							// Original Filename
 $nDefIdx			= 1;											// Default Index
 $nFlagId			= 0;
 
-$aColumnheader	= array("Select", 		"PMSC",	"Boarding Point",	"Flagstate approval until",	"Drop off Point",	"Audited Transits offered");
-$aDbFields		= array("SelectPmsc",	"PMSC",	"port",				"RegUntil",					"dropoff",			"AuditedTransits");
+$aColumnheader	= ["Select", "PMSC", "Boarding Point", "Flagstate approval until", "Drop off Point", "Audited Transits offered"];
+$aDbFields		= ["SelectPmsc", "PMSC", "port", "RegUntil", "dropoff", "AuditedTransits"];
 
 
 //---
@@ -152,7 +152,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -199,12 +199,12 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $aDbFields, $nRegion, $nFlagId, $nReederID, $nPmscId, $aUseContract, $bFlagstateRegNeeded, $sOrderBy)
 {
 	$nGroup		= 0;
-	$aTermsSo	= array();											// leeres Array anlegen
-	$aTermMrq	= array();											// leeres Array anlegen
+	$aTermsSo	= [];											// leeres Array anlegen
+	$aTermMrq	= [];											// leeres Array anlegen
 
 	$aTermsSo   = GetTermsByCompanyId($nReederID, 0);				// SO Terms aus DB lesen
 	$aTermMrq   = GetTermsByCompanyId(0, 0);						// MRQ Terms aus DB lesen
-	echo "<script type='text/javascript'> var aUseContract = ". json_encode($aUseContract) ."; </script>";
+	echo "<script type='text/javascript'> var aUseContract = ". json_encode($aUseContract, JSON_THROW_ON_ERROR) ."; </script>";
 	$aDbData = GetPmscDaten($nRegion, $nReederID, $nPmscId, $sOrderBy);		// PMSC Daten aus DB lesen
 
 	if ($bFlagstateRegNeeded == true)
@@ -215,11 +215,11 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 	foreach($aDbData AS $aDbEntry)									// Alle PMSC Daten auswerten
 	{
 		$bGroupHead = false;										// Group Head aus
-		$aTermsPmsc = array();										// leeres Array anlegen
+		$aTermsPmsc = [];										// leeres Array anlegen
 
 		HtmlTrOpen();												// TR Oeffnen
 
-		if ($aDbEntry['ID'] != $nBoardingID) 
+		if ($aDbEntry['ID'] != $nBoardingID)
 		{
 			$nBoardingID = $aDbEntry['ID'];							// Boarding ID speichern
 			$nGroup++;												// Group erhoehen
@@ -231,16 +231,16 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 		foreach ($aDbFields AS $sFn)								// Alle Felder auswerten
 		{
 			$nId			= $aDbEntry['ID'];						// Cert ID
-			$bCheckBox		= false;								// Checkbox true = Checkbox anzeigen 
+			$bCheckBox		= false;								// Checkbox true = Checkbox anzeigen
 			$bTextRed		= false;								// Textfarbe rot
 			$sJS			= "";									// JavaScript String
 			$sStyle2		= "";
 
 			if ($nGroup % 2 == 0)
 				$sStyleFirst = "background-color:Gainsboro;";
-			else 
+			else
 				$sStyleFirst = "background-color: #FFFFFF; ";
-	
+
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
 			switch ($sFn)											// Auswerten den Feldnamens
@@ -291,7 +291,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 					}
 					else
 						$sText = "";
-					
+
 					$sStyle2 = "text-align:center;";
 					break;
 
@@ -305,15 +305,15 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 						(count($aTermMrq) > 0))						// UND MRQ Terms vorhanden
 					{
 						$aUseContr1 = $aUseContract;				// Array komplett uebernehmen
-						echo "<script type='text/javascript'> var aUseContr1 = ". json_encode($aUseContr1) ."; </script>";
+						echo "<script type='text/javascript'> var aUseContr1 = ". json_encode($aUseContr1, JSON_THROW_ON_ERROR) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr1, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
 // Nur SO Terms vorhanden
 					elseif ((count($aTermsSo) > 0) &&				// SO Terms vorhanden
 							(count($aTermsPmsc) == 0) &&			// ABER keine PMSC Terms vorhanden
-							(count($aTermMrq) == 0))				// UND keine MRQ Terms vorhanden				
+							(count($aTermMrq) == 0))				// UND keine MRQ Terms vorhanden
 					{
-						$aUseContr2 = array('', 'X', 'Ship Manager', 'X');
+						$aUseContr2 = ['', 'X', 'Ship Manager', 'X'];
 						echo "<script type='text/javascript'> var aUseContr2 = ". json_encode($aUseContr2) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr2, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -322,7 +322,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 							(count($aTermsPmsc) > 0) &&				// ABER PMSC Terms vorhanden
 							(count($aTermMrq) == 0))				// UND keine MRQ Terms vorhanden
 					{
-						$aUseContr3 = array('', 'X', 'X', 'PMSC');
+						$aUseContr3 = ['', 'X', 'X', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr3 = ". json_encode($aUseContr3) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr3, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -331,7 +331,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 							(count($aTermsPmsc) == 0) &&			// UND keine PMSC Terms vorhanden
 							(count($aTermMrq) > 0))					// ABER MRQ Terms vorhanden
 					{
-						$aUseContr4 = array('', 'MRQ', 'X', 'X');
+						$aUseContr4 = ['', 'MRQ', 'X', 'X'];
 						echo "<script type='text/javascript'> var aUseContr4 = ". json_encode($aUseContr4) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr4, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -340,7 +340,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 							(count($aTermsPmsc) > 0) &&				// UND PMSC Terms vorhanden
 							(count($aTermMrq) == 0))				// ABER keine MRQ Terms vorhanden
 					{
-						$aUseContr5 = array('', 'X', 'Ship Manager', 'PMSC');
+						$aUseContr5 = ['', 'X', 'Ship Manager', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr5 = ". json_encode($aUseContr5) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr5, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -349,7 +349,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 							(count($aTermsPmsc) == 0) &&			// ABER keine PMSC Terms vorhanden
 							(count($aTermMrq) > 0))					// ABER MRQ Terms vorhanden
 					{
-						$aUseContr6 = array('', 'MRQ', 'Ship Manager', 'X');
+						$aUseContr6 = ['', 'MRQ', 'Ship Manager', 'X'];
 						echo "<script type='text/javascript'> var aUseContr6 = ". json_encode($aUseContr6) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr6, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -358,7 +358,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 							(count($aTermsPmsc) > 0) &&				// ABER kPMSC Terms vorhanden
 							(count($aTermMrq) > 0))					// UND MRQ Terms vorhanden
 					{
-						$aUseContr7 = array('', 'MRQ', 'X', 'PMSC');
+						$aUseContr7 = ['', 'MRQ', 'X', 'PMSC'];
 						echo "<script type='text/javascript'> var aUseContr7 = ". json_encode($aUseContr7) ."; </script>";
 						$sJS = " onclick=\"SelectedPmsc(this, aUseContr7, '". $bFlagstateRegNeeded ."', '". $aDbEntry['RegUntil'] ."', '". $nPmscHasFlagReg ."');\"";
 					}
@@ -379,7 +379,7 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 			}
 			else
 			{
-				$sClass = $bTextRed == true ? "text_norm_rot" : "text_norm"; 
+				$sClass = $bTextRed == true ? "text_norm_rot" : "text_norm";
 				HtmlMakeLabel($sText, $sClass, $sStyle);
 			}
 		} // foreach
@@ -406,18 +406,18 @@ function SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 
 function GetPmsc($nRegion, $nReederID)
 {
-	$sSqlPmsc = "	SELECT		DISTINCT 
+	$sSqlPmsc = "	SELECT		DISTINCT
 								p.fk_pmsc				AS	PmscID
 								, lc.Name				AS	PmscName
-					FROM		PMSC_points				AS	p 
-					LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc 
-					LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID 
+					FROM		PMSC_points				AS	p
+					LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc
+					LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID
 					LEFT JOIN	ReederPmsc				AS	rp	ON rp.PmscID = p.fk_pmsc
-					WHERE		p.deleted IS NULL 
-								AND do.deleted IS NULL 
+					WHERE		p.deleted IS NULL
+								AND do.deleted IS NULL
 								AND p.fk_region = ". $nRegion ."
 								AND p.ready = 1
-								AND rp.Aktiv = 1 
+								AND rp.Aktiv = 1
 								AND rp.ReederID = ". $nReederID ."
 								AND lc.activated IS NOT NULL
 					ORDER BY	PmscName
@@ -451,33 +451,34 @@ function GetPmsc($nRegion, $nReederID)
 
 function GetPmscDaten($nRegion, $nReederID, $nPmscId, $sOrderBy)
 {
-	switch ($sOrderBy)
+	$sOrder = null;
+ switch ($sOrderBy)
 	{
 		case "PMSC":
 			$sOrder = "PMSC, port, dropoff";
 			break;
 	} // switch
 
-	$sSql = "	SELECT		p.* 
-							, lc.Name				AS	PMSC 
-							, do.ID					AS	dropoff_ID 
+	$sSql = "	SELECT		p.*
+							, lc.Name				AS	PMSC
+							, do.ID					AS	dropoff_ID
 							, do.Name				AS	dropoff
 							, do.AuditRate
-							, do.AuditedTransits 
+							, do.AuditedTransits
 							, do.cost				AS	cost
 							, do.MinTeamSize
 							, do.Remarks 			AS	Remark
-							, (SELECT DATE_FORMAT(RegUntil, '%d.%m.%Y') FROM FlagStateReg WHERE ClientID = p.fk_pmsc ORDER BY RegUntil DESC LIMIT 1) AS	RegUntil 
+							, (SELECT DATE_FORMAT(RegUntil, '%d.%m.%Y') FROM FlagStateReg WHERE ClientID = p.fk_pmsc ORDER BY RegUntil DESC LIMIT 1) AS	RegUntil
 
-				FROM		PMSC_points				AS	p 
-				LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc 
-				LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID 
+				FROM		PMSC_points				AS	p
+				LEFT JOIN	lov_clients				AS	lc	ON lc.ID = p.fk_pmsc
+				LEFT JOIN	dropoffs				AS	do	ON do.fk_boarding = p.ID
 				LEFT JOIN	ReederPmsc				AS	rp	ON rp.PmscID = p.fk_pmsc
-				WHERE		p.deleted IS NULL 
-							AND do.deleted IS NULL 
+				WHERE		p.deleted IS NULL
+							AND do.deleted IS NULL
 							AND p.fk_region = ". $nRegion ."
 							AND p.ready = 1
-							AND rp.Aktiv = 1 
+							AND rp.Aktiv = 1
 							AND rp.ReederID = ". $nReederID ."
 							AND lc.activated IS NOT NULL
 							AND	p.fk_pmsc = ". $nPmscId ."
@@ -506,13 +507,13 @@ function GetPmscDaten($nRegion, $nReederID, $nPmscId, $sOrderBy)
 function GetPmscIdWithFlagstateReg($nFlagId)
 {
 	$sAktDate  = date('Ymd');										// Aktuelles Datum
-	$aPmscWithFlagstate = array();
+	$aPmscWithFlagstate = [];
 
-	$sSql = "	SELECT		DISTINCT 
-							fsr.ClientID 
-				FROM		FlagStateReg		AS	fsr 
+	$sSql = "	SELECT		DISTINCT
+							fsr.ClientID
+				FROM		FlagStateReg		AS	fsr
 				WHERE		FlagStateID = ". $nFlagId ."
-							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ." 
+							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."
 				ORDER BY	fsr.ClientID
 			;";
 	//ProtocN("SelectPmsc4Contract: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -523,7 +524,7 @@ function GetPmscIdWithFlagstateReg($nFlagId)
 	foreach ($aDbData AS $nKey => $aDbEntry)						// Assoziatives Array in einfaches Array
 		$aPmscWithFlagstate[] = $aDbEntry['ClientID'];				// umwandeln
 
-	return $aPmscWithFlagstate; 
+	return $aPmscWithFlagstate;
 } // GetPmscIdWithFlagstateReg()
 
 
@@ -541,15 +542,15 @@ function PmscHasFlagStateReg($nPmscId, $nFlagId)
 {
 	$sAktDate  = date('Ymd');										// Aktuelles Datum
 	$sId = "";
-	
+
 	$sSql = "	SELECT		fsr.ID
-				FROM		FlagStateReg AS fsr 
-				LEFT JOIN	lov_countries AS lc ON lc.ID = fsr.FlagStateID 
-				WHERE		ClientID = ". $nPmscId ." 
+				FROM		FlagStateReg AS fsr
+				LEFT JOIN	lov_countries AS lc ON lc.ID = fsr.FlagStateID
+				WHERE		ClientID = ". $nPmscId ."
 							AND fsr.FlagStateID = ". $nFlagId ."
-							AND lc.active = 1 
-							AND lc.OwnFlagstateRegulations = 1 
-							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."  
+							AND lc.active = 1
+							AND lc.OwnFlagstateRegulations = 1
+							AND DATE_FORMAT(fsr.RegUntil, '%Y%m%d') > ". $sAktDate ."
 			;";
 	//ProtocN("SelectPmsc4Contract: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db 	= new db();
@@ -588,8 +589,8 @@ function PmscHasFlagStateReg($nPmscId, $nFlagId)
 
 function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile, $aDbFields, $nRegion, $nFlagId, $nReederID, $nPmscId, $aUseContract, $bFlagstateRegNeeded, $sOrderBy)
 {
-	$aColumnheader	= array("Select", 		"PMSC",	"Boarding Point",	"Flagstate approval until",	"Drop off Point",	"Audited Transits offered");
-	$aDbFields		= array("SelectPmsc",	"PMSC",	"port",				"RegUntil",					"dropoff",			"AuditedTransits");
+	$aColumnheader	= ["Select", "PMSC", "Boarding Point", "Flagstate approval until", "Drop off Point", "Audited Transits offered"];
+	$aDbFields		= ["SelectPmsc", "PMSC", "port", "RegUntil", "dropoff", "AuditedTransits"];
 	$nCols = count($aDbFields);
 
 	$aTermsSo   = GetTermsByCompanyId($nReederID, 0);				// SO Terms aus DB lesen
@@ -620,7 +621,7 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 
 			if (in_array($aPmscValue['PmscID'], $aPmscWithFlagstate) == false)	// PMSC hat Flagstate
 				$bTextRed = true;
-			$sClass = $bTextRed == true ? "ohne_rahmen text_bold_rot" : "ohne_rahmen text_bold"; 
+			$sClass = $bTextRed == true ? "ohne_rahmen text_bold_rot" : "ohne_rahmen text_bold";
 
 			if ($_SESSION['SelectPmsc4Contract'][$aPmscValue['PmscID']]['OnOff'] == 1)
 			{
@@ -630,7 +631,7 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 
 				HtmlMakeLabel($sButtonText, "ohne_rahmen width_10px", "", 1);
 				HtmlMakeLabel($aPmscValue['PmscName'], $sClass, "", $nCols);
-				HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "wrap", 1, "", "", false, false, false, array(), 100, $nCols);
+				HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "wrap", 1, "", "", false, false, false);
 				SelectPmsc4ContractOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $aDbFields, $nRegion, $nFlagId, $nReederID, $nPmscId, $aUseContract, $bFlagstateRegNeeded, $sOrderBy);
 				HtmlTabHeaderFoot();								// Tabellenheader Ende
 				HTMLSpaceline("ohne_rahmen", 10, 1, 10);			// Leerzeile ausgeben (Abstand)
@@ -650,7 +651,7 @@ function SelectMyPmsc($aBerechtigung, $nBerID, $nMenuId, $sName, $sOriginalFile,
 	else															// Kein PMSC vorhanden
 	{
 		HtmlTrOpen();												// TR oeffnen
-		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";	
+		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";
 		HtmlTrClose();												// TR oeffnen
 	}
 
@@ -709,18 +710,18 @@ function xSelectMyPmsc($nMenuId, $nPmscId, $nRegion, $nReederID, $nFlagId)
 		echo "<TD colspan='4' class='ohne_rahmen text_norm'>Select PMSC: \n";
 		echo "<SELECT name='Pmsc' id='Pmsc' onchange=\"javascript:SelPmsc(this, '". $nMenuId ."', '". $nRegion ."', '". $nFlagId ."'); return true;\">\n";
 		echo "<OPTION value=0> </OPTION>\n";
-	
+
 		foreach ($aPmsc AS $nPmscKey => $aPmscValue)
 		{
 			$aPmscValue['PmscID'] == $nPmscId ? $sSelect = " selected" : $sSelect = "";
 			echo "<OPTION value='". $aPmscValue['PmscID'] ."' ". $sSelect ."> ". $aPmscValue['PmscName'] ."</OPTION>\n";
 		} // foreach
-	
+
 		echo "</SELECT>\n";
 		echo "</TD>\n";
 	}
 	else
-		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";	
+		echo "<TD colspan='4' class='ohne_rahmen text_norm'>No PMSC available</TD>\n";
 
 	HtmlTrClose();													// TR oeffnen
 } // xSelectMyPmsc()

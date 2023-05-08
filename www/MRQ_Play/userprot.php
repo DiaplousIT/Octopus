@@ -75,10 +75,10 @@ $sOriginalFile  = basename(__FILE__);								// Original Filename
 $sMode 			= $_GET['mode'];									// Modus uebernehmen
 $nDsnr			= $_GET['key'];										// Datensatznummer
 $sTitle			= "Benutzerdaten Protokoll";						// Tabellentitel
-$aColumnheader	= array("Name", "Password", "Company", "Logindatum", "Remote IP", 	"Remote Port",	"Status");	 	
-$aDbFields		= array("name", "password", "Company", "datetime",   "RemoteIP",	"RemotePort",	"status");
+$aColumnheader	= ["Name", "Password", "Company", "Logindatum", "Remote IP", "Remote Port", "Status"];
+$aDbFields		= ["name", "password", "Company", "datetime", "RemoteIP", "RemotePort", "status"];
 $sMsg			= "";												// Feld fuer Messages
-$bViewPw 		= false;											// View Passwords 
+$bViewPw 		= false;											// View Passwords
 $sStartDate			= date('d.m.Y', mktime(0, 0, 0, 1, 1, date("Y")));	// 1. Januar des akt. Jahres
 
 
@@ -88,17 +88,17 @@ $sStartDate			= date('d.m.Y', mktime(0, 0, 0, 1, 1, date("Y")));	// 1. Januar de
 if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
 	die("Not authorized to use!!");
 
-isset($_GET['p'])			&& $_GET['p']  != '1'		? $bViewPw 			= true				: $bViewPw			= false; 
-isset($_GET['ex'])			&& $_GET['ex'] == '1'		? $bExport			= true 				: $bExport			= false; 
-isset($_GET['st'])			&& $_GET['st'] == '1'		? $bViewStatistic	= true 				: $bViewStatistic	= false; 
-isset($_GET['u'])			&& $_GET['u'] != ''			? $sUid				= $_GET['u']		: $sUid 			= '30days'; 
+isset($_GET['p'])			&& $_GET['p']  != '1'		? $bViewPw 			= true				: $bViewPw			= false;
+isset($_GET['ex'])			&& $_GET['ex'] == '1'		? $bExport			= true 				: $bExport			= false;
+isset($_GET['st'])			&& $_GET['st'] == '1'		? $bViewStatistic	= true 				: $bViewStatistic	= false;
+isset($_GET['u'])			&& $_GET['u'] != ''			? $sUid				= $_GET['u']		: $sUid 			= '30days';
 isset($_GET['c']) 			&& $_GET['c'] != ''			? $nCompanyId		= $_GET['c']		: $nCompanyId = -1;
 
 isset($_POST['Company'])	&& $_POST['Company'] != ''	? $nCompanyId		= $_POST['Company']					: "";
 isset($_POST['DateFrom'])	&& $_POST['DateFrom'] != "" ? $sDateFrom		= SecureInput($_POST['DateFrom'])	: $sDateFrom 	= $sStartDate;
 
 
-if (isset($_GET['s']))												// Wurde Schalter uebergeben? 
+if (isset($_GET['s']))												// Wurde Schalter uebergeben?
 {
 	if ($_GET['s'] == "cl")											// Schliessen gefordert
 	{
@@ -158,7 +158,7 @@ if ($bViewStatistic == false)
 
 
 //---
-//- Userprotokoll Eigener Daten-/Tabellenbereich 
+//- Userprotokoll Eigener Daten-/Tabellenbereich
 //---
 if ($bViewStatistic == true)										// Statistik anzeigen
 {
@@ -192,7 +192,7 @@ if ($bExport == false)
 
 //---
 //- Funktionen --------------------------------------------------------------
-//--- 
+//---
 
 //---------------------------------------------------------------------------
 //- Name		:	UserProtOut												-
@@ -227,7 +227,7 @@ function UserProtOut($aDbFields, $bViewPw, $sUid)
 		{
 			$sText	= $aUserEntry[$sFn];
 			$nId	= $aUserEntry['id'];			// Userprotokoll ID
-			$sColor = "style='color:#000000;'"; 
+			$sColor = "style='color:#000000;'";
 
 			if ($sFn == "password")
 				if ($bViewPw == false)
@@ -243,7 +243,7 @@ function UserProtOut($aDbFields, $bViewPw, $sUid)
 				else
 				{
 					$aUserEntry[$sFn] == false ? $sText = "Fehler" : $sText = "OK";
-					$aUserEntry[$sFn] == false ? $sColor = "style='color:#FF0000;'" : $sColor = "style='color:#000000;'";  
+					$aUserEntry[$sFn] == false ? $sColor = "style='color:#FF0000;'" : $sColor = "style='color:#000000;'";
 				}
 			}
 
@@ -253,7 +253,7 @@ function UserProtOut($aDbFields, $bViewPw, $sUid)
 					$sText = "&nbsp;";
 
 
-			if (($sFn == "Company") && 
+			if (($sFn == "Company") &&
 				($sText == ""))
 					$sText = "&nbsp;";
 
@@ -279,7 +279,9 @@ function UserProtOut($aDbFields, $bViewPw, $sUid)
 
 function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
 {
-	$aCompanies = GetLoginCompanies($nCompanyId);					// Companies aus DB lesen
+	$sName = null;
+ $bViewPw = null;
+ $aCompanies = GetLoginCompanies($nCompanyId);					// Companies aus DB lesen
 
 	if ($nCompanyId <= 0)											// All ? dann MRQ zufuegen
 	{
@@ -297,8 +299,8 @@ function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
  		HTMLSpaceline("", 1, 1, 15);								// Abstandszeile
 	}
 
-	$aColumnheader	= array("Company", "User Name", "Login", 	 "Number of logins");
-	$aDbFields		= array("Company", "UserName",  "LoginName", "AnzLogins");
+	$aColumnheader	= ["Company", "User Name", "Login", "Number of logins"];
+	$aDbFields		= ["Company", "UserName", "LoginName", "AnzLogins"];
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "", 0, "", "", false, $bViewPw);	// Tabelle mit Ueberschrift erzeugen (lib)
 
 	foreach ($aCompanies AS $aCompanyEntry)
@@ -308,7 +310,7 @@ function UserProtStatOut($nCompanyId, $sDateFrom, $bExport = false)
 		foreach ($aUserLogins AS $aUserLoginsEntry)
 		{
 			HtmlTrOpen();											// TR Oeffnen
-					
+
  			$nAnzLogins = GetAnzUserLogins($aUserLoginsEntry['LoginName'], $sDateFrom);
  			HtmlMakeLabel($aCompanyEntry['Name'], 			"text_norm", "", 1);	// Tab Headline
  			HtmlMakeLabel($aUserLoginsEntry['UserName'],	"text_norm", "", 1);	// Tab Headline
@@ -353,7 +355,7 @@ function GetAnzUserLogins($sLoginName, $sDateFrom = "")
 	$db 	= new db();
 	$aDummy	= $db->GetSqlValue($sSql, $nAnzLogins);
 	unset($db);
-	
+
 	return $nAnzLogins;
 } // GetAnzUserLogins()
 
@@ -370,7 +372,7 @@ function GetAnzUserLogins($sLoginName, $sDateFrom = "")
 function GetLoginCompanies($nCompanyId = -1)
 {
 	$sWhere = $nCompanyId == -1 ? "" : " WHERE ID = ". $nCompanyId ." ";
- 
+
 	$sSql = "	SELECT		ID
 							, Name
 				FROM		lov_clients
@@ -381,8 +383,8 @@ function GetLoginCompanies($nCompanyId = -1)
 	$db			= new db();
 	$aCompanies	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
-	return $aCompanies;	
+
+	return $aCompanies;
 } // GetLoginCompanies()
 
 
@@ -399,7 +401,7 @@ function GetUserLoginsByCompany($nCompanyId)
 {
 	if ($nCompanyId == 0)
 		$sWhere = " lu.fk_company IS NULL ";
-	else 
+	else
 		$sWhere = " lu.fk_company = ". $nCompanyId ." ";
 
 	$sSql = "	SELECT		lu.User_ID
@@ -413,7 +415,7 @@ function GetUserLoginsByCompany($nCompanyId)
 	$db				= new db();
 	$aUserLogins	= $db->GetDBAssoc($sSql);
 	unset($db);
-	
+
 	return $aUserLogins;
 } // GetUserLoginsByCompany()
 
@@ -441,10 +443,10 @@ function ReadUserProt($sUid)
 	$sUid == 'false'	? $sWhere = "WHERE status = 0" : '';
 	//ProtocN("userprot: sWhere", $sWhere, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if (($sUid != 'all') && 
+	if (($sUid != 'all') &&
 		($sUid != '30days') &&
 		($sUid != 'true') &&
-		($sUid != 'false')) 
+		($sUid != 'false'))
 		$sAddWhere = "name = '". $sUid ."'";
 	else
 		$sAddWhere = ''; 				//$sAddWhere = "name = '". GetUserLoginNameById($sUid) ."'" : $sAddWhere = '';
@@ -454,9 +456,9 @@ function ReadUserProt($sUid)
 			$sWhere = "";
 		else
 			$sWhere = "WHERE ";
-	
-	$sSql = "	SELECT 		* 
-							". $sDbRules ." 
+
+	$sSql = "	SELECT 		*
+							". $sDbRules ."
 				FROM 		user_logins
 				". $sWhere ."
 				". $sAddWhere ."
@@ -514,7 +516,7 @@ function SelectUser($sOriginalFile, $sUserName, $nMenuID)
 				$bSelect = false;
 				break;
 		} // switch
-		
+
 		echo "<TD align=right>\n";
 		echo "<SELECT name='UserName' id='UserName' onChange=\"javascript:SelUser(this); return true;\">\n";
 		$sUserName == 'all' ? $sSelect = "selected" : $sSelect = "";

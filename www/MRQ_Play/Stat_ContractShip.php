@@ -83,7 +83,7 @@ if ($sRoleID != CLIENT_REEDER)
 
 if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
 	$nReederID = $aUserData[$nDefIdx]['fk_company'];
-	
+
 
 //---
 //- HTML Ueberparameter auswerten
@@ -152,8 +152,9 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $nList, $nCompanyID, $sRoleID, $nReederID, $aWhere)
 {
-	$aColumnheader	= array("Contract ID",	"Ship Manager / Broker",	"Vessel",		"IMO",	"PMSC",		"Embarkation Point",	"Embarkation ETA",	"Disembarkation Point",	"Disembarkation ETA",	"Status");
-	$aDbFields		= array("ContractID",	"CompanyName",				"VesselName",	"IMO",	"PmscName",	"BoardingPoint",		"BoardingEta",		"DropOffPoint",	 		"DropOffEta", 			"Status");
+    $nZeile = 0;
+	$aColumnheader	= ["Contract ID", "Ship Manager / Broker", "Vessel", "IMO", "PMSC", "Embarkation Point", "Embarkation ETA", "Disembarkation Point", "Disembarkation ETA", "Status"];
+	$aDbFields		= ["ContractID", "CompanyName", "VesselName", "IMO", "PmscName", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta", "Status"];
 
 	$aListContract = GetContractData($aWhere);
 
@@ -162,7 +163,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 	foreach($aListContract AS $aDbEntry)
 	{
 		echo "	<TR>\n";
-		
+
 		foreach ($aDbFields AS $sFn)
 		{
 			$nId			= $aDbEntry['ID'];						// Contract DB ID
@@ -173,7 +174,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				$sStyleFirst = "background-color:Gainsboro;";
 			else 
 				$sStyleFirst = "background-color: #FFFFFF; ";
-	
+
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
 			switch ($sFn)											// Auswerten den Feldnamens
@@ -181,7 +182,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
 				case "Status":
 					$sText = GetContractStatus($nId);
 					break;
-				
+
 				default:											// Alles andere default
 					$sStyle2 = "";
 					break;
@@ -255,7 +256,7 @@ function GetContractVessels($aWhere)
 {
 	$sSql = "	SELECT		lv.name					AS	VesselName
 							,lv.IMO					AS	IMO
-				
+
 				FROM		Contracts				AS	c
 				LEFT JOIN	lov_vessels				AS	lv	ON	lv.IMO		 		= c.IMO
 				". $aWhere['sWhere'] ."
@@ -283,14 +284,18 @@ function GetContractVessels($aWhere)
 
 function SetDbSWhere($sRoleID, $nCompanyID, $nList, $nIMO)
 {
-	switch ($sRoleID)
+	$nReederID = null;
+ $sWhere = null;
+ $sWhereAdd = null;
+ $aWhere = [];
+ switch ($sRoleID)
 	{
 		case CLIENT_PMSC:
 			$sWhere = "WHERE c.fk_pmsc = ". $nCompanyID ." ";
 			break;
 
 		case CLIENT_REEDER:
-		case ClIENT_BROKER:
+		case CLIENT_BROKER:
 			$sWhere = "WHERE c.CompanyID = ". $nCompanyID ." ";
 			break;
 
@@ -344,7 +349,7 @@ function SetDbSWhere($sRoleID, $nCompanyID, $nList, $nIMO)
 
 	if ($nIMO != "0")
 		$sWhereAdd .= " AND c.IMO = '". $nIMO ."'";
- 
+
 	$aWhere['sWhere'] = $sWhere2;
 	$aWhere['sWhereAdd'] = $sWhereAdd;
 
@@ -396,7 +401,7 @@ function ShowFilter($aWhere)
 //---
 //- Contract Filter
 //---
-	$aCS = array(0 => "all", PROPOSED_CONTRACTS => "Proposed", CONCLUDED_CONTRACTS => "Concluded", WITHDRAWN_CONTRACTS => "Withdrawn", DECLINED_CONTRACTS => "Declined", COMPLETED_CONTRACTS => "Completed");
+	$aCS = [0 => "all", PROPOSED_CONTRACTS => "Proposed", CONCLUDED_CONTRACTS => "Concluded", WITHDRAWN_CONTRACTS => "Withdrawn", DECLINED_CONTRACTS => "Declined", COMPLETED_CONTRACTS => "Completed"];
 
 	echo "<TD class='norm_text ohne_rahmen'> Contract Status:\n";
 	echo "<SELECT name='li' id='li'>\n";
@@ -415,7 +420,7 @@ function ShowFilter($aWhere)
 //---
 	HtmlLeerTd(1, "ohne_rahmen");
 	HtmlMakeInputField("SetFilter", "button", "button_small", "View", false, "", "", "onclick=\"javascript:SetListFilter();\"", 1, "class='ohne_rahmen' style='text-align:right;'");
-	
+
 	HtmlTrClose();
 	HtmlSubTableEnd();
 } // ShowFilter()

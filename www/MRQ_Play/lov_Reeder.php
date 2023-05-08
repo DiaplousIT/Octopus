@@ -25,93 +25,111 @@
 //- In diesem Modul enthaltene Funktionen
 //---
 
-/*
- * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.u.).
- */
+    /*
+     * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.u.).
+     */
 
-require_once ('lib/constant.php');  								// Datenbankverbindung aufbauen
-require_once ('lib/wuerth.php');									// Lib Funktionen
-require_once ('lib/functions.php');									// Lib Funktionen
-require_once ('lov_clients_code.php');  							// gemeinsame Funktionen fuer die Clients
+    require_once('lib/constant.php');                                // Datenbankverbindung aufbauen
+    require_once('lib/wuerth.php');                                    // Lib Funktionen
+    require_once('lib/functions.php');                                    // Lib Funktionen
+    require_once('lov_clients_code.php');                            // gemeinsame Funktionen fuer die Clients
 
 
 //ShowGET();
 //ShowPOST();
 
-$bSqlExecAUS = false;												// speichern der Datensaetze
+    $bSqlExecAUS = false;                                                // speichern der Datensaetze
 
 
 //---
 //- Vars belegen
 //---
-$nUID			= $_SESSION['UID'];									// User ID
-$aBerechtigung	= $_SESSION['Auth'];								// Berechtigungsarray
-$nMenuID		= $_GET['B'];										// MenuID
-$nBerID			= -1;												// BerechtigungsID
-$sName			= "Reeder";											// Name HTML Funktion
-$sHelpFile		= "Reeder";											// Hilfedatei
-$sOriginalFile  = basename(__FILE__);								// Original Filename
-$sMode 			= $_GET["mode"];									// Modus uebernehmen
-$nDsnr			= $_GET["key"];										// Datensatznummer
-$sLogTable		= "Reeder";											// Logfile Tabelle
-$sTitle			= "Ship Manager";									// Tabellentitel
-$aColumnheader	= array("No",   	"Company Name", "Town", "Country",  "Contact Person",   "Phone",	'Mobile',    "eMail",	'activated');
-$aDbFields		= array("LfdNr",	"Name",			"Town",	"Country",	"Contact",  		"TelNr",	'TelNr2',	"Email",	'activated');
-$sDbOrder		= "ORDER BY ";
-$bReadOnly		= true;												// Default nur Tabelle anzeigen
-$nSeite			= "0";												// Seitenzahl
-$nMaxRows 		= 20;												// Max Anzahl Zeile pro Seite
-$nAnzahl		= 0;												// Anzahl Datensaetze aus DB
-$nReceiveID		= 0;
-$nFilter		= isset($_GET['filter']) ? $_GET['filter'] : '';
+    $nUID = $_SESSION['UID'];                                    // User ID
+    $aBerechtigung = $_SESSION['Auth'];                                // Berechtigungsarray
+    $nMenuID = $_GET['B'];                                        // MenuID
+    $nBerID = -1;                                                // BerechtigungsID
+    $sName = "Reeder";                                            // Name HTML Funktion
+    $sHelpFile = "Reeder";                                            // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                                // Original Filename
+    $sMode = $_GET["mode"];                                    // Modus uebernehmen
+    $nDsnr = $_GET["key"];                                        // Datensatznummer
+    $sLogTable = "Reeder";                                            // Logfile Tabelle
+    $sTitle = "Ship Manager";                                    // Tabellentitel
+    $aColumnheader = [
+        "No",
+        "Company Name",
+        "Town",
+        "Country",
+        "Contact Person",
+        "Phone",
+        'Mobile',
+        "eMail",
+        'activated',
+    ];
+    $aDbFields = ["LfdNr", "Name", "Town", "Country", "Contact", "TelNr", 'TelNr2', "Email", 'activated'];
+    $sDbOrder = "ORDER BY ";
+    $bReadOnly = true;                                                // Default nur Tabelle anzeigen
+    $nSeite = "0";                                                // Seitenzahl
+    $nMaxRows = 20;                                                // Max Anzahl Zeile pro Seite
+    $nAnzahl = 0;                                                // Anzahl Datensaetze aus DB
+    $nReceiveID = 0;
+    $nFilter = $_GET['filter'] ?? '';
 
 
 //---
 //- BerechtigungsID ermitteln
 //---
-if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
-	die("Not authorized to use!!");
+    if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1) {
+        die("Not authorized to use!!");
+    }
 
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $_GET['orderby'] : $sDbOrder = "ORDER BY lc.Name";
+    isset($_GET['orderby']) && $_GET['orderby'] != "" ? $sDbOrder .= $_GET['orderby'] : $sDbOrder = "ORDER BY lc.Name";
 
-if ($sDbOrder == '' && isset($_POST['orderby']))					// gemerkte Sortierung wieder verwenden
-	$sDbOrder = SecureInput($_POST['orderby']);
+    if ($sDbOrder == '' && isset($_POST['orderby']))                    // gemerkte Sortierung wieder verwenden
+    {
+        $sDbOrder = SecureInput($_POST['orderby']);
+    }
 
-if ($nFilter == '' && isset($_POST['filter']))
-	$nFilter = SecureInput($_POST['filter']);
+    if ($nFilter == '' && isset($_POST['filter'])) {
+        $nFilter = SecureInput($_POST['filter']);
+    }
 
-if ($nFilter == '')
-	$nFilter = 1;													// defalt = active
-
-
-if (isset($_GET['Seite']) && $_GET['Seite'] != "")
-	$nSeite = $_GET['Seite'];
-else
-{
-	isset($_POST['Seite']) && $_POST['Seite'] != "" ? $nSeite = SecureInput($_POST['Seite']) : $nSeite = 0;
-	if ($sMode == "next")
-		$nSeite++;
-
-	if ($sMode == "previous")
-		$nSeite--;
-}
-
-if ($sMode == "delete")
-	$sMsg = DeleteMe($nDsnr, $nUID);
+    if ($nFilter == '') {
+        $nFilter = 1;
+    }                                                    // defalt = active
 
 
-if ($sMode != 'edit')
-	$nDsnr = 0;
+    if (isset($_GET['Seite']) && $_GET['Seite'] != "") {
+        $nSeite = $_GET['Seite'];
+    } else {
+        isset($_POST['Seite']) && $_POST['Seite'] != "" ? $nSeite = SecureInput($_POST['Seite']) : $nSeite = 0;
+        if ($sMode == "next") {
+            $nSeite++;
+        }
+
+        if ($sMode == "previous") {
+            $nSeite--;
+        }
+    }
+
+    if ($sMode == "delete") {
+        $sMsg = DeleteMe($nDsnr);
+    }
+
+
+    if ($sMode != 'edit') {
+        $nDsnr = 0;
+    }
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 			var popup = null; // dies ist das Detailfenster falls nicht null
 
@@ -125,7 +143,7 @@ $sJs =  "
 				 if (o)
 				 	o.innerHTML = 'reading data ...';
 
-				 self.location='". $sOriginalFile ."?B=". $nMenuID ."&filter=' + selected; 
+				 self.location='".$sOriginalFile."?B=".$nMenuID."&filter=' + selected; 
 			} // funFilter()
 
 
@@ -139,23 +157,23 @@ $sJs =  "
 
 				if (mode == 'details') 
 				{
-					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_REEDER."&key='+key, 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=925');
+					popup = window.open('ClientDetails.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_REEDER."&key='+key, 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=925');
 					return;
 				}
 
 				if (mode == 'terms') 
 				{
-					popup = window.open('ClientTerms.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&m=close&r=".CLIENT_REEDER."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');
+					popup = window.open('ClientTerms.php?B=".$nMenuID."&lst=".$sOriginalFile."&m=close&r=".CLIENT_REEDER."&client='+key, 'ClientTerms', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=1100, height=650');
 					return;
 				}
 
 				if (mode == 'insert') 
 				{
-					popup = window.open('ClientDetails.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&r=".CLIENT_REEDER."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=925');
+					popup = window.open('ClientDetails.php?B=".$nMenuID."&lst=".$sOriginalFile."&r=".CLIENT_REEDER."&mode=edit&key=0', 'ClientDetails', 'scrollbars=yes, dependent=no, resizable=yes, left=80, width=918, height=925');
 					return;
 				}
 
-				document.cc.action=\"". $sOriginalFile ."?B=". $nMenuID ."&filter=". $nFilter ."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
+				document.cc.action=\"".$sOriginalFile."?B=".$nMenuID."&filter=".$nFilter."&mode=\"+mode+\"&key=\"+key+\"&m=\"+menu;
 				document.cc.submit();
 			} // perform()
 
@@ -176,58 +194,71 @@ $sJs =  "
 //---
 //- DB Vars
 //---
-$sDbFilter = '';
+    $sDbFilter = '';
 
-switch ($nFilter)
-{
-	case 0: 														// all
-		$sDbFilter = "WHERE role = '".CLIENT_REEDER."'";
-		break;
+    switch ($nFilter) {
+        case 0:                                                        // all
+            $sDbFilter = "WHERE role = '".CLIENT_REEDER."'";
+            break;
 
-	case 1: 														// active
-		$sDbFilter = "WHERE lc.deleted IS NULL AND lc.activated IS NOT NULL AND role = '".CLIENT_REEDER."' ";
-		break;
+        case 1:                                                        // active
+            $sDbFilter = "WHERE lc.deleted IS NULL AND lc.activated IS NOT NULL AND role = '".CLIENT_REEDER."' ";
+            break;
 
-	case 2: 														// non active
-		$sDbFilter = "WHERE lc.deleted IS NOT NULL AND lc.activated IS NULL AND role = '".CLIENT_REEDER."'";
-		break;
-} // switch
+        case 2:                                                        // non active
+            $sDbFilter = "WHERE lc.deleted IS NOT NULL AND lc.activated IS NULL AND role = '".CLIENT_REEDER."'";
+            break;
+    } // switch
 
-$sSql		= " SELECT 		*
+    $sSql = " SELECT 		*
 				FROM 		lov_clients AS lc
-					 		". $sDbFilter ."
-							". $sDbOrder ."
+					 		".$sDbFilter."
+							".$sDbOrder."
 				;";
 //ProtocN("lov_Reeder: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-$db  		= new db();
-$aDbData	= $db->GetDBAssoc($sSql);
-unset($db);
-$nAnzahl 	= sizeof($aDbData);
-$nAnzTabs = 2;
+    $db = new db();
+    $aDbData = $db->GetDBAssoc($sSql);
+    unset($db);
+    $nAnzahl = sizeof($aDbData);
+    $nAnzTabs = 2;
 
 
 //---
 //- HTML Start Bereich erzeugen
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);		// HTML Header aufbauen (lib)
-OwnHtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, $sMsg, $nDsnr, $_GET['m'], $nReceiveID, $nAnzTabs);	// HTML Body mit Buttons erzeugen (lib)
-SelectFilter($nMenuID, $nFilter, $sOriginalFile, 'ship manager', $nAnzTabs);
-echo "<TR><TD colspan='". $nAnzTabs ."' >\n";
-OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly, 3, $nFilter);
+    HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);        // HTML Header aufbauen (lib)
+    OwnHtmlBody(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $sTitle,
+        $sMode,
+        $sOriginalFile,
+        $sHelpFile,
+        $sMsg,
+        $nDsnr,
+        $_GET['m'],
+        $nReceiveID,
+        $nAnzTabs
+    );    // HTML Body mit Buttons erzeugen (lib)
+    SelectFilter($nMenuID, $nFilter, $sOriginalFile, 'ship manager', $nAnzTabs);
+    echo "<TR><TD colspan='".$nAnzTabs."' >\n";
+    OwnHtmlTabHeader($sName, $aColumnheader, $aDbFields, $sMode, $bReadOnly, 3, $nFilter);
 
 
 //---
 //- Reeder Eigener Daten-/Tabellenbereich
 //---
-DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nDsnr, false, $nAnzTabs);
+    DisplayRows($aBerechtigung, $nBerID, $nMenuID, $sName, $aDbData, $aDbFields, $aColumnheader, $bReadOnly, $nDsnr, false, $nAnzTabs);
 
 
 //---
 //- HTML End Bereich erzeugen
 //---
-HtmlTabHeaderFoot();
-OwnHtmlBodyFoot($nSeite, $sDbOrder, $nFilter);						// Body Ende
-HtmlFoot($sName);													// HTML Seitenende (lib)
+    HtmlTabHeaderFoot();
+    OwnHtmlBodyFoot($nSeite, $sDbOrder, $nFilter);                        // Body Ende
+    HtmlFoot($sName);                                                    // HTML Seitenende (lib)
 
 
 //---
@@ -235,9 +266,9 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //--- 
 
 
-/*
- * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.o.).
-*/
+    /*
+     * Die gemeinsamen Funktionen fuer alle Clients befinden sich im includierten 'lov_clients_code.php' (s.o.).
+    */
 
 
 ?>

@@ -20,9 +20,9 @@
 
 class PDF extends FPDI												// CreateContractDetailsPdf
 {
-	private $sSchriftart	= "Times";
-	private $nZeile			= 5;
-	private $nZeilenPos		= 3;
+	private string $sSchriftart	= "Times";
+	private int $nZeile			= 5;
+	private int|float $nZeilenPos		= 3;
 	public	$sContractId	= "";
 
 	function Header()
@@ -52,9 +52,9 @@ class PDF extends FPDI												// CreateContractDetailsPdf
 
 class PDF_CP extends FPDI											// CreateContractPrintPdf
 {
-	private $sSchriftart	= "Times";
-	private $nZeile			= 5;
-	private $nZeilenPos		= 3;
+	private string $sSchriftart	= "Times";
+	private int $nZeile			= 5;
+	private int|float $nZeilenPos		= 3;
 	private $nWithWatermark	= 0;
 	private $sProgName		= "";
 	public	$sContractId	= "";
@@ -129,13 +129,8 @@ class PDF_CP extends FPDI											// CreateContractPrintPdf
 
 class cp_concat_pdf extends FPDI 
 {
-	var $files = array();
+	public $files = [];
  
-	function cp_concat_pdf($orientation='P',$unit='mm',$format='A4') 
-	{
-		parent::fpdi($orientation,$unit,$format);
-	}
-
 	function setFiles($files) 
 	{
 		$this->files = $files;

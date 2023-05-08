@@ -126,7 +126,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 
@@ -140,7 +140,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //-					(string) $sOriginalFile	- Original Dateiname			-
 //-					(string) $sMode			- Modus							-
 //-					(array)	 $aPostData		- POST Daten					-
-//-					(int)	 $nContractId	- Contract ID					- 
+//-					(int)	 $nContractId	- Contract ID					-
 //-					(string) $sRoleID		- Role ID						-
 //-					(int)	 $nClientId		- Client ID						-
 //-					(string) $sDateFrom		- Liste ab Datum				-
@@ -154,7 +154,9 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $aPostData, $nContractId, $sRoleId, $nClientId, $sDateFrom, $sDateTo, $nContractSel)
 {
-	global $nPostCurrency; 
+	$sStyle = null;
+ $nSaveAktAmount = null;
+ global $nPostCurrency;
 	$nAmountNow		 = 0;
 	$nDefIdx		 = 1;											// Default Index
 	$nZeile			 = 0;
@@ -163,8 +165,8 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	HtmlTrOpen();													// TR oeffnen
 
-	$aColumnheader	= array("Vessel",		"Contract Nr",	"Account No.",	"PM", "Amount Change US$",	"Date");
-	$aDbFields		= array("VesselName",	"ContractID",	"AccountNo",	"PM", "AmountChange",	 	"BuchungsDatum");
+	$aColumnheader	= ["Vessel", "Contract Nr", "Account No.", "PM", "Amount Change US$", "Date"];
+	$aDbFields		= ["VesselName", "ContractID", "AccountNo", "PM", "AmountChange", "BuchungsDatum"];
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
@@ -179,7 +181,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 			if ($nAktAmount == 0)									// Konto ausgeglichen
 				continue;											// naechsten Satz
-	
+
 			if ($bFirst == true)
 			{
 				$nSaveContrRefId = $aDbEntry['ContractRefID'];
@@ -207,7 +209,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 			}
 
 			HtmlTrOpen();											// TR oeffnen
-		
+
 			foreach ($aDbFields AS $sFn)							// Db Felder durchlaufen
 			{
 				$nId			= $aDbEntry['ID'];					// ID
@@ -219,11 +221,11 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 				if ($nZeile % 2 == 0)								// Wechselnder Hintergrund
 					$sStyleFirst = "background-color:Gainsboro;";	// Dunkler Balken
-				else 
+				else
 					$sStyleFirst = "background-color:#FFFFFF;";		// Weisser Balken
 
 				if ($aDbEntry['Storno'] != "")						// Storno
-					$sStyleSt = "background-color:#FFFF00;";		// Zeile in Gelb 
+					$sStyleSt = "background-color:#FFFF00;";		// Zeile in Gelb
 
 				$sFn != "" ? $sText = $aDbEntry[$sFn] : "";			// Feldnamen uebernehmen
 
@@ -252,7 +254,7 @@ function BalanceOnAcountOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 				$sStyle = $sStyleSt != "" ? $sStyleSt : $sStyleFirst;
 				$sStyle .= $sStyle2;								// Style
-				HtmlMakeLabel($sText, $sClass, $sStyle, 1, false, "nowrap ");
+				HtmlMakeLabel($sText, $sClass, $sStyle, 1, false);
 			} // foreach
 
 			HtmlTrClose();											// TR Schliessen
@@ -302,11 +304,11 @@ function GetAktAmount($sAccountNo, $nClientId, $nContractSel = 0)
 		$sWhereAdd .= " AND ContractRefId = ". $nContractSel ." ";
 
 	$sSql = "	SELECT	SUM(AmountChange)
-				FROM	BorderoSo 
+				FROM	BorderoSo
 				WHERE	AccountNo = '". $sAccountNo ."'
 						AND ClientID = ". $nClientId ."
 						AND Storno IS NULL
-						AND StornoBuchungZuID IS NULL 
+						AND StornoBuchungZuID IS NULL
 						". $sWhereAdd ."
 			;";
 	//ProtocN("BalanceOnAccount: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
@@ -372,7 +374,7 @@ function GetBorderoData($sRoleId, $nClientId, $sDateFrom, $sDateTo, $nContractSe
 				FROM		BorderoSo											AS	bs
 				LEFT JOIN	Contracts											AS	c	ON	c.ID		= bs.ContractRefID
 				LEFT JOIN	lov_vessels											AS	lv	ON	lv.ID		= bs.VesselID
-				LEFT JOIN	lov_clients											AS	lc	ON	lc.ID		= c.CompanyID 
+				LEFT JOIN	lov_clients											AS	lc	ON	lc.ID		= c.CompanyID
 				LEFT JOIN	lov_user											AS	lu	ON	lu.User_ID	= bs.StornoUserID
 				LEFT JOIN	lov_user											AS	lu2	ON	lu2.User_ID	= bs.UserID
 				LEFT JOIN	BorderoChangeTypes									AS	bct	ON	bct.ID		= bs.TypeChange
@@ -411,7 +413,7 @@ function GetStornoAmount($sAccountNo, $nContractSel = 0)
 	$sWhereAdd .= " AND ContractRefId = ". $nContractSel ." ";
 
 	$sSql = "	SELECT	SUM(AmountChange)
-				FROM	BorderoSo 
+				FROM	BorderoSo
 				WHERE	AccountNo = '". $sAccountNo ."'
 						AND Storno IS NOT NULL
 						AND StornoBuchungZuID IS NOT NULL
@@ -445,7 +447,7 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $sRoleId, $nReederID, $nClie
 {
 	$nAnzTabs = 8;
 
-	$aMrqAccounts = array();
+	$aMrqAccounts = [];
 	$aMrqAccounts[0]['ID'] = 0;
 	$aMrqAccounts[0]['Name'] = "MRQ Zwischenkonto";
 
@@ -458,10 +460,10 @@ function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $sRoleId, $nReederID, $nClie
 //---
 //- Status (Select)
 //---
-	$sSql = "	SELECT		DISTINCT 
-							* 
+	$sSql = "	SELECT		DISTINCT
+							*
 				FROM		lov_clients				AS	lc
-				WHERE		lc.deleted IS NULL 
+				WHERE		lc.deleted IS NULL
 							AND lc.role IN ('A', 'B')
 							AND lc.MrqAccount IS NOT NULL
 				ORDER BY	lc.Name

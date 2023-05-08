@@ -71,8 +71,8 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$aColumnheader		= array("Name",		"Town", 	"Zip Code",		"Street",		"Country",		"Contact Person",	"Phone",	"eMail",	"from",		"activated", "Approved", "Approved by", "Uploaded File");
-$aDbFields			= array("PuIName",	"PuITown",	"PuIPostcode", 	"PuIStreet",	"PuICountry",	"PuIContact",  		"PuITel",	"PuIeMail",	"PuIFrom",	"PuIActiv",	 "Approved", "ApprovedBy", 	"Uploads");
+$aColumnheader		= ["Name", "Town", "Zip Code", "Street", "Country", "Contact Person", "Phone", "eMail", "from", "activated", "Approved", "Approved by", "Uploaded File"];
+$aDbFields			= ["PuIName", "PuITown", "PuIPostcode", "PuIStreet", "PuICountry", "PuIContact", "PuITel", "PuIeMail", "PuIFrom", "PuIActiv", "Approved", "ApprovedBy", "Uploads"];
 
 
 //---
@@ -90,7 +90,7 @@ $sRoleID	= $_SESSION['Role'];									// Role ID merken
 
 if (isset($aUserData[$nDefIdx]['fk_company']) && $aUserData[$nDefIdx]['fk_company'] != '')
 	$nReederID = $aUserData[$nDefIdx]['fk_company'];
-	
+
 clearstatcache();													// Cache loeschen
 
 
@@ -107,7 +107,7 @@ isset($_GET['CRep'])	&& $_GET['CRep'] 	!= "" ? $nBack2Report	= $_GET['CRep']	: $
 
 $aTmpArg['Back2Report'] = $nBack2Report;
 
-$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ? 
+$sMode == "edit" ? 	$bReadOnly = false : $bReadOnly = true;			// Edit Modus ?
 
 if ($sMode == "save")
 {
@@ -125,7 +125,7 @@ $sJs =  "
 
 			function funPuIDetails(mode)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'cancel':
 						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&u=". $nReederID ."&key=". $nDsnr ."&CRep=". $nBack2Report ."';
@@ -160,11 +160,11 @@ $sJs =  "
 						break;
 
 					case 'upload':
-						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=PuI&key=". $nDsnr ."&client=". $nReederID ."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=PuI&key=". $nDsnr ."&client=". $nReederID ."', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 						break;
 				} // switch
-			
-				if (mode == 'close') 
+
+				if (mode == 'close')
 				{
 					window.close();
 				}
@@ -212,7 +212,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 
@@ -242,9 +242,12 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOriginalFile, $aColumnheader, $aDbFields, $bReadOnly, $nDsnr, $sMsg, $nReederID, $aPostData)
 {
-	$nMaxCol 		= 5;											// Tabellen Spalten
+	$aDbData = [];
+    $nId = null;
+    $aDbEntry = [];
+    $nMaxCol 		= 5;											// Tabellen Spalten
 	$nLabelColumn	= 2;											// Label Spalten
-	$nTabIndex  	= 0;											// Tab Index	
+	$nTabIndex  	= 0;											// Tab Index
 	$nZeile 		= 0;											// Zeilen
 	$nDefIdx		= 1;											// Default Index
 	$sPath = "uploads/PuI/". $nReederID ."/";
@@ -287,7 +290,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 			$nTabs		= $nMaxCol - $nLabelColumn;
 			$sType		= "text";
 			$sChk		= "";
-			$sText 		= $aDbEntry[$sFn];		
+			$sText 		= $aDbEntry[$sFn];
 			$nShowArt 	= $bReadOnly ? 0 : 1;
 			$bMandatory = true;										// alles Pflichtfelder ausser Company Logo + activated
 
@@ -332,9 +335,9 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 
 				case "ApprovedBy":
 					$bMandatory = false;
-					continue;
 					break;
-					
+					break;
+
 				case "Uploads":
 					$bMandatory = false;
 					$nShowArt = 0;
@@ -346,7 +349,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 			} // switch
 
 			if ($bDontShow)
-			{ 
+			{
 				if ($bBoldText == true)
 				{
 					HtmlTrOpen();									// TR oeffnen
@@ -357,11 +360,11 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 				else
 					HTMLSpaceline("table_ohneRahmen", $nMaxCol, 1, 15);	// Leerzeile ausgeben (Abstand)
 			}
-			else 
+			else
 			{
 				HtmlTrOpen();										// TR oeffnen
 				HtmlMakeLabel($aColumnheader[$nKey].":", "ohne_rahmen text_norm", "", $nLabelColumn, $bMandatory);
-				switch ($sFn) 
+				switch ($sFn)
 				{
 					case "PuIActiv":								// Activ als Checkbox anzeigen
 						echo "<TD class='td_ohneRahmen text_norm' align='left' colspan='". $nTabs ."'>\n";
@@ -370,11 +373,11 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 						{
 							$sImg = ($sText == "") ? 'nok.jpg' : 'ok.jpg';
 							echo "<img src='images/". $sImg ."' border='0'>\n";
-						} 
-						else 
+						}
+						else
 						{
 							$sChk = $sText == "" ? "" : " checked";
-							
+
 							if ($sChk == "" && $nDsnr == 0)							// Bei Neuanlage sofort frei
 								$sChk = " checked";
 
@@ -407,11 +410,11 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 						{
 							$sImg = ($sText == "") ? 'nok.jpg' : 'ok.jpg';
 							echo "<img src='images/". $sImg ."' border='0'>\n";
-						} 
-						else 
+						}
+						else
 						{
 							$sChk = $sText == "" ? "" : " checked";
-							
+
 							if ($sChk == "" && $nDsnr == 0 && $position == "admin")	// Admin gibt bei der Neuanlage sofort frei - oder nicht
 								$sChk = " checked";
 
@@ -440,7 +443,7 @@ function PuIDetailsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sRoleID, $sOr
 
 		$sText = "";
 
-		if ($sText != "") 
+		if ($sText != "")
 		{
 			HtmlTrOpen();											// TR oeffnen
 			HTMLSpaceline("table_ohneRahmen", $nMaxCol, 1, 15);		// Leerzeile ausgeben (Abstand)
@@ -487,7 +490,7 @@ function CheckMandatoryFields($aPostData, $aDbFields, $aColumnheader)
 		if (SecureInput($aPostData[$aDbFieldEntry]) == "")			// Pflichtfeld gefuellt ?
 		{
 			if ($bFirst == true)									// erster Fehler true
-			{	
+			{
 				$sMsg = "missing: ";								// Missing voranstellen
 				$bFirst = false;									// erster Fehler false setzen
 			}
@@ -495,8 +498,8 @@ function CheckMandatoryFields($aPostData, $aDbFields, $aColumnheader)
 			$sMsg .= $aColumnheader[$nKey].", ";					// Fehlertext erzeugen
 		}
 	} // foreach
-	$sMsg = substr_replace($sMsg, "", -2);							// letztes Komma entfernen 
-	
+	$sMsg = substr_replace($sMsg, "", -2);							// letztes Komma entfernen
+
 	return $sMsg;													// zurueck mit Fehlertext
 } // CheckMandatoryFields()
 
@@ -522,7 +525,7 @@ function GetPuIData($nDsnr)
 							, DATE_FORMAT(p.PuIUntil, '%d.%m.%Y')	AS	PuIUntil
 
 				FROM		PuI										AS	p
-				LEFT JOIN	lov_user								AS	lu	ON	lu.User_ID	=	p.ApprovedBy 
+				LEFT JOIN	lov_user								AS	lu	ON	lu.User_ID	=	p.ApprovedBy
 				WHERE		ID = ". $nDsnr ."
 				ORDER BY	p.PuIName
 			;";
@@ -531,7 +534,7 @@ function GetPuIData($nDsnr)
 	$aPuIData	= $db->GetDBAssoc($sSql);
 	unset($db);
 
-	return $aPuIData; 
+	return $aPuIData;
 } // GetPuIData()
 
 
@@ -563,7 +566,7 @@ function GetPuIData($nDsnr)
 function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID)
 {
 	global $bSqlExecAUS;
-	$aMsg 	 = array();
+	$aMsg 	 = [];
 	$sSetAdd = "";
 
 	if ($bSqlExecAUS == true)
@@ -571,7 +574,7 @@ function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID
 		printf("<h1> TESTMODUS ... DATEN WERDEN ZUR ZEIT NICHT IN DB GESCHRIEBEN </h1><br>\n");
 		DebugArray($aPostData);										// Debugausgabe des Arrays
 	}
-	
+
 	$aMsg['TxT'] = CheckMandatoryFields($aPostData, $aDbFields, $aColumnheader);
 
 	if ($aMsg['TxT'] == "")
@@ -600,29 +603,29 @@ function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID
 
 		if ($bInsert == false)										// Update
 		{
-			$sSql = "	UPDATE 	PuI  
-						SET 	PuIName			= '". $sPuIName ."'      
-								, PuIStreet		= '". $sPuIStreet ."'  
+			$sSql = "	UPDATE 	PuI
+						SET 	PuIName			= '". $sPuIName ."'
+								, PuIStreet		= '". $sPuIStreet ."'
 								, PuIPostcode	= '". $sPuIPostcode ."'
-								, PuITown		= '". $sPuITown ."'    
-								, PuICountry	= '". $sPuICountry ."' 
-								, PuIContact	= '". $sPuIContact ."' 
-								, PuIeMail		= '". $sPuIeMail ."'   
+								, PuITown		= '". $sPuITown ."'
+								, PuICountry	= '". $sPuICountry ."'
+								, PuIContact	= '". $sPuIContact ."'
+								, PuIeMail		= '". $sPuIeMail ."'
 								, PuITel		= '". $sPuITel ."'
 								, PuIFrom		= ". $sPuIFrom ."
 								, PuIUntil		= ". $sPuIUntil ."
 								, PuIActiv		= '". $sPuIActiv ."'
 								, Approved		= '". $sApproved ."'
-								". $sSetAdd ."  
+								". $sSetAdd ."
 						WHERE 	ID = ". $nDsnr ."
 					;";
 		}
 		else														// Insert
 		{
 			$sSql = "	INSERT INTO PuI
-									(	
+									(
 										ClientID
-										, PuIName 
+										, PuIName
 										, PuIStreet
 										, PuIPostcode
 										, PuITown
@@ -633,12 +636,12 @@ function SavePuIDetails($aPostData, $nDsnr, $aDbFields, $aColumnheader, $sRoleID
 										, PuIFrom
 										, PuIUntil
 										, PuIActiv
-									) 
-								VALUES	
-									(	
+									)
+								VALUES
+									(
 										". $sClientID ."
 										, '". $sPuIName ."'
-										, '". $sPuIStreet ."' 
+										, '". $sPuIStreet ."'
 										, '". $sPuIPostcode ."'
 										, '". $sPuITown ."'
 										, '". $sPuICountry ."'

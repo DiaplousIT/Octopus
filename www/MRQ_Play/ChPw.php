@@ -45,7 +45,7 @@ $sJSFileName		= "";											// JavaScript File
 $sBodyJSFileName	= "wz_tooltip";									// JavaScript File
 $sHelpFile			= "ChPw";										// Hilfedatei
 $sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= isset($_GET['mode']) ? $_GET['mode'] : "";	// Modus uebernehmen
+$sMode 				= $_GET['mode'] ?? "";	// Modus uebernehmen
 $nContractId		= $_GET['key'];									// Contract ID
 $sTitle				= "Change Password";							// Fenstertitel
 $bBack				= true;											// Ruecksprung / close
@@ -131,7 +131,7 @@ $sJs =  "
 						document.data.action='logout.php'
 						document.data.submit();
 						break;
-		
+
 				} // switch
 			} // LinkTo()
 
@@ -331,7 +331,7 @@ function CheckPWD($sPasswd)
 		return $sMsg;
 	}
 
-	$nLen = strlen($sPasswd);
+	$nLen = strlen((string) $sPasswd);
 	if ($nLen < 8) 
 	{
 		$sMsg = 'Password length must be not less than 8 characters.';

@@ -15,7 +15,7 @@
 //-					- AdmGuardconP1ChangeOut()				geaendert		-
 //-					- SaveAdmGuardconP1Change()				geaendert		-
 //-				20.03.2019 - B. Fischer										-
-//-					- AdmGuardconP1ChangeOut()				geaendert		-	
+//-					- AdmGuardconP1ChangeOut()				geaendert		-
 //---------------------------------------------------------------------------
 
 //---
@@ -110,7 +110,7 @@ $sJs =  "
 			{
 				//alert('sOriginalFile=('+sOriginalFile+'), nMenuId=('+nMenuId+'), sMode=('+sMode+'), nKey=('+nKey+')');
 
-				switch (sMode) 
+				switch (sMode)
 				{
 					case 'Back':
 					case 'Cancel':
@@ -126,8 +126,8 @@ $sJs =  "
 						break;
 				} // switch
 			} // Perform()
-		
-	
+
+
 		";
 
 
@@ -180,9 +180,10 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function AdmGuardconP1ChangeOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sRoleID, $sMode, $nContractRefId, $sContractId)
 {
-	$nAnzTabs = 6;
+	$sReadOnly = null;
+    $nAnzTabs = 6;
 	$nDefIdx  = 1;
-	$aGuardconData = array();
+	$aGuardconData = [];
 
 	$bReadOnly = ($sMode == "Edit") ? false : true;					// Schreibmodus festlegen
 
@@ -191,7 +192,7 @@ function AdmGuardconP1ChangeOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOri
 
 	HtmlMakeLabel("Contract ID:", "text_table_header", "", 1);		// Headline Filename Spalte
 	HtmlMakeInputField("ContractId", "text", "", $sContractId, $sReadOnly, "", "", "onchange=\"javascript:Perform('". $sOriginalFile ."', '". $nMenuID ."', 'SEL', 0);\"", 2, "class='or text_table_header'");
-	
+
 	if ($nContractRefId > 0)
 	{
 		$aGuardconData = GetGuardconSpecialData($nContractRefId);	// Guardcon Special Daten aus DB holen
@@ -411,7 +412,7 @@ function SaveAdmGuardconP1Change($aPostData)
 	global $bSqlExecAUS;
 	$sMsg = "";														// Messagestring
 	$sSql = "";
-	$aGuardconData = array();
+	$aGuardconData = [];
 
 	if ($bSqlExecAUS == true)
 	{
@@ -431,10 +432,10 @@ function SaveAdmGuardconP1Change($aPostData)
 	$sBox4OfficeLine2 	= MSSqlRealEscapeString(SecureInput($aPostData['B4OfficeL2']));
 	$sBox4OfficeLine3 	= MSSqlRealEscapeString(SecureInput($aPostData['B4OfficeL3']));
 	$sBox5BIClub		= MSSqlRealEscapeString(SecureInput($aPostData['B5BIClub']));
-	$sBox8ViaPort1		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort1']));	
-	$sBox8ViaPort2		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort2']));	
-	$sBox8ViaPort3		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort3']));	
-	$sBox9EmbDate		= sqlPrepareDate(SecureInput($aPostData['B9EmbDate']), "12:00:00");			
+	$sBox8ViaPort1		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort1']));
+	$sBox8ViaPort2		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort2']));
+	$sBox8ViaPort3		= MSSqlRealEscapeString(SecureInput($aPostData['B8ViaPort3']));
+	$sBox9EmbDate		= sqlPrepareDate(SecureInput($aPostData['B9EmbDate']), "12:00:00");
 	$sBox10EmbLine1	 	= MSSqlRealEscapeString(SecureInput($aPostData['B10EmbL1']));
 	$sBox10DisembLine1	= MSSqlRealEscapeString(SecureInput($aPostData['B10DisembL1']));
 	$sBox20Line1	 	= MSSqlRealEscapeString(SecureInput($aPostData['B20AdrL1']));
@@ -542,7 +543,7 @@ function SaveAdmGuardconP1Change($aPostData)
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-	
+
 			if ($aDbResult == false)						// Query fehler
 			{
 				ProtocN("AdmGuardconP1Change: Problems occurred when saving", $sSql, false, __FUNCTION__, __LINE__, "Err.log");

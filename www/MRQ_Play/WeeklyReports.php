@@ -97,14 +97,14 @@ $sJs =  "
 			{
 				//alert('funOpenUpload - nMenuId=('+nMenuId+'), sFileKat=('+sFileKat+'), nClientId=('+nClientId+'), sOriginalfile=('+sOriginalfile+')');
 
-				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nClientId+'', '_blank', 'dependent=no, resizable=no, left=80, width=660, height=240');
+				return window.open('SimpleUpload.php?B='+nMenuId+'&lst='+sOriginalfile+'&filekat='+sFileKat+'&client='+nClientId+'', '_blank', 'dependent=no, resizable=no, left=80, width=660, height=300');
 			} // funOpenUpload()
 
 
 			function OpenWindowShowFile(sPath, sFile)
 			{
 				//alert('sPath=('+sPath+'), sFile=('+sFile+')');
-		
+
 				if (sPath.lastIndexOf('/') == sPath.length - 1)
 					sOpenFile = sPath+sFile;
 				else
@@ -202,13 +202,13 @@ function WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 
 	if ($sRoleID == CLIENT_MRQ)										// MRQ Header
 	{
-		$aColumnheader	= array("Contents", "Date", 		"uploaded", 	"by", 			"Keywords");
-		$aDbFields		= array("Contents", "ReportDate",	"UploadedDate", "UploadedBy",	"Keywords");
+		$aColumnheader	= ["Contents", "Date", "uploaded", "by", "Keywords"];
+		$aDbFields		= ["Contents", "ReportDate", "UploadedDate", "UploadedBy", "Keywords"];
 	}
 	else															// SO + PMSC Header
 	{
-		$aColumnheader	= array("Contents", "Date");
-		$aDbFields		= array("Contents", "ReportDate");
+		$aColumnheader	= ["Contents", "Date"];
+		$aDbFields		= ["Contents", "ReportDate"];
 	}
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 3);	// Tab Header erzeugen
@@ -297,7 +297,7 @@ function WeeklyReportsOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalF
 				}
 			}
 
-			HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry[Path] ."', '". $aReportEntry[Filename]." ');\"", 1, "style='". $sStyle ."'");
+            HtmlMakeInputField("Show", "button", "button_border", "Show", false, "", "", "onclick=\"javascript:OpenWindowShowFile('". $aReportEntry['Path'] ."', '". $aReportEntry['Filename']." ');\"", 1, "style='". $sStyle ."'");
 		}
 
 		HtmlTrClose();												// TR Schliessen
@@ -365,7 +365,7 @@ function DeleteWeeklyReport($aPostData, $nDsnr)
 
 function GetWeeklyReportData($sDateFrom, $sSearchFor)
 {
-	$aReports  = array();
+	$aReports  = [];
 	$sAddWhere = "";
 
 	$sSearchFor != "" ? $sAddWhere = " AND r.Keywords like '%". strtoupper($sSearchFor) ."%' " : "";

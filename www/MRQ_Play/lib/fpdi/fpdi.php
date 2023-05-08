@@ -17,8 +17,7 @@
 //  limitations under the License.
 //
 
-
-require_once('lib/fpdi/fpdf_tpl.php');
+require_once('fpdf_tpl.php');
 
 /**
  * Class FPDI
@@ -125,7 +124,7 @@ class FPDI extends FPDF_TPL
      */
     protected function _getPdfParser($filename)
     {
-        require_once('lib/fpdi/fpdi_pdf_parser.php');
+        require_once('fpdi_pdf_parser.php');
     	return new fpdi_pdf_parser($filename);
     }
     
@@ -561,10 +560,10 @@ class FPDI extends FPDF_TPL
 
     			reset ($value[1]);
 
-    			while (list($k, $v) = each($value[1])) {
-    				$this->_straightOut($k . ' ');
-    				$this->_writeValue($v);
-    			}
+    			foreach ($value[1] as $k => $v) {
+                    $this->_straightOut($k . ' ');
+                    $this->_writeValue($v);
+                }
 
     			$this->_straightOut('>>');
     			break;
@@ -694,4 +693,3 @@ class FPDI extends FPDF_TPL
         }
     }
 }
-?>

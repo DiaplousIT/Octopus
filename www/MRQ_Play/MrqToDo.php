@@ -16,18 +16,18 @@
 //---
 //- In diesem Modul enthaltene Funktionen
 //---
-/*
-ToDoOut();
-GetToDoData();
-Set2Done();
-ShowFilter();
-*/
+    /*
+    ToDoOut();
+    GetToDoData();
+    Set2Done();
+    ShowFilter();
+    */
 
-require_once ('lib/constant.php');  								// Datenbankverbindung aufbauen
-require_once ('lib/wuerth.php');									// Lib Funktionen
-require_once ('lib/functions.php');									// Lib Funktionen
+    require_once('lib/constant.php');                                // Datenbankverbindung aufbauen
+    require_once('lib/wuerth.php');                                    // Lib Funktionen
+    require_once('lib/functions.php');                                    // Lib Funktionen
 
-$bSqlExecAUS = false;												// speichern der Datensaetze (Global)
+    $bSqlExecAUS = false;                                                // speichern der Datensaetze (Global)
 
 //ShowGET();
 //ShowPOST();
@@ -36,71 +36,84 @@ $bSqlExecAUS = false;												// speichern der Datensaetze (Global)
 //---
 //- Vars belegen
 //---
-$aBerechtigung		= $_SESSION['Auth'];							// Berechtigungsarray
-$nMenuID			= $_GET['B'];									// MenuID
-$nBerID				= -1;											// BerechtigungsID
-$sName				= "MrqToDo";									// Name HTML Funktion
-$sJSFileName		= "";											// JavaScript File
-$sBodyJSFileName	= "wz_tooltip";									// JavaScript File
-$sHelpFile			= "MrqToDo";									// Hilfedatei
-$sOriginalFile  	= basename(__FILE__);							// Original Filename
-$sMode 				= $_GET['mode'];								// Modus uebernehmen
-$sDsId				= $_GET['key'];									// Datensatz ID
-$sTitle				= "ToDo";										// Fenstertitel
-$bBack				= true;											// Ruecksprung / close
-$bExport 			= false;										// Export -> csv File
-$bDeb				= false;										// Debugschalter
-$sMsg				= "";											// Fehlernachrichten
-$nDefIdx			= 1;											// Default Index
+    $aBerechtigung = $_SESSION['Auth'];                            // Berechtigungsarray
+    $nMenuID = $_GET['B'];                                    // MenuID
+    $nBerID = -1;                                            // BerechtigungsID
+    $sName = "MrqToDo";                                    // Name HTML Funktion
+    $sJSFileName = "";                                            // JavaScript File
+    $sBodyJSFileName = "wz_tooltip";                                    // JavaScript File
+    $sHelpFile = "MrqToDo";                                    // Hilfedatei
+    $sOriginalFile = basename(__FILE__);                            // Original Filename
+    $sMode = $_GET['mode'];                                // Modus uebernehmen
+    $sDsId = $_GET['key'];                                    // Datensatz ID
+    $sTitle = "ToDo";                                        // Fenstertitel
+    $bBack = true;                                            // Ruecksprung / close
+    $bExport = false;                                        // Export -> csv File
+    $bDeb = false;                                        // Debugschalter
+    $sMsg = "";                                            // Fehlernachrichten
+    $nDefIdx = 1;                                            // Default Index
 
-$aDoneFilter 		= array("all", "To Do", "Done");
-$sStartDate			= $sDatum = date('d.m.Y', mktime(0, 0, 0, (date("m") - 3), date("d"), date("Y")));	// Heute - 3 Monat als Timestamp
+    $aDoneFilter = ["all", "To Do", "Done"];
+    $sStartDate = $sDatum = date(
+        'd.m.Y',
+        mktime(0, 0, 0, (date("m") - 3), date("d"), date("Y"))
+    );    // Heute - 3 Monat als Timestamp
 
 
 //---
 //- BerechtigungsID ermitteln
 //---
-if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1)
-	die("Not authorized to use!!");
+    if (($nBerID = GetBerechtigungsID($aBerechtigung, $nMenuID)) == -1) {
+        die("Not authorized to use!!");
+    }
 
 
 //---
 //- Userdaten festhalten
 //---
-$aUserData	= GetUserDetailsByUserId($_SESSION['UID']);				// Userdaten in Array ablegen
-$sRoleID	= $aUserData[$nDefIdx]['role'];							// Role ID merken
-if ($sRoleID != "")													// Nur MRQ darf hierher
-	die("Not authorized to use!!");
+    $aUserData = GetUserDetailsByUserId($_SESSION['UID']);                // Userdaten in Array ablegen
+    $sRoleID = $aUserData[$nDefIdx]['role'];                            // Role ID merken
+    if ($sRoleID != "")                                                    // Nur MRQ darf hierher
+    {
+        die("Not authorized to use!!");
+    }
 
 
 //---
 //- HTML Ueberparameter auswerten
 //---
-isset($_POST['SetDone'])	&& $_POST['SetDone'] 	!= ""	? $nSetDoneId	= SecureInput($_POST['SetDone'])		: $nSetDoneId 	= 0;
-isset($_POST['DateFrom'])	&& $_POST['DateFrom'] 	!= ""	? $sDateFrom	= SecureInput($_POST['DateFrom'])	: $sDateFrom 	= $sStartDate;
-isset($_POST['DateTo'])		&& $_POST['DateTo'] 	!= ""	? $sDateTo		= SecureInput($_POST['DateTo'])		: $sDateTo 		= "";
-isset($_POST['DoneFilter'])	&& $_POST['DoneFilter'] != ""	? $nDoneFilter	= SecureInput($_POST['DoneFilter'])	: $nDoneFilter 	= 1;
+    isset($_POST['SetDone']) && $_POST['SetDone'] != "" ? $nSetDoneId = SecureInput(
+        $_POST['SetDone']
+    ) : $nSetDoneId = 0;
+    isset($_POST['DateFrom']) && $_POST['DateFrom'] != "" ? $sDateFrom = SecureInput(
+        $_POST['DateFrom']
+    ) : $sDateFrom = $sStartDate;
+    isset($_POST['DateTo']) && $_POST['DateTo'] != "" ? $sDateTo = SecureInput($_POST['DateTo']) : $sDateTo = "";
+    isset($_POST['DoneFilter']) && $_POST['DoneFilter'] != "" ? $nDoneFilter = SecureInput(
+        $_POST['DoneFilter']
+    ) : $nDoneFilter = 1;
 
-isset($_GET['DateFrom'])	&& $_GET['DateFrom'] 	!= ""	? $sDateFrom	= $_GET['DateFrom']		: "";
-isset($_GET['DateTo'])		&& $_GET['DateTo'] 		!= ""	? $sDateTo		= $_GET['DateTo']		: "";
-isset($_GET['Deb'])			&& $_GET['Deb'] 		== "1"	? $bDeb			= true					: $bDeb = false;
-isset($_GET['CRep'])		&& $_GET['CRep'] 		!= "" 	? $nBack2Report	= $_GET['CRep']			: $nBack2Report = "";
+    isset($_GET['DateFrom']) && $_GET['DateFrom'] != "" ? $sDateFrom = $_GET['DateFrom'] : "";
+    isset($_GET['DateTo']) && $_GET['DateTo'] != "" ? $sDateTo = $_GET['DateTo'] : "";
+    isset($_GET['Deb']) && $_GET['Deb'] == "1" ? $bDeb = true : $bDeb = false;
+    isset($_GET['CRep']) && $_GET['CRep'] != "" ? $nBack2Report = $_GET['CRep'] : $nBack2Report = "";
 
-$aTmpArg['Back2Report']  	= $nBack2Report;
+    $aTmpArg['Back2Report'] = $nBack2Report;
 
-$_SESSION[$sName] = "B=". $nMenuID;
-$sDateFrom 	!= "" ? $_SESSION[$sName] .= "&DateFrom=".$sDateFrom : "";
-$sDateTo 	!= "" ? $_SESSION[$sName] .= "&DateTo=". $sDateTo 	 : "";
+    $_SESSION[$sName] = "B=".$nMenuID;
+    $sDateFrom != "" ? $_SESSION[$sName] .= "&DateFrom=".$sDateFrom : "";
+    $sDateTo != "" ? $_SESSION[$sName] .= "&DateTo=".$sDateTo : "";
 
 
-if ($nSetDoneId > 0)
-	Set2Done($nSetDoneId);
+    if ($nSetDoneId > 0) {
+        Set2Done($nSetDoneId);
+    }
 
 
 //---
 //- JavaScript
 //---
-$sJs =  "
+    $sJs = "
 
 			function MrqToDoUnload()
 			{
@@ -112,14 +125,14 @@ $sJs =  "
 			{
 				//alert('Datensatz ('+nId+') auf erledigt setzen');
 				document.data.SetDone.value = nId;
-				document.data.action='". $sOriginalFile ."?B=". $nMenuID ."';
+				document.data.action='".$sOriginalFile."?B=".$nMenuID."';
 				document.data.submit();
 			} // SetToDone()
 
 
 			function ShowFromTo(nMenuID)
 			{
-				document.data.action='". $sOriginalFile ."?B='+nMenuID+'';
+				document.data.action='".$sOriginalFile."?B='+nMenuID+'';
 				document.data.submit();
 			} // ShowFromTo()
 
@@ -129,24 +142,51 @@ $sJs =  "
 //---
 //- HTML Ausgabe
 //---
-HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);
-HtmlBody($aBerechtigung, $nBerID, $nMenuID, $sName, $sTitle, $sMode, $sOriginalFile, $sHelpFile, "", "", "", "", "", "", "", 70, $aTmpArg);
-ShowFilter($nMenuID, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter);
-ToDoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter, $bDeb);
+    HtmlHeader($sName, $sOriginalFile, $sTitle, $nMenuID, $sJs);
+    HtmlBody(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $sTitle,
+        $sMode,
+        $sOriginalFile,
+        $sHelpFile,
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        70,
+        $aTmpArg
+    );
+    ShowFilter($nMenuID, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter);
+    ToDoOut(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $sOriginalFile,
+        $sDateFrom,
+        $sDateTo,
+        $aDoneFilter,
+        $nDoneFilter,
+        $bDeb
+    );
 
 
 //---
 //- HTML Foot Bereich erzeugen
 //---
-HtmlBodyFoot($sName);												// HTML Bodyende (lib)
-HtmlFoot($sName);													// HTML Seitenende (lib)
-
+    HtmlBodyFoot($sName);                                                // HTML Bodyende (lib)
+    HtmlFoot($sName);                                                    // HTML Seitenende (lib)
 
 
 //---
 //- Funktionen ----------------------------------------
 //--- 
-
 
 
 //---------------------------------------------------------------------------
@@ -166,74 +206,82 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter, $bDeb)
-{
+    function ToDoOut(
+        $aBerechtigung,
+        $nBerID,
+        $nMenuID,
+        $sName,
+        $sOriginalFile,
+        $sDateFrom,
+        $sDateTo,
+        $aDoneFilter,
+        $nDoneFilter,
+        $bDeb
+    ) {
 
-	if ($bDeb == true)
-	{
-		$aColumnheader	= array("Info",		"Date Created",	"Date Done", "Done by",  "Account", "");
-		$aDbFields		= array("InfoText",	"CreateDate",	"DoneDate",	 "UserName", "Account", "Done");
-	}
-	else
-	{
-		$aColumnheader	= array("Info",		"Date Created",	"Date Done", "Done by",  "");
-		$aDbFields		= array("InfoText",	"CreateDate",	"DoneDate",	 "UserName", "Done");
-	}
+        if ($bDeb == true) {
+            $aColumnheader = ["Info", "Date Created", "Date Done", "Done by", "Account", ""];
+            $aDbFields = ["InfoText", "CreateDate", "DoneDate", "UserName", "Account", "Done"];
+        } else {
+            $aColumnheader = ["Info", "Date Created", "Date Done", "Done by", ""];
+            $aDbFields = ["InfoText", "CreateDate", "DoneDate", "UserName", "Done"];
+        }
 
-	$aTodos = GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb);	// To Do Infos aus DB holen
-	//DebugArray($aBordero, "aBordero");
+        $aTodos = GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb);    // To Do Infos aus DB holen
+        //DebugArray($aBordero, "aBordero");
+        $nZeile = 0;
 
-	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", false, false, false, array(), 100);
+        HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 0, "", "", false, false, false, array(), 100);
 
-	foreach($aTodos AS $aDbEntry)									// Bordero Array durchlaufen
-	{
-		HtmlTrOpen();												// TR oeffnen
-		
-		foreach ($aDbFields AS $sFn)								// Db Felder durchlaufen
-		{
-			$nId			= $aDbEntry['ID'];						// Datensatz ID
-			$sStyle2		= "";									// Style 2 String
+        foreach ($aTodos AS $aDbEntry)                                    // Bordero Array durchlaufen
+        {
+            HtmlTrOpen();                                                // TR oeffnen
 
-			if ($nZeile % 2 == 0)
-				$sStyleFirst = "background-color:Gainsboro;";
-			else 
-				$sStyleFirst = "background-color: #FFFFFF; ";
+            foreach ($aDbFields AS $sFn)                                // Db Felder durchlaufen
+            {
+                $nId = $aDbEntry['ID'];                        // Datensatz ID
+                $sStyle2 = "";                                    // Style 2 String
 
-			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
+                if ($nZeile % 2 == 0) {
+                    $sStyleFirst = "background-color:Gainsboro;";
+                } else {
+                    $sStyleFirst = "background-color: #FFFFFF; ";
+                }
 
-			switch ($sFn)											// Auswerten den Feldnamens
-			{
-				case "Account":
-					$sText = RoleId2Text($sText, false);
-					break;
+                $sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
-				case "Done":
-					if (($aDbEntry['DoneDate'] == "") &&
-						($aDbEntry['UserID'] == ""))
-					{
-						$sJs = "onclick=\"javascript:SetToDone('". $nId ."');\"";
-						$sText = "<input type='button' value='Done' class='button_small' ". $sJs .">\n";
-					}
-					else
-						$sText = "";
-					break;
+                switch ($sFn)                                            // Auswerten den Feldnamens
+                {
+                    case "Account":
+                        $sText = RoleId2Text($sText, false);
+                        break;
 
-				default:											// Alles andere default
-					$sStyle2 = "";
-					break;
-			} // switch
+                    case "Done":
+                        if (($aDbEntry['DoneDate'] == "") &&
+                            ($aDbEntry['UserID'] == "")) {
+                            $sJs = "onclick=\"javascript:SetToDone('".$nId."');\"";
+                            $sText = "<input type='button' value='Done' class='button_small' ".$sJs.">\n";
+                        } else {
+                            $sText = "";
+                        }
+                        break;
 
-			$sStyle = $sStyleFirst . $sStyle2;
-			$sText = $sText == "" ? "&nbsp;" : $sText;
-			HtmlMakeLabel($sText, "ohne_rahmen norm_text", $sStyle);
-		} // foreach
+                    default:                                            // Alles andere default
+                        $sStyle2 = "";
+                        break;
+                } // switch
 
-		HtmlTrClose();												// TR Schliessen
-		$nZeile++;													// Zeilenzaehler erhoehen
-	} // foraech
-	HtmlMakeInputField("SetDone", "hidden", "", "0", true);
-	HtmlTabHeaderFoot();											// Tabelle schliessen
-} // ToDoOut()
+                $sStyle = $sStyleFirst.$sStyle2;
+                $sText = $sText == "" ? "&nbsp;" : $sText;
+                HtmlMakeLabel($sText, "ohne_rahmen norm_text", $sStyle);
+            } // foreach
+
+            HtmlTrClose();                                                // TR Schliessen
+            $nZeile++;                                                    // Zeilenzaehler erhoehen
+        } // foraech
+        HtmlMakeInputField("SetDone", "hidden", "", "0", true);
+        HtmlTabHeaderFoot();                                            // Tabelle schliessen
+    } // ToDoOut()
 
 
 //---------------------------------------------------------------------------
@@ -248,49 +296,45 @@ function ToDoOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sDa
 //-						- Auswerten Account 0 (all) eingebunden				-
 //---------------------------------------------------------------------------
 
-function GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb)
-{
-	$sWhereAdd = "";
+    function GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb)
+    {
+        $sWhereAdd = "";
 
-	switch ($nDoneFilter)
-	{
-		case 0:														// ALL
-			$sWhereAdd = "";
-			break;
-		case 1:														// To Do
-			$sWhereAdd = "		AND DoneDate IS NULL
+        switch ($nDoneFilter) {
+            case 0:                                                        // ALL
+                $sWhereAdd = "";
+                break;
+            case 1:                                                        // To Do
+                $sWhereAdd = "		AND DoneDate IS NULL
 								AND UserID IS NULL
 						 ";
-			break;
-		case 2:														// DONE
-			$sWhereAdd = "		AND DoneDate IS NOT NULL
+                break;
+            case 2:                                                        // DONE
+                $sWhereAdd = "		AND DoneDate IS NOT NULL
 								AND UserID IS NOT NULL
 						 ";
-			break;
-	}
+                break;
+        }
 
-	if ($sDateFrom != "")
-	{
-		$sDateFrom = Date2SearchDate($sDateFrom);
-		$sWhereAdd .= " AND DATE_FORMAT(CreateDate, '%Y%m%d') >= ". $sDateFrom ."";
-		
-	}
+        if ($sDateFrom != "") {
+            $sDateFrom = Date2SearchDate($sDateFrom);
+            $sWhereAdd .= " AND DATE_FORMAT(CreateDate, '%Y%m%d') >= ".$sDateFrom."";
 
-	if ($sDateTo != "")
-	{
-		$sDateTo = Date2SearchDate($sDateTo);
-		$sWhereAdd .= " AND DATE_FORMAT(CreateDate, '%Y%m%d') <= ". $sDateTo ."";
-	}
+        }
 
-	if (isset($_GET['Deb'])	&& $_GET['Deb'] == "1")
-	{
-		$sWhere = "WHERE ID IS NOT NULL "; 
-		$sWhereAdd = "";
-	}
-	else 
-		$sWhere = $_SESSION['ManAcc'] == "0" ? "WHERE Account	!= ''" : "WHERE Account	= '". $_SESSION['ManAcc'] ."'";
+        if ($sDateTo != "") {
+            $sDateTo = Date2SearchDate($sDateTo);
+            $sWhereAdd .= " AND DATE_FORMAT(CreateDate, '%Y%m%d') <= ".$sDateTo."";
+        }
 
-	$sSql	= "		SELECT		ID											AS	ID
+        if (isset($_GET['Deb']) && $_GET['Deb'] == "1") {
+            $sWhere = "WHERE ID IS NOT NULL ";
+            $sWhereAdd = "";
+        } else {
+            $sWhere = $_SESSION['ManAcc'] == "0" ? "WHERE Account	!= ''" : "WHERE Account	= '".$_SESSION['ManAcc']."'";
+        }
+
+        $sSql = "		SELECT		ID											AS	ID
 								, InfoText									AS	InfoText
 								, DATE_FORMAT(CreateDate, '%d.%m.%Y')		AS	CreateDate
 								, DATE_FORMAT(DoneDate, '%d.%m.%Y')			AS	DoneDate
@@ -300,17 +344,17 @@ function GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb)
 
 					FROM		MrqToDo										AS	m
 					LEFT JOIN	lov_user									AS	u	ON	u.User_ID = m.UserID
-								". $sWhere ."
-								". $sWhereAdd ."
+								".$sWhere."
+								".$sWhereAdd."
 					ORDER BY	ID DESC
 				;";
-	//ProtocN("MrqToDo: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-	$db  	= new db();
-	$aTodos	= $db->GetDBAssoc($sSql);
-	unset($db);
+        //ProtocN("MrqToDo: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        $db = new db();
+        $aTodos = $db->GetDBAssoc($sSql);
+        unset($db);
 
-	return $aTodos;
-} // GetToDoData()
+        return $aTodos;
+    } // GetToDoData()
 
 
 //---------------------------------------------------------------------------
@@ -322,24 +366,23 @@ function GetToDoData($sDateFrom, $sDateTo, $nDoneFilter, $bDeb)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function Set2Done($nSetDoneId)
-{
-	global $bSqlExecAUS;											// Globaler Schalter fuer Speichern
+    function Set2Done($nSetDoneId)
+    {
+        global $bSqlExecAUS;                                            // Globaler Schalter fuer Speichern
 
-	$sSql = "	UPDATE 	MrqToDo
+        $sSql = "	UPDATE 	MrqToDo
 				SET		  DoneDate	= CURRENT_TIMESTAMP
-						, UserID	= ". $_SESSION['UID'] ."
-				WHERE	ID	= ". $nSetDoneId ."
+						, UserID	= ".$_SESSION['UID']."
+				WHERE	ID	= ".$nSetDoneId."
 			;";
-	//ProtocN("MrqToDo: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+        //ProtocN("MrqToDo: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-	if ($bSqlExecAUS == false)
-	{
-		$db 		= new db();
-		$aDbResult	= $db->execute($sSql);
-		unset($db);
-	}
-} // Set2Done()
+        if ($bSqlExecAUS == false) {
+            $db = new db();
+            $aDbResult = $db->execute($sSql);
+            unset($db);
+        }
+    } // Set2Done()
 
 
 //---------------------------------------------------------------------------
@@ -353,54 +396,86 @@ function Set2Done($nSetDoneId)
 //- change		:															-
 //---------------------------------------------------------------------------
 
-function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter)
-{
-	$nAnzTabs = 8;
+    function ShowFilter($nMenuID, $sDateFrom, $sDateTo, $aDoneFilter, $nDoneFilter)
+    {
+        $nAnzTabs = 8;
 
-	HtmlSubTableStart($nAnzTabs, "width_100pr");
-	HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
-	HtmlTrOpen();
-	HtmlMakeLabel("Show", "ohne_rahmen text_norm", "", 1);
+        HtmlSubTableStart($nAnzTabs, "width_100pr");
+        HtmlEmptyTabColums($nAnzTabs, "ohne_rahmen");
+        HtmlTrOpen();
+        HtmlMakeLabel("Show", "ohne_rahmen text_norm", "", 1);
 
 
 //---
 //- Status (Select)
 //---
-	HtmlMakeLabel("Status", "ohne_rahmen text_norm", "text-align:right;", 1);
-	echo "<TD class='ohne_rahmen text_norm'><SELECT name='DoneFilter' id='DoneFilter'>\n";
+        HtmlMakeLabel("Status", "ohne_rahmen text_norm", "text-align:right;", 1);
+        echo "<TD class='ohne_rahmen text_norm'><SELECT name='DoneFilter' id='DoneFilter'>\n";
 
-	foreach ($aDoneFilter AS $nDoneFilterKey => $aDoneFilterEntry)
-	{
-		$sSelected = $nDoneFilter == $nDoneFilterKey ? " selected" : "";
-		echo "<OPTION value='". $nDoneFilterKey ."' ". $sSelected ."> ". $aDoneFilterEntry ."</OPTION>\n";
-	} // foreach
+        foreach ($aDoneFilter AS $nDoneFilterKey => $aDoneFilterEntry) {
+            $sSelected = $nDoneFilter == $nDoneFilterKey ? " selected" : "";
+            echo "<OPTION value='".$nDoneFilterKey."' ".$sSelected."> ".$aDoneFilterEntry."</OPTION>\n";
+        } // foreach
 
-	echo "</SELECT></TD>\n";
-	
+        echo "</SELECT></TD>\n";
+
 
 //---
 //- Date From
 //---
-	HtmlMakeLabel("from", "ohne_rahmen text_norm", "text-align:right;", 1);
-	HtmlMakeInputField("DateFrom", "text", "width_70px", $sDateFrom, false, "", "", "", 1, "class='ohne_rahmen'",
-					"<a href=\"javascript:OpenKalender('DateFrom')\"><img src='images/calendar.png' border='0'></a>");
+        HtmlMakeLabel("from", "ohne_rahmen text_norm", "text-align:right;", 1);
+        HtmlMakeInputField(
+            "DateFrom",
+            "text",
+            "width_70px",
+            $sDateFrom,
+            false,
+            "",
+            "",
+            "",
+            1,
+            "class='ohne_rahmen'",
+            "<a href=\"javascript:OpenKalender('DateFrom')\"><img src='images/calendar.png' border='0'></a>"
+        );
 
 
 //---
 //- Date To
 //---
-	HtmlMakeLabel("to", "ohne_rahmen text_norm", "text-align:right;", 1);
-	HtmlMakeInputField("DateTo",   "text", "width_70px", $sDateTo,   false, "", "", "", 1, "class='ohne_rahmen'",
-					"<a href=\"javascript:OpenKalender('DateTo')\"><img src='images/calendar.png' border='0'></a>");
+        HtmlMakeLabel("to", "ohne_rahmen text_norm", "text-align:right;", 1);
+        HtmlMakeInputField(
+            "DateTo",
+            "text",
+            "width_70px",
+            $sDateTo,
+            false,
+            "",
+            "",
+            "",
+            1,
+            "class='ohne_rahmen'",
+            "<a href=\"javascript:OpenKalender('DateTo')\"><img src='images/calendar.png' border='0'></a>"
+        );
 
 
 //---
 //- View Button
 //---
-	HtmlMakeInputField("SetFilter", "button", "button_border", "Show", true, "", "", "onclick=\"javascript:ShowFromTo('". $nMenuID ."');\"", 1, "class='ohne_rahmen'");
+        HtmlMakeInputField(
+            "SetFilter",
+            "button",
+            "button_border",
+            "Show",
+            true,
+            "",
+            "",
+            "onclick=\"javascript:ShowFromTo('".$nMenuID."');\"",
+            1,
+            "class='ohne_rahmen'"
+        );
 
-	HtmlTrClose();
-	HtmlSubTableEnd();
-} // ShowFilter()
+        HtmlTrClose();
+        HtmlSubTableEnd();
+    } // ShowFilter()
 
 ?>

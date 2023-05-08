@@ -49,7 +49,7 @@ GetMailAbsenderByTyp();
 */
 
 
-define("EMAILABSENDER", 	'request@lampe-schwartze.de');				// eMail Absenderadresse
+define("EMAILABSENDER", 	'octopus@mrquality.de');			// eMail Absenderadresse
 define("EMAILABS_CONTRACT",	'octopus-info-contract@mrquality.de');		// eMail Absenderadresse Contracts
 define("EMAILABS_SYSTEM",	'octopus-info-system@mrquality.de');		// eMail Absenderadresse System
 define("EMAILABS_LOGIN",	'octopus-info-login@mrquality.de');			// eMail Absenderadresse Login
@@ -57,8 +57,8 @@ define("EMAILABS_TRANSIT",	'octopus-info-transit@mrquality.de');		// eMail Absen
 //define("EMAILVERT_OPERATIONS",	'octopus-info-operations@mrquality.de');		// eMail Verteiler Operations - In Config Mail Operations
 //define("EMAILVERT_BUCHHALTUNG",	'octopus-info-buchhaltung@mrquality.de');		// eMail Verteiler Buchhaltung - In Config Mail Bookkeeping
 
-define("sEMAILSERVER", 	'10.0.0.115');						// smtp_server bei L+S
-define("sEMAILPORT", 	25000);								// smtp_server Port bei L+S
+//define("sEMAILSERVER", 	'10.0.0.115');						// smtp_server bei L+S
+//define("sEMAILPORT", 	25000);								// smtp_server Port bei L+S
 //define("sEMAILSERVER", 	'10.1.0.26');						// smtp_server bei L+S
 //define("sEMAILPORT", 	25);								// smtp_server Port bei L+S
 
@@ -96,7 +96,7 @@ $bDebug 	= false;										// Debug Modus
 //-						- $sCcEmpaenger + $sBccEmpfaenger nur wenn vorhanden-
 //---------------------------------------------------------------------------
 
-function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment = array())
+function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment = [])
 {
 	global $bDebug;
 	global $bSendMail;
@@ -105,16 +105,17 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		return;														// direkt zurueck
 
 	$mail = new phpmailer();
-	
-	if ($sTyp == "") 
+
+	if ($sTyp == "")
 		$sTyp = 'NULL';
 	else
 		$mail->From = GetMailAbsenderByTyp($sTyp);
-	
+
 	$mail->IsSMTP();                // per SMTP verschicken
-	$mail->Host     = sEMAILSERVER; // SMTP-Server
-	$mail->Port		= sEMAILPORT;	// Server Port
-	$mail->SMTPAuth = false;     	// SMTP OHNE Authentifizierung benutzen
+	//$mail->Host     = sEMAILSERVER; // SMTP-Server
+	//$mail->Port		= sEMAILPORT;	// Server Port
+	//$mail->SMTPAuth = false;     	// SMTP OHNE Authentifizierung benutzen
+	$mail->Mailer = "sendmail";
 	$mail->FromName = "Don't reply to this mail";
 
 
@@ -123,25 +124,25 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sEmpfaenger != "")										// Nur wenn Empfaenger vorhanden
 	{
-		$i = strchr($sEmpfaenger, ';');
+		$i = strchr((string) $sEmpfaenger, ';');
 
-		if ($i !== false) 
+		if ($i !== false)
 		{
-			$aAddr = explode(';', $sEmpfaenger);	
-		} 
-		else 
+			$aAddr = explode(';', $sEmpfaenger);
+		}
+		else
 		{
-			$i = strchr($sEmpfaenger, ',');
-	
-			if ($i !== false) 
+			$i = strchr((string) $sEmpfaenger, ',');
+
+			if ($i !== false)
 				$aAddr = explode(',', $sEmpfaenger);
 			else
-				$aAddr = array($sEmpfaenger);
+				$aAddr = [$sEmpfaenger];
 		}
 
 		if (count($aAddr) > 0)											// Nur wenn Adr vorhanden
 		{
-			for ($i = 0; $i < count($aAddr); $i++) 
+			for ($i = 0; $i < count($aAddr); $i++)
 			{
 				$mail->AddAddress($aAddr[$i]);
 			} // for
@@ -154,7 +155,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sCcEmpaenger != "")										// Nur wenn CC vorhanden
 	{
-		$i = strchr($sCcEmpaenger, ';');
+		$i = strchr((string) $sCcEmpaenger, ';');
 
 		if ($i !== false)
 		{
@@ -162,12 +163,12 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		}
 		else
 		{
-			$i = strchr($sCcEmpaenger, ',');
-	
+			$i = strchr((string) $sCcEmpaenger, ',');
+
 			if ($i !== false)
 				$aCcAddr = explode(',', $sCcEmpaenger);
 			else
-				$aCcAddr = array($sCcEmpaenger);
+				$aCcAddr = [$sCcEmpaenger];
 		}
 
 		if (count($aCcAddr) > 0)										// Nur wenn CC vorhanden
@@ -185,7 +186,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //---
 	if ($sBccEmpfaenger != "")										// Nur wenn BCC vorhanden
 	{
-		$i = strchr($sBccEmpfaenger, ';');
+		$i = strchr((string) $sBccEmpfaenger, ';');
 
 		if ($i !== false)
 		{
@@ -193,12 +194,12 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 		}
 		else
 		{
-			$i = strchr($sBccEmpfaenger, ',');
-	
+			$i = strchr((string) $sBccEmpfaenger, ',');
+
 			if ($i !== false)
 				$aBccAddr = explode(',', $sBccEmpfaenger);
 			else
-				$aBccAddr = array($sBccEmpfaenger);
+				$aBccAddr = [$sBccEmpfaenger];
 		}
 
 		if (count($aBccAddr) > 0)										// Nur wenn BCC vorhanden
@@ -212,7 +213,7 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 
 	$mail->Subject  =  $sBetreff;
 	$mail->IsHTML(false);                               			// als HTML-E-Mail senden
-	$mail->Body     =  str_replace("\n", "<br>\n", utf8_decode($sText));
+	$mail->Body     =  str_replace("\n", "<br>\n", mb_convert_encoding($sText, 'ISO-8859-1'));
 	$mail->AltBody  =  $sText;
 
 
@@ -227,17 +228,17 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 	$sMsg = '';
 	$bRet = false;
 
-	if ($bDebug == true) 
+	if ($bDebug == true)
 	{
 		$sMsg = 'DEBUG Mode - no mail sent !';
 		$bRet = true;
-	} 
-	else 
+	}
+	else
 	{
 		$bRet = $mail->Send();
 	}
 
-	if (!$bRet) 
+	if (!$bRet)
 	    $sMsg = 'Error: ' . $mail->ErrorInfo;
 
 	$mail->SmtpClose();
@@ -282,14 +283,14 @@ function _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sT
 //-						- $bDbProtoc zugefuegt (Datenbankprotokoll)			-
 //---------------------------------------------------------------------------
 
-function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = array(), $bDbProtoc = true) 
+function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $nContractId = 0, $sTyp = "", $aAddArgs = [], $bDbProtoc = true)
 {
 	global $bDebug;													// Debug Modus
 	global $bSendMail;												// Mail Versand
 	global $bActivateTestEmail;										// Test Email Adresse aktivieren
 	global $sTestEmailAddress;										// Test Email Adresse
 
-	$aMailAttachment = array();
+	$aMailAttachment = [];
 	$sErr = "";
 
 
@@ -318,13 +319,13 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$aMailAttachment[] = CorrectPathName($aAddArgs['Path']).$aAddArgs['FileName'];
 	}
 
-	$sText .= "\n\n <a href='". MY_URL ."'>". MY_URL ."</a>";
+	$sText .= "\n\n <a href=\"". MY_URL ."\">". MY_URL ."</a>";
 
 	$sErr = _SendeMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sText, $sTyp, $aMailAttachment);
 
 	$sMailAbsender = GetMailAbsenderByTyp($sTyp);
 	ProtocN("eMail: sMailAbsender", $sMailAbsender,	false, __FUNCTION__, __LINE__, "mail.log");
-	
+
 	if ((($sErr == '') ||
 		 ($sErr == 0)) &&											// Fehlerfrei ?
 		($bDbProtoc == true)) 										// Protokollieren ?
@@ -332,16 +333,16 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$nUID 	  = $_SESSION['UID'];								// User ID
 		$sBetreff = sqlPrepareText($sBetreff);
 		$sText 	  = sqlPrepareText($sText);
-		$sText 	  = str_replace("\n", "<br>", $sText);
+		$sText 	  = str_replace("\n", "<br>", (string) $sText);
 
-		if ($nContractId == 0) 
+		if ($nContractId == 0)
 			$nContractId = 'NULL';
 
-		if ($sTyp == "") 
+		if ($sTyp == "")
 			$sTyp = 'NULL';
 
 		$sSql = "INSERT INTO postlog
-							(	
+							(
 								dispatched
 								, fk_user
 								, fk_contract
@@ -353,8 +354,8 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 								, Path
 								, FileName
 								, Typ
-							) 
-							VALUES 
+							)
+							VALUES
 							(
 								CURRENT_TIMESTAMP
 								, $nUID
@@ -371,17 +372,17 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 			;";
 		//ProtocN("email: sSql", $sSql, false, __FUNCTION__, __LINE__, "mail.log");
 
-		if (!$bDebug) 
+		if (!$bDebug)
 		{
 			$db 		= new db();
 			$aDbResult	= $db->execute($sSql);
 			unset($db);
-				
-			if ($aDbResult == false) 
+
+			if ($aDbResult == false)
 				ProtocN("eMail: error saving posted mail to ". $sEmpfaenger ." in data base", $sSql, false, __FUNCTION__, __LINE__, "Err.log");
 		}
 	}
-	else 
+	else
 		ProtocN("email: sErr", $sErr, true, __FUNCTION__, __LINE__, "mail.log");
 
 	return $sErr;
@@ -399,30 +400,13 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 
 function GetMailAbsenderByTyp($sTyp)
 {
-	switch ($sTyp)
-	{
-		case "CDM":													// Contract Details Information
-		case "CI":													// Contract Informations
-			$sMailAbs = EMAILABS_CONTRACT;
-			break;
-
-		case "CA":													// Contract Access (tmp access)
-		case "LOG":													// Login Info Mail
-			$sMailAbs= EMAILABS_LOGIN;
-			break;
-
-		case "SYS":													// System Info Mail
-			$sMailAbs = EMAILABS_SYSTEM;
-			break;
-
-		case "TF":													// Transit Folder
-			$sMailAbs = EMAILABS_TRANSIT;
-			break;
-
-		default:													// Undefiniert z.B. ANY
-			$sMailAbs = EMAILABS_SYSTEM;
-			break;
-	} // switch
+	$sMailAbs = match ($sTyp) {
+     "CDM", "CI" => EMAILABS_CONTRACT,
+     "CA", "LOG" => EMAILABS_LOGIN,
+     "SYS" => EMAILABS_SYSTEM,
+     "TF" => EMAILABS_TRANSIT,
+     default => EMAILABS_SYSTEM,
+ }; // switch
 
 	return $sMailAbs;
 } // GetMailAbsenderByTyp()

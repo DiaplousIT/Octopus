@@ -17,7 +17,7 @@
 //  limitations under the License.
 //
 
-require_once('lib/fpdi/fpdi_bridge.php');
+require_once('fpdi_bridge.php');
 
 /**
  * Class FPDF_TPL
@@ -553,4 +553,3 @@ class FPDF_TPL extends fpdi_bridge
         }
     }
 }
-?>

@@ -69,20 +69,11 @@ isset($_GET['t']) 	&& $_GET['t']	!= "" ? $sType		= $_GET['t'] 	: $sType		= 0;
 //---
 if ($sKat == "")
 {
-	switch ($sType)
-	{
-		case "PuI":
-			$sFileName = "uploads/PuI/". $nClientId ."/". $sFileName ."";
-			break;
-
-		case "PCASP":
-			$sFileName = "uploads/Client/". $nClientId ."/PCASP/". $sFileName ."";
-			break;
-
-		default:
-			$sFileName = "uploads/". $nClientId ."/". $sType ."/". $sFileName ."";
-			break;
-	} // switch
+	$sFileName = match ($sType) {
+     "PuI" => "uploads/PuI/". $nClientId ."/". $sFileName ."",
+     "PCASP" => "uploads/Client/". $nClientId ."/PCASP/". $sFileName ."",
+     default => "uploads/". $nClientId ."/". $sType ."/". $sFileName ."",
+ }; // switch
 
 	$sBodyFunction = "<body id='myBody' onresize='refreshSize();'>";
 }
@@ -160,7 +151,7 @@ $sJs =  "
 				obj = document.getElementById('objfotoplatz');
 				ajaxCall(obj, totalWidth, totalHeight, 'bild');		// Ajax Aufruf Bild mit Size
 			} // refreshSize()
-			
+
 
 			function SetMenu()
 			{
@@ -214,7 +205,7 @@ function ShowPicOut($aBerechtigung, $nBerID, $nMenuID, $sFileName)
 {
 	$nMaxBreite	= 600;
 	$nMaxHoehe  = 400;
-	
+
 	$aSize = getimagesize($sFileName);
 	$nBreite = $nWidth  = $aSize[0];
 	$nHoehe = $nHeight = $aSize[1];
@@ -227,7 +218,7 @@ function ShowPicOut($aBerechtigung, $nBerID, $nMenuID, $sFileName)
 			$nBreite = $nBreite / 2;								// Breite halbieren
 		} // while
 	}
-	
+
 	$_SESSION['Width'] = $nBreite;
 	$_SESSION['Height'] = $nHoehe;
 
@@ -263,7 +254,8 @@ function ShowPicOut($aBerechtigung, $nBerID, $nMenuID, $sFileName)
 
 function GetFileName($sKat, $nFileId)
 {
-	$nDefIdx	= 1;
+	$sSql = null;
+    $nDefIdx	= 1;
 
 	switch ($sKat)
 	{
@@ -274,7 +266,7 @@ function GetFileName($sKat, $nFileId)
 									, DATE_FORMAT(gt.ActiveFrom, '%d.%m.%Y')		AS	ActiveFrom
 									, DATE_FORMAT(gt.ActiveFrom, '%Y%m%d')			AS	ActiveFromTest
 									, DATE_FORMAT(CURRENT_TIMESTAMP, '%Y%m%d')		AS	CurrentTest
- 
+
 						FROM		GeneralTerms									AS	gt
 						INNER JOIN	(	SELECT 	MAX(ActiveFrom) 					AS	MaxActivFrom 
 										FROM 	GeneralTerms 
@@ -293,7 +285,7 @@ function GetFileName($sKat, $nFileId)
 	$db  	 = new db();
 	$aDbData = $db->GetDBAssoc($sSql);
 	unset($db);
-		
+
 	return $aDbData[$nDefIdx]['PathName'].$aDbData[$nDefIdx]['UplFileName']; 
 } // GetFileName()
 

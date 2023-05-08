@@ -110,7 +110,7 @@ $sJs =  "
 						break;
 
 					case 'upload':									// Do Upload
-						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=Vetting'+sFiletyp+'&p='+nPmscId+'&key='+nDsnr+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=Vetting'+sFiletyp+'&p='+nPmscId+'&key='+nDsnr+'', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 						break;
 				} // switch
 			} // funPmscVetting()
@@ -169,9 +169,12 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 function PmscVettingOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $nClientId, $nDsnr)
 {
-	$bReadOnly			= $sMode == "edit" ? false : true;
-	$aColumnheader		= array("PMSC",   	"Vetting Report",	"Vetting Certificate",	"Last Vetting", 	"Next Vetting",		"ISO 28007", "Last ISO Audit");
-	$aDbFields			= array("PmscName",	"ReportFile",		"CertificateFile", 		"LastVettingDate", 	"NextVettingDate",	"IsoFile",	 "LastIsoAudit");
+	$sTabHeaderSortAdd = null;
+    $aColumnSort = null;
+    $nZeile = 0;
+    $bReadOnly			= $sMode == "edit" ? false : true;
+	$aColumnheader		= ["PMSC", "Vetting Report", "Vetting Certificate", "Last Vetting", "Next Vetting", "ISO 28007", "Last ISO Audit"];
+	$aDbFields			= ["PmscName", "ReportFile", "CertificateFile", "LastVettingDate", "NextVettingDate", "IsoFile", "LastIsoAudit"];
 	$aVettings	 		= GetPmscVettings($nClientId);				// Pmsc Vetting Daten aus DB lesen
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields, 0, "nowrap", 2, "", $sTabHeaderSortAdd, false, false, false, array(), 100, 1, $aColumnSort);
@@ -273,7 +276,7 @@ function PmscVettingOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFil
 				else
 					HtmlLeerTd(3, "", $sStyleFirst);				// leere Tabs
 			}
-				
+
 			HtmlTrClose();
 			$nZeile++;												// Zeilenzaehler erhoehen
 		} // foreach
@@ -397,7 +400,7 @@ function PmscVettingSave($aPostData, $nDsnr, $nClientId)
 			$sMsg .= "PmscVetting: Problems occurred when saving <br>";
 		}
 	}
-	else 
+	else
 		ProtocN("PmscVetting: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
 	return $sMsg;

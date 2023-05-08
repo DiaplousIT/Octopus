@@ -89,7 +89,7 @@ $sJs =  "
 			function ShowFilter(nMenuID)
 			{
 			//	alert('nMenuID=('+nMenuID+')');
-			
+
 				document.data.action='StatisticGraph.php?B='+nMenuID+'';
 				document.data.submit();
 			}
@@ -185,10 +185,10 @@ function SetFilter($nMenuID, $nYearFrom, $nYearTo, $nAnzTabs)
 
 	HtmlMakeInputField("SetFilter", "button", "button_border", "Show", true, "", "", "onclick=\"javascript:ShowFilter('". $nMenuID ."');\"", 1, "class='ohne_rahmen'");
 	HtmlLeerTd(($nAnzTabs - 4), "ohne_rahmen");						// Leere Tabfelder
-	
+
 	HtmlTrClose();													// TR Schliessen
 	HTMLSpaceline("ohne_rahmen", $nAnzTabs, 1, 15);					// Leerzeile ausgeben (Abstand)
-	
+
 } // SetFilter()
 
 ?>

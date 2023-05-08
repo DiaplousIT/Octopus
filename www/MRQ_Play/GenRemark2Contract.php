@@ -30,7 +30,7 @@ require_once ('lib/email.php');										// Lib Funktionen
 
 $bSqlExecAUS = false;												// speichern der Datensaetze (Global)
 
-// ShowGET();														// Debug GET 
+// ShowGET();														// Debug GET
 // ShowPOST();														// Debug POST
 
 
@@ -253,13 +253,13 @@ function SaveRemark2Contracts($aPostData, $nSameContractNo, $sRoleId)
 								;";
 
 			//ProtocN("GenRemark2Contract: sSqlNotice", $sSqlNotice, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-			
+
 			if ($bSqlExecAUS == false)
 			{
 				$db 		= new db();
 				$aDbResult	= $db->execute($sSqlNotice);
 				unset($db);
-			
+
 				if ($aDbResult == false)
 				{
 					ProtocN("GenRemark2Contract: Problems occurred when saving", $sSqlNotice, false, __FUNCTION__, __LINE__, "Err.log");
@@ -267,14 +267,14 @@ function SaveRemark2Contracts($aPostData, $nSameContractNo, $sRoleId)
 				}
  				else
  				{
- 					$aAddArgs = array();							// Argumentenarray anlegen
+ 					$aAddArgs = [];							// Argumentenarray anlegen
  					$aAddArgs['RemText'] = $sRemarkText;			// Remark Text
  					SendEmailAlert(4, $aContractEntry['ID'], "", CLIENT_REEDER, __FUNCTION__, __LINE__, $aAddArgs); 	// New Remark
  				}
 			}
 			else
 				ProtocN("GenRemark2Contract: sSqlNotice", $sSqlNotice, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
-				
+
 		} // foreach
 	}
 

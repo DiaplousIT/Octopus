@@ -56,8 +56,8 @@ $bExport 			= false;										// Export -> csv File
 $bDeb				= false;										// Debugschalter
 $sMsg				= "";											// Fehlernachrichten
 $nDefIdx			= 1;											// Default Index
-$sRoleID			= $_SESSION['Role'];							// Role ID 
-$aValidFilter 		= array('all','valid','elapsed');				// Valid Filter Array
+$sRoleID			= $_SESSION['Role'];							// Role ID
+$aValidFilter 		= ['all', 'valid', 'elapsed'];				// Valid Filter Array
 
 
 //---
@@ -88,9 +88,9 @@ if ($sMode == "save")
 //---
 $sJs =  "
 
-			function funClientFlagstateDetails(mode, nKey)	
+			function funClientFlagstateDetails(mode, nKey)
 			{
-				switch (mode) 
+				switch (mode)
 				{
 					case 'cancel':									// Cancel Edits
 						document.data.action='". $sOriginalFile ."?B=". $nMenuID ."&lst=". $sListe ."&r=". $sRoleID ."&cl=". $nClientId ."';
@@ -117,7 +117,7 @@ $sJs =  "
 						break;
 
 					case 'upload':									// Do Upload
-						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=FSR&client=". $nClientId ."&ro=". $sRoleID ."&key='+nKey+'&t=Flagstate', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=240');
+						return window.open('SimpleUpload.php?B=". $nMenuID ."&lst=". $sOriginalFile ."&filekat=FSR&client=". $nClientId ."&ro=". $sRoleID ."&key='+nKey+'&t=Flagstate', '_blank', 'dependent=no, resizable=no, left=80, width=600, height=300');
 						break;
 				} // switch
 			} // funClientFlagstateDetails()
@@ -159,7 +159,7 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -184,19 +184,19 @@ HtmlFoot($sName);													// HTML Seitenende (lib)
 function ClientFlagstateRegOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile, $sMode, $sRoleID, $nClientId, $nValidfilter, $nDsnr)
 {
 	$nAnzTabs			= 4;
-	$aUsedFlagstateIds	= array();
+	$aUsedFlagstateIds	= [];
 	$sAktDate  			= date('Ymd');
 	$aFlagstateReg 		= GetMyFlagstateRegulations($nClientId, $nValidfilter);
 	//DebugArray($aFlagstateReg, "aFlagstateReg");
 
 	HtmlSubTableStart($nAnzTabs, "width_100pr", "border:dotted black 1px;", "", "Flagstate");
-	
+
 	foreach($aFlagstateReg as $nFlagstateRegKey => $aFlagstateRegEntry)
 	{
 		if (in_array($aFlagstateRegEntry['FlagStateID'], $aUsedFlagstateIds) == false)	// ID noch nicht im Array
 			$aUsedFlagstateIds[] = $aFlagstateRegEntry['FlagStateID'];
 
-		$sCountry 	 = htmlentities($aFlagstateRegEntry['Country'], ENT_QUOTES);
+		$sCountry 	 = htmlentities((string) $aFlagstateRegEntry['Country'], ENT_QUOTES);
 		$sFlag	  	 = "<img src='images/flags/tiny/". $aFlagstateRegEntry['Flag'] ."' title='". $aFlagstateRegEntry['Country'] ."' alt='". $aFlagstateRegEntry['Country'] ."' border='0'>";
 
 		if ($aFlagstateRegEntry['RegUntilSort'] < $sAktDate)		// Veraltete Regulation
@@ -226,14 +226,14 @@ function ClientFlagstateRegOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrig
 		HtmlMakeLabel($sCountry, "ohne_rahmen text_bold", "", 2);	// Country anzeigen
 		HtmlMakeLabel($sFlag, "ohne_rahmen text_norm", "", 1);		// Flagge anzeigen
 
-		if (($sMode != "edit") && 
+		if (($sMode != "edit") &&
 			($sMode != "new") &&
 			($nValidfilter != "2") &&
 			($bNoButtons == false))
 			HtmlMakeInputField("edit", "button", "button_border", "edit", true, "", "", "onclick=\"javascript:funClientFlagstateDetails('edit', '". $aFlagstateRegEntry['ID'] ."');\"", 1, "class='ohne_rahmen'");
 		else
 			HtmlLeerTd(1, "ohne_rahmen");							// Leeres Feld anzeigen
-		
+
 		HtmlTrClose();												// TR Schliessen
 
 
@@ -280,7 +280,7 @@ function ClientFlagstateRegOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrig
 //---
 		HtmlTrOpen();												// TR Oeffnen
 
-		if (($sMode != "edit") && 
+		if (($sMode != "edit") &&
 			($sMode != "new") &&
 			($nValidfilter != "2") &&
 			($bNoButtons == false))
@@ -352,17 +352,17 @@ function GetMyFlagstateRegulations($nClientId, $nValidfilter)
 	} // switch
 
 	$sSql = "	SELECT		fsr.ID
-							, fsr.ClientID 
-							, fsr.FlagStateID 
+							, fsr.ClientID
+							, fsr.FlagStateID
 							, DATE_FORMAT(fsr.RegFrom, '%d.%m.%Y')		AS	RegFrom
 							, DATE_FORMAT(fsr.RegUntil, '%d.%m.%Y')		AS	RegUntil
-							, DATE_FORMAT(fsr.RegUntil, '%Y%m%d')		AS	RegUntilSort 
-							, fsr.RegFilename							AS	RegFilename 
+							, DATE_FORMAT(fsr.RegUntil, '%Y%m%d')		AS	RegUntilSort
+							, fsr.RegFilename							AS	RegFilename
 							, lc.country								AS	Country
 							, lc.flag									AS	Flag
-				FROM		FlagStateReg								AS	fsr 
+				FROM		FlagStateReg								AS	fsr
 				LEFT JOIN	lov_countries								AS	lc	ON	lc.ID = fsr.FlagStateID
-				WHERE		ClientID = ". $nClientId ." 
+				WHERE		ClientID = ". $nClientId ."
 							AND lc.active = 1
 							AND lc.OwnFlagstateRegulations = 1
 							". $sWhereAdd ."
@@ -410,7 +410,7 @@ function SaveFlagstateRegulations($aPostData, $nDsnr, $nClientId)
 							, RegUntil	= ". $sUntil ."
 					WHERE	ID = ". $nDsnr ."
 				;";
-		
+
 	}
 	else															// Insert
 	{
@@ -431,7 +431,7 @@ function SaveFlagstateRegulations($aPostData, $nDsnr, $nClientId)
 									, ". $sUntil ."
 								)
 					;";
-		
+
 	}
 	//ProtocN("ClientFlagstateReg: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -463,7 +463,8 @@ function SaveFlagstateRegulations($aPostData, $nDsnr, $nClientId)
 
 function SelectCountry($aUsedFlagstateIds)
 {
-	//DebugArray($aUsedFlagstateIds, "aUsedFlagstateIds");
+	$sWhereADd = null;
+ //DebugArray($aUsedFlagstateIds, "aUsedFlagstateIds");
 	$sIdListe = "";
 
 	foreach ($aUsedFlagstateIds AS $aUsedFlagstateEntry)			// Alle benutzten Flagstate IDs
@@ -477,10 +478,10 @@ function SelectCountry($aUsedFlagstateIds)
 
 	if ($sIdListe != "")
 		$sWhereADd = " AND lc.ID NOT IN (". $sIdListe .") ";
-	
+
 	$sSql = "	SELECT		lc.ID
 							, lc.country
-				FROM		lov_countries		AS	lc	
+				FROM		lov_countries		AS	lc
 				WHERE		lc.active = 1
 							AND lc.OwnFlagstateRegulations = 1
 							". $sWhereADd ."
@@ -524,7 +525,7 @@ function SelectCountry($aUsedFlagstateIds)
 
 function ShowValidFilter($aValidFilter, $nValidfilter)
 {
-	
+
 	HTMLSpaceline("ohne_rahmen", 1, 1, 15);							// Leerzeile ausgeben (Abstand)
 	echo "<TD class='ohne_rahmen text_norm'> Validfilter: \n";
 	echo "<SELECT name='Validfilter' id='Validfilter' onChange=\"javascript:SetValidfilter(this.options[this.selectedIndex].value); return true;\">\n";

@@ -88,7 +88,7 @@ isset($_POST['Comment']) 	 && $_POST['Comment'] 		!= ""	? $sComment			= SecureIn
 isset($_POST['MailAdresse']) && $_POST['MailAdresse'] 	!= ""	? $sMailAdr			= SecureInput($_POST['MailAdresse']) : $sMailAdr 	 = "";
 
 //---
-//- Preview gibt Postdaten weiter 
+//- Preview gibt Postdaten weiter
 //---
 if ($bPdf == true)
 {
@@ -106,7 +106,7 @@ if ($bPdf == true)
 								<input type='hidden' name='nMail' 			value='". $nMail ."'>
 							</form>\n";
 	}
-	else 
+	else
 	{
 		$sBodyFunction = "	<BODY style='background-color:". $sBgColor .";' onload='document.autocert.submit()'>
 							<form action='ContractDetailsPdf.php?B=". $nMenuID ."&key=". $nCoId. "' name='autocert' method='post' target='_blank'>
@@ -119,7 +119,7 @@ if ($bPdf == true)
 								<input type='hidden' name='MailAdresse' 	value='". $sMailAdr ."'>
 								<input type='hidden' name='nMail' 			value='". $nMail ."'>
 							</form>\n";
-	}	
+	}
 }
 
 
@@ -159,7 +159,7 @@ HtmlFoot($sName);												// HTML Seitenende (lib)
 
 //---
 //- Funktionen ----------------------------------------
-//--- 
+//---
 
 
 //---------------------------------------------------------------------------
@@ -178,8 +178,8 @@ HtmlFoot($sName);												// HTML Seitenende (lib)
 
 function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $nImo)
 {
-	$aColumnheader	= array("Contract ID",	"Vessel",		"IMO",	"PMSC",		"Boarding Point",	"Boarding ETA",	"Drop Off Point",	"Drop Off ETA");
-	$aDbFields		= array("ContractID",	"VesselName",	"IMO",	"PmscName",	"BoardingPoint",	"BoardingEta",	"DropOffPoint",	 	"DropOffEta");
+	$aColumnheader	= ["Contract ID", "Vessel", "IMO", "PMSC", "Boarding Point", "Boarding ETA", "Drop Off Point", "Drop Off ETA"];
+	$aDbFields		= ["ContractID", "VesselName", "IMO", "PmscName", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta"];
 
 	HtmlTabHeader($sName, $aColumnheader, $aDbFields);				// Tabelle mit Ueberschrift erzeugen (lib)
 
@@ -188,7 +188,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $
 	foreach($aListContract AS $aDbEntry)							// Contracte auflisten
 	{
 		HtmlTrOpen();
-		
+
 		foreach ($aDbFields AS $sFn)
 		{
 			$nId			= $aDbEntry['ContractID'];				// Contract ID
@@ -198,9 +198,9 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $nCompanyId, $
 
 			if ($nZeile % 2 == 0)
 				$sStyleFirst = "background-color:Gainsboro;";
-			else 
+			else
 				$sStyleFirst = "background-color: #FFFFFF; ";
-	
+
 			$sFn != "" ? $sText = $aDbEntry[$sFn] : "";
 
 			switch ($sFn)											// Auswerten den Feldnamens
@@ -270,12 +270,12 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 	HtmlTrOpen();
 	HtmlEmptyTabColums($nCols);										// Tab Spaltenanzahl festlegen
 	HTMLSpaceline("ohne_rahmen", $nCols, 1, 15);					// Leerzeile ausgeben (Abstand)
-	
+
 	HtmlTrOpen();
 	HtmlMakeLabel("Contract", "ohne_rahmen text_label");								// Label Contract ID
 	HtmlLeerTd(($nCols - 1), "ohne_rahmen");											// Leer
 	HtmlTrClose();
-	
+
 	HtmlTrOpen();
 	HtmlMakeLabel("ID:", "ohne_rahmen text_bold");										// Label Contract ID
 	HtmlMakeLabel($aContractDetails[$nDefIdx]['ContractID'], "ohne_rahmen text_norm");	// Contract ID
@@ -423,7 +423,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 		$sChk = $nTermsChk == 1 ? "checked" : "";
 		echo "<TD class='ohne_rahmen text_bold' colspan='". $nCols ."'> <INPUT type='checkbox' name='TermsChk' id='TermsChk' value='' ". $sChk ."> <span class='text_label'> Specific contract modifications </span></TD>\n";
 		HtmlTrClose();
-	
+
 		foreach ($aContractTerms AS $aTermEntry)					// Contract Terms ausgeben
 		{
 			HtmlTrOpen();
@@ -447,7 +447,7 @@ function ContractDetailsMailOut($aBerechtigung, $nBerID, $nMenuID, $sName, $nCoI
 	HtmlTrClose();
 
 	HtmlMakeInputField("MailAdresse", "hidden", "", "",	true, "", "", "", 1);
-	
+
 	HtmlSubTableEnd();
 } // ContractDetailsMailOut()
 
@@ -469,7 +469,7 @@ function GetConcludedVesselsByCompanyId($nCompanyId)
 							c.IMO
 				FROM		Contracts		AS	c
 				WHERE		c.CompanyID = ". $nCompanyId ."
-							AND ConcludedBySo IS NOT NULL 
+							AND ConcludedBySo IS NOT NULL
 							AND ConcludedByPmsc IS NOT NULL
 				ORDER BY	c.VesselName
 			;";
@@ -497,29 +497,29 @@ function GetContracts($nCompanyId, $nImo)
 	//printf("nCompanyId=(%s), nImo=(%s)<br>\n", $nCompanyId, $nImo);
 
 	$sWhereImo 		= $nImo 		!= 0 ? "AND c.IMO = '". $nImo ."'" 			: "";
-	
-	$sSql = "	SELECT		c.ID 										AS ID 
-							, c.ContractID								AS ContractID 
+
+	$sSql = "	SELECT		c.ID 										AS ID
+							, c.ContractID								AS ContractID
 							, c.CompanyID								AS CompanyID
-							, c.VesselName								AS VesselName 
-							, lv.IMO									AS IMO 
-							, c.fk_pmsc									AS PmscID 
-							, lc2.Name									AS PmscName 
-							, cbd.BoardingPoint							AS BoardingPoint 
+							, c.VesselName								AS VesselName
+							, lv.IMO									AS IMO
+							, c.fk_pmsc									AS PmscID
+							, lc2.Name									AS PmscName
+							, cbd.BoardingPoint							AS BoardingPoint
 							, cbd.DropOffPoint							AS DropOffPoint
 							, DATE_FORMAT(cbd.BoardingEta, '%d.%m.%Y')	AS	BoardingEta
 							, DATE_FORMAT(cbd.DropOffEta, '%d.%m.%Y')	AS	DropOffEta
 
-				FROM		Contracts									AS c 
-				LEFT JOIN	lov_vessels									AS lv	ON	lv.IMO = c.IMO 
-				LEFT JOIN	lov_clients									AS lc	ON	lc.ID = c.CompanyID 
-				LEFT JOIN	lov_clients									AS lc2	ON	lc2.ID = c.fk_pmsc 
-				LEFT JOIN	ContractBoardingDropoff						AS cbd	ON	cbd.ContractRefID = c.ID 
-				WHERE		c.CompanyID = '". $nCompanyId ."' 
+				FROM		Contracts									AS c
+				LEFT JOIN	lov_vessels									AS lv	ON	lv.IMO = c.IMO
+				LEFT JOIN	lov_clients									AS lc	ON	lc.ID = c.CompanyID
+				LEFT JOIN	lov_clients									AS lc2	ON	lc2.ID = c.fk_pmsc
+				LEFT JOIN	ContractBoardingDropoff						AS cbd	ON	cbd.ContractRefID = c.ID
+				WHERE		c.CompanyID = '". $nCompanyId ."'
 							". $sWhereImo ."
-							AND ConcludedBySo IS NOT NULL 
+							AND ConcludedBySo IS NOT NULL
 							AND ConcludedByPmsc IS NOT NULL
-				ORDER BY	c.ID DESC 
+				ORDER BY	c.ID DESC
 			;";
 	//ProtocN("ContractDetailsMail: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  	 = new db();
@@ -558,7 +558,7 @@ function SelectVessel($nMenuID, $nCompanyId, $nImo)
 	foreach ($aVessels AS $aVesselEntry)
 	{
 		$sSelected = $nImo == $aVesselEntry['IMO'] ? " selected" : "";
-		echo "<OPTION value='". $aVesselEntry['IMO'] ."' ". $sSelected ."> ". htmlentities($aVesselEntry['VesselName']) ." / ". $aVesselEntry['IMO'] ." </OPTION>\n";
+		echo "<OPTION value='". $aVesselEntry['IMO'] ."' ". $sSelected ."> ". htmlentities((string) $aVesselEntry['VesselName']) ." / ". $aVesselEntry['IMO'] ." </OPTION>\n";
 	} // foreach
 
 	echo "</SELECT>\n";
