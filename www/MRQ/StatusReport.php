@@ -785,7 +785,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 	$nEintrag = 0;
 	$aWeapons = GetPendingWeapons(0);								// Waffen Daten aus DB holen
 
-	if count($aWeapons > 0)										// Pending Weapons vorhanden ?
+	if(count($aWeapons) > 0)										// Pending Weapons vorhanden ?
 	{
 		foreach ($aWeapons AS $nWeaponsKey => $aWeaponsEntry)
 		{
@@ -824,7 +824,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 	$nEintrag = 0;
 	$aPcasp = GetPendingPcasp();
 
-	if count($aPcasp > 0)											// Pending PCASP vorhanden ?
+	if (count($aPcasp) > 0)											// Pending PCASP vorhanden ?
 	{
 		foreach ($aPcasp AS $nPcaspKey => $aPcaspEntry)
 		{
@@ -862,7 +862,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if count($aAssessment > 0)									// Poor oder VeryPoor Assessment vorhanden ?
+	if(count($aAssessment)  > 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
@@ -950,7 +950,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aInvoices = GetNotApprovedInvoices();							// Not approved Invoices aus DB lesen
 
-	if count($aInvoices > 0)										// Not Approved Invoices vorhanden ?
+	if(count($aInvoices)  > 0)										// Not Approved Invoices vorhanden ?
 	{
 		foreach ($aInvoices AS $aInvoicesEntry)						// Alle Eintraege durchlaufen
 		{
@@ -1008,7 +1008,7 @@ function MrqStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigina
 
 	$aPersContactData = GetPersContractRequest();					// Pers Contact Request Daten aus DB holen
 
-	if count($aPersContactData > 0)								// Pers Contact Daten vorhanden ?
+	if(count($aPersContactData)  > 0)								// Pers Contact Daten vorhanden ?
 	{
 		foreach ($aPersContactData AS $nPersContactKey => $aPersContactEntry)
 		{
@@ -1437,7 +1437,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if count($aAssessment > 0)									// Poor oder VeryPoor Assessment vorhanden ?
+	if(count($aAssessment)  > 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
@@ -1503,7 +1503,7 @@ function PmscStatusReportOut($aBerechtigung, $nBerID, $nMenuID, $sName, $sOrigin
 	$nEintrag = 0;
 	$aWeapons = GetPendingWeapons($nCompanyId);						// Waffen Daten aus DB holen
 
-	if count($aWeapons > 0)										// Pending Weapons vorhanden ?
+	if(count($aWeapons)  > 0)										// Pending Weapons vorhanden ?
 	{
 		foreach ($aWeapons AS $nWeaponsKey => $aWeaponsEntry)
 		{
@@ -1964,7 +1964,7 @@ echo "</TD>\n";
 
 	$aAssessment = GetAssessmentData($sRoleID, $nCompanyId);		// Assessment Daten aus DB holen
 
-	if count($aAssessment > 0)									// Poor oder VeryPoor Assessment vorhanden ?
+	if(count($aAssessment)  > 0)									// Poor oder VeryPoor Assessment vorhanden ?
 	{
 		foreach ($aAssessment AS $nAssessmentKey => $aAssessmentEntry)
 		{
