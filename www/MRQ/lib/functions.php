@@ -1742,6 +1742,7 @@ function GetCompanyIdByContractId($nContractRefId)
 
 function GetCompanyNameById($nCompanyId)
 {
+	$nCompanyId = $nCompanyId ?? 0;
 	$sCompanyName = "";
 	$sSql	= " SELECT lc.name FROM	lov_clients	AS lc WHERE	lc.ID=". $nCompanyId .";";
 	//ProtocN("LIB - sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
