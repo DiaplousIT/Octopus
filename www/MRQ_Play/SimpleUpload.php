@@ -659,10 +659,6 @@ function DisplayMe($sOriginalFile, $nMenuID, $sRoleID, $nClientID, $sFileKat, $b
     HtmlMakeLabel('Allowed Files are:', 'ohne_rahmen text_norm_rot');   // Text ausgeben
     HtmlMakeLabel($sAllowedExt, 'ohne_rahmen text_norm_rot');           // Text ausgeben
     HtmlTrClose();                                                  // TR Tag schliessen
-    HtmlTrOpen();
-    HtmlMakeLabel('','ohne_rahmen');
-    HtmlMakeLabel('<span class="text_norm_rot" style="font-size:1.35em">* max. filename length: 80 characters.<br>* No whitespace in filenames allowed.</span>', 'ohne_rahmen text_norm_rot');
-    HtmlTrClose();
 
     echo "</TABLE>\n";
     echo '</form>';
@@ -1375,11 +1371,17 @@ function SaveFile($aPostData, $aFile, $nClientID, $sFileKat, $nUID, $bWithRegion
     $aAllowedFiles  = GetAllowedFiles($sFileKat);                   // Erlaubte Extension ermitteln
     $sSrcFN         = basename( (string) $_FILES['uploadedfile']['name']);   // Sourcefile ermitteln
 
-
 //---
 //- Check Extension
 //---
     $sExt = GetExtension($sSrcFN);
+    // get filename prefix
+    $sPrefix        = str_replace('.' . $sExt, '', $sSrcFN);
+    // trim to max. 60 chars (db is 80, + 6 possible random + . + suffix)
+    $sPrefix        = substr($sPrefix, 0, 60 - strlen('.' . $sExt));
+    // convert filename to slugified version
+    $sSrcFN = slugify($sPrefix) . '.' . slugify($sExt);
+
     //ProtocN("SimpleUpload: sExt", $sExt, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
     if (in_array(strtoupper($sExt), $aAllowedFiles) == false)       // Extension zugelassen?
