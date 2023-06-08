@@ -7146,6 +7146,8 @@ function GetViaPorts($nContractRefId)
     $aViaPorts  = $db->GetDBAssoc($sSql);
     unset($db);
 
+    $aViaPorts = $aViaPorts ?? 0;
+
     return $aViaPorts;
 } // GetViaPorts()
 
