@@ -6266,6 +6266,9 @@ function GetLastSCNoFromContracts()
 
 function GetLfdContractNoByCompanyId($nCompanyId)
 {
+    /* use nCompanyId = 0 if it's unset */
+    $nCompanyId = $nCompanyId ?? 0;
+
     $sContractId = "";
     $sSql = "   SELECT      c.ContractID
                 FROM        Contracts AS c
