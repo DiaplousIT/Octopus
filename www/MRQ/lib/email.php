@@ -306,6 +306,9 @@ function PostMail($sEmpfaenger, $sCcEmpaenger, $sBccEmpfaenger, $sBetreff, $sTex
 		$sBccEmpfaenger = "";
 	}
 
+    /* set default if NULL */
+    $aAddArgs['Attachment'] = $aAddArgs['Attachment'] ?? [];
+
 	if (count($aAddArgs['Attachment']) > 0)
 	{
 		foreach ($aAddArgs['Attachment'] AS $aAttachment)
