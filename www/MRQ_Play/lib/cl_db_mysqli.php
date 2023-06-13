@@ -134,7 +134,7 @@ class db_mysqli
 		$erg = mysqli_query(self::$con, $sSql);
 
 		if ($erg == false)
-			return false;
+			return [];
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
 		$this->num_rows = @mysqli_num_rows($erg);
@@ -162,7 +162,7 @@ class db_mysqli
 		}
 
 		$this->insert_id = mysqli_insert_id(self::$con);
-		return true;
+		return $array;
 	} // GetDBArray()
 
 
