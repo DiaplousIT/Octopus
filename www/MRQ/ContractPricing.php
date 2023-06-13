@@ -267,7 +267,7 @@ function ContractPricingOut($aBerechtigung, $nBerID, $nMenuID, $sOriginalFile, $
 {
 	$aPricing = [];
  $aTermMrq = null;
- $aUplFile = null;
+ $aUplFile = [];
  $sFixSum = null;
  $sValueSum = null;
  $sValueGrandTotal = null;
