@@ -1190,7 +1190,7 @@ function GetUploadedPricingFile($nPricingId)
 			;";														// Query String
 	//ProtocN("ContractPricing: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 	$db  		= new db();											// Neues DB Object
-	$aUplFile	= $db->GetDBAssoc($sSql);							// Query
+	$aUplFile	= $db->GetDBAssoc($sSql) ?? [];						// Query
 	unset($db);														// DB Object zerstoeren
 
 	return $aUplFile;												// Zurueck mit Upload File Daten
