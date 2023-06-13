@@ -87,7 +87,7 @@ class db_mysqli
         $erg = mysqli_query(self::$con, $sSql);
 
         if ($erg == false)
-            return false;
+            return [];
 
 		$this->affected_rows = mysqli_affected_rows(self::$con);
 		$this->num_rows = $erg->num_rows;
@@ -111,7 +111,7 @@ class db_mysqli
 		}
 
 		$this->insert_id = mysqli_insert_id(self::$con);
-		return true;
+		return $array;
 	} // GetDBAssoc()
 
 
