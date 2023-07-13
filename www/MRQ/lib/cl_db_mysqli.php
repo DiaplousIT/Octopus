@@ -6,6 +6,8 @@
 //- history:																-
 //---------------------------------------------------------------------------
 
+require_once('lib/wuerth.php');
+
 
 class db_mysqli
 {
@@ -41,6 +43,9 @@ class db_mysqli
 
 	public function execute($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 		$array = [];
 		mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
@@ -81,6 +86,9 @@ class db_mysqli
 
 	PUBLIC function GetDBAssoc($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
         $array = [];
         mysqli_set_charset(self::$con, 'utf8');
         ++self::$queries;
@@ -128,6 +136,9 @@ class db_mysqli
 
 	PUBLIC function GetDBArray($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 		$array = [];
         mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
@@ -178,6 +189,9 @@ class db_mysqli
 
 	PUBLIC function GetDBOject($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 		mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
@@ -216,6 +230,9 @@ class db_mysqli
 
 	PUBLIC function GetDBRow($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 		mysqli_set_charset(self::$con, 'utf8');
 		++self::$queries;
 		$erg = mysqli_query(self::$con, $sSql);
@@ -255,6 +272,9 @@ class db_mysqli
 
 	PUBLIC function GetSqlValue($sSql, &$sRetValue = "")
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 	    mysqli_set_charset(self::$con, 'utf8');
         ++self::$queries;
         $erg = mysqli_query(self::$con, $sSql);
@@ -313,6 +333,9 @@ class db_mysqli
 
 	PUBLIC function GetFieldType($sSql)
 	{
+        if (defined('DEBUG_LOGFILE'))
+            ProtocN("LIB: sSql", $sSql, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
+
 		$array = [];
         ++self::$queries;
 		$erg 	= mysqli_query(self::$con, $sSql);
