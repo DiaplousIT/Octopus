@@ -1506,7 +1506,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
     $sTime48 = null;
     $sTime24 = null;
     $sTime120 = null;
-    $aViaPorts = null;
+    $aViaPorts = [];
     $sTermText = null;
     $nCtrStatWithdrawn = null;
     $nCtrStatDeclineBySo = null;
@@ -2689,7 +2689,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         HtmlTrClose();
 
         if ($nList == TMP_CONTRACTS)                                // Temp Kontrakte
-            $aViaPorts = GetTmpViaPorts($nTmpContractId);           // Via Ports aus DB lesen
+            $aViaPorts = GetTmpViaPorts($nTmpContractId) ?? [];           // Via Ports aus DB lesen
 
         if ((($sReadOnly == false) &&                               // ReadOnly aus
             ($sMode != "edit")) ||                                  // Mode nicht edit
@@ -2723,7 +2723,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         {
             if (($nList != TMP_CONTRACTS) &&                        // Nicht Temp Kontrakte
                 ($nCDBID > 0))                                      // CDBID vorhanden
-                $aViaPorts = GetViaPorts($nCDBID);                  // Via Pors aus DB holen
+                $aViaPorts = GetViaPorts($nCDBID) ?? [];                  // Via Pors aus DB holen
 
             //DebugArray($aViaPorts, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aViaPorts");
 
@@ -2783,7 +2783,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     ($bPricing == true)) &&
                     ($nList != NEW_VOYAGE))
                 {
-                    $aPricings = GetAnzPricingDetails($nCDBID);
+                    $aPricings = GetAnzPricingDetails($nCDBID) ?? [];
                     //DebugArray($aPricings, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPricings", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
                     $nAnzPricingDetails = count($aPricings);
@@ -2896,7 +2896,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     $sButtonText = "Specific contract modifications";
                     HtmlTrOpen();                                       // TR Oeffnen
                     HtmlMakeLabel("Following Specific Modifications to the Standard terms apply:", "ohne_rahmen text_bold", "", 6);
-                    $aContractTerms = GetContractTerms($nCDBID);        // Contract Terms aus DB lesen
+                    $aContractTerms = GetContractTerms($nCDBID) ?? [];        // Contract Terms aus DB lesen
                     //DebugArray($aContractTerms, "Contracts - ContractTermsOut - ". __FUNCTION__ ." - ". __LINE__ ." - aContractTerms", DEBUG_LOGFILE);    // Debugausgabe des Arrays
 
                     $nAnzOpenTerms = GetContractSpecTermsOpenStatus($sRoleID, $aContractData[$nDefIdx]['ID']); // Anz nicht concluded Term ermitteln
@@ -3234,7 +3234,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
 
                         if ((($sHinweisSo != "") || ($sHinweisPmsc != "")) && ($sReButton != ""))
                         {
-                            if (count(ExistFinalInvoice($nCDBID)) == 0) // Kein Reopen, wenn Final Invoice existiert
+                            if (count(ExistFinalInvoice($nCDBID) ?? []) == 0) // Kein Reopen, wenn Final Invoice existiert
                             {
                                 if ($aBerechtigung[$nBerID]['RW'] == 1)
                                     HtmlMakeInputField("ReOpen", "button", "button_border width_80px", "reopen", true, "", "", "onclick=\"javascript:ContractReOpen('". $nMenuID ."', '". $nCDBID ."', '". $nList ."', '". $sReButton ."');\"", 1, "class='ohne_rahmen width_100px'");
@@ -3274,7 +3274,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
                     {
                         HtmlTrOpen();                               // TR oeffnen
 
-                        $aFInvExist = ExistFinalInvoice($nCDBID);   // Final Invoice IDs aus DB lesen
+                        $aFInvExist = ExistFinalInvoice($nCDBID) ?? [];   // Final Invoice IDs aus DB lesen
 
                         $sTsButtonColor = count($aFInvExist) == 0 ? "background-color:#FFFF00;" : "background-color:#00FF00;"; // nicht vorhanden = gelb / Vorhanden = gruen
                         HtmlMakeLabel("Invoice:", "ohne_rahmen text_norm", "", 1);  // Label Invoice
@@ -3325,7 +3325,7 @@ function ContractsOut($aBerechtigung, $nBerID, $nMenuID, $nCompanyID, $aAccess4,
         if (($nList != NEW_VOYAGE) &&                               // Bei neuen
             ($nList != TMP_CONTRACTS))                              //  und Temp gibt es noch kein History
         {
-            $aNoticeHistory = GetNoticeHistory($nCDBID, "DESC");    // Notice History Text aus DB lesen
+            $aNoticeHistory = GetNoticeHistory($nCDBID, "DESC") ?? [];    // Notice History Text aus DB lesen
 
             if (count($aNoticeHistory) > 0)                         // Nur wenn History gefunden
             {
@@ -4382,7 +4382,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
         {
             for ($nTermNr = 1; $nTermNr <= 3; $nTermNr++)
             {
-                $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
+                $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr) ?? []; // Terms ermitteln
                 //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
                 if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
@@ -4403,7 +4403,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
         }
         else                                                    // Terms West Afrika
         {
-            $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
+            $aTerms = GetTermsByCompanyId($nTermCompany, 4) ?? [];    // Terms ermitteln
             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms", DEBUG_LOGFILE);   // Debugausgabe des Arrays
 
             if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
@@ -4621,7 +4621,7 @@ function ContractsSave($aPostData, $aGetData, $aUserData, $sCoId, $nList)
                 //DebugArray($aPostData['ViaPort'], "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aPostData['ViaPort']");  // Debugausgabe des Arrays
                 //ProtocN("Contracts: count(aPostData['ViaPort'])", count($aPostData['ViaPort']), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
-                if (count($aPostData['ViaPort']) > 0)
+                if (count($aPostData['ViaPort'] ?? []) > 0)
                 {
                     foreach ($aPostData['ViaPort'] AS $nViaKey => $aViaEntry)
                     {
@@ -5292,7 +5292,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
 //---
         if ($sMsg == "")                                            // Wenn kein Fehler vorliegt
         {
-            if (count($aPostData['PmscId']) > 0)                    // Nur wenn PMSCs selektiert wurden
+            if (count($aPostData['PmscId'] ?? []) > 0)                    // Nur wenn PMSCs selektiert wurden
             {
                 foreach ($aPostData['PmscId'] AS $nPdKey => $aPmscEntry)
                 {
@@ -5311,7 +5311,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                     {
                         for ($nTermNr = 1; $nTermNr <= 3; $nTermNr++)
                         {
-                            $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
+                            $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr) ?? []; // Terms ermitteln
                             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
                             if (count($aTerms) > 0)                 // Button anzeigen, wenn Term vorhanden
@@ -5332,7 +5332,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                     }
                     else                                            // Terms fuer West Afrika
                     {
-                        $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
+                        $aTerms = GetTermsByCompanyId($nTermCompany, 4) ?? [];    // Terms ermitteln
                         //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
                         if (count($aTerms) > 0)                     // Button anzeigen, wenn Term vorhanden
@@ -5518,7 +5518,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
             if ($bSqlExecAUS == false)
                 $aDbResult  = $db->execute($sSqlDelTmpPmsc);
 
-            if (count($aPostData['PmscId']) > 0)                    // Nur wenn PMSCs selektiert wurden
+            if (count($aPostData['PmscId'] ?? []) > 0)                    // Nur wenn PMSCs selektiert wurden
             {
                 foreach ($aPostData['PmscId'] AS $nPdKey => $aPmscEntry)
                 {
@@ -5537,7 +5537,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                     {
                         for ($nTermNr = 1; $nTermNr <= 3; $nTermNr++)
                         {
-                            $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr); // Terms ermitteln
+                            $aTerms = GetTermsByCompanyId($nTermCompany, $nTermNr) ?? []; // Terms ermitteln
                             //DebugArray($aTerms, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTerms 2", DEBUG_LOGFILE); // Debugausgabe des Arrays
 
                             if (count($aTerms) > 0)                         // Button anzeigen, wenn Term vorhanden
@@ -5558,7 +5558,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
                     }
                     else                                                    // Terms fuer West Afrika
                     {
-                        $aTerms = GetTermsByCompanyId($nTermCompany, 4);    // Terms ermitteln
+                        $aTerms = GetTermsByCompanyId($nTermCompany, 4) ?? [];    // Terms ermitteln
 
                         if (count($aTerms) > 0)                             // Button anzeigen, wenn Term vorhanden
                         {
@@ -5622,7 +5622,7 @@ function ContractsTempSave($aPostData, $aGetData, $aUserData, $sTempSaveName, $n
             if ($bSqlExecAUS == false)
                 $aDbResult  = $db->execute($sSqlDelTmpVia);
 
-            if (count($aPostData['ViaPort']) > 0)                   // Nur wenn Via Port vorhanden
+            if (count($aPostData['ViaPort'] ?? []) > 0)                   // Nur wenn Via Port vorhanden
             {
                 foreach ($aPostData['ViaPort'] AS $nViaKey => $aViaEntry)
                 {
@@ -7321,7 +7321,7 @@ function ListContracts($aBerechtigung, $nBerID, $nMenuID, $sName, $sOriginalFile
                 $sStyle2        = "";
                 $sCssClass      = "norm_text";                      // Default Class
                 $sStatus        = GetContractStatus($nContrRefId);  // Contract Status ermitteln
-                $aPricings      = GetAnzPricingDetails($nContrRefId);   // Pricings ermitteln
+                $aPricings      = GetAnzPricingDetails($nContrRefId) ?? [];   // Pricings ermitteln
 
                 //ProtocN("Contracts: list if sStatus", $sStatus, false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -8548,11 +8548,11 @@ function SelectUseCondition($aUseContract, $nCondition, $nMyId, $nReederID, $nPm
 //printf("nCondition=(%s), nMyId=(%s), nReederID=(%s), nPmscId=(%s)<br>\n", $nCondition, $nMyId, $nReederID, $nPmscId);
 //DebugArray($aUseContract, "aUseContract");
 
-    $aTermsSo   = GetTermsByCompanyId($nReederID, 0);               // SO Terms aus DB lesen
+    $aTermsSo   = GetTermsByCompanyId($nReederID, 0) ?? [];               // SO Terms aus DB lesen
     //DebugArray($aTermsSo, "aTermsSo");                            // Debug Anzeige
-    $aTermsPmsc = GetTermsByCompanyId($nPmscId, 0);                 // PMSC Terms aus DB lesen
+    $aTermsPmsc = GetTermsByCompanyId($nPmscId, 0) ?? [];                 // PMSC Terms aus DB lesen
     //DebugArray($aTermsPmsc, "aTermsPmsc");                        // Debug Anzeige
-    $aTermMrq   = GetTermsByCompanyId(0, 0);                        // MRQ Terms aus DB lesen
+    $aTermMrq   = GetTermsByCompanyId(0, 0) ?? [];                        // MRQ Terms aus DB lesen
     //DebugArray($aTermMrq, "aTermMrq");                            // Debug Anzeige
 
 // Alle Terms
@@ -8684,7 +8684,7 @@ function ShowListSameContractNoList($nMenuID, $nList, $sRoleID, $nCompanyID, $aA
     $aColumnheader  = ["Contract ID", "Ship Manager / Broker", "Vessel", "IMO", "West africa", "Indian Ocean", "Entry Point", "Entry ETA", "Exit Point", "Exit ETA"];
     $aDbFields      = ["ContractID", "CompanyName", "VesselName", "IMO", "WestAfrica", "IndianOcean", "BoardingPoint", "BoardingEta", "DropOffPoint", "DropOffEta"];
 
-    $aSameContracts = GetListSameContractNo($nList, $sRoleID, $nCompanyID, $aAccess4, $nReederID, $nCancelFilter, $sDateFrom, $sDateTo, $bStart, $nCtrWithoutPmsc, $sDbOrder, $nRegFilterId);
+    $aSameContracts = GetListSameContractNo($nList, $sRoleID, $nCompanyID, $aAccess4, $nReederID, $nCancelFilter, $sDateFrom, $sDateTo, $bStart, $nCtrWithoutPmsc, $sDbOrder, $nRegFilterId) ?? [];
     //DebugArray($aSameContracts, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aSameContracts", DEBUG_LOGFILE);   // Debugausgabe des Arrays
     //ProtocN("Contracts: count(aSameContracts)", count($aSameContracts), false, __FUNCTION__, __LINE__, DEBUG_LOGFILE);
 
@@ -8904,7 +8904,7 @@ function SetzeContractsMitSameContrIdWithdrawn($nCwdId, $sWho = "", $nAuchDiesen
         $aColumnheader  = array("Temp Name",    "Ship Manager / Broker",    "Vessel",       "IMO",  "Entry Point",      "Entry ETA",    "Exit Point",   "Exit ETA", "");
         $aDbFields      = array("CtName",       "CompanyName",              "VesselName",   "IMO",  "BoardingPoint",    "BoardingEta",  "DropOffPoint", "DropOffEta",   "Do");
 
-        $aTmpContracts = GetTmpContracts($sRoleID, $nCompanyID, $nReederID, $nCancelFilter, "", "", $bStart, $sDbOrder);
+        $aTmpContracts = GetTmpContracts($sRoleID, $nCompanyID, $nReederID, $nCancelFilter, "", "", $bStart, $sDbOrder) ?? [];
         //DebugArray($aTmpContracts, "Contracts - ". __FUNCTION__ ." - ". __LINE__ ." - aTmpContracts");
 
 
