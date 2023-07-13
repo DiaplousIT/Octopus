@@ -3722,7 +3722,15 @@ function CheckContractData(&$aPostData, &$aContractData)
         }
     } // foreach()
 
-    $bFlagstateRegNeeded = FlagStateRegNeeded(SecureInput($aPostData['FlagId']));
+    if(isset($aPostData['FlagId']) && $aPostData['FlagId'] != "")
+    {
+        $bFlagstateRegNeeded = FlagStateRegNeeded(SecureInput($aPostData['FlagId']));
+    }
+    else
+    {
+        $aMsg['Err'] = "No Ship selected!";
+        return $aMsg;
+    }
 
     if ($aPostData['CtrWithoutPmsc'] == 0)
     {
