@@ -74,14 +74,14 @@ require_once ('tools.php');
 //- Version
 //---
 define('VERSION', 		 '2.9-33');
- 
+
 
 //---
 //- Konstanten
 //---
 define('SALTPW',		 12014);
 define('UNDERCONSTRUCT', 	' under construction');
-define('DEBUG_LOGFILE',  	'');				// test.log  LOGFILENAME EINTRAGEN, WENN BENOETIGT .. LEER DEAKTIVIERT LOGFILE
+define('DEBUG_LOGFILE',  	'debug.log');				// test.log  LOGFILENAME EINTRAGEN, WENN BENOETIGT .. LEER DEAKTIVIERT LOGFILE
 
 if  (file_exists("mrq_live.par"))
 	define('MY_URL',		 'https://octopus.mrquality.de/MRQ/login.php');
@@ -150,7 +150,7 @@ $sDbConnection2 = "";
 //---
 $aConf = GetConfig();
 $nStatusReportRefresh		=	$aConf['StatusReportRefresh'];		// 30;
-$nPostCurrency				=	$aConf['PostCommaCurrency'];		// 2; 
+$nPostCurrency				=	$aConf['PostCommaCurrency'];		// 2;
 $nPostQuantity				= 	$aConf['PostCommaQuantity'];		// 3;
 $nReminderDays				= 	$aConf['ReminderDays'];				// 15;
 $sBgColor					=	$aConf['BgColor'];					// Programm Hintergrundfarbe
